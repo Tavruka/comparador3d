@@ -1,15 +1,7 @@
 import type { Car } from '../../data/cars'
 import { SLOT_COLORS } from '../../lib/theme'
-import { DEFAULT_WHEELBASE_RATIO, silhouetteType, type SilhouetteType } from '../../three/silhouette'
+import { DEFAULT_WHEELBASE_RATIO, SIDE_PROFILES, silhouetteType } from '../../three/silhouette'
 import { num } from '../../lib/format'
-
-/** Mesmos perfis normalizados de `src/three/silhouette.ts` (u: 0=traseira, 1=frente; v: 0=chão, 1=topo). */
-const PROFILES: Record<SilhouetteType, [number, number][]> = {
-  suv: [[0, 0.58], [0.05, 0.9], [0.14, 0.99], [0.34, 1], [0.55, 0.97], [0.71, 0.68], [0.95, 0.55], [1, 0.42]],
-  berlina: [[0.01, 0.64], [0.14, 0.69], [0.33, 0.94], [0.47, 1], [0.61, 0.95], [0.75, 0.68], [0.95, 0.53], [1, 0.38]],
-  citadino: [[0.01, 0.62], [0.07, 0.92], [0.18, 1], [0.52, 0.98], [0.73, 0.66], [0.96, 0.52], [1, 0.4]],
-  carrinha: [[0, 0.6], [0.03, 0.93], [0.1, 0.99], [0.34, 1], [0.58, 0.97], [0.73, 0.68], [0.95, 0.54], [1, 0.4]],
-}
 
 function sidePath(car: Car, cx: number, groundY: number, scale: number) {
   const L = car.dimensoes_mm.comprimento * scale
@@ -17,7 +9,7 @@ function sidePath(car: Car, cx: number, groundY: number, scale: number) {
   const r = Math.min(car.dimensoes_mm.altura * 0.22, 360) * scale
   const sill = r * 0.62
   const wb = (car.dimensoes_mm.distancia_eixos ?? car.dimensoes_mm.comprimento * DEFAULT_WHEELBASE_RATIO) * scale
-  const pts = PROFILES[silhouetteType(car)]
+  const pts = SIDE_PROFILES[silhouetteType(car)]
   const x0 = cx - L / 2
   const upper = pts.map(([u, v], i) => `${i === 0 ? 'M' : 'L'} ${(x0 + u * L).toFixed(1)} ${(groundY - v * H).toFixed(1)}`).join(' ')
   const bottom = `L ${(x0 + L).toFixed(1)} ${(groundY - sill).toFixed(1)} L ${x0.toFixed(1)} ${(groundY - sill).toFixed(1)} Z`
