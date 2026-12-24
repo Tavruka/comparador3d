@@ -146,7 +146,7 @@ export default function SpecsDrawer({
     <aside
       aria-label="Especificações"
       inert={!open}
-      className={`absolute inset-y-0 right-0 z-30 flex w-full max-w-md flex-col border-l border-white/10 bg-[#0a0c12]/90 text-white backdrop-blur-2xl transition-transform duration-500 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
+      className="z-30 flex w-full min-w-0 shrink-0 flex-col border-t border-white/10 bg-[#0a0c12]/90 text-white backdrop-blur-2xl lg:h-[calc(100dvh-4rem)] lg:w-[clamp(360px,30vw,560px)] lg:border-t-0 lg:border-l"
     >
       <header className="flex items-start justify-between px-6 pt-5 pb-2">
         <div>

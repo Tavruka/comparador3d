@@ -46,8 +46,8 @@ function StudioGrid() {
             float minor = max(gridLine(vWorld.x), gridLine(vWorld.z));
             float major = max(gridLine(vWorld.x * 0.2), gridLine(vWorld.z * 0.2));
             float fade = exp(-length(vWorld.xz) * 0.085);
-            float alpha = (minor * 0.08 + major * 0.14) * fade;
-            gl_FragColor = vec4(vec3(0.55, 0.67, 0.82), alpha);
+            float alpha = (minor * 0.035 + major * 0.06) * fade;
+            gl_FragColor = vec4(vec3(0.45, 0.55, 0.68), alpha);
           }
         `}
       />
@@ -66,13 +66,6 @@ function Obsidian({ lowQuality }: { lowQuality: boolean }) {
       <Suspense fallback={null}>
         <Environment files={`${import.meta.env.BASE_URL}hdri/studio_small_03_1k.hdr`} environmentIntensity={0.55} />
       </Suspense>
-
-      {[-10, -14].map((z) => (
-        <mesh key={z} position={[0, 0, z]}>
-          <torusGeometry args={[6.5, 0.012, 6, 96, Math.PI]} />
-          <meshBasicMaterial color={[1.3, 1.45, 1.8]} toneMapped={false} />
-        </mesh>
-      ))}
 
       <mesh rotation-x={-Math.PI / 2} position-y={-0.004}>
         <planeGeometry args={[120, 120]} />
