@@ -1,0 +1,11 @@
+{
+  "brand": "Lexus",
+  "families": [
+    {
+      "family": "ES",
+      "slug": "es",
+      "file": "es/index.json",
+      "models": 1
+    }
+  ]
+}

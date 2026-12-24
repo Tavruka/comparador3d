@@ -1,0 +1,35 @@
+{
+  "brand": "BMW",
+  "families": [
+    {
+      "family": "ix3",
+      "slug": "ix3",
+      "file": "ix3/index.json",
+      "models": 1
+    },
+    {
+      "family": "iX2",
+      "slug": "ix2",
+      "file": "ix2/index.json",
+      "models": 1
+    },
+    {
+      "family": "iX1",
+      "slug": "ix1",
+      "file": "ix1/index.json",
+      "models": 1
+    },
+    {
+      "family": "i7",
+      "slug": "i7",
+      "file": "i7/index.json",
+      "models": 1
+    },
+    {
+      "family": "i5",
+      "slug": "i5",
+      "file": "i5/index.json",
+      "models": 1
+    }
+  ]
+}

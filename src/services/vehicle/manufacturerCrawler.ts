@@ -1,0 +1,758 @@
+/**
+ * Crawler de catálogos oficiais de fabricantes (Node-only).
+ *
+ * Estratégia:
+ *  1. abrir a página principal indicada;
+ *  2. recolher links com URL absoluto, texto, id e aria-label, sem repetições;
+ *  3. seguir uma única entrada "todos os modelos"/"gama", se existir;
+ *  4. pontuar os links pelos tokens da pesquisa e entrar nos detalhes dos
+ *     melhores candidatos, extraindo o máximo de informação de cada um;
+ *  5. guardar cada ficha em cache persistente para não repetir browser/LLM.
+ */
+
+import { localBrowser, Stagehand, type Page } from '@browserbasehq/stagehand'
+import {
+  catalogBasePath,
+  dedupeLinks,
+  diffCatalogLinks,
+  dropListingPages,
+  isAllModelsEntry,
+  isModelDetailLink,
+  isSpecificationsEntry,
+  normalizeLinkUrl,
+  rankModelLinks,
+  type DiscoveredLink,
+} from './linkDiscovery'
+import { imageCandidates } from './imageCandidates'
+import { readPageImages } from './readPageImages'
+import { extractJsonWithLlm, type LlmOptions } from './llmClient'
+import { foldText, inferFuelType, normalizeVehicleData } from './normalizer'
+import { cacheGet, cacheSet, cacheSetText } from './persistentCache'
+import {
+  extractedVehicleSchema,
+  parseSourceUrl,
+  specsInstruction,
+  trimPageContent,
+  vehicleFromText,
+} from './stagehandScraper'
+import { VehicleServiceError, type VehicleData } from './types'
+
+const DEFAULT_TIMEOUT_MS = 90_000
+const DEFAULT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000
+
+export interface CrawlVehicleOptions {
+  /** Número máximo de fichas de detalhe visitadas. Por omissão: 3. */
+  maxModels?: number
+  extractor?: 'auto' | 'text' | 'llm'
+  llm?: LlmOptions
+  timeoutMs?: number
+  headless?: boolean
+  /** Reduz cada página ao conteúdo principal. Por omissão: true. */
+  trimPage?: boolean
+  /** Tempo de vida da cache em disco, em ms. Por omissão: 7 dias. */
+  cacheTtlMs?: number
+  /**
+   * Máximo de caracteres de texto guardados por página em
+   * `.cache/vehicle-text/`; 0 desativa o arquivo. Por omissão: 500000.
+   */
+  maxTextChars?: number
+  /** Recolher os URLs das imagens de cada página. Por omissão: true. */
+  collectImages?: boolean
+  /**
+   * Ignora a cache na leitura e volta a abrir as páginas (o resultado fresco
+   * substitui a entrada em cache). Útil na recolha diária/forçada.
+   */
+  refresh?: boolean
+  onProgress?: (message: string) => void
+}
+
+interface CachedVehicle {
+  vehicle: VehicleData
+  complete: boolean
+  /** Texto usado na extração (formato antigo, dentro do JSON). */
+  rawText?: string
+  /** Ficheiro com o texto completo da página, para análise local. */
+  rawTextFile?: string
+  /** URLs absolutos das imagens da página (para reconstrução multiview). */
+  imageUrls?: string[]
+}
+
+/** Resultado público do crawler, incluindo as imagens descobertas na página. */
+export type CrawledVehicleData = VehicleData & { imageUrls?: string[] }
+
+const DEFAULT_MAX_TEXT_CHARS = 500_000
+
+interface NetworkSnapshot {
+  /** Corpos JSON apanhados durante a navegação (APIs escondidas). */
+  jsonTexts: string[]
+  /** PDFs pedidos pela página. */
+  pdfUrls: string[]
+}
+
+/** Observa respostas JSON e PDFs enquanto a página navega. */
+async function captureNetwork(
+  page: Page,
+  maxJson = 12,
+): Promise<{ snapshot: () => NetworkSnapshot; stop: () => Promise<void> }> {
+  const jsonTexts: string[] = []
+  const pdfUrls = new Set<string>()
+  let active = true
+
+  const subscription = await page.onResponse((response) => {
+    if (!active || jsonTexts.length >= maxJson) return
+    void (async () => {
+      try {
+        const headers = response.headers()
+        const contentType =
+          Object.entries(headers).find(([key]) => key.toLowerCase() === 'content-type')?.[1] ?? ''
+        const url = response.url()
+
+        if (/\.pdf($|\?)/i.test(url) || /application\/pdf/i.test(contentType)) {
+          pdfUrls.add(url)
+          return
+        }
+        if (!/application\/(?:[\w.+-]+\+)?json|text\/json/i.test(contentType)) return
+
+        const text = await response.text()
+        if (text.length > 0 && text.length <= 200_000) jsonTexts.push(text)
+      } catch {
+        // Corpo já indisponível após a navegação: ignora.
+      }
+    })()
+  })
+
+  return {
+    snapshot: () => ({ jsonTexts: [...jsonTexts], pdfUrls: [...pdfUrls] }),
+    stop: async () => {
+      active = false
+      await subscription.unsubscribe()
+    },
+  }
+}
+
+/** Tenta ler o texto de um PDF (dependência opcional `pdf-parse`). */
+async function readPdfText(url: string, timeoutMs: number): Promise<string | null> {
+  try {
+    const moduleName = 'pdf-parse'
+    const { default: pdf } = (await import(moduleName)) as {
+      default: (input: Uint8Array) => Promise<{ text?: string }>
+    }
+    const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) })
+    if (!response.ok) return null
+    const data = await pdf(new Uint8Array(await response.arrayBuffer()))
+    return data.text?.trim() || null
+  } catch {
+    // Sem a dependência ou PDF sem camada de texto: ignora-se.
+    return null
+  }
+}
+
+const INTERESTING_PDF = /(brochur|catalog|preco|price|dados|ficha|technical|spec|gama|range|equipament)/i
+
+/** Junta à página o que estava escondido em JSON e PDFs. */
+async function hiddenContext(network: NetworkSnapshot, timeoutMs: number): Promise<string> {
+  const parts: string[] = []
+
+  if (network.jsonTexts.length) {
+    parts.push(`[RESPOSTAS JSON DA PÁGINA]\n${network.jsonTexts.join('\n').slice(0, 150_000)}`)
+  }
+
+  const pdfUrl = network.pdfUrls.find((url) => INTERESTING_PDF.test(url))
+  if (pdfUrl) {
+    const text = await readPdfText(pdfUrl, timeoutMs)
+    if (text) parts.push(`[PDF ${pdfUrl}]\n${text.slice(0, 150_000)}`)
+  }
+
+  return parts.join('\n\n')
+}
+
+interface ReadOptions {
+  extractor: 'auto' | 'text' | 'llm'
+  llm: LlmOptions
+  timeoutMs: number
+  trimPage: boolean
+  /** Máximo de caracteres arquivados por página; 0 desativa. Por omissão: 500000. */
+  maxTextChars?: number
+  /** Recolher URLs de imagens da página. Por omissão: true. */
+  collectImages?: boolean
+  onProgress?: (message: string) => void
+}
+
+const MAX_IMAGES = 200
+
+/** Galeria da página, incluindo imagens lazy-load e pistas da vista no alt/URL. */
+async function collectImageUrls(page: Page): Promise<string[]> {
+  const images = await readPageImages(page)
+  return imageCandidates(images, await page.url()).map((image) => image.url).slice(0, MAX_IMAGES)
+}
+
+/** Recolhe os anchors da página como links absolutos e únicos. */
+async function collectLinks(page: Page): Promise<DiscoveredLink[]> {
+  const pageUrl = await page.url()
+  const raw = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLAnchorElement>('a[href]')].map((anchor) => ({
+      url: anchor.href, // sempre absoluto, nunca o caminho relativo
+      text: (anchor.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      id: anchor.id || undefined,
+      ariaLabel: anchor.getAttribute('aria-label') ?? undefined,
+    })),
+  )
+  return dedupeLinks(raw, pageUrl)
+}
+
+/** Lê a página atual com o modo de extração pedido. */
+async function readVehicle(
+  page: Page,
+  term: string,
+  options: ReadOptions,
+  hiddenText = '',
+): Promise<CachedVehicle> {
+  // Lê o texto completo e as imagens ANTES de reduzir a página: o trim
+  // remove img/picture e o arquivo deve ficar com o máximo possível.
+  const fullText = await page.evaluate(() => document.body.innerText)
+  const imageUrls = options.collectImages === false ? undefined : await collectImageUrls(page)
+  if (options.trimPage) await trimPageContent(page)
+  const pageText = options.trimPage ? await page.evaluate(() => document.body.innerText) : fullText
+
+  const text = [pageText, hiddenText].filter(Boolean).join('\n\n')
+  const archive = [fullText, hiddenText].filter(Boolean).join('\n\n')
+  const textCap = options.maxTextChars ?? DEFAULT_MAX_TEXT_CHARS
+  const rawTextFile =
+    textCap > 0 && archive
+      ? await cacheSetText(await page.url(), archive.slice(0, textCap))
+      : undefined
+
+  const title = await page.title().catch(() => '')
+  const textResult = text ? vehicleFromText(term, text, title) : null
+
+  const wantLlm =
+    options.extractor === 'llm' || (options.extractor === 'auto' && !textResult?.complete)
+
+  if (wantLlm && text) {
+    try {
+      options.onProgress?.('A extrair os detalhes com o modelo…')
+      const details = await extractJsonWithLlm(text, specsInstruction(term), extractedVehicleSchema, {
+        timeoutMs: options.timeoutMs,
+        ...options.llm,
+      })
+
+      const issues: string[] = []
+      const vehicle = normalizeVehicleData(
+        {
+          ...details,
+          year: details.year ?? undefined,
+          fuelType: details.fuelType ?? inferFuelType(`${details.model} ${term}`),
+          bodyStyle: details.bodyStyle ?? undefined,
+          priceEur: details.priceEur,
+          source: 'stagehand',
+        },
+        issues,
+      )
+      if (issues.length) options.onProgress?.(`Campos estimados: ${issues.join(' ')}`)
+
+      const complete = Boolean(
+        details.dimensions.lengthMm &&
+          details.dimensions.widthMm &&
+          details.dimensions.heightMm &&
+          details.dimensions.wheelbaseMm,
+      )
+      return { vehicle, complete, rawTextFile, imageUrls }
+    } catch (error) {
+      if (options.extractor !== 'auto' || !textResult) throw error
+      options.onProgress?.(`Modelo indisponível (${(error as Error).message}); extração por texto.`)
+    }
+  }
+
+  if (!textResult) {
+    throw new VehicleServiceError('Não foi possível ler o texto da página.', {
+      provider: 'manufacturer',
+    })
+  }
+
+  options.onProgress?.('A usar a extração por texto (sem LLM).')
+  return { vehicle: textResult.vehicle, complete: textResult.complete, rawTextFile, imageUrls }
+}
+
+export interface CatalogLink {
+  url: string
+  text: string
+  id?: string
+  ariaLabel?: string
+}
+
+export interface CatalogOptions {
+  /** Máximo de páginas de listagem seguidas. Por omissão: 10. */
+  maxListingPages?: number
+  /** Pausa entre navegações, em ms, para não sobrecarregar o site. Por omissão: 1500. */
+  delayMs?: number
+  /** Espera depois de cada navegação até o JS assentar, em ms. Por omissão: 1500. */
+  settleMs?: number
+  timeoutMs?: number
+  headless?: boolean
+  /** Tempo de vida do catálogo em cache, em ms. Por omissão: 7 dias. */
+  cacheTtlMs?: number
+  /** Ignora a cache e volta a percorrer o site. */
+  refresh?: boolean
+  signal?: AbortSignal
+  onProgress?: (message: string) => void
+}
+
+/** Mudanças detetadas entre duas recolhas do mesmo catálogo. */
+export interface CatalogDiff {
+  added: string[]
+  removed: string[]
+  entryChanged: boolean
+  previousEntryUrl?: string
+  entryUrl?: string
+}
+
+interface CatalogLinkRecord extends CatalogLink {
+  firstSeenAt: number
+  lastSeenAt: number
+}
+
+/** Mapa persistente do site: links vistos, quando, e histórico de mudanças. */
+export interface CatalogSiteMap {
+  host: string
+  startUrl: string
+  entryUrl?: string
+  basePath?: string
+  lastRunAt: number
+  links: CatalogLinkRecord[]
+  history: Array<{ at: number; added: number; removed: number; total: number; entryUrl?: string }>
+}
+
+export interface CatalogResult {
+  startUrl: string
+  links: CatalogLink[]
+  fromCache: boolean
+  errors: string[]
+  /** null quando veio da cache (não houve nova observação). */
+  diff: CatalogDiff | null
+}
+
+function pageNumber(url: string): number | null {
+  const match = /[?&]page=(\d+)/i.exec(url)
+  return match ? Number(match[1]) : null
+}
+
+/** Próxima página da listagem: "seguinte"/"next" ou o menor `page=N` maior que a atual. */
+function findNextListingLink(
+  pageLinks: DiscoveredLink[],
+  currentUrl: string,
+  visited: Set<string>,
+): DiscoveredLink | undefined {
+  const current = pageNumber(currentUrl) ?? 1
+  const candidates = pageLinks.filter((link) => {
+    if (visited.has(link.url)) return false
+    const number = pageNumber(link.url)
+    return number == null || number > current
+  })
+
+  return (
+    candidates.find((link) => /\b(seguinte|next|proxima|proximo)\b/.test(foldText(link.text))) ??
+    candidates.find((link) => pageNumber(link.url) != null)
+  )
+}
+
+/**
+ * Constrói (e guarda em cache) o catálogo de links de modelos de um fabricante.
+ *
+ * Começa na página principal, segue a entrada de gama e percorre as páginas de
+ * listagem com pausa entre pedidos. Não abre as páginas de detalhe de cada
+ * modelo. Devolve os links absolutos, únicos e já filtrados.
+ */
+export async function discoverCatalogLinks(
+  startUrl: string,
+  options: CatalogOptions = {},
+): Promise<CatalogResult> {
+  const start = parseSourceUrl(startUrl)
+
+  const {
+    maxListingPages = 10,
+    delayMs = 1500,
+    settleMs = 1500,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    headless = true,
+    cacheTtlMs = DEFAULT_CACHE_TTL_MS,
+    refresh = false,
+    signal,
+    onProgress,
+  } = options
+
+  const cacheKey = `catalog|${start}|p${maxListingPages}`
+  if (!refresh && cacheTtlMs > 0) {
+    const cached = await cacheGet<CatalogLink[]>(cacheKey, cacheTtlMs)
+    if (cached) {
+      onProgress?.(`Catálogo em cache: ${cached.length} links.`)
+      return { startUrl: start, links: cached, fromCache: true, errors: [], diff: null }
+    }
+  }
+
+  const errors: string[] = []
+  let browser: Awaited<ReturnType<typeof localBrowser.launch>> | undefined
+  let stagehand: Stagehand | undefined
+
+  try {
+    browser = await localBrowser.launch({ headless, chromiumSandbox: true })
+    stagehand = await Stagehand.create({ browser })
+    const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
+
+    let navigations = 0
+    const navigate = async (url: string) => {
+      if (navigations > 0 && delayMs > 0) await page.waitForTimeout(delayMs)
+      navigations++
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs })
+      // Deixa o JS da página montar menus e listagens antes de recolher links.
+      if (settleMs > 0) await page.waitForTimeout(settleMs)
+    }
+
+    onProgress?.(`A abrir a página principal ${start}…`)
+    await navigate(start)
+    const allLinks: DiscoveredLink[] = []
+    let pageLinks = await collectLinks(page)
+    allLinks.push(...pageLinks)
+
+    if (signal?.aborted) throw new VehicleServiceError('Catálogo cancelado.', { provider: 'manufacturer' })
+
+    const startOrigin = new URL(start).origin
+    const startNormalized = normalizeLinkUrl(start, start)
+    const entry = pageLinks.find(
+      (link) =>
+        isAllModelsEntry(link) &&
+        new URL(link.url).origin === startOrigin &&
+        link.url !== startNormalized, // ignora entradas que são a própria página (#models)
+    )
+    const basePath = entry ? catalogBasePath(entry.url) : undefined
+    const visited = new Set([start])
+    let currentUrl = start
+
+    if (entry && entry.url !== start) {
+      onProgress?.(`A abrir a entrada de gama: ${entry.url}`)
+      await navigate(entry.url)
+      visited.add(entry.url)
+      currentUrl = entry.url
+      pageLinks = await collectLinks(page)
+      allLinks.push(...pageLinks)
+    }
+
+    for (let pageIndex = 2; pageIndex <= maxListingPages; pageIndex++) {
+      if (signal?.aborted) break
+      const next = findNextListingLink(pageLinks, currentUrl, visited)
+      if (!next) break
+
+      onProgress?.(`A abrir a listagem ${next.url}…`)
+      await navigate(next.url)
+      visited.add(next.url)
+      currentUrl = next.url
+      pageLinks = await collectLinks(page)
+      allLinks.push(...pageLinks)
+    }
+
+    const discovered = dedupeLinks(allLinks, start)
+    let links = dropListingPages(discovered.filter((link) => isModelDetailLink(link, basePath)))
+    if (!links.length && basePath) {
+      // Alguns sites têm os modelos fora do caminho da listagem (ex: /polo/...).
+      onProgress?.('Nenhum modelo sob a entrada de gama; a tentar sem prefixo…')
+      links = dropListingPages(discovered.filter((link) => isModelDetailLink(link)))
+    }
+
+    let diff: CatalogDiff | null = null
+    if (cacheTtlMs > 0) {
+      // Mapa do site: o que já vimos, quando, e o histórico de mudanças.
+      const mapKey = `sitemap|${new URL(start).host}`
+      const previous = await cacheGet<CatalogSiteMap>(mapKey, 365 * 24 * 60 * 60 * 1000)
+      const previousLinks: DiscoveredLink[] = (previous?.links ?? []).map(
+        ({ url, text, id, ariaLabel }) => ({ url, text, id, ariaLabel }),
+      )
+      const { added, removed } = diffCatalogLinks(previousLinks, links)
+      const entryUrl = entry?.url
+
+      diff = {
+        added: added.map((link) => link.url),
+        removed: removed.map((link) => link.url),
+        entryChanged: Boolean(previous?.entryUrl && entryUrl && previous.entryUrl !== entryUrl),
+        previousEntryUrl: previous?.entryUrl,
+        entryUrl,
+      }
+
+      const now = Date.now()
+      const previousRecords = new Map((previous?.links ?? []).map((record) => [record.url, record]))
+      const map: CatalogSiteMap = {
+        host: new URL(start).host,
+        startUrl: start,
+        entryUrl,
+        basePath,
+        lastRunAt: now,
+        links: links.map((link) => ({
+          ...link,
+          firstSeenAt: previousRecords.get(link.url)?.firstSeenAt ?? now,
+          lastSeenAt: now,
+        })),
+        history: [
+          ...(previous?.history ?? []),
+          { at: now, added: added.length, removed: removed.length, total: links.length, entryUrl },
+        ].slice(-50),
+      }
+
+      await cacheSet(mapKey, map)
+      await cacheSet(cacheKey, links)
+    }
+
+    onProgress?.(
+      `Catálogo recolhido: ${links.length} links válidos` +
+        (diff ? ` (+${diff.added.length}/-${diff.removed.length}).` : '.'),
+    )
+    return { startUrl: start, links, fromCache: false, errors, diff }
+  } catch (error) {
+    if (error instanceof VehicleServiceError) throw error
+    throw new VehicleServiceError('Falha ao percorrer o catálogo do fabricante.', {
+      provider: 'manufacturer',
+      cause: error,
+    })
+  } finally {
+    await stagehand?.close().catch(() => undefined)
+    await browser?.close().catch(() => undefined)
+  }
+}
+
+interface VisitOptions extends ReadOptions {
+  cacheTtlMs: number
+  /** Ignora a cache na leitura (mesmo dentro do TTL). */
+  refresh?: boolean
+}
+
+const DEFAULT_SCRAPE_OPTIONS = {
+  extractor: 'auto' as const,
+  llm: {} as LlmOptions,
+  timeoutMs: DEFAULT_TIMEOUT_MS,
+  trimPage: true,
+  cacheTtlMs: DEFAULT_CACHE_TTL_MS,
+  maxTextChars: DEFAULT_MAX_TEXT_CHARS,
+  // Desligado por direitos de autor: a app não usa nem mostra imagens de fabricantes.
+  collectImages: false,
+  refresh: false,
+}
+
+/** Opções por omissão + as passadas, já no formato interno de visita. */
+function visitOptionsFor(options: CrawlVehicleOptions): VisitOptions {
+  const {
+    extractor = DEFAULT_SCRAPE_OPTIONS.extractor,
+    llm = DEFAULT_SCRAPE_OPTIONS.llm,
+    timeoutMs = DEFAULT_SCRAPE_OPTIONS.timeoutMs,
+    trimPage = DEFAULT_SCRAPE_OPTIONS.trimPage,
+    cacheTtlMs = DEFAULT_SCRAPE_OPTIONS.cacheTtlMs,
+    maxTextChars = DEFAULT_SCRAPE_OPTIONS.maxTextChars,
+    collectImages = DEFAULT_SCRAPE_OPTIONS.collectImages,
+    refresh = DEFAULT_SCRAPE_OPTIONS.refresh,
+    onProgress,
+  } = options
+  return { extractor, llm, timeoutMs, trimPage, cacheTtlMs, maxTextChars, collectImages, refresh, onProgress }
+}
+
+function modelCacheKey(url: string, options: VisitOptions): string {
+  return `crawl|${url}|${options.extractor}|${options.llm.model ?? ''}|${options.trimPage ? 'trim' : 'full'}`
+}
+
+/**
+ * Ficha já guardada em cache e ainda utilizável (tem texto e imagens quando
+ * pedidos). Devolve `undefined` se não existir, tiver expirado ou estiver
+ * incompleta; com `refresh: true` ignora sempre a cache.
+ */
+async function readCachedVehicle(url: string, options: VisitOptions): Promise<CrawledVehicleData | undefined> {
+  if (options.refresh || options.cacheTtlMs <= 0) return undefined
+  const cached = await cacheGet<CachedVehicle>(modelCacheKey(url, options), options.cacheTtlMs)
+  if (!cached) return undefined
+  const wantsText = (options.maxTextChars ?? DEFAULT_MAX_TEXT_CHARS) > 0
+  const hasText = !wantsText || Boolean(cached.rawTextFile || cached.rawText)
+  const hasImages = options.collectImages === false || Boolean(cached.imageUrls?.length)
+  if (!hasText || !hasImages) return undefined
+  options.onProgress?.(`A usar cache para ${url}`)
+  return { ...cached.vehicle, imageUrls: cached.imageUrls }
+}
+
+/**
+ * Visita uma página de modelo, entra na subpágina de dados técnicos se a
+ * visão geral não tiver medidas e guarda o resultado em cache.
+ */
+async function visitModel(
+  page: Page,
+  url: string,
+  term: string,
+  options: VisitOptions,
+): Promise<CachedVehicle> {
+  const key = modelCacheKey(url, options)
+  const cached = options.refresh || options.cacheTtlMs <= 0 ? null : await cacheGet<CachedVehicle>(key, options.cacheTtlMs)
+  if (cached) {
+    const wantsText = (options.maxTextChars ?? DEFAULT_MAX_TEXT_CHARS) > 0
+    const hasText = !wantsText || cached.rawTextFile || cached.rawText
+    const wantsImages = options.collectImages !== false
+    const hasImages = !wantsImages || Boolean(cached.imageUrls?.length)
+    if (hasText && hasImages) {
+      options.onProgress?.(`A usar cache para ${url}`)
+      return cached
+    }
+    // Entrada antiga sem texto/imagens: volta a abrir para arquivar a página.
+  }
+
+  options.onProgress?.(`A entrar nos detalhes de ${url}…`)
+  const capture = await captureNetwork(page)
+  let result: CachedVehicle
+  let detailLinks: DiscoveredLink[]
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: options.timeoutMs })
+    await page.waitForTimeout(600) // dá tempo às chamadas XHR da página
+    const hidden = await hiddenContext(capture.snapshot(), options.timeoutMs)
+
+    // Recolher antes de reduzir a página (o trim remove os links).
+    detailLinks = await collectLinks(page)
+    result = await readVehicle(page, term, options, hidden)
+  } finally {
+    await capture.stop()
+  }
+
+  // Visão geral incompleta: entrar na subpágina de dados técnicos.
+  if (!result.complete) {
+    const specsEntry = detailLinks.find(
+      (candidate) => isSpecificationsEntry(candidate) && candidate.url !== url,
+    )
+    if (specsEntry) {
+      options.onProgress?.(`A completar com a ficha técnica: ${specsEntry.url}`)
+      const specsCapture = await captureNetwork(page)
+      try {
+        await page.goto(specsEntry.url, { waitUntil: 'domcontentloaded', timeout: options.timeoutMs })
+        await page.waitForTimeout(600)
+        const hidden = await hiddenContext(specsCapture.snapshot(), options.timeoutMs)
+        const detailed = await readVehicle(page, term, options, hidden)
+        if (detailed.complete || !result.complete) {
+          result = {
+            ...detailed,
+            imageUrls: [...new Set([...(result.imageUrls ?? []), ...(detailed.imageUrls ?? [])])],
+          }
+        }
+      } finally {
+        await specsCapture.stop()
+      }
+    }
+  }
+
+  if (options.cacheTtlMs > 0) await cacheSet(key, result)
+  return result
+}
+
+/**
+ * Percorre o catálogo oficial a partir de `startUrl` e devolve a melhor ficha
+ * para `query`. Lança `VehicleServiceError` se não houver links ou fichas.
+ */
+export async function crawlVehicleDetails(
+  query: string,
+  startUrl: string,
+  options: CrawlVehicleOptions = {},
+): Promise<VehicleData> {
+  const term = query.trim()
+  if (!term) {
+    throw new VehicleServiceError('Indica a marca e o modelo a pesquisar.', {
+      provider: 'manufacturer',
+    })
+  }
+  const start = parseSourceUrl(startUrl)
+
+  const { maxModels = 3, headless = true, timeoutMs = DEFAULT_TIMEOUT_MS, onProgress } = options
+  const visitOptions = visitOptionsFor(options)
+
+  let browser: Awaited<ReturnType<typeof localBrowser.launch>> | undefined
+  let stagehand: Stagehand | undefined
+
+  try {
+    browser = await localBrowser.launch({ headless, chromiumSandbox: true })
+    // Sem modelo: o Stagehand serve só de browser.
+    stagehand = await Stagehand.create({ browser })
+    const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
+
+    onProgress?.(`A abrir a página principal ${start}…`)
+    await page.goto(start, { waitUntil: 'domcontentloaded', timeout: timeoutMs })
+
+    let links = await collectLinks(page)
+
+    // Entra uma única vez na listagem de todos os modelos, se existir.
+    const entry = links.find(isAllModelsEntry)
+    if (entry && entry.url !== start) {
+      onProgress?.(`A abrir a entrada de gama: ${entry.url}`)
+      await page.goto(entry.url, { waitUntil: 'domcontentloaded', timeout: timeoutMs })
+      links = [...links, ...(await collectLinks(page))]
+    }
+
+    const ranked = rankModelLinks(dedupeLinks(links, start), term).slice(
+      0,
+      Math.max(1, maxModels),
+    )
+    if (!ranked.length) {
+      throw new VehicleServiceError(
+        `Não encontrei links de modelos para "${term}" em ${start}.`,
+        { provider: 'manufacturer' },
+      )
+    }
+
+    onProgress?.(`Candidatos: ${ranked.map((link) => link.url).join(' | ')}`)
+
+    let best: CachedVehicle | null = null
+
+    for (const link of ranked) {
+      const result = await visitModel(page, link.url, term, visitOptions)
+      if (!best || (result.complete && !best.complete)) best = result
+      if (best.complete) break
+    }
+
+    if (!best) {
+      throw new VehicleServiceError(`Não foi possível extrair a ficha de "${term}".`, {
+        provider: 'manufacturer',
+      })
+    }
+    return best.vehicle
+  } finally {
+    await stagehand?.close().catch(() => undefined)
+    await browser?.close().catch(() => undefined)
+  }
+}
+
+/**
+ * Extrai a ficha de um único modelo (link do catálogo), seguindo a subpágina
+ * de dados técnicos quando a visão geral não tem medidas.
+ * Reutiliza a cache em disco, por isso repetir é barato.
+ */
+export async function scrapeModelDetails(
+  query: string,
+  modelUrl: string,
+  options: CrawlVehicleOptions = {},
+): Promise<CrawledVehicleData> {
+  const term = query.trim()
+  if (!term) {
+    throw new VehicleServiceError('Indica a marca e o modelo a pesquisar.', {
+      provider: 'manufacturer',
+    })
+  }
+  const url = parseSourceUrl(modelUrl)
+
+  const { headless = true } = options
+  const visitOptions = visitOptionsFor(options)
+
+  // Uma ficha arquivada pode ser reutilizada sem arrancar o Chrome.
+  // Pedir imagens força a recolha normal se a cache ainda não as tiver.
+  const cached = await readCachedVehicle(url, visitOptions)
+  if (cached) return cached
+
+  let browser: Awaited<ReturnType<typeof localBrowser.launch>> | undefined
+  let stagehand: Stagehand | undefined
+
+  try {
+    browser = await localBrowser.launch({ headless, chromiumSandbox: true })
+    stagehand = await Stagehand.create({ browser })
+    const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
+
+    const result = await visitModel(page, url, term, visitOptions)
+    return { ...result.vehicle, imageUrls: result.imageUrls }
+  } finally {
+    await stagehand?.close().catch(() => undefined)
+    await browser?.close().catch(() => undefined)
+  }
+}

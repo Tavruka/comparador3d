@@ -1,0 +1,17 @@
+{
+  "brand": "Toyota",
+  "families": [
+    {
+      "family": "Yaris",
+      "slug": "yaris",
+      "file": "yaris/index.json",
+      "models": 1
+    },
+    {
+      "family": "C-HR",
+      "slug": "c-hr",
+      "file": "c-hr/index.json",
+      "models": 1
+    }
+  ]
+}

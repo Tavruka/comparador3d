@@ -1,0 +1,149 @@
+/**
+ * Ferramenta interna: visita as páginas descobertas pelo crawler e grava as
+ * fichas em public/data/veiculos.json, que a aplicação lê.
+ *
+ *   npm run catalogo                                  # 1. descobre os links
+ *   BRANDS=BMW LIMIT=10 npm run dados                  # 2. extrai as fichas
+ *   LIMIT=2000 CONCURRENCY=3 npm run dados             # tudo, 3 marcas em paralelo
+ *
+ * Opcionais: REFRESH=1 (ignora a cache das fichas), CACHE_TTL_DAYS=7 (validade
+ * da cache), COLLECT_IMAGES=1 (liga imagens), ARCHIVE_ONLY=1 (só arquiva texto).
+ *
+ * O paralelismo é só ENTRE marcas: dentro da mesma marca as páginas são
+ * visitadas uma a uma, com pausa, para não sobrecarregar o site.
+ * O `scrapeModelDetails` segue a subpágina de dados técnicos quando a visão
+ * geral não tem medidas, e o texto completo fica arquivado em `.cache/vehicle-text/`.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { hasRealSize, type CatalogEntry } from '../src/lib/catalog'
+import { modelNameFromLink } from '../src/services/vehicle/linkDiscovery'
+import { scrapeModelDetails } from '../src/services/vehicle/manufacturerCrawler'
+import { slugify } from '../src/services/vehicle/normalizer'
+
+const OUT = 'public/data/veiculos.json'
+const INPUT = process.env.INPUT ?? '.cache/catalog-all.json'
+const LIMIT = Number(process.env.LIMIT ?? 5) // modelos por marca
+const DELAY_MS = Number(process.env.DELAY_MS ?? 1200) // pausa entre páginas da mesma marca
+const CONCURRENCY = Math.max(1, Number(process.env.CONCURRENCY ?? 2)) // marcas em paralelo
+const ARCHIVE_ONLY = process.env.ARCHIVE_ONLY === '1' // só arquiva texto, não mexe no catálogo
+const COLLECT_IMAGES = process.env.COLLECT_IMAGES === '1' // desligado por omissão (direitos de autor)
+const REFRESH = process.env.REFRESH === '1' // ignora a cache das fichas (recolha diária forçada)
+const CACHE_TTL_DAYS = Number(process.env.CACHE_TTL_DAYS ?? 7)
+const CACHE_TTL_MS = Math.max(0, CACHE_TTL_DAYS) * 24 * 60 * 60 * 1000
+const brands = process.env.BRANDS?.split(',').map((brand) => brand.trim())
+
+interface CatalogBrand {
+  brand: string
+  links: { url: string; text: string }[]
+}
+
+const catalog: CatalogBrand[] = JSON.parse(await readFile(INPUT, 'utf8'))
+const previous: CatalogEntry[] = await readFile(OUT, 'utf8')
+  .then(JSON.parse)
+  .catch(() => [])
+const found = new Map(previous.map((vehicle) => [vehicle.id, vehicle]))
+await mkdir('public/data', { recursive: true })
+
+// URLs já seguidas por marca: são visitadas primeiro para atualizar os dados
+// existentes; as restantes (novas) ocupam as vagas que sobrarem até LIMIT.
+const trackedByBrand = new Map<string, Set<string>>()
+for (const vehicle of previous) {
+  if (!vehicle.sourceUrl || !vehicle.brand) continue
+  const set = trackedByBrand.get(vehicle.brand) ?? new Set<string>()
+  set.add(vehicle.sourceUrl)
+  trackedByBrand.set(vehicle.brand, set)
+}
+
+function linksToVisit(brand: string, links: CatalogBrand['links']): CatalogBrand['links'] {
+  const tracked = trackedByBrand.get(brand) ?? new Set<string>()
+  const known = links.filter((link) => tracked.has(link.url))
+  const fresh = links.filter((link) => !tracked.has(link.url))
+  return [...known, ...fresh].slice(0, LIMIT)
+}
+
+// Escritas do ficheiro final em fila: vários workers não se pisam.
+let writeQueue: Promise<void> = Promise.resolve()
+function save(): Promise<void> {
+  writeQueue = writeQueue
+    .then(() => writeFile(OUT, JSON.stringify([...found.values()], null, 2)))
+    .catch(() => undefined)
+  return writeQueue
+}
+
+let visited = 0
+
+/** Uma marca de cada vez: páginas sequenciais, com pausa entre elas. */
+async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
+  for (const link of linksToVisit(brand, links)) {
+    const model = modelNameFromLink(brand, link)
+    if (!model) continue
+    visited++
+
+    try {
+      const scraped = await scrapeModelDetails(`${brand} ${model}`, link.url, {
+        collectImages: COLLECT_IMAGES,
+        refresh: REFRESH,
+        cacheTtlMs: CACHE_TTL_MS,
+      })
+      const { imageUrls, ...vehicle } = scraped
+
+      if (ARCHIVE_ONLY) {
+        console.log(`· ${brand} ${model}`)
+      } else {
+        if (!hasRealSize(vehicle)) {
+          console.log(`- ${brand} ${model}: sem medidas completas`)
+          continue
+        }
+
+        const id = slugify(`${brand}-${model}`)
+        const existing = found.get(id)
+        // Mantém a grafia já existente quando só difere em maiúsculas (ex.: iX2).
+        const displayModel =
+          existing?.model && existing.model.toLowerCase() === model.toLowerCase() ? existing.model : model
+        found.set(id, {
+          ...existing,
+          ...vehicle,
+          id,
+          brand,
+          model: displayModel,
+          // A recolha de fichas técnicas não recolhe fotos nem modelos 3D.
+          // Mantém estes caminhos quando atualiza os restantes dados do veículo.
+          // bodyStyle preservado: correções manuais (ex.: SUV vs Sedan) não devem
+          // ser repostas por uma nova recolha.
+          bodyStyle: existing?.bodyStyle ?? vehicle.bodyStyle,
+          modelUrl: existing?.modelUrl,
+          images: existing?.images,
+          imageUrls: imageUrls?.length ? imageUrls : existing?.imageUrls,
+          sourceUrl: link.url,
+          updatedAt: new Date().toISOString(),
+        })
+        await save()
+        console.log(`+ ${brand} ${model}`)
+      }
+    } catch (error) {
+      console.log(`! ${brand} ${model}: ${(error as Error).message}`)
+    }
+
+    if (DELAY_MS > 0) await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
+  }
+}
+
+const queue = catalog.filter((entry) => !brands || brands.includes(entry.brand))
+const workers = Math.min(CONCURRENCY, queue.length)
+
+await Promise.all(
+  Array.from({ length: workers }, async () => {
+    while (queue.length) {
+      const entry = queue.shift()
+      if (!entry) break
+      await processBrand(entry)
+    }
+  }),
+)
+
+await save()
+console.log(
+  ARCHIVE_ONLY
+    ? `${visited} páginas visitadas, texto arquivado (${workers} marcas em paralelo)`
+    : `${found.size} fichas em ${OUT} (${workers} marcas em paralelo)`,
+)

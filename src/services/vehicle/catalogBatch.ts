@@ -1,0 +1,106 @@
+/**
+ * Execução do catálogo de links para várias marcas (Node-only).
+ * Uma marca de cada vez, com pausa entre elas, aproveitando a cache em disco.
+ */
+
+import {
+  discoverCatalogLinks,
+  type CatalogDiff,
+  type CatalogLink,
+  type CatalogOptions,
+} from './manufacturerCrawler'
+import {
+  MANUFACTURER_SOURCES,
+  type ManufacturerGroup,
+} from './manufacturerSources'
+
+export interface BrandCatalogResult {
+  brand: string
+  group: ManufacturerGroup
+  startUrl: string
+  links: CatalogLink[]
+  fromCache: boolean
+  error: string | null
+  /** Novos/removidos desde a recolha anterior (null se veio da cache). */
+  diff: CatalogDiff | null
+}
+
+export interface BatchCatalogOptions extends Omit<CatalogOptions, 'onProgress'> {
+  /** Só estes grupos da lista. */
+  groups?: ManufacturerGroup[]
+  /** Só estas marcas (nome exato). */
+  brands?: string[]
+  /** Só estes domínios (substring do hostname, ex: "bmw.pt"). */
+  hosts?: string[]
+  /** Pausa entre marcas, em ms. Por omissão: 2000. */
+  brandDelayMs?: number
+  onProgress?: (message: string) => void
+  /** Chamado logo que cada marca termina. */
+  onBrand?: (result: BrandCatalogResult) => void
+}
+
+/**
+ * Percorre os sites de `MANUFACTURER_SOURCES` (ou de um subconjunto) e recolhe
+ * o catálogo de links de cada um. Uma falha numa marca não interrompe as outras.
+ */
+export async function discoverAllCatalogLinks(
+  options: BatchCatalogOptions = {},
+): Promise<BrandCatalogResult[]> {
+  const {
+    groups,
+    brands,
+    hosts,
+    brandDelayMs = 2000,
+    onProgress,
+    onBrand,
+    ...catalogOptions
+  } = options
+
+  const sources = MANUFACTURER_SOURCES.filter((source) => {
+    if (groups && !groups.includes(source.group)) return false
+    if (brands && !brands.includes(source.brand)) return false
+    if (hosts && !hosts.some((host) => new URL(source.url).hostname.includes(host))) return false
+    return true
+  })
+  const results: BrandCatalogResult[] = []
+
+  for (const [index, source] of sources.entries()) {
+    if (catalogOptions.signal?.aborted) break
+
+    onProgress?.(`[${index + 1}/${sources.length}] ${source.brand}: ${source.url}`)
+
+    let result: BrandCatalogResult
+    try {
+      const catalog = await discoverCatalogLinks(source.url, { ...catalogOptions, onProgress })
+      result = {
+        brand: source.brand,
+        group: source.group,
+        startUrl: source.url,
+        links: catalog.links,
+        fromCache: catalog.fromCache,
+        error: null,
+        diff: catalog.diff,
+      }
+    } catch (error) {
+      result = {
+        brand: source.brand,
+        group: source.group,
+        startUrl: source.url,
+        links: [],
+        fromCache: false,
+        error: error instanceof Error ? error.message : String(error),
+        diff: null,
+      }
+    }
+
+    results.push(result)
+    onBrand?.(result)
+    onProgress?.(`${source.brand}: ${result.links.length} links${result.error ? ` (erro: ${result.error})` : ''}`)
+
+    if (index < sources.length - 1 && brandDelayMs > 0 && !catalogOptions.signal?.aborted) {
+      await new Promise((resolve) => setTimeout(resolve, brandDelayMs))
+    }
+  }
+
+  return results
+}

@@ -1,0 +1,37 @@
+{
+  "brand": "XPENG",
+  "family": "P7+",
+  "model": "base",
+  "variants": [
+    {
+      "id": "xpeng-p7",
+      "year": 2026,
+      "priceEur": null,
+      "powerHp": 606,
+      "fuelType": "EV",
+      "bodyStyle": "Sedan",
+      "weightKg": null,
+      "dimensions": {
+        "lengthMm": 5071,
+        "widthMm": 1937,
+        "heightMm": 1512,
+        "wheelbaseMm": 3000
+      },
+      "estimated": [
+        "year"
+      ],
+      "versions": [
+        {
+          "powerHp": 606,
+          "priceEur": null
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.xpeng-auto.pt/modelos/p7mais",
+      "sourcePath": [
+        "p7mais"
+      ],
+      "updatedAt": "2026-12-23T20:41:35.352Z"
+    }
+  ]
+}

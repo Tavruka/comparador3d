@@ -1,0 +1,12 @@
+{
+  "brand": "BMW",
+  "family": "i5",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "i5/base.json",
+      "variants": 1
+    }
+  ]
+}

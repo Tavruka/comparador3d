@@ -1,0 +1,12 @@
+{
+  "brand": "XPENG",
+  "family": "G9",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "g9/base.json",
+      "variants": 1
+    }
+  ]
+}

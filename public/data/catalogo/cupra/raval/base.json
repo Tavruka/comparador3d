@@ -1,0 +1,38 @@
+{
+  "brand": "CUPRA",
+  "family": "Raval",
+  "model": "base",
+  "variants": [
+    {
+      "id": "cupra-raval",
+      "year": 2026,
+      "priceEur": 26990,
+      "powerHp": 226,
+      "fuelType": "EV",
+      "bodyStyle": "Hatchback",
+      "weightKg": null,
+      "dimensions": {
+        "lengthMm": 4046,
+        "widthMm": 1784,
+        "heightMm": 1514,
+        "wheelbaseMm": 2428
+      },
+      "estimated": [
+        "wheelbaseMm"
+      ],
+      "versions": [
+        {
+          "powerHp": 226,
+          "priceEur": 26990
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.cupraofficial.pt/cupra-raval/cupra-raval",
+      "sourcePath": [
+        "cupra-raval",
+        "cupra-raval"
+      ],
+      "updatedAt": "2026-12-23T20:40:31.652Z"
+    }
+  ]
+}

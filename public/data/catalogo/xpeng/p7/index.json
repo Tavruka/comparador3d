@@ -1,0 +1,12 @@
+{
+  "brand": "XPENG",
+  "family": "P7+",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "p7/base.json",
+      "variants": 1
+    }
+  ]
+}

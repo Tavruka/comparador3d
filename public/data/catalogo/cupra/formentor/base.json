@@ -1,0 +1,39 @@
+{
+  "brand": "CUPRA",
+  "family": "Formentor",
+  "model": "base",
+  "variants": [
+    {
+      "id": "cupra-formentor",
+      "year": 2026,
+      "priceEur": 435000,
+      "powerHp": 204,
+      "fuelType": "PHEV",
+      "bodyStyle": "Sedan",
+      "weightKg": null,
+      "dimensions": {
+        "lengthMm": 4451,
+        "widthMm": 1839,
+        "heightMm": 1520,
+        "wheelbaseMm": 2671
+      },
+      "estimated": [
+        "year",
+        "wheelbaseMm"
+      ],
+      "versions": [
+        {
+          "powerHp": 204,
+          "priceEur": 435000
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.cupraofficial.pt/cupra-formentor/cupra-formentor",
+      "sourcePath": [
+        "cupra-formentor",
+        "cupra-formentor"
+      ],
+      "updatedAt": "2026-12-23T20:40:37.047Z"
+    }
+  ]
+}

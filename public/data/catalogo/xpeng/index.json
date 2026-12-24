@@ -1,0 +1,23 @@
+{
+  "brand": "XPENG",
+  "families": [
+    {
+      "family": "G6",
+      "slug": "g6",
+      "file": "g6/index.json",
+      "models": 1
+    },
+    {
+      "family": "G9",
+      "slug": "g9",
+      "file": "g9/index.json",
+      "models": 1
+    },
+    {
+      "family": "P7+",
+      "slug": "p7",
+      "file": "p7/index.json",
+      "models": 1
+    }
+  ]
+}

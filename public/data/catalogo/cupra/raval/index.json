@@ -1,0 +1,12 @@
+{
+  "brand": "CUPRA",
+  "family": "Raval",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "raval/base.json",
+      "variants": 1
+    }
+  ]
+}

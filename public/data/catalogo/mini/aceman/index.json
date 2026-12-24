@@ -1,0 +1,12 @@
+{
+  "brand": "MINI",
+  "family": "Aceman",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "aceman/base.json",
+      "variants": 1
+    }
+  ]
+}

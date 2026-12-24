@@ -1,0 +1,37 @@
+{
+  "brand": "XPENG",
+  "family": "G9",
+  "model": "base",
+  "variants": [
+    {
+      "id": "xpeng-g9",
+      "year": 2026,
+      "priceEur": null,
+      "powerHp": 575,
+      "fuelType": "EV",
+      "bodyStyle": "SUV",
+      "weightKg": null,
+      "dimensions": {
+        "lengthMm": 4891,
+        "widthMm": 1937,
+        "heightMm": 1680,
+        "wheelbaseMm": 2998
+      },
+      "estimated": [
+        "year"
+      ],
+      "versions": [
+        {
+          "powerHp": 575,
+          "priceEur": null
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.xpeng-auto.pt/modelos/g9",
+      "sourcePath": [
+        "g9"
+      ],
+      "updatedAt": "2026-12-23T20:41:33.385Z"
+    }
+  ]
+}

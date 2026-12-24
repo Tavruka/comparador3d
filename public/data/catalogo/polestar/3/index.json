@@ -1,0 +1,12 @@
+{
+  "brand": "Polestar",
+  "family": "3",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "3/base.json",
+      "variants": 1
+    }
+  ]
+}

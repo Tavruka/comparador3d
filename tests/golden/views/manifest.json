@@ -1,0 +1,96 @@
+{
+  "description": "Máscaras binárias (0/255) das candidatas do bmw-ix3 para validar rank_views.judge sem rede, sem rembg e sem browser. O resultado esperado veio de work/bmw-ix3/candidatas.json; as máscaras foram recalculadas com rembg isnet-general-use (CPU) sobre a imagem achatada.",
+  "generatedAt": "2026-12-24",
+  "vehicle": "bmw-ix3",
+  "dimensions": {
+    "lengthMm": 4782,
+    "widthMm": 1895,
+    "heightMm": 1635,
+    "wheelbaseMm": 2897
+  },
+  "diagnose": {
+    "file": "bmw-ix3-diagnose.json",
+    "url": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
+    "candidates": 149,
+    "hints": {
+      "front": 10,
+      "rear": 6,
+      "unknown": 133
+    },
+    "uniqueUrls": 78,
+    "classified": 77,
+    "note": "149 candidatas no diagnóstico; 78 URLs únicas após unique_urls; 77 imagens classificadas (uma falhou o descarregamento)."
+  },
+  "views": [
+    {
+      "n": 12,
+      "file": "bmw-ix3/012.mask.png",
+      "view": "lateral",
+      "error": -0.04340731294266065,
+      "reason": "proporção e rodas certas"
+    },
+    {
+      "n": 59,
+      "file": "bmw-ix3/059.mask.png",
+      "view": "lateral",
+      "error": -0.045108414867774616,
+      "reason": "proporção e rodas certas"
+    },
+    {
+      "n": 15,
+      "file": "bmw-ix3/015.mask.png",
+      "view": "lateral",
+      "error": -0.04209870461563292,
+      "reason": "proporção e rodas certas"
+    },
+    {
+      "n": 1,
+      "file": "bmw-ix3/001.mask.png",
+      "view": "frente/trás",
+      "error": -0.5493042089654385,
+      "reason": "simetria 0.99"
+    },
+    {
+      "n": 34,
+      "file": "bmw-ix3/034.mask.png",
+      "view": "frente/trás",
+      "error": -0.5911979706508101,
+      "reason": "simetria 0.98"
+    },
+    {
+      "n": 49,
+      "file": "bmw-ix3/049.mask.png",
+      "view": "-",
+      "error": 0.015003362924446373,
+      "reason": "rodas não batem certo"
+    },
+    {
+      "n": 54,
+      "file": "bmw-ix3/054.mask.png",
+      "view": "-",
+      "error": -0.08564664171139702,
+      "reason": "proporção errada"
+    },
+    {
+      "n": 2,
+      "file": "bmw-ix3/002.mask.png",
+      "view": "-",
+      "error": -0.26331345638929493,
+      "reason": "proporção errada"
+    },
+    {
+      "n": 7,
+      "file": "bmw-ix3/007.mask.png",
+      "view": "-",
+      "error": null,
+      "reason": "toca na margem"
+    },
+    {
+      "n": 17,
+      "file": "bmw-ix3/017.mask.png",
+      "view": "-",
+      "error": null,
+      "reason": "sem veículo"
+    }
+  ]
+}

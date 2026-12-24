@@ -1,0 +1,39 @@
+{
+  "brand": "MINI",
+  "family": "Aceman",
+  "model": "base",
+  "variants": [
+    {
+      "id": "mini-aceman",
+      "year": 2026,
+      "priceEur": null,
+      "powerHp": 184,
+      "fuelType": "EV",
+      "bodyStyle": "Hatchback",
+      "weightKg": null,
+      "dimensions": {
+        "lengthMm": 4079,
+        "widthMm": 1754,
+        "heightMm": 1514,
+        "wheelbaseMm": 2606
+      },
+      "estimated": [
+        "year"
+      ],
+      "versions": [
+        {
+          "powerHp": 184,
+          "priceEur": null
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-aceman/ofertas.html",
+      "sourcePath": [
+        "home",
+        "mini-aceman",
+        "ofertas"
+      ],
+      "updatedAt": "2026-12-23T20:40:46.625Z"
+    }
+  ]
+}

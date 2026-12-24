@@ -1,0 +1,12 @@
+{
+  "brand": "Toyota",
+  "family": "C-HR",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "c-hr/base.json",
+      "variants": 1
+    }
+  ]
+}

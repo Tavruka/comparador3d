@@ -1,0 +1,799 @@
+{
+  "id": "bmw-ix3",
+  "url": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
+  "at": "2026-12-24T10:08:18.007Z",
+  "steps": [
+    {
+      "step": "ambiente",
+      "ok": true,
+      "detail": "win32, Node v26.15.0, definidas: nenhuma"
+    },
+    {
+      "step": "dns",
+      "ok": true,
+      "detail": "www.bmw.pt -> 2a02:26f0:66:e::b81f:18d"
+    },
+    {
+      "step": "fetch de controlo",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "fetch da página",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "arranque do Chrome",
+      "ok": true,
+      "detail": "com sandbox"
+    },
+    {
+      "step": "ligação Stagehand",
+      "ok": true,
+      "detail": "ligado"
+    },
+    {
+      "step": "navegação de controlo",
+      "ok": true,
+      "detail": "\"Example Domain\" em https://example.com/"
+    },
+    {
+      "step": "navegação à página",
+      "ok": true,
+      "detail": "\"BMW iX3 (NA5): Plano geral, configurador e preços\" em https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html"
+    },
+    {
+      "step": "imagens",
+      "ok": true,
+      "detail": "149 candidatas, 0 com pista de lateral"
+    }
+  ],
+  "candidates": [
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_exterior_front_view_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_roof-rack:16to7?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Um BMW iX3 com um sistema de suporte de tejadilho está estacionado num parque de estacionamento em frente a uma vista para a montanha",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/bmw-ix3-teaser-ix3-m-performance?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "O BMW iX3 M60 xDrive em condução numa estrada sinuosa, visto de frente",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_roof-rack:4to3?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Um BMW iX3 com um sistema de suporte de tejadilho está estacionado num parque de estacionamento em frente a uma vista para a montanha",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_roof-rack:16to7?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Um BMW iX3 com um sistema de suporte de tejadilho está estacionado num parque de estacionamento em frente a uma vista para a montanha",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_roof-rack:16to7?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Um BMW iX3 com um sistema de suporte de tejadilho está estacionado num parque de estacionamento em frente a uma vista para a montanha",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_roof-rack:16to7?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Um BMW iX3 com um sistema de suporte de tejadilho está estacionado num parque de estacionamento em frente a uma vista para a montanha",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/bmw-ix3-teaser-ix3-m-performance?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "O BMW iX3 M60 xDrive em condução numa estrada sinuosa, visto de frente",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/bmw-ix3-teaser-ix3-m-performance?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "O BMW iX3 M60 xDrive em condução numa estrada sinuosa, visto de frente",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/bmw-ix3-teaser-ix3-m-performance?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "O BMW iX3 M60 xDrive em condução numa estrada sinuosa, visto de frente",
+      "hint": "front"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_exterior_rear_view_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "rear"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency-engine-technology:4to5?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Um BMW quase transparente exposto num ambiente luminoso e moderno, apresentando os motores elétricos nos eixos dianteiro e traseiro",
+      "hint": "rear"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency-engine-technology:4to5?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Um BMW quase transparente exposto num ambiente luminoso e moderno, apresentando os motores elétricos nos eixos dianteiro e traseiro",
+      "hint": "rear"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency-engine-technology:4to5?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Um BMW quase transparente exposto num ambiente luminoso e moderno, apresentando os motores elétricos nos eixos dianteiro e traseiro",
+      "hint": "rear"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency-engine-technology:4to5?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Um BMW quase transparente exposto num ambiente luminoso e moderno, apresentando os motores elétricos nos eixos dianteiro e traseiro",
+      "hint": "rear"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency-engine-technology:4to5?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Um BMW quase transparente exposto num ambiente luminoso e moderno, apresentando os motores elétricos nos eixos dianteiro e traseiro",
+      "hint": "rear"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/VFX_010_BMW-SOC26-iX3-DF24_000237013_COMP_v01_DESKTOP_1-1-new?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/NA5-FIAF-TDA-ix3:3to2?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "O BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/NA5-FIAF-Carwow-of-the-year?fmt=webp-alpha&wid=2560&fit=wrap%2C+0",
+      "alt": "Carwow Car of the Year 2027.",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/wca2026_Winner_WorldCaroftheYear_Transparent-1_3000x2000_resized?fmt=webp-alpha&wid=2560&fit=wrap%2C+0",
+      "alt": "O logótipo do World Car of the Year 2026",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dyMsjHS9gBgtUDvJdotX2bgXAJz6410t1gzBXQ2aK2oGQQjmBnVQmSmPK5EagOybWh5nvIT9PS4O2B3ibMPIjedw9hHBDMztiYCeqhk7ZfHMLoACRLkhJHFl5eyou%25KXgPIHSfWQvs2%25V1PaHZSfNEbn%25hV10s9OfmuE4riI1GOscZwBE45rxRtesJrZ857Mn80RUgChOq85GvloIm3gp2XHBy0v6jQ%25e592YDafuoQjmqn1SHHDyLOEVZpqTJIsNt6L3uBr0A2JdSeZ4F7uzVMRcLSSkNh5xcHVA0og84wNF4Hvi5n0Kc%252wy34WxfjxyMcP81D8LlxbUEqiPV89GsLwb6UiprJrhDGwgk2hLKozL1uxHD672pST68YgM8xRUQlPw7CcVxEarmggpnGSDqLvQFsC8L0aB3A%250MLW5pRBQ5S0PlkIVODQPbAusKfgVmlDnEfbc1KVZUYA89RpC0vQFju1dWS2aOIXRTne0IqQmSOPL45",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtTL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalLcYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3Rq%25ifGeKhimJ0HWp7Q",
+      "alt": "in Ocean Blue metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtKL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalLcYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3RqRifGeKhimJ0HWp7Q",
+      "alt": "in Polarized Grey metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKpOL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalLcYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3Re4ifGeKhimJ0HWp7Q",
+      "alt": "in Prata Space",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtUL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalLcYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3RqIifGeKhimJ0HWp7Q",
+      "alt": "in Eucalyptus Green metálico",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKpyL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalLcYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3ReHifGeKhimJ0HWp7Q",
+      "alt": "in Fire red metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8ELDOdqQmSPb672gngO4fXJtqvLmRBzSALVxbZ35BjkeTjHjd7XVNPoxiCjtrb4gwTZDH9%25UxJN4chIoKGIyka",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8ELDOdqQmSPb672gngO4fXJtqvLmRBzSALVxbZ35BjkeTjHjd7XVNPoxiCjtrb4gwTZDZ9%25UxJN4chIoKGIyka",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8ELDOdqQmSPb672gngO4fXJtqvLmRBzSALVxbZ35BjkeTjHjd7XVNPoxiCjtrb4gwTZB09%25UxJN4chIoKGIyka",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8ELDOdqQmSPb672gngO4fXJtqvLmRBzSALVxbZ35BjkeTjHjd7XVNPoxiCjtrb4gwTZDO9%25UxJN4chIoKGIyka",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8ELDOdqQmSPb672gngO4fXJtqvLmRBzSALVxbZ35BjkeTjHjd7XVNPoxiCjtrb4gwTZBo9%25UxJN4chIoKGIyka",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_illuminated-door-handles:4to5?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Uma pessoa está a abrir o manípulo da porta iluminado de um BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_charging-flap_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_digital_cockpit_welcome_1920_1024_sl?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_digital_cockpit_personalize_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_digital_cockpit_phud_1920_1024_sl?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_digital_cockpit_steering_wheel_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_digital_cockpit_headup_display_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_digital_intelligent_personal_assistant_1920_1024_768_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_vehicle-control:4to5?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Smartphone com a minha aplicação My BMW sobre superfície de mármore",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_entertainment_1920-1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_upgrades_updates_1920-1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/global_tec-ani-nk_sensors_cameras_dsk_fb-2?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/global_tec-ani-nk_driving_assistant_plus_dsk_fb-1?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/global_tec-ani-nk_parking_assistant_plus_dsk_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQQjmBnVQmSOPL45agOaKZmmnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8aorO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Digital White",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQTjmBnVQmSOPL45agOaKZmjnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8aorO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Preto bicolor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQ6jmBnVQmSOPL45agOaKZm5nvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8aorO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Castanea Bicolor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oLqijmBnVQmSOPL45agOaKBIxnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8aorO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior BMW M | Preto",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2opQTjmBnVQmSOPL45agOaKRmjnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8aorO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior BMW Individual em pele I Preto",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8blqd6YQmSQFrYYagdD8c1ixHWpQaFe0VfV1y2oUBxN8Wuswp7863aJ9Ss4trb4g4ieo6YQ53yxpYmrfZ7dfKio",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8blqd6YQmSQFrY2agdD8c1ixHWpQaFe0VfV1y2oUBxN8Wuswp7863aJ9Ss4trb4g4ieo6YQ53yxpYmrfZ7dfKio",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8blqd6YQmSQFrYRagdD8c1ixHWpQaFe0VfV1y2oUBxN8Wuswp7863aJ9Ss4trb4g4ieo6YQ53yxpYmrfZ7dfKio",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8blqd6YQmSQFIOcagdD8c1ixHWpQaFe0VfV1y2oUBxN8Wuswp7863aJ9Ss4trb4g4ieo6YQ53yxpYmrfZ7dfKio",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331RYechZ7dMhw1pqSWvFSrW2vEyXqPGPuMwbCrms8fnOl6JQD0mbH8blqd6YQmSQFZY2agdD8c1ixHWpQaFe0VfV1y2oUBxN8Wuswp7863aJ9Ss4trb4g4ieo6YQ53yxpYmrfZ7dfKio",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_color-switch-interior_digital-white?fmt=webp-alpha&wid=2560&fit=wrap%2C+0",
+      "alt": "Pele artificial em Digital White digital com detalhes em cinza e costuras cinza-prateado. A pele artificial em Digital White é ilustrada não perfurada e perfurada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_color-switch-interior_black-atlas-grey?fmt=webp-alpha&wid=2560&fit=wrap%2C+0",
+      "alt": "Pele artificial preta com detalhes em cinza e costuras cinza-prateado. A pele artificial preta é ilustrada não perfurada e perfurada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_color-switch-interior_castanea?fmt=webp-alpha&wid=2560&fit=wrap%2C+0",
+      "alt": "Pele artificial Castanea com detalhes em cinza e costuras cinza-prateado. A pele artificial Castanea é ilustrada não perfurada e perfurada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_color-switch-interior_individual-merino-black-atlas-grey?fmt=webp-alpha&wid=2560&fit=wrap%2C+0",
+      "alt": "Design interior BMW Individual com pele – Preto bicolor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_interior_trunk_frunk_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_panoramic-roof:4to5?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Vista do tejadilho de vidro panorâmico a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_second-seat-row:4to3?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Vista dos bancos traseiros a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_multidunctional-seats:1to1?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Vista dos bancos multifunções a partir do lado do condutor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_driving_dynamics_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay_efficiency_battery_technology_1920_1024_768_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay_efficiency_sustainability_1920_1024_768_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency_vehicle-footprint:16to9?fmt=webp-alpha&wid=2560&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a circular numa estrada de cascalho através de uma zona montanhosa",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_technology_charging_1920_1024_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/di25_000270053_v1:3to2?fmt=webp-alpha&wid=746&fit=constrain%2C1",
+      "alt": "BMW iX3 na estrada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_public-charging:3to2?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a ser carregado num posto de carregamento público",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_service:3to2?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está estacionado numa zona de estacionamento designada no bordo do passeio, que é ladeada por plantas",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_connected-drive:3to2?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Uma pessoa está a utilizar o display central do BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_electric-cars:3to2?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Um BMW iX3 circula numa estrada costeira pavimentada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/skins/BMW/AI-label",
+      "alt": "ai-label",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://www.bmw.pt/content/dam/bmw/common/footer/social/facebook-default@2x.png.asset.1584959819909.png",
+      "alt": "Facebook",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://www.bmw.pt/content/dam/bmw/common/footer/social/instagram-default@2x.png.asset.1584959820390.png",
+      "alt": "Instagram",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://www.bmw.pt/content/dam/bmw/common/footer/social/youtube-default@2x.png.asset.1584959824298.png",
+      "alt": "YouTube",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://www.bmw.pt/content/dam/bmw/common/footer/social/linkedin-default@2x.png.asset.1584959821336.png",
+      "alt": "LinkedIn",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/NA5-FIAF-TDA-ix3:3to2?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "O BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/NA5-FIAF-TDA-ix3:3to2?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "O BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/NA5-FIAF-TDA-ix3:3to2?fmt=webp-alpha&wid=1759&fit=constrain%2C1",
+      "alt": "O BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtTL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEaMfYYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3Rq%25ifGeKhimJ0HWp7Q",
+      "alt": "in Ocean Blue metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtTL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalkjYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3Rq%25ifGeKhimJ0HWp7Q",
+      "alt": "in Ocean Blue metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtKL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEaMfYYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3RqRifGeKhimJ0HWp7Q",
+      "alt": "in Polarized Grey metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtKL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalkjYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3RqRifGeKhimJ0HWp7Q",
+      "alt": "in Polarized Grey metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKpOL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEaMfYYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3Re4ifGeKhimJ0HWp7Q",
+      "alt": "in Prata Space",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKpOL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalkjYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3Re4ifGeKhimJ0HWp7Q",
+      "alt": "in Prata Space",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtUL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEaMfYYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3RqIifGeKhimJ0HWp7Q",
+      "alt": "in Eucalyptus Green metálico",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKtUL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalkjYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3RqIifGeKhimJ0HWp7Q",
+      "alt": "in Eucalyptus Green metálico",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKpyL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEaMfYYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3ReHifGeKhimJ0HWp7Q",
+      "alt": "in Fire red metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331MkJE%25qdbYCjo18Bc1Q8eBlJdoU2UfbYwTQLdecX83D%25Z2KKGwgG3oVDqzL1zcQqqkIVJ9qIbusKpyL3uL1mIIJdSeZsdYuzVMRrxdSkNh5ZiCVA0ogRcZNF4Hv5xU0Kc%252gBI4WxfjTpUcP81D3PfxbUEqd4M89GsLzZNUiprJkmAGw6ZuUTiptYRSGxw67m5Vpe9YCygN6nVmlTv0YCdyX324mbnTQdjcy9T3azDxVaCdnkq8NPazOALU0MHkIFJG4hCABKupczgFeWS6iUuKMPVYwGGWhbNmt3IPo90y7jBbHi4TCEF9%25wc3lsDiftxdXbww178zQXGtECUkgdS7slGAlWbCrXpFXVclZQ6KQPqXRaYWgZwQ5nmPvRIagO%25OkaotUZ7WcMtE6lcJiacUsgXA9HhPcjF33aJ9Ss4trb4gxmZNzOSd8KzykJEgnd4Ws1Bo%25fA3FSr3vLmyXqlWzkATjHGg7A9DuBoc9VAf0XYuTNF1bQmS30KEFhzUG4fXx7IEL3hAl7GRCxEalkjYuzHNWD19msgBGTvEit7bH8wlD7Z9cvt3ReHifGeKhimJ0HWp7Q",
+      "alt": "in Fire red metalizado",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_illuminated-door-handles:1to1?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Uma pessoa está a abrir o manípulo da porta iluminado de um BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_illuminated-door-handles:4to5?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Uma pessoa está a abrir o manípulo da porta iluminado de um BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_illuminated-door-handles:4to5?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Uma pessoa está a abrir o manípulo da porta iluminado de um BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_illuminated-door-handles:4to5?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Uma pessoa está a abrir o manípulo da porta iluminado de um BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-ext_charging-flap_360_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_vehicle-control:4to5?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Smartphone com a minha aplicação My BMW sobre superfície de mármore",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_vehicle-control:4to5?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Smartphone com a minha aplicação My BMW sobre superfície de mármore",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_vehicle-control:4to5?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Smartphone com a minha aplicação My BMW sobre superfície de mármore",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_vehicle-control:4to5?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Smartphone com a minha aplicação My BMW sobre superfície de mármore",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_entertainment_768_360_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-digital_upgrades_updates_768_360_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/global_tec-ani-nk_driving_assistant_plus_mob_fb-1?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/global_tec-ani-nk_parking_assistant_plus_mob_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQQjmBnVQmSOPL45agOaKZmmnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp3FrrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Digital White",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQQjmBnVQmSOPL45agOaKZmmnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8jlrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Digital White",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQTjmBnVQmSOPL45agOaKZmjnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp3FrrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Preto bicolor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQTjmBnVQmSOPL45agOaKZmjnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8jlrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Preto bicolor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQ6jmBnVQmSOPL45agOaKZm5nvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp3FrrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Castanea Bicolor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oGQ6jmBnVQmSOPL45agOaKZm5nvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8jlrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior Contemporary | Castanea Bicolor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oLqijmBnVQmSOPL45agOaKBIxnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp3FrrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior BMW M | Preto",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2oLqijmBnVQmSOPL45agOaKBIxnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8jlrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior BMW M | Preto",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2opQTjmBnVQmSOPL45agOaKRmjnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp3FrrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior BMW Individual em pele I Preto",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331zK%25yoKG%25Ty8nvzfCfFSr15GavToU%25gXA9CLL10t1gzBXQ2aK2opQTjmBnVQmSOPL45agOaKRmjnvIT9PvrO2B3ibHvIjedw9NxBDMztio9eqhk7wHfMLoACtymhJHFl5Efou%25KXguFHSfWQvh3%25V1Pa29efNEbnjZD10s9Of5NE4riI1H0scZwBETVrxRtes6BZ857MrxvRUgChZS65GvloRV5gp2XHBpxv6jQ%25eup2YDafM3kjmqn1hdxDyLOEo2tqTJIsNfOL3uBr011JdSeZ4gmuzVMRclySkNh5xWqVA0og8PXNF4HvUS00Kc%252GU14WxfjtvIcP81D8JSxbUEqUBo89GsLGuQUiprJt90Gw6Zu7imptYAYjpz4f9cJo34Ws8onNpofPtUDVkduolqggpnVIPh4bShtHZ9e2YIv%25L2RjnWt6vhJPKyzAFDgqIbg7aZRUQ8J2jD5lk1tcDVXOyzoVBDFMUrO5eqKSGZIgMLWqd2f1hFUHcmWagdD8c1ixHWp8jlrO2keJXKVZB6lpK3WfNEm63aJkWsFhdqfA8ornzOSCmXz4RjayVFb",
+      "alt": "in Design Interior BMW Individual em pele I Preto",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_interior_trunk_frunk_768_360_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_panoramic-roof:4to5?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Vista do tejadilho de vidro panorâmico a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_panoramic-roof:4to5?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Vista do tejadilho de vidro panorâmico a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_panoramic-roof:4to5?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Vista do tejadilho de vidro panorâmico a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_panoramic-roof:4to5?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Vista do tejadilho de vidro panorâmico a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_second-seat-row:4to3?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Vista dos bancos traseiros a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_second-seat-row:4to3?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Vista dos bancos traseiros a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_second-seat-row:4to3?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Vista dos bancos traseiros a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_second-seat-row:4to3?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Vista dos bancos traseiros a partir do banco do passageiro",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_multidunctional-seats:1to1?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Vista dos bancos multifunções a partir do lado do condutor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_multidunctional-seats:1to1?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Vista dos bancos multifunções a partir do lado do condutor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_multidunctional-seats:1to1?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Vista dos bancos multifunções a partir do lado do condutor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-int_multidunctional-seats:1to1?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Vista dos bancos multifunções a partir do lado do condutor",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay_efficiency_battery_technology_360_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay_efficiency_sustainability_360_fb?qlt=80&wid=1024&fmt=webp",
+      "alt": "",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency_vehicle-footprint:3to4?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a circular numa estrada de cascalho através de uma zona montanhosa",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency_vehicle-footprint:3to4?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a circular numa estrada de cascalho através de uma zona montanhosa",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency_vehicle-footprint:16to9?fmt=webp-alpha&wid=1279&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a circular numa estrada de cascalho através de uma zona montanhosa",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_overlay-efficiency_vehicle-footprint:16to9?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a circular numa estrada de cascalho através de uma zona montanhosa",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/di25_000270053_v1:3to2?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "BMW iX3 na estrada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/di25_000270053_v1:3to2?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "BMW iX3 na estrada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/di25_000270053_v1:3to2?fmt=webp-alpha&wid=1119&fit=constrain%2C1",
+      "alt": "BMW iX3 na estrada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_public-charging:3to2?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a ser carregado num posto de carregamento público",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_public-charging:3to2?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a ser carregado num posto de carregamento público",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_public-charging:3to2?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está a ser carregado num posto de carregamento público",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_service:3to2?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está estacionado numa zona de estacionamento designada no bordo do passeio, que é ladeada por plantas",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_service:3to2?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está estacionado numa zona de estacionamento designada no bordo do passeio, que é ladeada por plantas",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_service:3to2?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Um BMW iX3 está estacionado numa zona de estacionamento designada no bordo do passeio, que é ladeada por plantas",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_connected-drive:3to2?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Uma pessoa está a utilizar o display central do BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_connected-drive:3to2?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Uma pessoa está a utilizar o display central do BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_connected-drive:3to2?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Uma pessoa está a utilizar o display central do BMW iX3",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_electric-cars:3to2?fmt=webp-alpha&wid=767&fit=constrain%2C1",
+      "alt": "Um BMW iX3 circula numa estrada costeira pavimentada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_electric-cars:3to2?fmt=webp-alpha&wid=1023&fit=constrain%2C1",
+      "alt": "Um BMW iX3 circula numa estrada costeira pavimentada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://bmw.scene7.com/is/image/BMW/na5_teaser_electric-cars:3to2?fmt=webp-alpha&wid=1919&fit=constrain%2C1",
+      "alt": "Um BMW iX3 circula numa estrada costeira pavimentada",
+      "hint": "unknown"
+    },
+    {
+      "url": "https://www.bmw.pt/",
+      "alt": "",
+      "hint": "unknown"
+    }
+  ]
+}

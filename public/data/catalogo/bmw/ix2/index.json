@@ -1,0 +1,12 @@
+{
+  "brand": "BMW",
+  "family": "iX2",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "ix2/base.json",
+      "variants": 1
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+[
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "bmw-ix3",
+        "brand": "BMW",
+        "model": "ix3",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 320,
+        "fuelType": "EV",
+        "bodyStyle": "SUV",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4782,
+            "widthMm": 1895,
+            "heightMm": 1635,
+            "wheelbaseMm": 2897
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
+        "updatedAt": "2026-12-24T11:26:48.060Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "bmw-ix2",
+        "brand": "BMW",
+        "model": "iX2",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 204,
+        "fuelType": "EV",
+        "bodyStyle": "SUV",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4554,
+            "widthMm": 1845,
+            "heightMm": 1560,
+            "wheelbaseMm": 2692
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-visao-geral.html",
+        "updatedAt": "2026-12-24T11:26:57.593Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "bmw-ix1",
+        "brand": "BMW",
+        "model": "iX1",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 204,
+        "fuelType": "EV",
+        "bodyStyle": "SUV",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4500,
+            "widthMm": 1845,
+            "heightMm": 1616,
+            "wheelbaseMm": 2692
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix1/bmw-ix1.html",
+        "updatedAt": "2026-12-23T20:39:09.193Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "polestar-3",
+        "brand": "Polestar",
+        "model": "3",
+        "year": 2026,
+        "priceEur": 81400,
+        "powerHp": 333,
+        "fuelType": "EV",
+        "bodyStyle": "SUV",
+        "weightKg": 2315,
+        "dimensions": {
+            "lengthMm": 4900,
+            "widthMm": 1968,
+            "heightMm": 1622,
+            "wheelbaseMm": 2985
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.polestar.com/pt/polestar-3",
+        "updatedAt": "2026-12-23T19:50:07.879Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "bmw-i7",
+        "brand": "BMW",
+        "model": "i7",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 544,
+        "fuelType": "EV",
+        "bodyStyle": "Sedan",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 5395,
+            "widthMm": 1950,
+            "heightMm": 1558,
+            "wheelbaseMm": 3215
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina.html",
+        "updatedAt": "2026-12-23T19:51:00.853Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "bmw-i5",
+        "brand": "BMW",
+        "model": "i5",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 340,
+        "fuelType": "EV",
+        "bodyStyle": "Sedan",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 5060,
+            "widthMm": 1900,
+            "heightMm": 1515,
+            "wheelbaseMm": 2995
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/i5/bmw-i5-visao-geral.html",
+        "updatedAt": "2026-12-23T20:39:13.096Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "toyota-yaris",
+        "brand": "Toyota",
+        "model": "Yaris",
+        "year": 2026,
+        "priceEur": 23300,
+        "powerHp": 116,
+        "fuelType": "HEV",
+        "bodyStyle": "Hatchback",
+        "weightKg": 1615,
+        "dimensions": {
+            "lengthMm": 3940,
+            "widthMm": 1745,
+            "heightMm": 1500,
+            "wheelbaseMm": 2560
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.toyota.pt/carros/yaris",
+        "updatedAt": "2026-12-23T20:39:44.273Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "toyota-c-hr",
+        "brand": "Toyota",
+        "model": "C-HR",
+        "year": 2026,
+        "priceEur": 32330,
+        "powerHp": 140,
+        "fuelType": "HEV",
+        "bodyStyle": "Hatchback",
+        "weightKg": 1930,
+        "dimensions": {
+            "lengthMm": 4362,
+            "widthMm": 1832,
+            "heightMm": 1558,
+            "wheelbaseMm": 2640
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.toyota.pt/carros/c-hr",
+        "updatedAt": "2026-12-23T20:39:47.101Z"
+    },
+    {
+        "estimated": [
+            "wheelbaseMm"
+        ],
+        "id": "cupra-raval",
+        "brand": "CUPRA",
+        "model": "Raval",
+        "year": 2026,
+        "priceEur": 26990,
+        "powerHp": 226,
+        "fuelType": "EV",
+        "bodyStyle": "Hatchback",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4046,
+            "widthMm": 1784,
+            "heightMm": 1514,
+            "wheelbaseMm": 2428
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.cupraofficial.pt/cupra-raval/cupra-raval",
+        "updatedAt": "2026-12-23T20:40:31.652Z"
+    },
+    {
+        "estimated": [
+            "wheelbaseMm"
+        ],
+        "id": "cupra-born",
+        "brand": "CUPRA",
+        "model": "Born",
+        "year": 2026,
+        "priceEur": 435000,
+        "powerHp": 326,
+        "fuelType": "EV",
+        "bodyStyle": "Hatchback",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4336,
+            "widthMm": 1809,
+            "heightMm": 1543,
+            "wheelbaseMm": 2602
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.cupraofficial.pt/cupra-born/cupra-born",
+        "updatedAt": "2026-12-23T20:40:34.365Z"
+    },
+    {
+        "estimated": [
+            "year",
+            "wheelbaseMm"
+        ],
+        "id": "cupra-formentor",
+        "brand": "CUPRA",
+        "model": "Formentor",
+        "year": 2026,
+        "priceEur": 435000,
+        "powerHp": 204,
+        "fuelType": "PHEV",
+        "bodyStyle": "Sedan",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4451,
+            "widthMm": 1839,
+            "heightMm": 1520,
+            "wheelbaseMm": 2671
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.cupraofficial.pt/cupra-formentor/cupra-formentor",
+        "updatedAt": "2026-12-23T20:40:37.047Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "lexus-es",
+        "brand": "Lexus",
+        "model": "ES",
+        "year": 2026,
+        "priceEur": 64817,
+        "powerHp": 224,
+        "fuelType": "EV",
+        "bodyStyle": "Sedan",
+        "weightKg": 2695,
+        "dimensions": {
+            "lengthMm": 5145,
+            "widthMm": 1920,
+            "heightMm": 1560,
+            "wheelbaseMm": 2950
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.lexus.pt/new-cars/es/overview",
+        "updatedAt": "2026-12-23T20:40:39.741Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "mini-aceman",
+        "brand": "MINI",
+        "model": "Aceman",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 184,
+        "fuelType": "EV",
+        "bodyStyle": "Hatchback",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4079,
+            "widthMm": 1754,
+            "heightMm": 1514,
+            "wheelbaseMm": 2606
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-aceman/ofertas.html",
+        "updatedAt": "2026-12-23T20:40:46.625Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "xpeng-g6",
+        "brand": "XPENG",
+        "model": "G6",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 487,
+        "fuelType": "EV",
+        "bodyStyle": "SUV",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4758,
+            "widthMm": 1920,
+            "heightMm": 1650,
+            "wheelbaseMm": 2890
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.xpeng-auto.pt/modelos/g6",
+        "updatedAt": "2026-12-23T20:41:31.421Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "xpeng-g9",
+        "brand": "XPENG",
+        "model": "G9",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 575,
+        "fuelType": "EV",
+        "bodyStyle": "SUV",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 4891,
+            "widthMm": 1937,
+            "heightMm": 1680,
+            "wheelbaseMm": 2998
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.xpeng-auto.pt/modelos/g9",
+        "updatedAt": "2026-12-23T20:41:33.385Z"
+    },
+    {
+        "estimated": [
+            "year"
+        ],
+        "id": "xpeng-p7",
+        "brand": "XPENG",
+        "model": "P7+",
+        "year": 2026,
+        "priceEur": null,
+        "powerHp": 606,
+        "fuelType": "EV",
+        "bodyStyle": "Sedan",
+        "weightKg": null,
+        "dimensions": {
+            "lengthMm": 5071,
+            "widthMm": 1937,
+            "heightMm": 1512,
+            "wheelbaseMm": 3000
+        },
+        "source": "stagehand",
+        "sourceUrl": "https://www.xpeng-auto.pt/modelos/p7mais",
+        "updatedAt": "2026-12-23T20:41:35.352Z"
+    }
+]

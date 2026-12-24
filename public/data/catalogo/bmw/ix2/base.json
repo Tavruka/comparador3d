@@ -1,0 +1,39 @@
+{
+  "brand": "BMW",
+  "family": "iX2",
+  "model": "base",
+  "variants": [
+    {
+      "id": "bmw-ix2",
+      "year": 2026,
+      "priceEur": null,
+      "powerHp": 204,
+      "fuelType": "EV",
+      "bodyStyle": "SUV",
+      "weightKg": null,
+      "dimensions": {
+        "lengthMm": 4554,
+        "widthMm": 1845,
+        "heightMm": 1560,
+        "wheelbaseMm": 2692
+      },
+      "estimated": [
+        "year"
+      ],
+      "versions": [
+        {
+          "powerHp": 204,
+          "priceEur": null
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-visao-geral.html",
+      "sourcePath": [
+        "bmw-i",
+        "ix2",
+        "bmw-ix2-visao-geral"
+      ],
+      "updatedAt": "2026-12-24T11:26:57.593Z"
+    }
+  ]
+}

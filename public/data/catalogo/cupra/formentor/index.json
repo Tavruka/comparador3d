@@ -1,0 +1,12 @@
+{
+  "brand": "CUPRA",
+  "family": "Formentor",
+  "models": [
+    {
+      "model": "base",
+      "slug": "base",
+      "file": "formentor/base.json",
+      "variants": 1
+    }
+  ]
+}

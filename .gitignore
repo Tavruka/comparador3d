@@ -1,0 +1,9 @@
+node_modules
+dist
+.cache
+scripts/mesh-fitter/.venv
+scripts/mesh-fitter/input
+scripts/mesh-fitter/work
+quarentena
+data/sources/official.json
+data/sources/merged-local.json

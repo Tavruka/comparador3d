@@ -1,0 +1,580 @@
+[
+  {
+    "id": "bmw-ix3",
+    "brand": "BMW",
+    "model": "ix3",
+    "source": "open_homologation_cc0",
+    "matchedName": "BMW IX3 50 XDRIVE",
+    "typeApproval": "e1*2018/858*00579*04",
+    "variant": "31HR",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4780,
+      "widthMm": 1900,
+      "heightMm": 1640,
+      "wheelbaseMm": 2900
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2260,
+      "runningOrderKg": 2360,
+      "maxPermissibleKg": 2825
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 210,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 345,
+        "wltpRangeKm": 745,
+        "wltpConsumptionWhKm": 173
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:04.471Z"
+  },
+  {
+    "id": "polestar-3",
+    "brand": "Polestar",
+    "model": "3",
+    "source": "open_homologation_cc0",
+    "matchedName": "POLESTAR POLESTAR 3",
+    "typeApproval": "e9*2018/858*11452*04",
+    "variant": "YKDD",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4900,
+      "widthMm": 1970,
+      "heightMm": 1610,
+      "wheelbaseMm": 2990
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2290,
+      "runningOrderKg": 2390,
+      "maxPermissibleKg": 2960
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 210,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 245,
+        "wltpRangeKm": 595,
+        "wltpConsumptionWhKm": 179
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:07.235Z"
+  },
+  {
+    "id": "toyota-yaris",
+    "brand": "Toyota",
+    "model": "Yaris",
+    "source": "open_homologation_cc0",
+    "matchedName": "TOYOTA TOYOTA YARIS",
+    "typeApproval": "e6*2007/46*0437*11",
+    "variant": "MXPH11(H)",
+    "bodyTypeEu": "AB",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 3960,
+      "widthMm": 1750,
+      "heightMm": 1500,
+      "wheelbaseMm": 2560
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1090,
+      "runningOrderKg": 1190,
+      "maxPermissibleKg": 1615
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 175,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 59,
+        "wltpRangeKm": null,
+        "wltpConsumptionWhKm": null
+      },
+      {
+        "type": "Benzine",
+        "netPowerKw": 68,
+        "wltpRangeKm": null,
+        "wltpConsumptionWhKm": null
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:10.456Z"
+  },
+  {
+    "id": "cupra-raval",
+    "brand": "CUPRA",
+    "model": "Raval",
+    "source": "open_homologation_cc0",
+    "matchedName": "CUPRA RAVAL 99KW",
+    "typeApproval": "e9*2018/858*11812*01",
+    "variant": "ACEEEFMA1X0",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4050,
+      "widthMm": 1780,
+      "heightMm": 1510,
+      "wheelbaseMm": 2590
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1489,
+      "runningOrderKg": 1589,
+      "maxPermissibleKg": 2010
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 99,
+        "wltpRangeKm": 328,
+        "wltpConsumptionWhKm": 138
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:12.141Z"
+  },
+  {
+    "id": "lexus-es",
+    "brand": "Lexus",
+    "model": "ES",
+    "source": "open_homologation_cc0",
+    "matchedName": "LEXUS LEXUS ES350E",
+    "typeApproval": "e5*2018/858*00527*01",
+    "variant": "XXZM21(E)",
+    "bodyTypeEu": "AA",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 5150,
+      "widthMm": 1920,
+      "heightMm": 1560,
+      "wheelbaseMm": 2950
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2125,
+      "runningOrderKg": 2225,
+      "maxPermissibleKg": 2695
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 167,
+        "wltpRangeKm": 530,
+        "wltpConsumptionWhKm": 160
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:14.092Z"
+  },
+  {
+    "id": "mini-aceman",
+    "brand": "MINI",
+    "model": "Aceman",
+    "source": "open_homologation_cc0",
+    "matchedName": "MINI ACEMAN SE",
+    "typeApproval": "e1*2018/858*00382*04",
+    "variant": "81GC",
+    "bodyTypeEu": "AB",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4080,
+      "widthMm": 1750,
+      "heightMm": 1510,
+      "wheelbaseMm": 2610
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1685,
+      "runningOrderKg": 1785,
+      "maxPermissibleKg": 2235
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 160,
+        "wltpRangeKm": 388,
+        "wltpConsumptionWhKm": 146
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:15.671Z"
+  },
+  {
+    "id": "xpeng-g6",
+    "brand": "XPENG",
+    "model": "G6",
+    "source": "open_homologation_cc0",
+    "matchedName": "XPENG G6",
+    "typeApproval": "e4*2018/858*00205*00",
+    "variant": "A0B0",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4750,
+      "widthMm": 1920,
+      "heightMm": 1650,
+      "wheelbaseMm": 2890
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2095,
+      "runningOrderKg": 2195,
+      "maxPermissibleKg": 2638
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 200,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 140,
+        "wltpRangeKm": 550,
+        "wltpConsumptionWhKm": 179
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:16.181Z"
+  },
+  {
+    "id": "bmw-ix2",
+    "brand": "BMW",
+    "model": "iX2",
+    "source": "open_homologation_cc0",
+    "matchedName": "BMW IX2 EDRIVE20",
+    "typeApproval": "e1*2018/858*00371*06",
+    "variant": "71GN",
+    "bodyTypeEu": "AB",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4550,
+      "widthMm": 1850,
+      "heightMm": 1560,
+      "wheelbaseMm": 2690
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1860,
+      "runningOrderKg": 1960,
+      "maxPermissibleKg": 2460
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 150,
+        "wltpRangeKm": 512,
+        "wltpConsumptionWhKm": 144
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:05.249Z"
+  },
+  {
+    "id": "bmw-ix1",
+    "brand": "BMW",
+    "model": "iX1",
+    "source": "open_homologation_cc0",
+    "matchedName": "BMW IX1 EDRIVE20",
+    "typeApproval": "e1*2018/858*00153*11",
+    "variant": "11HM",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4500,
+      "widthMm": 1850,
+      "heightMm": 1620,
+      "wheelbaseMm": 2690
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1840,
+      "runningOrderKg": 1940,
+      "maxPermissibleKg": 2435
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 150,
+        "wltpRangeKm": 486,
+        "wltpConsumptionWhKm": 151
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:05.952Z"
+  },
+  {
+    "id": "bmw-i7",
+    "brand": "BMW",
+    "model": "i7",
+    "source": "open_homologation_cc0",
+    "matchedName": "BMW I7 M70 XDRIVE",
+    "typeApproval": "e1*2018/858*00154*13",
+    "variant": "81HY",
+    "bodyTypeEu": "AA",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 5400,
+      "widthMm": 1950,
+      "heightMm": 1560,
+      "wheelbaseMm": 3220
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2745,
+      "runningOrderKg": 2845,
+      "maxPermissibleKg": 3310
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 250,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 500,
+        "wltpRangeKm": 634,
+        "wltpConsumptionWhKm": 201
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:09.436Z"
+  },
+  {
+    "id": "bmw-i5",
+    "brand": "BMW",
+    "model": "i5",
+    "source": "open_homologation_cc0",
+    "matchedName": "BMW I5 EDRIVE40",
+    "typeApproval": "e1*2018/858*00317*08",
+    "variant": "71HH",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1520,
+      "wheelbaseMm": 3000
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2155,
+      "runningOrderKg": 2255,
+      "maxPermissibleKg": 2790
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 193,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 250,
+        "wltpRangeKm": 519,
+        "wltpConsumptionWhKm": 179
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:09.888Z"
+  },
+  {
+    "id": "toyota-c-hr",
+    "brand": "Toyota",
+    "model": "C-HR",
+    "source": "open_homologation_cc0",
+    "matchedName": "TOYOTA TOYOTA C-HR",
+    "typeApproval": "e6*2018/858*00294*05",
+    "variant": "ZYX20(H)",
+    "bodyTypeEu": "AB",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4360,
+      "widthMm": 1830,
+      "heightMm": 1560,
+      "wheelbaseMm": 2640
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1420,
+      "runningOrderKg": 1520,
+      "maxPermissibleKg": 1930
+    },
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 175,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 70,
+        "wltpRangeKm": null,
+        "wltpConsumptionWhKm": null
+      },
+      {
+        "type": "Benzine",
+        "netPowerKw": 72,
+        "wltpRangeKm": null,
+        "wltpConsumptionWhKm": null
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:10.966Z"
+  },
+  {
+    "id": "cupra-born",
+    "brand": "CUPRA",
+    "model": "Born",
+    "source": "open_homologation_cc0",
+    "matchedName": "CUPRA BORN 170 KW 79/84 KWH",
+    "typeApproval": "e9*2018/858*04001*20",
+    "variant": "BEEJAD8SX2",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4340,
+      "widthMm": 1810,
+      "heightMm": 1540,
+      "wheelbaseMm": 2770
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1864,
+      "runningOrderKg": 1964,
+      "maxPermissibleKg": 2420
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 170,
+        "wltpRangeKm": 625,
+        "wltpConsumptionWhKm": 145
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:12.697Z"
+  },
+  {
+    "id": "cupra-formentor",
+    "brand": "CUPRA",
+    "model": "Formentor",
+    "source": "open_homologation_cc0",
+    "matchedName": "CUPRA FORMENTOR E-HYBRID",
+    "typeApproval": "e9*2007/46*4008*34",
+    "variant": "CXDUCAX0",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4450,
+      "widthMm": 1840,
+      "heightMm": 1540,
+      "wheelbaseMm": 2680
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 1642,
+      "runningOrderKg": 1742,
+      "maxPermissibleKg": 2200
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 220,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 85,
+        "wltpRangeKm": null,
+        "wltpConsumptionWhKm": null
+      },
+      {
+        "type": "Benzine",
+        "netPowerKw": 130,
+        "wltpRangeKm": null,
+        "wltpConsumptionWhKm": null
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:13.245Z"
+  },
+  {
+    "id": "xpeng-g9",
+    "brand": "XPENG",
+    "model": "G9",
+    "source": "open_homologation_cc0",
+    "matchedName": "XPENG G9",
+    "typeApproval": "e4*2018/858*00277*02",
+    "variant": "A0A0",
+    "bodyTypeEu": "AC",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 4890,
+      "widthMm": 1940,
+      "heightMm": 1680,
+      "wheelbaseMm": 3000
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2290,
+      "runningOrderKg": 2390,
+      "maxPermissibleKg": 2810
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 200,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 258,
+        "wltpRangeKm": 585,
+        "wltpConsumptionWhKm": 186
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:16.798Z"
+  },
+  {
+    "id": "xpeng-p7",
+    "brand": "XPENG",
+    "model": "P7+",
+    "source": "open_homologation_cc0",
+    "matchedName": "XPENG P7+",
+    "typeApproval": "e5*2018/858*00541*01",
+    "variant": "A0A0",
+    "bodyTypeEu": "AB",
+    "firstRegDate": null,
+    "dimensionsMm": {
+      "lengthMm": 5070,
+      "widthMm": 1940,
+      "heightMm": 1510,
+      "wheelbaseMm": 3000
+    },
+    "precisionMm": 10,
+    "massKg": {
+      "emptyKg": 2100,
+      "runningOrderKg": 2200,
+      "maxPermissibleKg": 2585
+    },
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 200,
+    "fuel": [
+      {
+        "type": "Elektriciteit",
+        "netPowerKw": 230,
+        "wltpRangeKm": 530,
+        "wltpConsumptionWhKm": 164
+      }
+    ],
+    "fetchedAt": "2026-12-24T17:00:17.253Z"
+  }
+]

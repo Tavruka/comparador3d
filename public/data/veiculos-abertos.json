@@ -1,0 +1,610 @@
+[
+  {
+    "id": "bmw-ix3",
+    "brand": "BMW",
+    "model": "ix3",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 469,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2360,
+    "emptyKg": 2260,
+    "maxPermissibleKg": 2825,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 210,
+    "typeApproval": "e1*2018/858*00579*04",
+    "rangeWltpKm": 745,
+    "consumptionValue": 17.3,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4780,
+      "widthMm": 1900,
+      "heightMm": 1640,
+      "wheelbaseMm": 2900
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
+    "updatedAt": "2026-12-24T17:00:04.471Z"
+  },
+  {
+    "id": "bmw-ix2",
+    "brand": "BMW",
+    "model": "iX2",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 1960,
+    "emptyKg": 1860,
+    "maxPermissibleKg": 2460,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "typeApproval": "e1*2018/858*00371*06",
+    "rangeWltpKm": 512,
+    "consumptionValue": 14.4,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4550,
+      "widthMm": 1850,
+      "heightMm": 1560,
+      "wheelbaseMm": 2690
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-visao-geral.html",
+    "updatedAt": "2026-12-24T17:00:05.249Z"
+  },
+  {
+    "id": "bmw-ix1",
+    "brand": "BMW",
+    "model": "iX1",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 1940,
+    "emptyKg": 1840,
+    "maxPermissibleKg": 2435,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "typeApproval": "e1*2018/858*00153*11",
+    "rangeWltpKm": 486,
+    "consumptionValue": 15.1,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4500,
+      "widthMm": 1850,
+      "heightMm": 1620,
+      "wheelbaseMm": 2690
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix1/bmw-ix1.html",
+    "updatedAt": "2026-12-24T17:00:05.952Z"
+  },
+  {
+    "id": "polestar-3",
+    "brand": "Polestar",
+    "model": "3",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 333,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2390,
+    "emptyKg": 2290,
+    "maxPermissibleKg": 2960,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 210,
+    "typeApproval": "e9*2018/858*11452*04",
+    "rangeWltpKm": 595,
+    "consumptionValue": 17.9,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4900,
+      "widthMm": 1970,
+      "heightMm": 1610,
+      "wheelbaseMm": 2990
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.polestar.com/pt/polestar-3",
+    "updatedAt": "2026-12-24T17:00:07.235Z"
+  },
+  {
+    "id": "bmw-i7",
+    "brand": "BMW",
+    "model": "i7",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 680,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 2845,
+    "emptyKg": 2745,
+    "maxPermissibleKg": 3310,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 250,
+    "typeApproval": "e1*2018/858*00154*13",
+    "rangeWltpKm": 634,
+    "consumptionValue": 20.1,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 5400,
+      "widthMm": 1950,
+      "heightMm": 1560,
+      "wheelbaseMm": 3220
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina.html",
+    "updatedAt": "2026-12-24T17:00:09.436Z"
+  },
+  {
+    "id": "bmw-i5",
+    "brand": "BMW",
+    "model": "i5",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 2255,
+    "emptyKg": 2155,
+    "maxPermissibleKg": 2790,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 193,
+    "typeApproval": "e1*2018/858*00317*08",
+    "rangeWltpKm": 519,
+    "consumptionValue": 17.9,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1520,
+      "wheelbaseMm": 3000
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/i5/bmw-i5-visao-geral.html",
+    "updatedAt": "2026-12-24T17:00:09.888Z"
+  },
+  {
+    "id": "toyota-yaris",
+    "brand": "Toyota",
+    "model": "Yaris",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1190,
+    "emptyKg": 1090,
+    "maxPermissibleKg": 1615,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 175,
+    "typeApproval": "e6*2007/46*0437*11",
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "dimensions": {
+      "lengthMm": 3960,
+      "widthMm": 1750,
+      "heightMm": 1500,
+      "wheelbaseMm": 2560
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.toyota.pt/carros/yaris",
+    "updatedAt": "2026-12-24T17:00:10.456Z"
+  },
+  {
+    "id": "toyota-c-hr",
+    "brand": "Toyota",
+    "model": "C-HR",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1520,
+    "emptyKg": 1420,
+    "maxPermissibleKg": 1930,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 175,
+    "typeApproval": "e6*2018/858*00294*05",
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "dimensions": {
+      "lengthMm": 4360,
+      "widthMm": 1830,
+      "heightMm": 1560,
+      "wheelbaseMm": 2640
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.toyota.pt/carros/c-hr",
+    "updatedAt": "2026-12-24T17:00:10.966Z"
+  },
+  {
+    "id": "cupra-raval",
+    "brand": "CUPRA",
+    "model": "Raval",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 135,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1589,
+    "emptyKg": 1489,
+    "maxPermissibleKg": 2010,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "typeApproval": "e9*2018/858*11812*01",
+    "rangeWltpKm": 328,
+    "consumptionValue": 13.8,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4050,
+      "widthMm": 1780,
+      "heightMm": 1510,
+      "wheelbaseMm": 2590
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.cupraofficial.pt/cupra-raval/cupra-raval",
+    "updatedAt": "2026-12-24T17:00:12.141Z"
+  },
+  {
+    "id": "cupra-born",
+    "brand": "CUPRA",
+    "model": "Born",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 231,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1964,
+    "emptyKg": 1864,
+    "maxPermissibleKg": 2420,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "typeApproval": "e9*2018/858*04001*20",
+    "rangeWltpKm": 625,
+    "consumptionValue": 14.5,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4340,
+      "widthMm": 1810,
+      "heightMm": 1540,
+      "wheelbaseMm": 2770
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.cupraofficial.pt/cupra-born/cupra-born",
+    "updatedAt": "2026-12-24T17:00:12.697Z"
+  },
+  {
+    "id": "cupra-formentor",
+    "brand": "CUPRA",
+    "model": "Formentor",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "HEV",
+    "bodyStyle": "Sedan",
+    "weightKg": 1742,
+    "emptyKg": 1642,
+    "maxPermissibleKg": 2200,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 220,
+    "typeApproval": "e9*2007/46*4008*34",
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "dimensions": {
+      "lengthMm": 4450,
+      "widthMm": 1840,
+      "heightMm": 1540,
+      "wheelbaseMm": 2680
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.cupraofficial.pt/cupra-formentor/cupra-formentor",
+    "updatedAt": "2026-12-24T17:00:13.245Z"
+  },
+  {
+    "id": "lexus-es",
+    "brand": "Lexus",
+    "model": "ES",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 227,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 2225,
+    "emptyKg": 2125,
+    "maxPermissibleKg": 2695,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "typeApproval": "e5*2018/858*00527*01",
+    "rangeWltpKm": 530,
+    "consumptionValue": 16,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 5150,
+      "widthMm": 1920,
+      "heightMm": 1560,
+      "wheelbaseMm": 2950
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.lexus.pt/new-cars/es/overview",
+    "updatedAt": "2026-12-24T17:00:14.092Z"
+  },
+  {
+    "id": "mini-aceman",
+    "brand": "MINI",
+    "model": "Aceman",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 218,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1785,
+    "emptyKg": 1685,
+    "maxPermissibleKg": 2235,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "typeApproval": "e1*2018/858*00382*04",
+    "rangeWltpKm": 388,
+    "consumptionValue": 14.6,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4080,
+      "widthMm": 1750,
+      "heightMm": 1510,
+      "wheelbaseMm": 2610
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-aceman/ofertas.html",
+    "updatedAt": "2026-12-24T17:00:15.671Z"
+  },
+  {
+    "id": "xpeng-g6",
+    "brand": "XPENG",
+    "model": "G6",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 190,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2195,
+    "emptyKg": 2095,
+    "maxPermissibleKg": 2638,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 200,
+    "typeApproval": "e4*2018/858*00205*00",
+    "rangeWltpKm": 550,
+    "consumptionValue": 17.9,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4750,
+      "widthMm": 1920,
+      "heightMm": 1650,
+      "wheelbaseMm": 2890
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.xpeng-auto.pt/modelos/g6",
+    "updatedAt": "2026-12-24T17:00:16.181Z"
+  },
+  {
+    "id": "xpeng-g9",
+    "brand": "XPENG",
+    "model": "G9",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 351,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2390,
+    "emptyKg": 2290,
+    "maxPermissibleKg": 2810,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 200,
+    "typeApproval": "e4*2018/858*00277*02",
+    "rangeWltpKm": 585,
+    "consumptionValue": 18.6,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 4890,
+      "widthMm": 1940,
+      "heightMm": 1680,
+      "wheelbaseMm": 3000
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.xpeng-auto.pt/modelos/g9",
+    "updatedAt": "2026-12-24T17:00:16.798Z"
+  },
+  {
+    "id": "xpeng-p7",
+    "brand": "XPENG",
+    "model": "P7+",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 313,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 2200,
+    "emptyKg": 2100,
+    "maxPermissibleKg": 2585,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 200,
+    "typeApproval": "e5*2018/858*00541*01",
+    "rangeWltpKm": 530,
+    "consumptionValue": 16.4,
+    "consumptionUnit": "kWh/100 km",
+    "dimensions": {
+      "lengthMm": 5070,
+      "widthMm": 1940,
+      "heightMm": 1510,
+      "wheelbaseMm": 3000
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "preset",
+    "sourceUrl": "https://www.xpeng-auto.pt/modelos/p7mais",
+    "updatedAt": "2026-12-24T17:00:17.253Z"
+  }
+]

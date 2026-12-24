@@ -1,0 +1,39 @@
+{
+  "brand": "BMW",
+  "family": "iX1",
+  "model": "base",
+  "variants": [
+    {
+      "id": "bmw-ix1",
+      "year": 2026,
+      "priceEur": null,
+      "powerHp": 204,
+      "fuelType": "EV",
+      "bodyStyle": "SUV",
+      "weightKg": null,
+      "dimensions": {
+        "lengthMm": 4500,
+        "widthMm": 1845,
+        "heightMm": 1616,
+        "wheelbaseMm": 2692
+      },
+      "estimated": [
+        "year"
+      ],
+      "versions": [
+        {
+          "powerHp": 204,
+          "priceEur": null
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix1/bmw-ix1.html",
+      "sourcePath": [
+        "bmw-i",
+        "ix1",
+        "bmw-ix1"
+      ],
+      "updatedAt": "2026-12-23T20:39:09.193Z"
+    }
+  ]
+}

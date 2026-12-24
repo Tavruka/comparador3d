@@ -1,0 +1,37 @@
+{
+  "brand": "Polestar",
+  "family": "3",
+  "model": "base",
+  "variants": [
+    {
+      "id": "polestar-3",
+      "year": 2026,
+      "priceEur": 81400,
+      "powerHp": 333,
+      "fuelType": "EV",
+      "bodyStyle": "SUV",
+      "weightKg": 2315,
+      "dimensions": {
+        "lengthMm": 4900,
+        "widthMm": 1968,
+        "heightMm": 1622,
+        "wheelbaseMm": 2985
+      },
+      "estimated": [
+        "year"
+      ],
+      "versions": [
+        {
+          "powerHp": 333,
+          "priceEur": 81400
+        }
+      ],
+      "equipment": [],
+      "sourceUrl": "https://www.polestar.com/pt/polestar-3",
+      "sourcePath": [
+        "polestar"
+      ],
+      "updatedAt": "2026-12-23T19:50:07.879Z"
+    }
+  ]
+}
