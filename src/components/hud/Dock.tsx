@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { BarChart3, CarFront, Columns2, Disc3, Layers, MessageCircle, MoreHorizontal, Ruler, Scaling, Search, Spline, Square } from 'lucide-react'
 import type { SceneSettings } from '../Scene3D'
 import type { CameraView } from '../../lib/theme'
+import type { MeasureKey } from '../../data/cars'
+import { DEFAULT_DIMENSIONS, MEASURE_LABELS, VIEW_DIMENSIONS } from '../../three/Dimensions'
 
 interface DockProps {
   settings: SceneSettings
@@ -38,6 +40,15 @@ function Button({ active, onClick, title, children, ...rest }: {
 export default function Dock({ settings: s, update, onOpenSpecs, specsOpen, onToggleChat, chatOpen, onOpenSearch }: DockProps) {
   const [moreOpen, setMoreOpen] = useState(false)
   const moreRef = useRef<HTMLDivElement>(null)
+  const dimView: CameraView = s.cinema ? '3d' : s.view
+  const visibleKeys = VIEW_DIMENSIONS[dimView]
+  const currentDims = (s.dimensions ?? DEFAULT_DIMENSIONS[dimView]).filter((key) => visibleKeys.includes(key))
+  const toggleDim = (key: MeasureKey) => {
+    const next = new Set(currentDims)
+    if (next.has(key)) next.delete(key)
+    else next.add(key)
+    update({ dimensions: [...next] })
+  }
 
   // Fecha o menu "Mais" com Esc ou toque fora.
   useEffect(() => {
@@ -75,6 +86,17 @@ export default function Dock({ settings: s, update, onOpenSpecs, specsOpen, onTo
               {item.icon} {item.label}
             </Button>
           ))}
+          <div role="group" aria-label="Cotas visíveis" className="flex w-full flex-wrap items-center justify-center gap-1 border-t border-white/10 pt-1.5">
+            <span className="px-1 text-[10px] tracking-[0.12em] uppercase opacity-55">Cotas</span>
+            <Button title="Cotas automáticas por vista" active={s.dimensions === null} onClick={() => update({ dimensions: null })}>
+              Auto
+            </Button>
+            {visibleKeys.map((key) => (
+              <Button key={key} title={`Mostrar cota: ${MEASURE_LABELS[key]}`} active={currentDims.includes(key)} onClick={() => toggleDim(key)}>
+                {MEASURE_LABELS[key]}
+              </Button>
+            ))}
+          </div>
         </div>
       )}
 

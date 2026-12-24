@@ -26,17 +26,19 @@ interface CarModelProps {
   lightBackground: boolean
   wireframe: boolean
   showBox: boolean
+  /** Opacidade do holograma na sobreposição (1 = normal). */
+  opacity?: number
   onReport: (carId: string, report: ModelReport) => void
 }
 
-type LookProps = Pick<CarModelProps, 'color' | 'look' | 'lightBackground' | 'wireframe'>
+type LookProps = Pick<CarModelProps, 'color' | 'look' | 'lightBackground' | 'wireframe' | 'opacity'>
 
 /** Troca os materiais sem destruir os originais (repostos na limpeza do efeito). */
-function useLook(root: THREE.Object3D, { color, look, lightBackground, wireframe }: LookProps) {
+function useLook(root: THREE.Object3D, { color, look, lightBackground, wireframe, opacity = 1 }: LookProps) {
   useLayoutEffect(() => {
     if (look === 'original') return
     const override =
-      look === 'clay' ? createClayMaterial() : createHologramMaterial(color, wireframe, lightBackground)
+      look === 'clay' ? createClayMaterial() : createHologramMaterial(color, wireframe, lightBackground, opacity)
     const originals = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>()
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh
@@ -48,7 +50,7 @@ function useLook(root: THREE.Object3D, { color, look, lightBackground, wireframe
       originals.forEach((material, mesh) => (mesh.material = material))
       override.dispose()
     }
-  }, [root, color, look, lightBackground, wireframe])
+  }, [root, color, look, lightBackground, wireframe, opacity])
 }
 
 /** Contorno das dimensões reais. */

@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { Html, Line, PerformanceMonitor } from '@react-three/drei'
+import { Line, PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import CarModel, { type ModelReport } from './CarModel'
 import Atmosphere from '../three/Atmospheres'
-import CameraDirector, { type Framing } from '../three/CameraDirector'
+import CameraDirector from '../three/CameraDirector'
 import WindStreams from '../three/WindStreams'
 import { BayLines, Clearance } from '../three/ParkingBay'
 import { BAY, assessGarage, type GarageBay } from '../lib/garage'
 import { scanUniform } from '../three/materials'
 import { ATMOSPHERES, SLOT_COLORS, type AtmosphereId, type CameraView, type Slot, type ViewMode } from '../lib/theme'
-import { MEASURE_STATUS_META, measureStatus } from '../lib/measureStatus'
 import type { FitMode, Orientation } from '../lib/normalize'
 import type { Car, MeasureKey } from '../data/cars'
+import Dimensions, { DEFAULT_DIMENSIONS, LabelGuard, VIEW_DIMENSIONS } from '../three/Dimensions'
+import { computeLayout, type CarSize, type OverlayAlign, type Placement } from '../three/sceneLayout'
 
 export interface SlotConfig {
   car: Car
@@ -29,6 +30,12 @@ export interface SceneSettings {
   fit: FitMode
   wireframe: boolean
   showDimensions: boolean
+  /** null = cotas automáticas por vista; lista = escolha do utilizador. */
+  dimensions: MeasureKey[] | null
+  /** Sobreposição: alinhar pelo centro, pela frente ou pelo eixo dianteiro. */
+  overlayAlign: OverlayAlign
+  /** Sobreposição: opacidade do veículo de cima (B). */
+  overlayOpacity: number
   /** Lado a lado: arrastar um carro roda só esse carro. */
   turntable: boolean
   cinema: boolean
@@ -44,113 +51,23 @@ interface Scene3DProps extends SceneSettings {
   onReport: (carId: string, report: ModelReport) => void
 }
 
-const metres = (car: Car) => ({
+const metres = (car: Car): CarSize => ({
   length: car.dimensoes_mm.comprimento / 1000,
   width: car.dimensoes_mm.largura / 1000,
   height: car.dimensoes_mm.altura / 1000,
+  wheelbase: car.dimensoes_mm.distancia_eixos !== undefined ? car.dimensoes_mm.distancia_eixos / 1000 : undefined,
 })
 
-/** Cotagem editorial: linhas no chão e uma única referência vertical na traseira. */
-function DimensionSet({ car, side, color, light }: { car: Car; side: -1 | 1; color: string; light: boolean }) {
-  const { comprimento, largura, altura, distancia_eixos } = car.dimensoes_mm
-  const length = comprimento / 1000
-  const width = largura / 1000
-  const height = altura / 1000
-  const wheelbase = (distancia_eixos ?? comprimento * 0.6) / 1000
-  const outer = side * (width / 2 + 0.42)
-  const wheelLane = side * (width / 2 + 0.68)
-  const rear = -length / 2
-  const front = length / 2
-  const stroke = light ? '#53636a' : color
-  const dotColor = (key: MeasureKey) => {
-    const s = measureStatus(car, key)
-    return s === 'verified' ? '#34d399' : s === 'estimated' ? '#fbbf24' : s === 'missing' ? '#fb7185' : '#7dd3fc'
-  }
-  const tick = 0.09
-  const lineProps = { color: stroke, lineWidth: 1, depthTest: false, toneMapped: false } as const
-  const extProps = { color: stroke, lineWidth: 0.75, transparent: true, opacity: 0.45, depthTest: false, toneMapped: false } as const
-  const dims = [
-    {
-      key: 'comprimento' as const,
-      label: 'C',
-      value: `${comprimento} mm`,
-      title: `Comprimento · ${MEASURE_STATUS_META[measureStatus(car, 'comprimento')].label}`,
-      from: [outer, 0.035, rear] as [number, number, number],
-      to: [outer, 0.035, front] as [number, number, number],
-      ticks: [
-        [[outer - tick, 0.035, rear], [outer + tick, 0.035, rear]],
-        [[outer - tick, 0.035, front], [outer + tick, 0.035, front]],
-      ] as [[number, number, number], [number, number, number]][],
-      pos: [outer, 0.06, front] as [number, number, number],
-    },
-    {
-      key: 'distancia_eixos' as const,
-      label: 'EE',
-      value: distancia_eixos ? `${Math.round(distancia_eixos)} mm` : 'em falta',
-      title: `Entre eixos · ${MEASURE_STATUS_META[measureStatus(car, 'distancia_eixos')].label}`,
-      from: [wheelLane, 0.035, -wheelbase / 2] as [number, number, number],
-      to: [wheelLane, 0.035, wheelbase / 2] as [number, number, number],
-      ticks: [
-        [[wheelLane - tick, 0.035, -wheelbase / 2], [wheelLane + tick, 0.035, -wheelbase / 2]],
-        [[wheelLane - tick, 0.035, wheelbase / 2], [wheelLane + tick, 0.035, wheelbase / 2]],
-      ] as [[number, number, number], [number, number, number]][],
-      pos: [side * (width / 2 + 0.24), 0.06, -wheelbase / 2] as [number, number, number],
-    },
-    {
-      key: 'largura' as const,
-      label: 'L',
-      value: `${largura} mm`,
-      title: `Largura · ${MEASURE_STATUS_META[measureStatus(car, 'largura')].label}`,
-      from: [-width / 2, 0.035, front + 0.25] as [number, number, number],
-      to: [width / 2, 0.035, front + 0.25] as [number, number, number],
-      ticks: [
-        [[-width / 2, 0.035, front + 0.25 - tick], [-width / 2, 0.035, front + 0.25 + tick]],
-        [[width / 2, 0.035, front + 0.25 - tick], [width / 2, 0.035, front + 0.25 + tick]],
-      ] as [[number, number, number], [number, number, number]][],
-      pos: [0, 0.06, front + 0.25] as [number, number, number],
-    },
-    {
-      key: 'altura' as const,
-      label: 'A',
-      value: `${altura} mm`,
-      title: `Altura · ${MEASURE_STATUS_META[measureStatus(car, 'altura')].label}`,
-      from: [side * (width / 2 + 0.18), 0.035, rear - 0.2] as [number, number, number],
-      to: [side * (width / 2 + 0.18), height, rear - 0.2] as [number, number, number],
-      ticks: [
-        [[side * (width / 2 + 0.18) - tick, 0.035, rear - 0.2], [side * (width / 2 + 0.18) + tick, 0.035, rear - 0.2]],
-        [[side * (width / 2 + 0.18) - tick, height, rear - 0.2], [side * (width / 2 + 0.18) + tick, height, rear - 0.2]],
-      ] as [[number, number, number], [number, number, number]][],
-      pos: [side * (width / 2 + 0.18), height * 0.65, rear - 0.2] as [number, number, number],
-    },
-  ]
-
-  return <group>{dims.map((dim) => (
-    <group key={dim.key}>
-      <Line points={[dim.from, dim.to]} {...lineProps} />
-      {dim.ticks.map((points, i) => (
-        <Line key={i} points={points} {...extProps} />
-      ))}
-      <Html position={dim.pos} center distanceFactor={10} zIndexRange={[8, 0]} style={{ pointerEvents: 'none' }}>
-        <span className="cota inline-flex items-center gap-1.5" style={{ borderLeftColor: stroke }} title={dim.title}>
-          <span className="size-1.5 rounded-full" style={{ background: dotColor(dim.key) }} />
-          <span className="opacity-65">{dim.label}</span>
-          <span className="num font-semibold">{dim.value}</span>
-        </span>
-      </Html>
-    </group>
-  ))}</group>
-}
-
-/** Desliza o carro para a posição da vista atual e permite rodá-lo individualmente. */
+/** Desliza o carro para a posição atual e permite rodá-lo individualmente. */
 function Stage({
   position,
   turntable,
   size,
   children,
 }: {
-  position: [number, number]
+  position: Placement
   turntable: boolean
-  size: Framing
+  size: CarSize
   children: ReactNode
 }) {
   const group = useRef<THREE.Group>(null)
@@ -166,8 +83,9 @@ function Stage({
   useFrame((_, delta) => {
     const g = group.current
     if (!g) return
-    g.position.x = THREE.MathUtils.damp(g.position.x, position[0], 5, delta)
-    g.position.z = THREE.MathUtils.damp(g.position.z, position[1], 5, delta)
+    g.position.x = THREE.MathUtils.damp(g.position.x, position.x, 5, delta)
+    g.position.y = THREE.MathUtils.damp(g.position.y, position.y, 5, delta)
+    g.position.z = THREE.MathUtils.damp(g.position.z, position.z, 5, delta)
     g.rotation.y = THREE.MathUtils.damp(g.rotation.y, spin.current, 9, delta)
   })
 
@@ -177,7 +95,7 @@ function Stage({
   }
 
   return (
-    <group ref={group} position={[initial.current[0], 0, initial.current[1]]}>
+    <group ref={group} position={[initial.current.x, initial.current.y, initial.current.z]}>
       {children}
       {turntable && (
         <mesh
@@ -232,8 +150,8 @@ function Scanner({
     <group ref={line}>
       <Line
         points={[[-width, 0.02, 0], [width, 0.02, 0]]}
-        color={light ? '#33302b' : new THREE.Color(3, 3.4, 4)}
-        lineWidth={1.5}
+        color={light ? '#33302b' : new THREE.Color(1.6, 1.8, 2.1)}
+        lineWidth={1}
         toneMapped={false}
       />
     </group>
@@ -245,51 +163,28 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
   const singleCar = mode === 'single'
   const overlay = mode === 'overlay'
   const light = ATMOSPHERES[atmosphere].light
+  const view3d: CameraView = cinema ? '3d' : view
   const sizeA = metres(a.car)
   const sizeB = metres(b.car)
-  const max: Framing = singleCar
-    ? sizeA
-    : {
-        length: Math.max(sizeA.length, sizeB.length),
-        width: Math.max(sizeA.width, sizeB.width),
-        height: Math.max(sizeA.height, sizeB.height),
-      }
 
-  // Onde fica cada carro, consoante a vista: em linha no perfil, lado a lado nas restantes.
-  const inLine = !singleCar && !overlay && view === 'lateral' && !cinema
-  const cotas = settings.showDimensions && !cinema
   const activeBay = settings.garageBay ?? BAY
   const bay = { length: activeBay.comprimento / 1000, width: activeBay.largura / 1000 }
-  // Com cotas há um corredor entre os carros, para as linhas não ficarem atrás de nenhuma carroçaria.
-  const gap = cotas ? 1.35 : view === 'topo' ? 0.55 : 0.75
-  // Distância de cada carro ao centro. Na garagem são dois lugares, contíguos quando não há cotas.
-  const lane = (size: Framing) => {
-    if (!garage) return size.width / 2 + gap
-    return cotas ? Math.max(bay.width / 2, size.width / 2 + gap) : bay.width / 2
-  }
-  const place = (slot: Slot, size: Framing): [number, number] => {
-    if (singleCar || overlay) return [0, 0]
-    const sign = slot === 'A' ? -1 : 1
-    if (inLine) return [0, -sign * (garage ? bay.length / 2 + 0.2 : size.length / 2 + 0.6)]
-    return [sign * lane(size), 0]
-  }
+  const layout = computeLayout({
+    mode,
+    view: view3d,
+    a: sizeA,
+    b: sizeB,
+    align: settings.overlayAlign,
+    garage,
+    bay,
+    cinema,
+  })
+  const cotas = settings.showDimensions && !cinema
+  const dimensionKeys = (settings.dimensions ?? DEFAULT_DIMENSIONS[view3d]).filter((key) => VIEW_DIMENSIONS[view3d].includes(key))
 
-  const margin = cotas ? 1.4 : 0
-  const single = singleCar || overlay
-    ? { length: max.length + 1.2, width: max.width + 1.6 }
-    : inLine
-      ? { length: sizeA.length + sizeB.length + 2.6, width: max.width }
-      : { length: max.length + 1.2, width: sizeA.width + sizeB.width + gap * 2 + 1.2 }
-  const parking = inLine
-    ? { length: bay.length * 2 + 0.6, width: bay.width }
-    : { length: bay.length + 0.4, width: (singleCar || overlay ? bay.width : lane(sizeA) + lane(sizeB) + bay.width) + 0.6 }
-  const framing: Framing = {
-    length: Math.max(single.length, garage ? parking.length : 0) + margin * 0.6,
-    width: Math.max(single.width, garage ? parking.width : 0) + margin,
-    height: max.height,
-  }
-
-  const activeSlots = singleCar ? ([['A', a, sizeA]] as const) : ([['A', a, sizeA], ['B', b, sizeB]] as const)
+  const activeSlots = singleCar
+    ? ([['A', a, sizeA, layout.a]] as const)
+    : ([['A', a, sizeA, layout.a], ['B', b, sizeB, layout.b]] as const)
 
   const worst = [a.car, b.car]
     .map((c) => assessGarage(c, activeBay).status)
@@ -301,25 +196,38 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
       url={config.url}
       orientation={config.orientation}
       color={SLOT_COLORS[slot]}
-      // Estilo holograma consistente em todos os modos (unitário, lado a lado e sobreposição).
       look="hologram"
       lightBackground={light}
       wireframe={settings.wireframe}
       fit={settings.fit}
       showBox={false}
+      opacity={overlay && slot === 'B' ? settings.overlayOpacity : 1}
       onReport={onReport}
     />
   )
 
   return (
     <>
-      <CameraDirector view={view} framing={framing} cinema={cinema} raised={cotas && !overlay} />
+      <CameraDirector view={view3d} bounds={layout.bounds} cinema={cinema} raised={cotas && !overlay} />
       <Atmosphere id={atmosphere} animate={animate} lowQuality={lowQuality} />
 
-      {activeSlots.map(([slot, config, size]) => (
-        <Stage key={slot} position={place(slot, size)} turntable={!overlay && settings.turntable && !cinema && !garage} size={size}>
+      {/* Lateral separada: guia vertical que alinha as extremidades dianteiras. */}
+      {layout.rows && layout.guideZ !== undefined && (
+        <Line
+          points={[[layout.a.x, 0, layout.guideZ], [layout.a.x, layout.bounds.yMax, layout.guideZ]]}
+          color={light ? '#4b5560' : '#7d8a9c'}
+          lineWidth={1}
+          transparent
+          opacity={0.5}
+          depthTest={false}
+          toneMapped={false}
+        />
+      )}
+
+      {activeSlots.map(([slot, config, size, placement]) => (
+        <Stage key={slot} position={placement} turntable={!overlay && settings.turntable && !cinema && !garage} size={size}>
           {car(slot, config)}
-          {atmosphere === 'tunnel' && !overlay && <WindStreams {...size} animate={animate} />}
+          {atmosphere === 'tunnel' && !overlay && <WindStreams length={size.length} width={size.width} height={size.height} animate={animate} />}
           {garage && !overlay && <BayLines status={assessGarage(config.car, activeBay).status} light={light} bay={activeBay} />}
           {garage && (
             <Clearance
@@ -327,16 +235,31 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
               light={light}
               bay={activeBay}
               labelZ={size.length / 2 - (slot === 'A' ? 0.15 : 1.1)}
-              showLabels={!cinema && view === 'topo'}
+              showLabels={!cinema && view3d === 'topo'}
             />
           )}
-          {cotas && !overlay && <DimensionSet car={config.car} side={slot === 'A' ? -1 : 1} color={SLOT_COLORS[slot]} light={light} />}
         </Stage>
       ))}
 
-      {atmosphere === 'tunnel' && overlay && <WindStreams {...max} animate={animate} />}
+      {cotas &&
+        activeSlots.map(([slot, config, , placement]) => (
+          <Dimensions
+            key={`dim-${slot}`}
+            car={config.car}
+            slot={slot}
+            color={SLOT_COLORS[slot]}
+            view={view3d}
+            placement={placement}
+            keys={dimensionKeys}
+            side={slot === 'A' ? -1 : 1}
+            light={light}
+          />
+        ))}
+      {cotas && <LabelGuard active />}
+
+      {atmosphere === 'tunnel' && overlay && <WindStreams {...sizeA} animate={animate} />}
       {garage && overlay && <BayLines status={worst} light={light} bay={activeBay} />}
-      <Scanner length={max.length} width={max.width * 0.72} animate={animate} light={light} showLine={overlay} />
+      <Scanner length={Math.max(sizeA.length, sizeB.length)} width={Math.max(sizeA.width, sizeB.width) * 0.72} animate={animate} light={light} showLine={overlay} />
     </>
   )
 }
@@ -363,12 +286,12 @@ export default function Scene3D(props: Scene3DProps) {
 
       <EffectComposer multisampling={0}>
         {/* Em máquinas lentas o AO é o primeiro a sair. */}
-        {lowQuality ? <></> : <N8AO halfRes quality="medium" aoRadius={0.55} distanceFalloff={1} intensity={2.4} />}
-        {/* Bloom mínimo: só acima de 1,2, para as silhuetas mates nunca brilharem. */}
-        <Bloom mipmapBlur luminanceThreshold={1.2} intensity={0.12} />
+        {lowQuality ? <></> : <N8AO halfRes quality="medium" aoRadius={0.55} distanceFalloff={1} intensity={2.2} />}
+        {/* Bloom mínimo: só acima de 1,35, para as silhuetas mates nunca brilharem. */}
+        <Bloom mipmapBlur luminanceThreshold={1.35} intensity={0.06} />
         {/* O compositor desliga o tone mapping do renderer: Neutral preserva o ciano e o âmbar. */}
         <ToneMapping mode={ToneMappingMode.NEUTRAL} />
-        <Vignette eskil={false} offset={0.1} darkness={0.7} />
+        <Vignette eskil={false} offset={0.1} darkness={0.6} />
         <SMAA />
       </EffectComposer>
     </Canvas>

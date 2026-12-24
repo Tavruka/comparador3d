@@ -9,7 +9,7 @@ import { join } from 'node:path'
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const PORT = 9333
-const base = process.argv[3] ?? 'http://127.0.0.1:5200/?view=compare&a=cat-toyota-yaris&b=cat-bmw-i5'
+const base = process.argv[3] ?? 'http://127.0.0.1:5201/?view=compare&a=cat-toyota-yaris&b=cat-bmw-i5'
 const outDir = join(process.cwd(), 'capturas', process.argv[2] ?? 'fase1')
 const profile = mkdtempSync(join(tmpdir(), 'axis-capture-'))
 mkdirSync(outDir, { recursive: true })
@@ -42,6 +42,8 @@ async function main() {
       pending.delete(msg.id)
       if (msg.error) p.reject(new Error(JSON.stringify(msg.error)))
       else p.resolve(msg.result)
+    } else if (process.env.DIAG && (msg.method === 'Runtime.exceptionThrown' || msg.method === 'Runtime.consoleAPICalled')) {
+      console.log('EVT', msg.method, JSON.stringify(msg.params).slice(0, 700))
     }
   }
   const send = (method: string, params: Record<string, unknown> = {}, sessionId?: string) =>
@@ -70,7 +72,11 @@ async function main() {
       if (await evaluate('Boolean(document.querySelector("canvas"))')) break
     }
     await sleep(2600)
-    if (opts.setup) { await evaluate(opts.setup); await sleep(700) }
+    if (opts.setup) { await evaluate(opts.setup); await sleep(1700) }
+    if (process.env.DIAG) {
+      console.log(name, 'LABELS', await evaluate(`JSON.stringify([...document.querySelectorAll('[data-cota]')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.cota+e.dataset.slot, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), e.style.visibility]}))`))
+      console.log(name, await evaluate(`(() => { const c = document.querySelector('canvas'); const r = c?.getBoundingClientRect(); const p = c?.parentElement?.parentElement?.getBoundingClientRect(); return JSON.stringify({ canvas: r && [r.x, r.y, r.width, r.height], parent: p && [p.x, p.y, p.width, p.height], scroll: [scrollY, document.documentElement.scrollHeight], vw: innerWidth, vh: innerHeight, canvasAttr: c && [c.width, c.height], pres: [...document.querySelectorAll('button[aria-pressed="true"]')].map(b => b.getAttribute('title')) }); })()`))
+    }
     if (opts.panel) {
       await evaluate(`[...document.querySelectorAll('button')].find((b) => b.getAttribute('title') === 'Especificações e comparação')?.click()`)
       await sleep(1400)
@@ -89,14 +95,36 @@ async function main() {
     console.log(`OK ${name}.png (${width}x${clip?.height ?? height})`)
   }
 
-  // Fase 1: painel fechado/aberto nos três tamanhos.
-  await capture('1920-fechado', 1920, 1080)
-  await capture('1920-aberto', 1920, 1080, { panel: true })
-  await capture('1366-fechado', 1366, 768)
-  await capture('1366-aberto', 1366, 768, { panel: true })
-  await capture('390-fechado', 390, 844)
-  await capture('390-aberto', 390, 844, { panel: true })
-  await capture('390-aberto-painel', 390, 844, { panel: true, scrollAfter: true })
+  const phase = process.argv[2] ?? 'fase1'
+  const click = (title: string) => `[...document.querySelectorAll('button')].find((b) => b.getAttribute('title') === '${title}')?.click()`
+  const ensurePanel = (open: boolean) =>
+    `(() => { const isOpen = Boolean(document.querySelector('aside[aria-label="Especificações"]')); if (isOpen !== ${open}) ${click('Especificações e comparação')} })()`
+
+  if (phase === 'diag') {
+    await capture('diag-overlay-3d', 390, 844, { setup: `${ensurePanel(false)}; ${click('Sobreposição holográfica')}; ${click('Vista 3D')}` })
+  } else if (phase === 'fase2') {
+    // Cada captura define o estado por cliques, para não depender das preferências guardadas.
+    await capture('1920-default-lateral-aberto', 1920, 1080, { setup: `${click('Lado a lado')}; ${click('Vista Lateral')}; ${ensurePanel(true)}` })
+    await capture('1920-lateral-fechado', 1920, 1080, { setup: `${click('Lado a lado')}; ${click('Vista Lateral')}; ${ensurePanel(false)}` })
+    await capture('1920-overlay-3d', 1920, 1080, { setup: `${ensurePanel(false)}; ${click('Sobreposição holográfica')}; ${click('Vista 3D')}` })
+    await capture('1920-3d-livre', 1920, 1080, { setup: `${ensurePanel(false)}; ${click('Lado a lado')}; ${click('Vista 3D')}` })
+    await capture('1920-frente', 1920, 1080, { setup: `${ensurePanel(false)}; ${click('Lado a lado')}; ${click('Vista Frente')}` })
+    await capture('1920-topo', 1920, 1080, { setup: `${ensurePanel(false)}; ${click('Lado a lado')}; ${click('Vista Topo')}` })
+    await capture('1366-default-lateral-aberto', 1366, 768, { setup: `${click('Lado a lado')}; ${click('Vista Lateral')}; ${ensurePanel(true)}` })
+    await capture('1366-overlay-3d', 1366, 768, { setup: `${ensurePanel(false)}; ${click('Sobreposição holográfica')}; ${click('Vista 3D')}` })
+    await capture('390-lateral-fechado', 390, 844, { setup: `${click('Lado a lado')}; ${click('Vista Lateral')}; ${ensurePanel(false)}` })
+    await capture('390-lateral-aberto', 390, 844, { setup: `${click('Lado a lado')}; ${click('Vista Lateral')}; ${ensurePanel(true)}` })
+    await capture('390-overlay-3d', 390, 844, { setup: `${ensurePanel(false)}; ${click('Sobreposição holográfica')}; ${click('Vista 3D')}` })
+  } else {
+    // Fase 1: painel fechado/aberto nos três tamanhos.
+    await capture('1920-fechado', 1920, 1080)
+    await capture('1920-aberto', 1920, 1080, { panel: true })
+    await capture('1366-fechado', 1366, 768)
+    await capture('1366-aberto', 1366, 768, { panel: true })
+    await capture('390-fechado', 390, 844)
+    await capture('390-aberto', 390, 844, { panel: true })
+    await capture('390-aberto-painel', 390, 844, { panel: true, scrollAfter: true })
+  }
 
   ws.close()
 }

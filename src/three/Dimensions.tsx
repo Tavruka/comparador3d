@@ -1,206 +1,237 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useEffect, useMemo } from 'react'
 import { Html, Line } from '@react-three/drei'
+import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { num, signed } from '../lib/format'
-import type { CameraView } from '../lib/theme'
-import type { Dimensoes } from '../data/cars'
+import { num } from '../lib/format'
+import { MEASURE_STATUS_META, measureStatus } from '../lib/measureStatus'
+import { SLOT_COLORS, type CameraView, type Slot } from '../lib/theme'
+import type { Car, MeasureKey } from '../data/cars'
+import type { Placement } from './sceneLayout'
 
 type Point = [number, number, number]
 
-/** Distância das cotas à bounding box (m). */
-const OFFSET = 0.3
-/** Separação entre linhas paralelas (m). */
-const STEP = 0.32
+/** Cotas que fazem sentido ver em cada vista (as outras ficam de perfil e não se veem). */
+export const VIEW_DIMENSIONS: Record<CameraView, MeasureKey[]> = {
+  lateral: ['comprimento', 'altura', 'distancia_eixos'],
+  frente: ['largura', 'altura'],
+  topo: ['comprimento', 'largura', 'distancia_eixos'],
+  '3d': ['comprimento', 'largura', 'altura', 'distancia_eixos'],
+}
+
+/** Cotas iniciais por vista; o utilizador pode escolher outras no menu "Mais". */
+export const DEFAULT_DIMENSIONS: Record<CameraView, MeasureKey[]> = {
+  lateral: ['comprimento'],
+  frente: ['largura', 'altura'],
+  topo: ['comprimento', 'largura'],
+  '3d': ['comprimento', 'largura', 'altura'],
+}
+
+export const MEASURE_LABELS: Record<MeasureKey, string> = {
+  comprimento: 'Comprimento',
+  largura: 'Largura',
+  altura: 'Altura',
+  distancia_eixos: 'Entre eixos',
+}
+
+const SHORT: Record<MeasureKey, string> = {
+  comprimento: 'C',
+  largura: 'L',
+  altura: 'A',
+  distancia_eixos: 'EE',
+}
 
 interface DimensionsProps {
-  dims: Dimensoes
-  /** Dimensões da malha carregada: se for maior que o catálogo (espelhos), as cotas afastam-se mais. */
-  mesh?: { comprimento: number; largura: number; altura: number }
-  compareTo?: Dimensoes
+  car: Car
+  slot: Slot
   color: string
   view: CameraView
-  /** -1 = carro A (esquerda), 1 = carro B (direita). */
-  side: 1 | -1
-  /** Segunda "faixa" de cotas, na sobreposição. */
-  outerLane: boolean
-  ceiling: number
-  lightBackground: boolean
+  placement: Placement
+  keys: MeasureKey[]
+  /** Lado do carro onde ficam as linhas: A à esquerda, B à direita (evita sobreposição). */
+  side: -1 | 1
+  light: boolean
 }
 
 interface Item {
-  key: string
-  name: string
-  value: number
-  delta?: number
+  key: MeasureKey
+  label: string
+  value: string
+  title: string
+  priority: number
   from: Point
   to: Point
   tick: Point
-  /** Posição da etiqueta ao longo da linha (0 a 1). */
-  t: number
-  extensions?: [Point, Point][]
+  labelAt: Point
 }
 
-/** Lados virados para a câmara, no referencial do próprio carro (acompanha a rotação). */
-function useFacing(ref: React.RefObject<THREE.Group | null>) {
-  const [facing, setFacing] = useState({ x: 1, z: 1, cos: 0.75, sin: 0.66 })
-  const local = useMemo(() => new THREE.Vector3(), [])
-  useFrame(({ camera }) => {
-    if (!ref.current) return
-    ref.current.worldToLocal(local.copy(camera.position))
-    const length = Math.hypot(local.x, local.z)
-    if (length < 0.5) return // vista de topo: mantém os lados atuais
-    const sin = local.x / length
-    const cos = local.z / length
-    // Zona morta para não saltar quando a câmara está de perfil.
-    const x = Math.abs(sin) > 0.08 ? Math.sign(sin) : facing.x
-    const z = Math.abs(cos) > 0.08 ? Math.sign(cos) : facing.z
-    if (x !== facing.x || z !== facing.z) setFacing({ x, z, cos, sin })
-  })
-  return facing
-}
+/** Cotas de um carro, nas coordenadas do mundo (posição do carro já incluída). */
+export default function Dimensions({ car, slot, color, view, placement, keys, side, light }: DimensionsProps) {
+  const m = useMemo(() => {
+    const l = car.dimensoes_mm.comprimento / 1000
+    const w = car.dimensoes_mm.largura / 1000
+    const h = car.dimensoes_mm.altura / 1000
+    const wb = car.dimensoes_mm.distancia_eixos !== undefined ? car.dimensoes_mm.distancia_eixos / 1000 : undefined
+    return { l, w, h, wb }
+  }, [car])
 
-/** Caixas dos carros em cena, para saber se uma etiqueta está atrás de algum. */
-const boxes = new Set<{ group: THREE.Object3D; box: THREE.Box3 }>()
-
-function Label({ position, color, children }: { position: Point; color: string; children: React.ReactNode }) {
-  const anchor = useRef<THREE.Group>(null)
-  const el = useRef<HTMLDivElement>(null)
-  const [tmp] = useState(() => ({ ray: new THREE.Ray(), cam: new THREE.Vector3(), point: new THREE.Vector3(), hit: new THREE.Vector3() }))
-  useFrame(({ camera }) => {
-    if (!anchor.current || !el.current) return
-    let hidden = false
-    for (const { group, box } of boxes) {
-      group.worldToLocal(tmp.cam.copy(camera.position))
-      group.worldToLocal(anchor.current.getWorldPosition(tmp.point))
-      const distance = tmp.cam.distanceTo(tmp.point)
-      tmp.ray.set(tmp.cam, tmp.point.sub(tmp.cam).normalize())
-      if (tmp.ray.intersectBox(box, tmp.hit) && tmp.hit.distanceTo(tmp.cam) < distance) hidden = true
-    }
-    el.current.style.opacity = hidden ? '0.3' : '1'
-  })
-  return (
-    <group ref={anchor} position={position}>
-      <Html center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
-        <div ref={el} className="cota" style={{ borderLeftColor: color }}>{children}</div>
-      </Html>
-    </group>
-  )
-}
-
-export default function Dimensions(props: DimensionsProps) {
-  const { dims, mesh, compareTo, color, view, side, outerLane, ceiling, lightBackground } = props
-  const root = useRef<THREE.Group>(null)
-  const facing = useFacing(root)
-
-  const l = Math.max(dims.comprimento, mesh?.comprimento ?? 0) / 1000
-  const w = Math.max(dims.largura, mesh?.largura ?? 0) / 1000
-  const wb = dims.distancia_eixos ? dims.distancia_eixos / 1000 : undefined
-
-  const height = dims.altura / 1000
-  useEffect(() => {
-    if (!root.current) return
-    // Caixa encolhida: a carroçaria não enche os cantos.
-    const entry = { group: root.current, box: new THREE.Box3(new THREE.Vector3(-w * 0.45, 0.1, -l * 0.47), new THREE.Vector3(w * 0.45, height * 0.85, l * 0.47)) }
-    boxes.add(entry)
-    return () => void boxes.delete(entry)
-  }, [w, l, height])
-
-  // Cores HDR (> 1) para o Bloom; no fundo claro usam-se tons escuros.
-  const stroke = useMemo(
-    () => new THREE.Color(color).multiplyScalar(lightBackground ? 0.45 : 1.8),
-    [color, lightBackground],
-  )
-
-  const flat = view === '3d' || view === 'topo'
-  const nx = facing.x
-  const nz = facing.z
-  const sideLane = outerLane ? STEP * 2 : 0
-  const endLane = outerLane ? STEP : 0
-  const upper = ceiling + OFFSET + (outerLane ? 0.36 : 0)
-  const under = -OFFSET - (outerLane ? 0.3 : 0)
+  const { x: ox, y: oy, z: oz } = placement
+  const stroke = useMemo(() => new THREE.Color(color).multiplyScalar(light ? 0.4 : 1), [color, light])
+  const p = (x: number, y: number, z: number): Point => [ox + x, oy + y, oz + z]
   const items: Item[] = []
-  const delta = (key: 'comprimento' | 'largura' | 'altura' | 'distancia_eixos') => {
-    const other = compareTo?.[key]
-    const mine = dims[key]
-    return other !== undefined && mine !== undefined ? mine - other : undefined
+
+  const add = (key: MeasureKey, from: Point, to: Point, tick: Point, labelAt: Point, compactValue: string, priority = 1) => {
+    if (car.dimensoes_mm[key] === undefined && key !== 'comprimento') return
+    const status = MEASURE_STATUS_META[measureStatus(car, key)]
+    items.push({
+      key,
+      label: SHORT[key],
+      value: compactValue,
+      title: `${MEASURE_LABELS[key]} · ${status.label}`,
+      priority,
+      from,
+      to,
+      tick,
+      labelAt,
+    })
   }
 
-  // Distância entre eixos, ao nível do chão (eixos supostos centrados no comprimento).
-  if (wb && view === 'topo') {
-    const x = flat ? nx * (w / 2 + OFFSET + sideLane) : 0
-    const y = flat ? 0.012 : under
-    items.push({
-      key: 'eixos', name: 'entre eixos', value: dims.distancia_eixos!, delta: delta('distancia_eixos'),
-      from: [x, y, -wb / 2], to: [x, y, wb / 2], tick: flat ? [0.08, 0, 0] : [0, 0.08, 0], t: 0.5,
-      extensions: [-1, 1].map((s) => [
-        [flat ? nx * (w / 2) : 0, flat ? y : 0.05, (s * wb) / 2],
-        [x, y, (s * wb) / 2],
-      ]),
-    })
-  }
-  if (view === '3d' || view === 'lateral') {
-    const x = flat ? nx * (w / 2 + OFFSET + sideLane) : 0
-    const y = flat ? 0.012 : upper
-    items.push({
-      key: 'comprimento', name: 'comp.', value: dims.comprimento, delta: delta('comprimento'),
-      from: [x, y, -l / 2], to: [x, y, l / 2], tick: flat ? [0.08, 0, 0] : [0, 0.08, 0], t: outerLane ? 0.24 : 0.8,
-    })
-  }
-  if (view === '3d' || view === 'frente') {
-    const front = view === 'frente'
-    const z = front ? 0 : nz * (l / 2 + OFFSET + endLane)
-    const y = front ? upper : 0.012
-    items.push({
-      key: 'largura', name: 'larg.', value: dims.largura, delta: delta('largura'),
-      from: [-w / 2, y, z], to: [w / 2, y, z], tick: front ? [0, 0.08, 0] : [0, 0, 0.08], t: 0.5,
-    })
-  }
-  if (view === '3d' || view === 'lateral') {
-    let x = side * (w / 2 + OFFSET)
-    let z = 0
-    if (view === 'lateral') {
-      x = 0
-      z = -side * (l / 2 + OFFSET)
-    } else if (view === '3d') {
-      // Das duas arestas do contorno, A usa a da esquerda do ecrã e B a da direita.
-      const corners: [number, number][] = [[facing.x, -facing.z], [-facing.x, facing.z]]
-      const screenX = ([cx, cz]: [number, number]) => cx * facing.cos * w - cz * facing.sin * l
-      const [cx, cz] = corners.sort((p, q) => side * (screenX(q) - screenX(p)))[0]
-      x = cx * (w / 2 + OFFSET)
-      z = cz * (l / 2 + OFFSET)
+  // Posição da etiqueta ao longo da linha: A e B usam pontos diferentes para não colidirem.
+  const along = (t: number) => (side < 0 ? 0.24 + (t - 0.5) * 0.3 : 0.76 + (t - 0.5) * 0.3)
+
+  if (view === 'lateral' || view === 'topo' || view === '3d') {
+    if (keys.includes('comprimento')) {
+      const x = side * (m.w / 2 + 0.4)
+      const y = 0.05
+      const from = p(x, y, -m.l / 2)
+      const to = p(x, y, m.l / 2)
+      const t = along(0.5)
+      add('comprimento', from, to, [0.09, 0, 0], p(x, y, -m.l / 2 + m.l * t), `${num(car.dimensoes_mm.comprimento)} mm`)
     }
-    items.push({
-      key: 'altura', name: 'alt.', value: dims.altura, delta: delta('altura'),
-      from: [x, 0, z], to: [x, dims.altura / 1000, z], tick: view === 'lateral' ? [0, 0, 0.08] : [0.08, 0, 0], t: 0.7,
-    })
   }
 
-  // Desenhadas sem teste de profundidade: a carroçaria nunca as tapa.
-  const line = { color: stroke, toneMapped: false, depthTest: false, transparent: true, renderOrder: 10 } as const
+  if (view === 'frente' || view === 'topo' || view === '3d') {
+    if (keys.includes('largura')) {
+      const z = view === 'frente' ? m.l / 2 + 0.36 : -m.l / 2 - 0.36
+      const y = 0.05
+      const from = p(-m.w / 2, y, z)
+      const to = p(m.w / 2, y, z)
+      const lx = side * m.w * 0.22
+      add('largura', from, to, [0, 0, 0.09], p(lx, y, z), `${num(car.dimensoes_mm.largura)} mm`)
+    }
+  }
+
+  if (view === 'lateral' || view === 'frente' || view === '3d') {
+    if (keys.includes('altura')) {
+      let x: number
+      let z: number
+      if (view === 'lateral') {
+        x = side * (m.w / 2 + 0.4)
+        z = -m.l / 2 - 0.28
+      } else if (view === 'frente') {
+        x = side * (m.w / 2 + 0.38)
+        z = m.l / 2 + 0.08
+      } else {
+        x = side * (m.w / 2 + 0.4)
+        z = -m.l / 2 - 0.28
+      }
+      const from = p(x, 0, z)
+      const to = p(x, m.h, z)
+      const ly = m.h * (side < 0 ? 0.42 : 0.72)
+      add('altura', from, to, [0.09, 0, 0], p(x, ly, z), `${num(car.dimensoes_mm.altura)} mm`)
+    }
+  }
+
+  if ((view === 'lateral' || view === 'topo' || view === '3d') && m.wb) {
+    if (keys.includes('distancia_eixos')) {
+      const x = side * (m.w / 2 + (view === 'lateral' || view === '3d' ? 0.68 : 0.72))
+      const y = 0.05
+      const from = p(x, y, -m.wb / 2)
+      const to = p(x, y, m.wb / 2)
+      const t = along(0.5)
+      add('distancia_eixos', from, to, [0.09, 0, 0], p(x, y, -m.wb / 2 + m.wb * t), `${num(car.dimensoes_mm.distancia_eixos!)} mm`, 2)
+    }
+  }
+
+  const line = { color: stroke, lineWidth: 1, depthTest: false, toneMapped: false, transparent: true, opacity: 0.9, renderOrder: 10 } as const
 
   return (
-    <group ref={root}>
+    <group>
       {items.map((item) => {
         const { from, to, tick } = item
-        const cap = (p: Point): Point[] => [
-          [p[0] - tick[0], p[1] - tick[1], p[2] - tick[2]],
-          [p[0] + tick[0], p[1] + tick[1], p[2] + tick[2]],
+        const cap = (q: Point): Point[] => [
+          [q[0] - tick[0], q[1] - tick[1], q[2] - tick[2]],
+          [q[0] + tick[0], q[1] + tick[1], q[2] + tick[2]],
         ]
-        const label = [0, 1, 2].map((i) => from[i] + (to[i] - from[i]) * item.t) as Point
         return (
           <group key={item.key}>
-            <Line points={[from, to]} lineWidth={1} {...line} />
-            <Line points={cap(from)} lineWidth={1.5} {...line} />
-            <Line points={cap(to)} lineWidth={1.5} {...line} />
-            {item.extensions?.map((points, i) => <Line key={i} points={points} lineWidth={0.6} {...line} opacity={0.5} />)}
-            <Label position={label} color={color}>
-              <span className="opacity-60">{item.name}</span> {num(item.value)} mm
-                {item.delta !== undefined && <strong>{item.delta === 0 ? 'igual' : `${signed(item.delta)} mm`}</strong>}
-            </Label>
+            <Line points={[from, to]} {...line} />
+            <Line points={cap(from)} {...line} lineWidth={1.4} />
+            <Line points={cap(to)} {...line} lineWidth={1.4} />
+            <Html position={item.labelAt} center zIndexRange={[8, 0]} style={{ pointerEvents: 'none' }}>
+              <span
+                className="cota inline-flex items-center gap-1.5"
+                data-cota={item.key}
+                data-slot={slot}
+                data-priority={item.priority}
+                style={{ borderLeftColor: SLOT_COLORS[slot] }}
+                title={item.title}
+              >
+                <span className="opacity-60">{item.label}</span>
+                <span className="num font-semibold">{item.value}</span>
+              </span>
+            </Html>
           </group>
         )
       })}
     </group>
   )
+}
+
+/**
+ * Testa colisões entre etiquetas e limites do canvas.
+ * Mantém as primárias (comprimento, largura, altura); oculta as secundárias que choquem ou fiquem cortadas.
+ */
+export function LabelGuard({ active }: { active: boolean }) {
+  const gl = useThree((s) => s.gl)
+
+  useEffect(() => {
+    if (!active) return
+    // O drei Html acrescenta as etiquetas acima do canvas (fora do wrapper interno).
+    const host = gl.domElement.parentElement?.parentElement ?? gl.domElement.parentElement
+    if (!host) return
+    const run = () => {
+      const hostRect = host.getBoundingClientRect()
+      const nodes = Array.from(host.querySelectorAll<HTMLElement>('[data-cota]'))
+      const kept: DOMRect[] = []
+      const sorted = nodes
+        .map((el) => ({ el, priority: Number(el.dataset.priority ?? 1) }))
+        .sort((a, b) => a.priority - b.priority)
+      for (const { el } of sorted) {
+        el.style.visibility = 'visible'
+        const rect = el.getBoundingClientRect()
+        if (rect.width === 0 || rect.height === 0) continue
+        const margin = 6
+        const outside =
+          rect.left < hostRect.left + margin ||
+          rect.right > hostRect.right - margin ||
+          rect.top < hostRect.top + margin ||
+          rect.bottom > hostRect.bottom - margin
+        const clash = kept.some(
+          (k) => rect.left < k.right + 4 && rect.right > k.left - 4 && rect.top < k.bottom + 4 && rect.bottom > k.top - 4,
+        )
+        if (outside || clash) {
+          el.style.visibility = 'hidden'
+          el.dataset.culled = '1'
+        } else {
+          delete el.dataset.culled
+          kept.push(rect)
+        }
+      }
+    }
+    run()
+    const timer = window.setInterval(run, 160)
+    return () => window.clearInterval(timer)
+  }, [active, gl])
+
+  return null
 }

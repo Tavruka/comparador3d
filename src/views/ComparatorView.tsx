@@ -20,7 +20,7 @@ import { toCar } from '../lib/catalog'
 import type { VehicleData } from '../services/vehicle/types'
 import type { ModelReport } from '../components/CarModel'
 import { DEFAULT_ORIENTATION, useCarFiles } from '../hooks/useCarFiles'
-import { ATMOSPHERES, type Slot } from '../lib/theme'
+import { ATMOSPHERES, SLOT_COLORS, type Slot } from '../lib/theme'
 import { resolvePair } from '../lib/axisRules'
 import type { UIAction } from '../utils/chatRouter'
 import type { Car } from '../data/cars'
@@ -32,9 +32,25 @@ const INITIAL: SceneSettings = {
   fit: 'uniform',
   wireframe: false,
   showDimensions: true,
+  dimensions: null,
+  overlayAlign: 'center',
+  overlayOpacity: 0.55,
   turntable: false,
   cinema: false,
   garage: false,
+}
+
+/** Preferências da cena guardadas no browser (vista, disposição, cotas, sobreposição). */
+const PREF_KEY = 'comparador3d.cena.v1'
+type SavedPrefs = Pick<SceneSettings, 'mode' | 'view' | 'showDimensions' | 'dimensions' | 'overlayAlign' | 'overlayOpacity'> & { specsOpen?: boolean }
+
+function loadPrefs(): Partial<SavedPrefs> | null {
+  try {
+    const raw = localStorage.getItem(PREF_KEY)
+    return raw ? (JSON.parse(raw) as Partial<SavedPrefs>) : null
+  } catch {
+    return null
+  }
 }
 
 interface Props {
@@ -46,8 +62,22 @@ interface Props {
 
 export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
   const { addCar, updateCar, exportJson, importJson } = catalog
-  const [settings, setSettings] = useState(INITIAL)
-  const [specsOpen, setSpecsOpen] = useState(false)
+  const [savedPrefs] = useState(loadPrefs)
+  const [settings, setSettings] = useState<SceneSettings>(() =>
+    // Sem preferência guardada: dois carros abrem em Lateral, em filas, com o resumo aberto.
+    savedPrefs
+      ? {
+          ...INITIAL,
+          view: savedPrefs.view ?? INITIAL.view,
+          mode: savedPrefs.mode ?? INITIAL.mode,
+          showDimensions: savedPrefs.showDimensions ?? INITIAL.showDimensions,
+          dimensions: savedPrefs.dimensions ?? null,
+          overlayAlign: savedPrefs.overlayAlign ?? INITIAL.overlayAlign,
+          overlayOpacity: savedPrefs.overlayOpacity ?? INITIAL.overlayOpacity,
+        }
+      : { ...INITIAL, view: 'lateral', mode: 'side' },
+  )
+  const [specsOpen, setSpecsOpen] = useState(() => (savedPrefs ? Boolean(savedPrefs.specsOpen) : true))
   const [showDetailedDiff, setShowDetailedDiff] = useState(false)
   const [garageBay, setGarageBay] = useState<GarageBay>(loadGarageBay)
 
@@ -66,6 +96,26 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
   // Se o carro selecionado desaparecer (ex.: duplicado demo substituído pelo
   // preset oficial), volta a um par válido sem nunca comparar um carro consigo próprio.
   const { a: carA, b: carB } = resolvePair(cars, picks)
+
+  // Guarda as preferências para a próxima visita.
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        PREF_KEY,
+        JSON.stringify({
+          view: settings.view,
+          mode: settings.mode,
+          showDimensions: settings.showDimensions,
+          dimensions: settings.dimensions,
+          overlayAlign: settings.overlayAlign,
+          overlayOpacity: settings.overlayOpacity,
+          specsOpen,
+        }),
+      )
+    } catch {
+      /* armazenamento indisponível: as preferências duram só esta sessão */
+    }
+  }, [settings.view, settings.mode, settings.showDimensions, settings.dimensions, settings.overlayAlign, settings.overlayOpacity, specsOpen])
 
   const update = useCallback((patch: Partial<SceneSettings>) => {
     // A sobreposição é sobre medidas: liga as cotas ao entrar.
@@ -224,10 +274,57 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
           className={`relative w-full min-w-0 touch-none ${cinema ? 'min-h-0 flex-1' : 'h-[44dvh] min-h-[300px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink'}`}
         >
           <Scene3D a={config(carA)} b={config(carB)} {...settings} garageBay={garageBay} reports={reports} onReport={onReport} />
+          {!cinema && (
+            <span className="pointer-events-none absolute bottom-2 left-3 z-10 rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] text-white/55 backdrop-blur-sm sm:left-7">
+              Silhueta ilustrativa · aproximação pelas medidas
+            </span>
+          )}
         </div>
 
         {!cinema && (
           <footer className="flex shrink-0 flex-col items-center gap-1.5 px-3 pt-2 pb-3 sm:gap-2 sm:px-7 sm:pb-4">
+            {mode === 'overlay' && !isSingle && (
+              <div
+                role="group"
+                aria-label="Alinhamento e opacidade da sobreposição"
+                className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]"
+              >
+                <span className="text-[10px] tracking-[0.12em] uppercase opacity-55">Alinhar</span>
+                <div className="chip flex">
+                  {([['center', 'Centro'], ['front', 'Frente'], ['frontAxle', 'Eixo dianteiro']] as const).map(([id, label]) => {
+                    const needsAxle = id === 'frontAxle'
+                    const canAxle = carA.dimensoes_mm.distancia_eixos !== undefined && carB.dimensoes_mm.distancia_eixos !== undefined
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        title={needsAxle && !canAxle ? 'Entre eixos em falta num dos carros' : `Alinhar pela ${label.toLowerCase()}`}
+                        aria-pressed={settings.overlayAlign === id}
+                        disabled={needsAxle && !canAxle}
+                        onClick={() => update({ overlayAlign: id })}
+                        className={`pill ${settings.overlayAlign === id ? 'pill-on' : ''} disabled:cursor-not-allowed disabled:opacity-35`}
+                      >
+                        {label}
+                      </button>
+                    )
+                  })}
+                </div>
+                <label className="flex items-center gap-2" title="Opacidade do veículo B (âmbar) por cima do A">
+                  <span className="text-[10px] tracking-[0.12em] uppercase opacity-55">Opacidade B</span>
+                  <input
+                    type="range"
+                    min={0.15}
+                    max={0.9}
+                    step={0.05}
+                    value={settings.overlayOpacity}
+                    aria-label="Opacidade do veículo B na sobreposição"
+                    onChange={(event) => update({ overlayOpacity: Number(event.target.value) })}
+                    className="h-1 w-24 cursor-pointer"
+                    style={{ accentColor: SLOT_COLORS.B }}
+                  />
+                </label>
+              </div>
+            )}
             <Dock
               settings={settings}
               update={update}
