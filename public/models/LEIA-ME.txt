@@ -1,7 +1,0 @@
-Coloca aqui os teus modelos:
-
-  carro1.glb  ->  Aurora Terra (SUV)
-  carro2.glb  ->  Vela S (Sedan)
-  carro3.glb  ->  Lumo Go (Citadino)
-
-Enquanto um ficheiro não existir, a aplicação mostra uma caixa com as dimensões reais.

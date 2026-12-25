@@ -1,6 +1,6 @@
 /**
  * Testa o scraper (1 veículo por marca) em modo só leitura:
- * - não altera `public/data/veiculos.json` nem `data/sources/official.json`
+ * - não altera `data/sources/veiculos.json` nem `data/sources/official.json`
  * - usa `chromiumSandbox: true` e `collectImages: false` (definido no crawler)
  * - compara o resultado com `data/sources/official.json` e `data/sources/rdw.json`
  *

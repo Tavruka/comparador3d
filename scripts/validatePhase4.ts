@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { inflateSync } from 'node:zlib'
 
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const PORT = 9334
 const BASE = 'http://127.0.0.1:5201'
 const outDir = join(process.cwd(), 'capturas', 'fase4')
@@ -21,6 +21,8 @@ mkdirSync(outDir, { recursive: true })
 const profile = mkdtempSync(join(tmpdir(), 'axis-validate-'))
 
 const CUSTOM_CARS = [
+  { id: 'custom-sandero', marca: 'Dacia', modelo: 'Sandero Stepway', segmento: 'SUV', bodyStyle: 'SUV', preco_eur: 16400, potencia_cv: 110, motorizacao: 'Gasolina', dimensoes_mm: { comprimento: 4102, largura: 1848, altura: 1535, distancia_eixos: 2604 }, modelPath: '', importado: true },
+  { id: 'custom-cla', marca: 'Mercedes-Benz', modelo: 'CLA 250+ EQ', segmento: 'Sedan', bodyStyle: 'Sedan', preco_eur: 55300, potencia_cv: 272, motorizacao: 'Elétrico', dimensoes_mm: { comprimento: 4723, largura: 1855, altura: 1468, distancia_eixos: 2790 }, modelPath: '', importado: true },
   { id: 'custom-gas-a', marca: 'Motor', modelo: 'Gasolina A', segmento: 'Citadino', bodyStyle: 'Hatchback', ano: 2024, preco_eur: 18500, motorizacao: 'Gasolina 1.0', potencia_cv: 100, peso_kg: 1100, consumo_wltp: { valor: 5.2, unidade: 'l/100 km' }, autonomia_ou_consumo: { tipo: 'consumo', valor: 5.2, unidade: 'l/100 km' }, dimensoes_mm: { comprimento: 4100, largura: 1750, altura: 1500, distancia_eixos: 2550, bagageira_litros: 320 }, modelPath: '', importado: true },
   { id: 'custom-gas-b', marca: 'Motor', modelo: 'Gasolina B', segmento: 'Sedan', bodyStyle: 'Sedan', ano: 2024, preco_eur: 23000, motorizacao: 'Gasolina 1.4', potencia_cv: 130, peso_kg: 1250, consumo_wltp: { valor: 6.4, unidade: 'l/100 km' }, autonomia_ou_consumo: { tipo: 'consumo', valor: 6.4, unidade: 'l/100 km' }, dimensoes_mm: { comprimento: 4350, largura: 1800, altura: 1470, distancia_eixos: 2650, bagageira_litros: 410 }, modelPath: '', importado: true },
   { id: 'custom-incompleto-a', marca: 'Marca Parcial', modelo: 'Modelo A', segmento: 'Citadino', bodyStyle: 'Hatchback', dimensoes_mm: { comprimento: 4000, largura: 1700, altura: 1500 }, modelPath: '', importado: true },
@@ -185,7 +187,7 @@ async function main() {
   })()`)
 
   // 1. Valores de teste: Sandero Stepway (4102 mm, 16 400 €, 110 cv) vs CLA 250+ EQ (4723 mm, 55 300 €, 272 cv).
-  await goto(url('preset-dacia-sandero-stepway-2025', 'demo-mercedes-cla-250-eq'))
+  await goto(url('custom-sandero', 'custom-cla'))
   await ui('side', 'lateral', true)
   const text1 = await asideText()
   check('preço: conclusão principal +38 900 €', /Mercedes-Benz CLA 250\+ EQ custa mais 38 900 € do que Dacia Sandero Stepway\./.test(text1))

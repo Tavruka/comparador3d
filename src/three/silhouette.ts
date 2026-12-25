@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { Car } from '../data/cars'
+import { vehicleType } from '../lib/vehicleType'
 
 /**
  * Silhueta genérica de "maquete de estúdio", gerada só a partir de medidas.
@@ -8,25 +9,20 @@ import type { Car } from '../data/cars'
  *
  * Perfil em coordenadas normalizadas: u = 0 (traseira) a 1 (frente), v = 0 (chão) a 1 (tejadilho).
  */
-export type SilhouetteType = 'citadino' | 'berlina' | 'suv' | 'carrinha'
+export type SilhouetteType = 'citadino' | 'compacto' | 'berlina' | 'carrinha' | 'suv' | 'coupe'
 
 export const SILHOUETTE_LABELS: Record<SilhouetteType, string> = {
   citadino: 'Citadino',
+  compacto: 'Compacto',
+  coupe: 'Coupé',
   berlina: 'Berlina',
   suv: 'SUV',
   carrinha: 'Carrinha',
 }
 
-/** O tipo vem da carroçaria do catálogo; Coupé usa o perfil de berlina (não há um sexto perfil). */
-export function silhouetteType(car: Pick<Car, 'bodyStyle' | 'segmento'>): SilhouetteType {
-  switch (car.bodyStyle) {
-    case 'SUV': return 'suv'
-    case 'Hatchback': return 'citadino'
-    case 'Estate': return 'carrinha'
-    case 'Sedan':
-    case 'Coupe': return 'berlina'
-  }
-  return car.segmento === 'SUV' ? 'suv' : car.segmento === 'Citadino' ? 'citadino' : 'berlina'
+/** A silhueta segue o mesmo tipo usado nos filtros. */
+export function silhouetteType(car: Pick<Car, 'bodyStyle' | 'segmento'> & { dimensoes_mm: Pick<Car['dimensoes_mm'], 'comprimento'> }): SilhouetteType {
+  return vehicleType(car)
 }
 
 /**
@@ -35,6 +31,8 @@ export function silhouetteType(car: Pick<Car, 'bodyStyle' | 'segmento'>): Silhou
  */
 export const SIDE_PROFILES: Record<SilhouetteType, [number, number][]> = {
   citadino: [[0, 0.6], [0.055, 0.93], [0.13, 0.995], [0.56, 1], [0.72, 0.64], [0.93, 0.56], [1, 0.4]],
+  compacto: [[0, 0.58], [0.05, 0.86], [0.16, 0.98], [0.4, 1], [0.54, 0.98], [0.73, 0.65], [0.93, 0.56], [1, 0.4]],
+  coupe: [[0, 0.6], [0.05, 0.69], [0.14, 0.74], [0.4, 0.98], [0.55, 1], [0.73, 0.68], [0.95, 0.53], [1, 0.38]],
   berlina: [[0, 0.62], [0.04, 0.66], [0.18, 0.68], [0.36, 0.96], [0.58, 1], [0.75, 0.65], [0.94, 0.55], [1, 0.4]],
   suv: [[0, 0.62], [0.05, 0.95], [0.12, 0.995], [0.5, 1], [0.71, 0.68], [0.94, 0.6], [1, 0.44]],
   carrinha: [[0, 0.62], [0.035, 0.94], [0.09, 0.995], [0.6, 1], [0.74, 0.65], [0.94, 0.57], [1, 0.4]],
@@ -43,6 +41,8 @@ export const SIDE_PROFILES: Record<SilhouetteType, [number, number][]> = {
 /** Zonas de vidro (em u): [janela traseira, janela dianteira] e [base do vidro traseiro, topo; base do para-brisas, topo]. */
 const GLASS_ZONES: Record<SilhouetteType, { side: [number, number]; rear: [number, number]; front: [number, number] }> = {
   citadino: { side: [0.17, 0.66], rear: [0.02, 0.135], front: [0.56, 0.72] },
+  compacto: { side: [0.17, 0.67], rear: [0.05, 0.16], front: [0.54, 0.73] },
+  coupe: { side: [0.24, 0.69], rear: [0.14, 0.4], front: [0.55, 0.73] },
   berlina: { side: [0.2, 0.71], rear: [0.18, 0.36], front: [0.58, 0.75] },
   suv: { side: [0.15, 0.65], rear: [0.02, 0.125], front: [0.5, 0.71] },
   carrinha: { side: [0.14, 0.69], rear: [0.02, 0.1], front: [0.6, 0.74] },
@@ -87,14 +87,6 @@ export function buildSilhouette(car: Car, color: string): THREE.Group {
     const d = Math.min(Math.abs(z - axle), Math.abs(z + axle))
     return d < arch ? Math.max(floor, radius + Math.sqrt(arch * arch - d * d)) : floor
   }
-  /** Meia-largura da carroçaria a uma altura y (habitáculo mais estreito que a base). */
-  const halfWidthAt = (u: number, y: number) => {
-    const edge = Math.abs(2 * u - 1)
-    const plan = 1 - 0.26 * THREE.MathUtils.smoothstep(edge, 0.68, 1) ** 1.4
-    const taper = 1 - 0.2 * THREE.MathUtils.smoothstep(y / H, 0.52, 0.98)
-    return (W / 2) * plan * taper
-  }
-
   // "Loft" de secções: o perfil lateral é extrudido com largura variável (planta e tejadilho).
   const SLICES = 220
   const RING = 64
@@ -149,71 +141,133 @@ export function buildSilhouette(car: Car, color: string): THREE.Group {
   body.setIndex(index)
   body.computeVertexNormals()
 
-  // Tudo mate: nada reflete nem emite luz, para não haver brilho nem néon.
-  const paint = new THREE.MeshStandardMaterial({ color, metalness: 0.05, roughness: 0.82 })
-  const rubber = new THREE.MeshStandardMaterial({ color: '#17191c', roughness: 0.95 })
-  const hubMaterial = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.5), roughness: 0.85 })
+  // Mate, com pouco brilho: lê-se o volume sem parecer a pintura de um modelo real.
+  const paint = new THREE.MeshStandardMaterial({ color, metalness: 0.25, roughness: 0.48 })
+  const glass = new THREE.MeshStandardMaterial({ color: '#0d141d', metalness: 0.5, roughness: 0.16, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })
+  const rubber = new THREE.MeshStandardMaterial({ color: '#101113', roughness: 0.9 })
+  const rim = new THREE.MeshStandardMaterial({ color: '#aeb4bd', metalness: 0.7, roughness: 0.35 })
 
   const group = new THREE.Group()
   group.add(new THREE.Mesh(body, paint))
 
-  // Zona envidraçada: desenhada com linhas finas, recuada para dentro da carroçaria.
-  const zones = GLASS_ZONES[type]
-  const glassInset = 0.78
-  const glassPts: [number, number, number][] = []
-  const segment = (a: [number, number, number], b: [number, number, number]) => { glassPts.push(a, b) }
-  for (const s of [-1, 1]) {
-    const sideX = (u: number, y: number) => s * halfWidthAt(u, y) * glassInset
-    const belt = 0.6 * H
-    // Janela lateral: segue o tejadilho em cima e a linha de cintura em baixo.
-    const steps = 18
-    let prevTop: [number, number, number] | undefined
-    let prevBottom: [number, number, number] | undefined
-    for (let i = 0; i <= steps; i++) {
-      const u = THREE.MathUtils.lerp(zones.side[0], zones.side[1], i / steps)
-      const yTop = roof(u) - 0.055 * H
-      const top: [number, number, number] = [sideX(u, yTop), yTop, zAt(u)]
-      const bottom: [number, number, number] = [sideX(u, belt), belt, zAt(u)]
-      if (prevTop) segment(prevTop, top)
-      if (prevBottom) segment(prevBottom, bottom)
-      prevTop = top
-      prevBottom = bottom
-    }
-    if (prevTop && prevBottom) segment(prevTop, prevBottom)
-    // Extremidade traseira e dianteira da janela lateral.
-    segment([sideX(zones.side[0], belt), belt, zAt(zones.side[0])], [sideX(zones.side[0], roof(zones.side[0]) - 0.055 * H), roof(zones.side[0]) - 0.055 * H, zAt(zones.side[0])])
+  /** Meia-largura exata da secção (superelipse) a uma altura y, para assentar os vidros. */
+  const surfaceX = (u: number, y: number) => {
+    const top = roof(u)
+    const bottom = Math.min(sill(zAt(u)), top - 0.08)
+    const s = Math.min(1, Math.abs((y - (top + bottom) / 2) / ((top - bottom) / 2)))
+    const cos = Math.sqrt(Math.max(0, 1 - s ** 4.5))
+    const edge = Math.abs(2 * u - 1)
+    const round = 1 - 0.26 * THREE.MathUtils.smoothstep(edge, 0.68, 1) ** 1.4
+    const taper = 1 - 0.2 * THREE.MathUtils.smoothstep(y / H, 0.52, 0.98)
+    return (W / 2) * round * power(cos) * taper
   }
-  // Para-brisas e vidro traseiro: duas linhas transversais em cada vidro.
-  const across = (u: number, lift: number) => {
-    const y = roof(u) - lift * H
-    const hw = halfWidthAt(u, y) * glassInset
-    return segment([-hw, y, zAt(u)], [hw, y, zAt(u)])
-  }
-  across(zones.front[0], 0.02)
-  across(zones.front[1], 0.02)
-  across(zones.rear[0], 0.02)
-  across(zones.rear[1], 0.02)
-  const glassGeo = new THREE.BufferGeometry().setFromPoints(glassPts.map(([x, y, z]) => new THREE.Vector3(x, y, z)))
-  const glassLines = new THREE.LineSegments(
-    glassGeo,
-    new THREE.LineBasicMaterial({ color: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.3), transparent: true, opacity: 0.85, toneMapped: false }),
-  )
-  group.add(glassLines)
 
-  // Rodas finas: um pneu e um disco simples, alinhadas com a largura e sem sobressair.
-  const tyreWidth = 0.2
-  const wheelX = W / 2 - tyreWidth / 2 - 0.02
-  const tyre = new THREE.CylinderGeometry(radius, radius, tyreWidth, 40).rotateZ(Math.PI / 2)
-  const hub = new THREE.CylinderGeometry(radius * 0.58, radius * 0.58, tyreWidth + 0.004, 32).rotateZ(Math.PI / 2)
+  /** Painel de vidro em grelha, para acompanhar a curvatura da carroçaria sem a atravessar. */
+  const panel = (at: (t: number, k: number) => THREE.Vector3) => {
+    const COLS = 40
+    const ROWS = 14
+    const points: number[] = []
+    const faces: number[] = []
+    for (let i = 0; i <= COLS; i++) {
+      for (let k = 0; k <= ROWS; k++) {
+        const p = at(i / COLS, k / ROWS)
+        points.push(p.x, p.y, p.z)
+        if (i < COLS && k < ROWS) {
+          const a = i * (ROWS + 1) + k
+          const b = a + ROWS + 1
+          faces.push(a, a + 1, b, a + 1, b + 1, b)
+        }
+      }
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3))
+    geometry.setIndex(faces)
+    geometry.computeVertexNormals()
+    group.add(new THREE.Mesh(geometry, glass))
+  }
+
+  const zones = GLASS_ZONES[type]
+  const belt = 0.64 * H
+  for (const s of [-1, 1]) {
+    panel((t, k) => {
+      const u = THREE.MathUtils.lerp(zones.side[0], zones.side[1], t)
+      const y = THREE.MathUtils.lerp(belt, Math.max(belt, roof(u) - 0.085 * H), k)
+      return new THREE.Vector3(s * (surfaceX(u, y) + 0.012), y, zAt(u))
+    })
+  }
+  for (const [from, to] of [zones.front, zones.rear]) {
+    panel((t, k) => {
+      const u = THREE.MathUtils.lerp(from, to, t)
+      // Segue o arredondado do topo: mais baixo junto às laterais.
+      const half = surfaceX(u, roof(u) - 0.05 * H) * 0.92
+      const x = THREE.MathUtils.lerp(-half, half, k)
+      const top = roof(u)
+      const bottom = Math.min(sill(zAt(u)), top - 0.08)
+      const full = surfaceX(u, (top + bottom) / 2)
+      const across = Math.min(1, Math.abs(x) / full)
+      const y = (top + bottom) / 2 + ((top - bottom) / 2) * (1 - across ** 4.5) ** (1 / 4.5)
+      return new THREE.Vector3(x, y + 0.012, zAt(u))
+    })
+  }
+
+  // Rodas: pneu, jante em anel e cubo.
+  const tyreWidth = 0.22
+  const wheelX = W / 2 - tyreWidth / 2
+  const tyre = new THREE.CylinderGeometry(radius, radius, tyreWidth, 48).rotateZ(Math.PI / 2)
+  const ring = new THREE.TorusGeometry(radius * 0.6, radius * 0.07, 10, 48).rotateY(Math.PI / 2)
+  const hub = new THREE.CylinderGeometry(radius * 0.18, radius * 0.18, 0.03, 24).rotateZ(Math.PI / 2)
   for (const x of [-1, 1]) {
     for (const s of [-1, 1]) {
-      for (const [geometry, material] of [[tyre, rubber], [hub, hubMaterial]] as const) {
+      for (const [geometry, material, offset] of [[tyre, rubber, 0], [ring, rim, tyreWidth / 2], [hub, rim, tyreWidth / 2]] as const) {
         const mesh = new THREE.Mesh(geometry, material)
-        mesh.position.set(x * wheelX, radius, s * axle)
+        mesh.position.set(x * (wheelX + offset), radius, s * axle)
         group.add(mesh)
       }
     }
   }
+
+  // Contorno: só aparece no modo "outline" (carro B na sobreposição).
+  const outline: THREE.Vector3[] = []
+  const line = (x: number, pts: [number, number][]) => {
+    for (let i = 1; i < pts.length; i++) outline.push(new THREE.Vector3(x, pts[i - 1][1], pts[i - 1][0]), new THREE.Vector3(x, pts[i][1], pts[i][0]))
+  }
+  for (const s of [-1, 1]) {
+    const x = s * (W / 2)
+    const upper = points.map(([u, v]) => [zAt(u), v * H] as [number, number])
+    const lower = Array.from({ length: 121 }, (_, i) => {
+      const z = zAt(i / 120)
+      return [z, Math.min(sill(z), roof(i / 120) - 0.08)] as [number, number]
+    })
+    line(x, upper)
+    line(x, lower)
+    line(x, [upper[0], lower[0]])
+    line(x, [upper[upper.length - 1], lower[lower.length - 1]])
+    for (const z of [-axle, axle]) {
+      line(x, Array.from({ length: 41 }, (_, i) => [z + radius * Math.cos((i / 20) * Math.PI), radius + radius * Math.sin((i / 20) * Math.PI)] as [number, number]))
+    }
+  }
+  for (const [u, v] of points) outline.push(new THREE.Vector3(-W / 2, v * H, zAt(u)), new THREE.Vector3(W / 2, v * H, zAt(u)))
+  const contour = new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(outline),
+    new THREE.LineBasicMaterial({ color, transparent: true, depthTest: false, toneMapped: false }),
+  )
+  contour.name = 'contorno'
+  contour.visible = false
+  group.add(contour)
+
+  // Sombra de contacto suave, para o carro assentar no chão.
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(W * 1.5, L * 1.2).rotateX(-Math.PI / 2),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'varying vec2 vUv; void main(){ float d = length((vUv - 0.5) * 2.0); gl_FragColor = vec4(0.0, 0.0, 0.0, 0.7 * (1.0 - smoothstep(0.3, 1.0, d))); }',
+    }),
+  )
+  shadow.name = 'sombra'
+  shadow.position.y = 0.004
+  group.add(shadow)
 
   return group
 }

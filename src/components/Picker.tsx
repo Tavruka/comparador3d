@@ -2,23 +2,27 @@ import { useMemo, useState } from 'react'
 import type { Car } from '../data/cars'
 import { useFocusTrap } from '../hooks/useFocusTrap'
 import { fmt, fold, name } from '../lib/axis'
+import { filterByType, type VehicleType } from '../lib/vehicleType'
+import TypeFilter from './TypeFilter'
 
 interface SpotlightProps {
   cars: Car[]
+  types: VehicleType[]
+  onTypes: (types: VehicleType[]) => void
   onPick: (id: string, slot: 'A' | 'B') => void
   onClose: () => void
 }
 
 /** Pesquisa rápida (Ctrl/⌘ + K): lista filtrável que carrega o carro em A ou B. */
-export default function Spotlight({ cars, onPick, onClose }: SpotlightProps) {
+export default function Spotlight({ cars, types, onTypes, onPick, onClose }: SpotlightProps) {
   const [q, setQ] = useState('')
   const dialogRef = useFocusTrap<HTMLDivElement>(true)
   const found = useMemo(() => {
     const term = fold(q)
-    return cars
+    return filterByType(cars, types)
       .filter((car) => !term || fold(name(car)).includes(term))
       .slice(0, 8)
-  }, [cars, q])
+  }, [cars, q, types])
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 p-4 pt-24 backdrop-blur-sm" onClick={onClose}>
@@ -47,6 +51,7 @@ export default function Spotlight({ cars, onPick, onClose }: SpotlightProps) {
           aria-label="Marca ou modelo"
           className="field w-full"
         />
+        <TypeFilter cars={cars} selected={types} onChange={onTypes} className="mt-2 px-1 text-xs" />
         <ul className="mt-1">
           {found.map((car) => (
             <li key={car.id} className="flex items-center gap-2 px-2 py-2">

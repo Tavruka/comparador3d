@@ -19,7 +19,6 @@ import type { Picks } from '../lib/axis'
 import { toCar } from '../lib/catalog'
 import type { VehicleData } from '../services/vehicle/types'
 import type { ModelReport } from '../components/CarModel'
-import { DEFAULT_ORIENTATION, useCarFiles } from '../hooks/useCarFiles'
 import { ATMOSPHERES, SLOT_COLORS, type Slot } from '../lib/theme'
 import { resolvePair } from '../lib/axisRules'
 import type { UIAction } from '../utils/chatRouter'
@@ -91,7 +90,6 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
   const [editing, setEditing] = useState<Car>()
   const [editingSlot, setEditingSlot] = useState<Slot>('A')
   const [reports, setReports] = useState<Record<string, ModelReport>>({})
-  const { files, orientations, setFile } = useCarFiles()
 
   // Se o carro selecionado desaparecer (ex.: duplicado demo substituído pelo
   // preset oficial), volta a um par válido sem nunca comparar um carro consigo próprio.
@@ -166,12 +164,11 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
     pick(slot, selected.id)
   }, [addCar, cars, pick])
 
-  const saveEdited = useCallback((car: Car, file: File | undefined, slot: Slot) => {
+  const saveEdited = useCallback((car: Car, slot: Slot) => {
     updateCar(car)
-    if (file) setFile(car.id, file)
     pick(slot, car.id)
     setEditing(undefined)
-  }, [pick, setFile, updateCar])
+  }, [pick, updateCar])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -184,11 +181,7 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [update])
 
-  const config = (car: Car) => ({
-    car,
-    url: files[car.id]?.url ?? car.modelPath,
-    orientation: orientations[car.id] ?? DEFAULT_ORIENTATION,
-  })
+  const config = (car: Car) => ({ car })
 
   const { cinema, mode } = settings
   const isSingle = mode === 'single'

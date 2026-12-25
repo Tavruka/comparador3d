@@ -1,5 +1,11 @@
 # AXIS // 3D — Comparador de Carros 3D
 
+> **Atualização de 25/12/2026** (prevalece sobre o texto abaixo): filtros por tipo de veículo;
+> preços retirados da app e guardados em `data/sources/precos-referencia.json`; `veiculos.json`
+> passou de `public/data/` para `data/sources/`; silhuetas com vidros, jantes e sombra, e carro B em
+> contorno na sobreposição; removidos `scripts/mesh-fitter/`, `public/draco/`, `public/data/catalogo/`,
+> a importação de `.glb` e os passos de imagens/divisão da recolha. 98/98 testes; validador 34/34.
+
 Plataforma **AXIS // 3D** para comparar carros reais vendidos em Portugal à escala real:
 Início, Explorar Catálogo, Comparador 3D com Consultor IA, Rankings, pesquisa rápida
 (`Ctrl/⌘ + K`) e Minha Garagem.

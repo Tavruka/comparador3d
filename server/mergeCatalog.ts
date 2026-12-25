@@ -1,6 +1,6 @@
 /**
  * Combina as duas bases estruturadas num ficheiro novo (sem alterar
- * `public/data/veiculos.json` nem `data/sources/official.json`).
+ * `data/sources/veiculos.json` nem `data/sources/official.json`).
  *
  * Uso:
  *   npm run dados:merge                       # modo público (respeita BRAND_ACCESS)

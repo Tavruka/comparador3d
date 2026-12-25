@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { toCar } from '../../lib/catalog'
 import VehicleSearch from './VehicleSearch'
 import type { VehicleData } from '../../services/vehicle/types'
-import { Download, FileBox, FileUp, Sparkles, WandSparkles, X } from 'lucide-react'
+import { Download, FileUp, Sparkles, WandSparkles, X } from 'lucide-react'
 import { LIMITS, parseNumber, parseSpecs, type ParsedSpecs } from '../../lib/parseSpecs'
 import { extractWithOllama, listModels } from '../../lib/ollama'
 import type { Slot } from '../../lib/theme'
@@ -40,7 +40,7 @@ interface ImportModalProps {
   editing?: Car
   editingSlot: Slot
   onClose: () => void
-  onSave: (car: Car, glb: File | undefined, slot: Slot) => void
+  onSave: (car: Car, slot: Slot) => void
   onExport: () => void
   onImport: (file: File) => Promise<number>
 }
@@ -72,7 +72,6 @@ export default function ImportModal({ open, editing, editingSlot, onClose, onSav
   const abort = useRef<AbortController>(null)
   const [text, setText] = useState('')
   const [form, setForm] = useState<Form>(EMPTY)
-  const [glb, setGlb] = useState<File>()
   const [slot, setSlot] = useState<Slot>('B')
   const [messages, setMessages] = useState<string[]>([])
   const [models, setModels] = useState<string[]>()
@@ -88,7 +87,6 @@ export default function ImportModal({ open, editing, editingSlot, onClose, onSav
   useEffect(() => {
     setForm(editing ? toForm(editing) : EMPTY)
     setText('')
-    setGlb(undefined)
     setMessages([])
     if (editing) setSlot(editingSlot)
   }, [editing, editingSlot])
@@ -214,12 +212,10 @@ export default function ImportModal({ open, editing, editingSlot, onClose, onSav
         importado: true,
         estimados,
       },
-      glb,
       slot,
     )
     setText('')
     setForm(EMPTY)
-    setGlb(undefined)
     setMessages([])
     onClose()
   }
@@ -242,12 +238,6 @@ export default function ImportModal({ open, editing, editingSlot, onClose, onSav
         </header>
 
         {!editing && <VehicleSearch onPick={pick} />}
-
-        {!editing && <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-white/20 px-4 py-3 text-sm hover:border-white/50">
-          <FileBox size={18} />
-          <span className="truncate">{glb ? glb.name : 'Escolher o modelo .glb (opcional)'}</span>
-          <input type="file" accept=".glb,model/gltf-binary" className="sr-only" onChange={(e) => setGlb(e.target.files?.[0])} />
-        </label>}
 
         <div className="space-y-2">
           <label htmlFor="ficha" className="text-sm">

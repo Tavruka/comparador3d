@@ -65,9 +65,9 @@ export default function CarSummary({ slot, car, align, onOpenCatalog, onEdit, ga
           <dd>{car.potencia_cv != null ? `${num(car.potencia_cv)} cv` : 'sem dados'}</dd>
         </div>
       </dl>
-      <CoverageMeter car={car} />
+      <div className="hidden sm:block"><CoverageMeter car={car} /></div>
       {car.fonte && (
-        <a className="pill !px-2 !py-1 text-[10px]" href={car.fonte.url} target="_blank" rel="noreferrer">
+        <a className="pill !hidden !px-2 !py-1 text-[10px] sm:!inline-flex" href={car.fonte.url} target="_blank" rel="noreferrer">
           Ver o carro real na página oficial ↗
         </a>
       )}

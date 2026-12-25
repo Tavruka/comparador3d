@@ -1,6 +1,6 @@
 /**
  * Ferramenta interna: visita as páginas descobertas pelo crawler e grava as
- * fichas em public/data/veiculos.json, que a aplicação lê.
+ * fichas em data/sources/veiculos.json, que a aplicação lê.
  *
  *   npm run catalogo                                  # 1. descobre os links
  *   BRANDS=BMW LIMIT=10 npm run dados                  # 2. extrai as fichas
@@ -20,7 +20,7 @@ import { modelNameFromLink } from '../src/services/vehicle/linkDiscovery'
 import { scrapeModelDetails } from '../src/services/vehicle/manufacturerCrawler'
 import { slugify } from '../src/services/vehicle/normalizer'
 
-const OUT = 'public/data/veiculos.json'
+const OUT = 'data/sources/veiculos.json'
 const INPUT = process.env.INPUT ?? '.cache/catalog-all.json'
 const LIMIT = Number(process.env.LIMIT ?? 5) // modelos por marca
 const DELAY_MS = Number(process.env.DELAY_MS ?? 1200) // pausa entre páginas da mesma marca

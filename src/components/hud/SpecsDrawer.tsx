@@ -260,6 +260,7 @@ function CostBlock({
   tariffs: Tariffs
   onChange: (kind: keyof Tariffs, value: number) => void
 }) {
+  const [km, setKm] = useState(15000)
   if (!cost.comparable) {
     return (
       <section className="space-y-1.5 rounded-xl border border-white/10 bg-white/[0.02] p-3">
@@ -328,6 +329,27 @@ function CostBlock({
       <p className="text-right text-[11px] tabular-nums text-white/70">
         B − A: {formatEur2Delta(cost.diff)}/100 km
       </p>
+      <div className="space-y-1 border-t border-white/10 pt-2 text-[11px]">
+        <label className="flex items-center justify-between gap-2 text-white/65">
+          Quilómetros por ano
+          <input
+            type="number"
+            min={0}
+            step={1000}
+            value={km || ''}
+            onChange={(event) => setKm(Math.max(0, Number(event.target.value) || 0))}
+            aria-label="Quilómetros por ano"
+            className="field w-28 text-right tabular-nums"
+          />
+        </label>
+        {cost.entries.map((entry) => (
+          <p key={entry.slot} className="flex justify-between">
+            <span>Energia por ano · {entry.slot}</span>
+            <span className="num tabular-nums">{Math.round((entry.cost * km) / 100).toLocaleString('pt-PT')} €</span>
+          </p>
+        ))}
+        <p className="text-white/45">Só eletricidade ou combustível; não inclui seguro, IUC nem manutenção.</p>
+      </div>
     </section>
   )
 }

@@ -8,12 +8,12 @@
  * Uso:
  *   npx tsx server/buildRdwDb.ts --one-per-brand
  *   npx tsx server/buildRdwDb.ts --brands=BMW,CUPRA
- *   npx tsx server/buildRdwDb.ts                   # todos os carros de public/data/veiculos.json
+ *   npx tsx server/buildRdwDb.ts                   # todos os carros de data/sources/veiculos.json
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
-const INPUT = process.env.INPUT ?? 'public/data/veiculos.json'
+const INPUT = process.env.INPUT ?? 'data/sources/veiculos.json'
 const OUT = process.env.OUT ?? 'data/sources/rdw.json'
 const API_BASE = 'https://opendata.rdw.nl/resource'
 

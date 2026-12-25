@@ -1,4 +1,5 @@
 import type { Car } from '../data/cars'
+import type { VehicleType } from './vehicleType'
 import { cars as fictional } from '../data/cars'
 import { BRAND_CONFIG } from '../config/brand'
 import { dedupeCars, displayName, foldText, fuelOf, rangeOf, type AxisView, type PicksMap, type SlotName } from './axisRules'
@@ -7,6 +8,8 @@ export type View = AxisView
 export type Picks = PicksMap
 
 export interface Shared {
+  types: VehicleType[]
+  setTypes: (types: VehicleType[]) => void
   /** Só veículos de marcas reais, sem repetidos. */
   cars: Car[]
   picks: Picks

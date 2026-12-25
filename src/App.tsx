@@ -8,17 +8,18 @@ import { SHOWCASE_CARS } from './data/showcase'
 import { load, name, realCars, type Picks, type Shared, type View } from './lib/axis'
 import { applyPick, buildQuery, parseQuery, prunePicks, samePicks } from './lib/axisRules'
 import type { Slot } from './lib/theme'
+import type { VehicleType } from './lib/vehicleType'
 import HomeView from './views/HomeView'
 import CatalogView from './views/CatalogView'
 import RankingsView from './views/RankingsView'
 
 const ComparatorView = lazy(() => import('./views/ComparatorView'))
 
-const LINKS: [View, string][] = [
-  ['home', 'Início'],
-  ['catalog', 'Explorar Catálogo'],
-  ['compare', 'Comparador 3D'],
-  ['rankings', 'Rankings'],
+const LINKS: [View, string, string][] = [
+  ['home', 'Início', 'Início'],
+  ['catalog', 'Explorar Catálogo', 'Catálogo'],
+  ['compare', 'Comparador 3D', '3D'],
+  ['rankings', 'Rankings', 'Rankings'],
 ]
 
 const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || '')
@@ -35,6 +36,7 @@ export default function App() {
   )
   const cars = useMemo(() => realCars(all), [all])
   const [{ view, picks }, setRoute] = useState(readUrl)
+  const [types, setTypes] = useState<VehicleType[]>([])
   const [favs, setFavs] = useState<string[]>(load)
   const [search, setSearch] = useState(false)
   const [garage, setGarage] = useState(false)
@@ -116,7 +118,7 @@ export default function App() {
     setGarage(true)
   }, [])
 
-  const shared: Shared = { cars, picks, pick, go, duel, favs, toggleFav }
+  const shared: Shared = { types, setTypes, cars, picks, pick, go, duel, favs, toggleFav }
   const saved = cars.filter((car) => favs.includes(car.id))
 
   return (
@@ -128,18 +130,19 @@ export default function App() {
         <button type="button" onClick={() => go('home')} aria-label="AXIS // 3D — voltar ao Início" className="shrink-0 rounded-lg">
           <BrandLogo />
         </button>
-        <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
-          {LINKS.map(([value, label]) => (
+        <div className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto sm:gap-1">
+          {LINKS.map(([value, label, short]) => (
             <button
               key={value}
               type="button"
               onClick={() => go(value)}
               aria-current={value === view ? 'page' : undefined}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors ${
+              className={`whitespace-nowrap rounded-full px-1.5 py-1.5 text-xs transition-colors sm:px-3 sm:text-sm ${
                 value === view ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white'
               }`}
             >
-              {label}
+              <span className="sm:hidden">{short}</span>
+              <span className="hidden sm:inline">{label}</span>
             </button>
           ))}
         </div>
@@ -168,6 +171,8 @@ export default function App() {
       {search && (
         <Spotlight
           cars={cars}
+          types={types}
+          onTypes={setTypes}
           onClose={() => setSearch(false)}
           onPick={(id, slot) => {
             pick(slot, id)

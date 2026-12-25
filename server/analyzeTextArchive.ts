@@ -6,7 +6,7 @@
  *
  * - Lê a cache de fichas (`crawl|...`/`scrape|...`) e o `rawTextFile` de cada uma.
  * - Corre o `parseSpecs` sobre o texto completo arquivado.
- * - Atualiza preço, potência e peso em falta no `public/data/veiculos.json`
+ * - Atualiza preço, potência e peso em falta no `data/sources/veiculos.json`
  *   (quando a página corresponde ao `sourceUrl` do veículo).
  * - Escreve `.cache/text-analysis.json` com tudo o que encontrou, para depois
  *   se promoverem mais páginas a veículos.
@@ -17,7 +17,7 @@ import { parseSpecs, type ParsedSpecs } from '../src/lib/parseSpecs'
 
 const CACHE = '.cache/vehicle-data.json'
 const OUT = '.cache/text-analysis.json'
-const VEHICLES = 'public/data/veiculos.json'
+const VEHICLES = 'data/sources/veiculos.json'
 
 interface CacheEntry {
   at: number

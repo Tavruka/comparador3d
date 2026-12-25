@@ -2,6 +2,8 @@ import type { Car } from '../data/cars'
 import { BRAND_CONFIG } from '../config/brand'
 import { ACCENT, fuel, name, range, type Shared } from '../lib/axis'
 import { num, signed } from '../lib/format'
+import TypeFilter from '../components/TypeFilter'
+import { filterByType, vehicleType } from '../lib/vehicleType'
 import BlueprintOverlay from '../components/infographics/BlueprintOverlay'
 
 interface Duel {
@@ -28,11 +30,12 @@ function pairSummary(a: Car, b: Car) {
   return items.slice(0, 3)
 }
 
-export default function HomeView({ cars, picks, pick, duel }: Shared) {
+export default function HomeView({ cars, picks, pick, duel, types, setTypes }: Shared) {
+  const pool = filterByType(cars, types)
   const byName = (pattern: RegExp) => cars.find((car) => pattern.test(name(car)))
   const electricSuv = cars.filter((car) => car.segmento === 'SUV' && fuel(car) === 'Elétrico')
   const city = cars
-    .filter((car) => car.segmento === 'Citadino')
+    .filter((car) => vehicleType(car) === 'citadino')
     .sort((a, b) => a.dimensoes_mm.comprimento - b.dimensoes_mm.comprimento)
 
   const duels = [
@@ -76,10 +79,12 @@ export default function HomeView({ cars, picks, pick, duel }: Shared) {
           Autonomia, consumos, potência, equipamento, garagem e proporções em 3D num só sítio.
         </p>
         <p className="mx-auto mt-2 text-[11px] text-zinc-500">
-          Silhuetas ilustrativas à escala real · Dados abertos CC0 · Sem ligação às marcas
+          Silhuetas ilustrativas à escala real · Dados abertos e fichas de referência por confirmar · Sem ligação às marcas
         </p>
 
-        <div className="mt-10 grid gap-4 text-left md:grid-cols-2">
+        <TypeFilter cars={cars} selected={types} onChange={setTypes} className="mt-10 justify-center" />
+
+        <div className="mt-4 grid gap-4 text-left md:grid-cols-2">
           {(['A', 'B'] as const).map((slot) => (
             <label key={slot} className="flex flex-col gap-2">
               <span className="pl-1 text-[11px] tracking-[0.2em] text-zinc-400 uppercase">Veículo {slot}</span>
@@ -95,7 +100,8 @@ export default function HomeView({ cars, picks, pick, duel }: Shared) {
                 <option value="" disabled>
                   Escolher Veículo {slot}
                 </option>
-                {cars.map((car) => (
+                {/* O carro já escolhido fica sempre na lista, mesmo fora do filtro. */}
+                {cars.filter((car) => car.id === picks[slot] || pool.includes(car)).map((car) => (
                   <option key={car.id} value={car.id}>
                     {name(car)}
                     {car.demo ? ' · demonstração' : ''}

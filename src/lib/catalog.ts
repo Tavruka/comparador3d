@@ -45,19 +45,26 @@ const mapVerification = (verification?: CatalogEntry['verification']): Partial<R
   return Object.keys(out).length ? out : undefined
 }
 
+/** Carroçarias que a recolha classifica mal. A correção é feita aqui para não mexer na fonte. */
+const BODY_FIXES: Record<string, VehicleData['bodyStyle']> = {
+  'toyota-c-hr': 'SUV',
+  'cupra-formentor': 'SUV',
+}
+
 /** Converte para o formato da cena e preserva quais campos vieram estimados. */
 export function toCar(v: CatalogEntry): Car {
   const real = <T>(key: string, value: T) => (v.estimated?.includes(key) ? undefined : value)
   const d = v.dimensions
+  const bodyStyle = BODY_FIXES[v.id] ?? v.bodyStyle
   const brand = v.brand === 'Marca desconhecida' ? '' : v.brand
   const model = v.model.toLocaleLowerCase().startsWith(`${brand.toLocaleLowerCase()} `) ? v.model.slice(brand.length + 1) : v.model
   return {
     id: `cat-${v.id}`,
     marca: brand,
     modelo: model,
-    bodyStyle: v.bodyStyle,
+    bodyStyle,
     ano: real('year', v.year),
-    segmento: v.bodyStyle === 'SUV' ? 'SUV' : v.bodyStyle === 'Hatchback' ? 'Citadino' : 'Sedan',
+    segmento: bodyStyle === 'SUV' ? 'SUV' : bodyStyle === 'Hatchback' ? 'Citadino' : 'Sedan',
     motorizacao: real('fuelType', v.fuelType),
     preco_eur: v.priceEur ?? undefined,
     potencia_cv: v.powerHp ?? undefined,

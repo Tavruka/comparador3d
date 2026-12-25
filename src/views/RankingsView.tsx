@@ -2,6 +2,8 @@ import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { fmt, name, range, type Shared } from '../lib/axis'
 import { measureStatus } from '../lib/measureStatus'
 import { SLOT_COLORS } from '../lib/theme'
+import TypeFilter from '../components/TypeFilter'
+import { filterByType } from '../lib/vehicleType'
 import MeasureBadge from '../components/hud/MeasureBadge'
 import type { Car, MeasureKey } from '../data/cars'
 
@@ -171,26 +173,28 @@ function comparisonPair(car: Car, picks: Shared['picks']) {
   return picks.B
 }
 
-export default function RankingsView({ cars, picks, duel }: Shared) {
+export default function RankingsView({ cars, picks, duel, types, setTypes }: Shared) {
   const [tab, setTab] = useState(0)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const current = RANKINGS[tab]
 
+  const pool = useMemo(() => filterByType(cars, types), [cars, types])
+
   const ranked = useMemo(
     () =>
-      cars
+      pool
         .flatMap((car) => {
           const value = current.sortValue(car)
           const raw = current.barValue(car)
           return value === undefined || raw === undefined ? [] : [{ car, value, raw }]
         })
         .sort((a, b) => a.value - b.value || name(a.car).localeCompare(name(b.car), 'pt')),
-    [cars, current],
+    [pool, current],
   )
 
   const rows = ranked.slice(0, 12)
   const maxRaw = Math.max(...rows.map((r) => r.raw), 1)
-  const missing = cars.length - ranked.length
+  const missing = pool.length - ranked.length
 
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index
@@ -211,6 +215,8 @@ export default function RankingsView({ cars, picks, duel }: Shared) {
         Calculados automaticamente a partir dos dados disponíveis no catálogo. Carros sem o campo ficam de fora (nunca
         contam como 0).
       </p>
+
+      <TypeFilter cars={cars} selected={types} onChange={setTypes} className="mb-4 border-b border-white/10 pb-4" />
 
       <div role="tablist" aria-label="Rankings disponíveis" className="mb-5 flex flex-wrap gap-2">
         {RANKINGS.map((ranking, index) => {
@@ -245,7 +251,7 @@ export default function RankingsView({ cars, picks, duel }: Shared) {
         className="focus-visible:outline-none"
       >
         <p className="mb-4 text-sm text-zinc-400">
-          {current.label}: <span className="text-zinc-200 tabular-nums">{ranked.length}</span> de {cars.length} carros com{' '}
+          {current.label}: <span className="text-zinc-200 tabular-nums">{ranked.length}</span> de {pool.length} carros com{' '}
           {current.metric}
           {current.lowerIsBetter ? ' (menor é melhor)' : ''}
           {missing > 0 ? ` · ${missing} sem dados` : ''}.

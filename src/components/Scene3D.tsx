@@ -12,15 +12,13 @@ import { BayLines, Clearance } from '../three/ParkingBay'
 import { BAY, assessGarage, type GarageBay } from '../lib/garage'
 import { scanUniform } from '../three/materials'
 import { ATMOSPHERES, SLOT_COLORS, type AtmosphereId, type CameraView, type Slot, type ViewMode } from '../lib/theme'
-import type { FitMode, Orientation } from '../lib/normalize'
+import type { FitMode } from '../lib/normalize'
 import type { Car, MeasureKey } from '../data/cars'
 import Dimensions, { DEFAULT_DIMENSIONS, LabelGuard, VIEW_DIMENSIONS } from '../three/Dimensions'
 import { computeLayout, type CarSize, type OverlayAlign, type Placement } from '../three/sceneLayout'
 
 export interface SlotConfig {
   car: Car
-  url: string
-  orientation: Orientation
 }
 
 export interface SceneSettings {
@@ -193,10 +191,8 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
   const car = (slot: Slot, config: SlotConfig) => (
     <CarModel
       car={config.car}
-      url={config.url}
-      orientation={config.orientation}
       color={SLOT_COLORS[slot]}
-      look="hologram"
+      look={settings.wireframe ? 'hologram' : overlay && slot === 'B' ? 'outline' : 'original'}
       lightBackground={light}
       wireframe={settings.wireframe}
       fit={settings.fit}

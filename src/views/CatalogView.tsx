@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { Heart } from 'lucide-react'
 import { ACCENT, fmt, fold, fuel, name, range, type Shared } from '../lib/axis'
 import { num } from '../lib/format'
-import { SILHOUETTE_LABELS, silhouetteType, type SilhouetteType } from '../three/silhouette'
+import { VEHICLE_TYPE_LABELS, filterByType, vehicleType } from '../lib/vehicleType'
+import TypeFilter from '../components/TypeFilter'
 import BlueprintOverlay from '../components/infographics/BlueprintOverlay'
 import CoverageMeter from '../components/infographics/CoverageMeter'
 import type { Car } from '../data/cars'
@@ -19,13 +20,14 @@ const SORTS: Record<string, (car: Car) => number | undefined> = {
 }
 
 const FUEL_TYPES = ['Elétrico', 'Híbrido', 'Combustão']
-const BODY_TYPES: SilhouetteType[] = ['citadino', 'berlina', 'suv', 'carrinha']
 
-export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav }: Shared) {
+export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav, types, setTypes }: Shared) {
   const [q, setQ] = useState('')
   const [brand, setBrand] = useState('')
   const [type, setType] = useState('')
-  const [body, setBody] = useState('')
+  const [minRange, setMinRange] = useState(0)
+  const [minBoot, setMinBoot] = useState(0)
+  const [maxPrice, setMaxPrice] = useState(0)
   const [sort, setSort] = useState('Autonomia')
 
   const brands = useMemo(
@@ -39,19 +41,22 @@ export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav }
   const list = useMemo(() => {
     const term = fold(q)
     const metric = SORTS[sort] ?? SORTS.Autonomia
-    return cars
+    return filterByType(cars, types)
       .filter((car) => {
         if (term && !fold(name(car)).includes(term)) return false
         if (brand && car.marca !== brand) return false
         if (type && fuel(car) !== type) return false
-        if (body && silhouetteType(car) !== body) return false
+        // Carros sem o dado ficam de fora quando o filtro está ativo.
+        if (minRange && !((range(car) ?? 0) >= minRange)) return false
+        if (minBoot && !((car.dimensoes_mm.bagageira_litros ?? 0) >= minBoot)) return false
+        if (maxPrice && !(car.preco_eur != null && car.preco_eur <= maxPrice)) return false
         return true
       })
       .sort((a, b) => (metric(a) ?? Infinity) - (metric(b) ?? Infinity) || name(a).localeCompare(name(b), 'pt'))
-  }, [body, brand, cars, q, sort, type])
+  }, [brand, cars, maxPrice, minBoot, minRange, q, sort, type, types])
 
   const byId = (id?: string) => cars.find((car) => car.id === id)
-  const filtered = Boolean(q || brand || type || body)
+  const filtered = Boolean(q || brand || type || types.length || minRange || minBoot || maxPrice)
   const canCompare = Boolean(picks.A && picks.B && picks.A !== picks.B)
   const sameCar = Boolean(picks.A && picks.B && picks.A === picks.B)
 
@@ -59,7 +64,10 @@ export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav }
     setQ('')
     setBrand('')
     setType('')
-    setBody('')
+    setTypes([])
+    setMinRange(0)
+    setMinBoot(0)
+    setMaxPrice(0)
   }
 
   const toggleCompare = (car: Car) => {
@@ -86,7 +94,9 @@ export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav }
         </div>
       </div>
 
-      <div className="mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+      <TypeFilter cars={cars} selected={types} onChange={setTypes} className="mb-3" />
+
+      <div className="mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <input
           aria-label="Pesquisar no catálogo"
           placeholder="Pesquisar marca ou modelo…"
@@ -99,14 +109,6 @@ export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav }
           {brands.map((item) => (
             <option key={item} value={item}>
               {item}
-            </option>
-          ))}
-        </select>
-        <select aria-label="Carroçaria" value={body} onChange={(event) => setBody(event.target.value)} className="field">
-          <option value="">Todas as carroçarias</option>
-          {BODY_TYPES.map((item) => (
-            <option key={item} value={item}>
-              {SILHOUETTE_LABELS[item]}
             </option>
           ))}
         </select>
@@ -125,6 +127,30 @@ export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav }
             </option>
           ))}
         </select>
+      </div>
+
+      <div className="-mt-4 mb-6 flex flex-wrap items-center gap-2">
+        {(
+          [
+            ['Autonomia mínima', minRange, setMinRange, [300, 400, 500, 600], (v: number) => `≥ ${v} km`, cars.filter((c) => range(c) != null).length],
+            ['Bagageira mínima', minBoot, setMinBoot, [300, 400, 500], (v: number) => `≥ ${v} L`, cars.filter((c) => c.dimensoes_mm.bagageira_litros != null).length],
+            ['Preço máximo', maxPrice, setMaxPrice, [25000, 35000, 50000, 70000], (v: number) => `até ${num(v)} €`, cars.filter((c) => c.preco_eur != null).length],
+          ] as const
+        ).map(([label, value, set, options, text, withData]) =>
+          withData ? (
+            <select key={label} aria-label={label} value={value} onChange={(event) => set(Number(event.target.value))} className="field">
+              <option value={0}>{label}</option>
+              {options.map((item) => (
+                <option key={item} value={item}>
+                  {text(item)}
+                </option>
+              ))}
+            </select>
+          ) : null,
+        )}
+        <span className="text-xs text-zinc-500">
+          Com estes filtros, os carros sem o dado ficam de fora (bagageira conhecida em {cars.filter((c) => c.dimensoes_mm.bagageira_litros != null).length} de {cars.length}).
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -190,7 +216,7 @@ export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav }
                 </div>
                 <div className="min-w-0 flex-1 text-right text-[11px] text-zinc-400 tabular-nums">
                   <p className="text-zinc-200">{num(car.dimensoes_mm.comprimento)} mm</p>
-                  <p className="text-[10px] text-zinc-500">{SILHOUETTE_LABELS[silhouetteType(car)]}</p>
+                  <p className="text-[10px] text-zinc-500">{VEHICLE_TYPE_LABELS[vehicleType(car)]}</p>
                 </div>
               </div>
 

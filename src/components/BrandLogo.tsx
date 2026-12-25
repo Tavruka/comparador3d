@@ -7,7 +7,7 @@ export default function BrandLogo() {
         <path d="M4 22C6 9 15 4 24 6" stroke={B.accentA} />
         <path d="M24 22C22 9 13 4 4 6" stroke={B.accentB} />
       </svg>
-      <span className="font-title text-base font-semibold tracking-tight">{B.name}</span>
+      <span className="hidden font-title sm:inline text-base font-semibold tracking-tight">{B.name}</span>
     </span>
   )
 }

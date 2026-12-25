@@ -1,5 +1,11 @@
 # HANDOFF / Nota de estado — AXIS // 3D
 
+> **Atualização de 25/12/2026** (prevalece sobre o texto abaixo): filtros por tipo de veículo;
+> preços retirados da app e guardados em `data/sources/precos-referencia.json`; `veiculos.json`
+> passou de `public/data/` para `data/sources/`; silhuetas com vidros, jantes e sombra, e carro B em
+> contorno na sobreposição; removidos `scripts/mesh-fitter/`, `public/draco/`, `public/data/catalogo/`,
+> a importação de `.glb` e os passos de imagens/divisão da recolha. 98/98 testes; validador 34/34.
+
 Data: 2026-12-24
 Projeto: `comparador-3d-v5/comparador-3d`
 Stack: React 19 + TypeScript + Vite 8, Three.js/@react-three/fiber, Tailwind 4. Node 22.12+. Python 3.11 só para `scripts/mesh-fitter` (opcional).
