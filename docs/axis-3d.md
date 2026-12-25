@@ -136,6 +136,8 @@ chegar do ficheiro.
 - Cada carro é uma silhueta genérica (`CarModel.tsx` → `buildSilhouette`), nas medidas
   do catálogo. Não há modelos reais nem `.glb` na cena (`docs/direcao-silhuetas.md`).
 - `settings.mode === 'overlay'` liga automaticamente as cotas.
+- Resumo, cálculos e estados das fases 3 e 4, revisão do painel e sincronização do
+  tamanho do canvas: ver [`revisao-fases-3-4.md`](revisao-fases-3-4.md).
 
 ### Rankings (`/?view=rankings`)
 

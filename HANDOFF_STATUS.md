@@ -21,6 +21,17 @@ Plataforma AXIS // 3D (comparador de carros 3D, mercado PT). Views: Início, Cat
 - `chromiumSandbox: true` mantido nos 3 `launch` do crawler. `collectImages: false` por omissão.
 - Material de terceiros em `quarentena/` (fora do build, ignorado pelo git). Moldes GLB e `imageUrls` foram retirados de `public/` (cópia em `quarentena/`).
 
+## Fases 3 e 4 e revisão (25/12/2026)
+- Fases 1–4 do comparador entregues e commitadas (`c137a18`, `313100f`, `154e5a1`, `362d68f`).
+- Revisão das fases 3 e 4 (`6532765`): `compare.ts` mais simples e sem efeitos colaterais
+  (testes com objetos congelados), painel sem props/casos mortos, escrita de tarifas só no
+  `onChange`, e canvas sempre reenquadrado ao abrir/fechar o painel (`resize={{ scroll: false,
+  debounce: 0 }}` no `Canvas` + `CanvasSizeSync` em `Scene3D.tsx`).
+- Estado: `npx tsc --noEmit` ok, `npm test` **94/94**, `npm run build` ok,
+  `npx tsx scripts/validatePhase4.ts` **34/34** (Vite em `127.0.0.1:5201`). Capturas em
+  `capturas/fase4/`. Detalhes em `docs/revisao-fases-3-4.md`.
+- Nota: os números de testes acima (82/82) são de 24/12/2026; os testes atuais são 94/94.
+
 ## O que ficou de antes
 - Automação diária (`server/collectDaily.ts`, `npm run recolher`): continua a funcionar, mas o passo de imagens e o `--fit` servem apenas o pipeline antigo de malhas e não alimentam a cena 3D.
 - `scripts/register-daily-task.ps1` não registado. Recolha completa ao vivo (38 marcas) não corrida.
