@@ -9,6 +9,7 @@ import {
   type CatalogLink,
   type CatalogOptions,
 } from './manufacturerCrawler'
+import { DEFAULT_BRAND_DELAY_MS, jitteredDelay, sleep } from './crawlPacing'
 import {
   MANUFACTURER_SOURCES,
   type ManufacturerGroup,
@@ -32,7 +33,7 @@ export interface BatchCatalogOptions extends Omit<CatalogOptions, 'onProgress'> 
   brands?: string[]
   /** Só estes domínios (substring do hostname, ex: "bmw.pt"). */
   hosts?: string[]
-  /** Pausa entre marcas, em ms. Por omissão: 2000. */
+  /** Pausa entre marcas, em ms (com jitter). Por omissão: 8000. */
   brandDelayMs?: number
   onProgress?: (message: string) => void
   /** Chamado logo que cada marca termina. */
@@ -50,7 +51,7 @@ export async function discoverAllCatalogLinks(
     groups,
     brands,
     hosts,
-    brandDelayMs = 2000,
+    brandDelayMs = DEFAULT_BRAND_DELAY_MS,
     onProgress,
     onBrand,
     ...catalogOptions
@@ -98,7 +99,8 @@ export async function discoverAllCatalogLinks(
     onProgress?.(`${source.brand}: ${result.links.length} links${result.error ? ` (erro: ${result.error})` : ''}`)
 
     if (index < sources.length - 1 && brandDelayMs > 0 && !catalogOptions.signal?.aborted) {
-      await new Promise((resolve) => setTimeout(resolve, brandDelayMs))
+      const waitMs = jitteredDelay(brandDelayMs, { jitterRatio: catalogOptions.jitterRatio })
+      await sleep(waitMs, catalogOptions.signal).catch(() => undefined)
     }
   }
 

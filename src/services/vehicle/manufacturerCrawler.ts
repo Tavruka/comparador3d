@@ -29,6 +29,20 @@ import { extractJsonWithLlm, type LlmOptions } from './llmClient'
 import { foldText, inferFuelType, normalizeVehicleData } from './normalizer'
 import { cacheGet, cacheSet, cacheSetText } from './persistentCache'
 import {
+  DEFAULT_BACKOFF_BASE_MS,
+  DEFAULT_BACKOFF_MAX_MS,
+  DEFAULT_JITTER_RATIO,
+  DEFAULT_PAGE_DELAY_MS,
+  DEFAULT_RETRIES,
+  DEFAULT_SETTLE_MS,
+  backoffDelay,
+  detectBlock,
+  jitteredDelay,
+  resolvePacing,
+  sleep,
+  type PacingOptions,
+} from './crawlPacing'
+import {
   extractedVehicleSchema,
   parseSourceUrl,
   specsInstruction,
@@ -40,7 +54,7 @@ import { VehicleServiceError, type VehicleData } from './types'
 const DEFAULT_TIMEOUT_MS = 90_000
 const DEFAULT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
-export interface CrawlVehicleOptions {
+export interface CrawlVehicleOptions extends PacingOptions {
   /** Número máximo de fichas de detalhe visitadas. Por omissão: 3. */
   maxModels?: number
   extractor?: 'auto' | 'text' | 'llm'
@@ -63,6 +77,14 @@ export interface CrawlVehicleOptions {
    * substitui a entrada em cache). Útil na recolha diária/forçada.
    */
   refresh?: boolean
+  /** Sessão de browser já aberta (ex.: uma por marca no lote de fichas). */
+  session?: CrawlerSession
+  /**
+   * Cria a sessão de browser só quando for preciso abrir uma página (cache
+   * miss). O lote usa isto para partilhar um único browser por marca.
+   */
+  createSession?: () => Promise<CrawlerSession>
+  signal?: AbortSignal
   onProgress?: (message: string) => void
 }
 
@@ -280,13 +302,18 @@ export interface CatalogLink {
   ariaLabel?: string
 }
 
-export interface CatalogOptions {
+export interface CatalogOptions extends PacingOptions {
   /** Máximo de páginas de listagem seguidas. Por omissão: 10. */
   maxListingPages?: number
-  /** Pausa entre navegações, em ms, para não sobrecarregar o site. Por omissão: 1500. */
+  /**
+   * Pausa base entre navegações, em ms, com jitter para não sobrecarregar o
+   * site. Por omissão: 3500.
+   */
   delayMs?: number
-  /** Espera depois de cada navegação até o JS assentar, em ms. Por omissão: 1500. */
+  /** Espera depois de cada navegação até o JS assentar, em ms. Por omissão: 2000. */
   settleMs?: number
+  /** Repetições após bloqueio anti-bot (403/429/503/desafio). Por omissão: 2. */
+  retries?: number
   timeoutMs?: number
   headless?: boolean
   /** Tempo de vida do catálogo em cache, em ms. Por omissão: 7 dias. */
@@ -355,6 +382,116 @@ function findNextListingLink(
   )
 }
 
+export interface CrawlerSessionOptions extends PacingOptions {
+  headless?: boolean
+  signal?: AbortSignal
+  onProgress?: (message: string) => void
+}
+
+export interface CrawlerNavigationOptions {
+  timeoutMs?: number
+  signal?: AbortSignal
+  onProgress?: (message: string) => void
+}
+
+/**
+ * Sessão de browser de uma marca: um único Chromium/Stagehand para todas as
+ * páginas (catálogo e fichas), com pausa entre navegações e repetição com
+ * recuo quando o site bloqueia (Akamai, Cloudflare, captcha, 403/429/503).
+ */
+export interface CrawlerSession {
+  readonly page: Page
+  navigate(url: string, options?: CrawlerNavigationOptions): Promise<void>
+  close(): Promise<void>
+}
+
+export async function openCrawlerSession(options: CrawlerSessionOptions = {}): Promise<CrawlerSession> {
+  const { headless = true, signal, onProgress, ...pacingOptions } = options
+  const pacing = resolvePacing(pacingOptions)
+
+  const browser = await localBrowser.launch({ headless, chromiumSandbox: true })
+  let stagehand: Stagehand
+  try {
+    // Sem modelo: o Stagehand serve só de browser.
+    stagehand = await Stagehand.create({ browser })
+  } catch (error) {
+    await browser.close().catch(() => undefined)
+    throw error
+  }
+  const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
+  let navigations = 0
+
+  const navigate = async (url: string, navOptions: CrawlerNavigationOptions = {}): Promise<void> => {
+    const activeSignal = navOptions.signal ?? signal
+    const navOnProgress = navOptions.onProgress ?? onProgress
+    const timeoutMs = navOptions.timeoutMs ?? DEFAULT_TIMEOUT_MS
+    const maxAttempts = pacing.retries + 1
+    let lastReason = ''
+    let attemptsUsed = 0
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      attemptsUsed = attempt
+      if (activeSignal?.aborted) {
+        throw new VehicleServiceError('Navegação cancelada.', { provider: 'manufacturer' })
+      }
+
+      // Pausa entre páginas; numa repetição já se esperou o recuo (backoff).
+      if (navigations > 0 && attempt === 1 && pacing.delayMs > 0) {
+        await sleep(jitteredDelay(pacing.delayMs, { jitterRatio: pacing.jitterRatio }), activeSignal)
+      }
+      navigations++
+
+      let status: number | null = null
+      let headers: Record<string, string> = {}
+      let navigationError: unknown = null
+      try {
+        const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs })
+        if (response) {
+          status = response.status()
+          headers = response.headers()
+        }
+      } catch (error) {
+        navigationError = error
+      }
+      if (navigationError) throw navigationError
+
+      let text = ''
+      try {
+        text = await page.evaluate(() => document.body?.innerText ?? '')
+      } catch {
+        // Página sem body legível: o estado HTTP decide.
+      }
+
+      const verdict = detectBlock({ status, text, headers })
+      if (!verdict.blocked) {
+        if (pacing.settleMs > 0) await sleep(pacing.settleMs, activeSignal)
+        return
+      }
+
+      lastReason = verdict.reason ?? `HTTP ${status ?? '?'}`
+      if (!verdict.retryable || attempt >= maxAttempts) break
+
+      const waitMs = backoffDelay(attempt, pacing.backoffBaseMs, pacing.backoffMaxMs)
+      navOnProgress?.(
+        `Bloqueio anti-bot em ${url} (${lastReason}); tentativa ${attempt + 1}/${maxAttempts} dentro de ${(waitMs / 1000).toFixed(1)} s…`,
+      )
+      await sleep(waitMs, activeSignal)
+    }
+
+    throw new VehicleServiceError(
+      `Bloqueado por anti-bot em ${url} (${lastReason}); ${attemptsUsed} tentativa(s) sem sucesso.`,
+      { provider: 'manufacturer' },
+    )
+  }
+
+  const close = async (): Promise<void> => {
+    await stagehand.close().catch(() => undefined)
+    await browser.close().catch(() => undefined)
+  }
+
+  return { page, navigate, close }
+}
+
 /**
  * Constrói (e guarda em cache) o catálogo de links de modelos de um fabricante.
  *
@@ -370,8 +507,12 @@ export async function discoverCatalogLinks(
 
   const {
     maxListingPages = 10,
-    delayMs = 1500,
-    settleMs = 1500,
+    delayMs = DEFAULT_PAGE_DELAY_MS,
+    settleMs = DEFAULT_SETTLE_MS,
+    retries = DEFAULT_RETRIES,
+    backoffBaseMs = DEFAULT_BACKOFF_BASE_MS,
+    backoffMaxMs = DEFAULT_BACKOFF_MAX_MS,
+    jitterRatio = DEFAULT_JITTER_RATIO,
     timeoutMs = DEFAULT_TIMEOUT_MS,
     headless = true,
     cacheTtlMs = DEFAULT_CACHE_TTL_MS,
@@ -390,22 +531,22 @@ export async function discoverCatalogLinks(
   }
 
   const errors: string[] = []
-  let browser: Awaited<ReturnType<typeof localBrowser.launch>> | undefined
-  let stagehand: Stagehand | undefined
+  let session: CrawlerSession | undefined
 
   try {
-    browser = await localBrowser.launch({ headless, chromiumSandbox: true })
-    stagehand = await Stagehand.create({ browser })
-    const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
-
-    let navigations = 0
-    const navigate = async (url: string) => {
-      if (navigations > 0 && delayMs > 0) await page.waitForTimeout(delayMs)
-      navigations++
-      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs })
-      // Deixa o JS da página montar menus e listagens antes de recolher links.
-      if (settleMs > 0) await page.waitForTimeout(settleMs)
-    }
+    session = await openCrawlerSession({
+      headless,
+      delayMs,
+      settleMs,
+      retries,
+      backoffBaseMs,
+      backoffMaxMs,
+      jitterRatio,
+      signal,
+      onProgress,
+    })
+    const page = session.page
+    const navigate = (url: string) => session!.navigate(url, { timeoutMs })
 
     onProgress?.(`A abrir a página principal ${start}…`)
     await navigate(start)
@@ -511,8 +652,7 @@ export async function discoverCatalogLinks(
       cause: error,
     })
   } finally {
-    await stagehand?.close().catch(() => undefined)
-    await browser?.close().catch(() => undefined)
+    await session?.close().catch(() => undefined)
   }
 }
 
@@ -576,7 +716,7 @@ async function readCachedVehicle(url: string, options: VisitOptions): Promise<Cr
  * visão geral não tiver medidas e guarda o resultado em cache.
  */
 async function visitModel(
-  page: Page,
+  session: CrawlerSession,
   url: string,
   term: string,
   options: VisitOptions,
@@ -595,13 +735,13 @@ async function visitModel(
     // Entrada antiga sem texto/imagens: volta a abrir para arquivar a página.
   }
 
+  const page = session.page
   options.onProgress?.(`A entrar nos detalhes de ${url}…`)
   const capture = await captureNetwork(page)
   let result: CachedVehicle
   let detailLinks: DiscoveredLink[]
   try {
-    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: options.timeoutMs })
-    await page.waitForTimeout(600) // dá tempo às chamadas XHR da página
+    await session.navigate(url, { timeoutMs: options.timeoutMs, onProgress: options.onProgress })
     const hidden = await hiddenContext(capture.snapshot(), options.timeoutMs)
 
     // Recolher antes de reduzir a página (o trim remove os links).
@@ -620,8 +760,7 @@ async function visitModel(
       options.onProgress?.(`A completar com a ficha técnica: ${specsEntry.url}`)
       const specsCapture = await captureNetwork(page)
       try {
-        await page.goto(specsEntry.url, { waitUntil: 'domcontentloaded', timeout: options.timeoutMs })
-        await page.waitForTimeout(600)
+        await session.navigate(specsEntry.url, { timeoutMs: options.timeoutMs, onProgress: options.onProgress })
         const hidden = await hiddenContext(specsCapture.snapshot(), options.timeoutMs)
         const detailed = await readVehicle(page, term, options, hidden)
         if (detailed.complete || !result.complete) {
@@ -630,6 +769,11 @@ async function visitModel(
             imageUrls: [...new Set([...(result.imageUrls ?? []), ...(detailed.imageUrls ?? [])])],
           }
         }
+      } catch (error) {
+        // A visão geral já foi lida: não se perde por a ficha técnica estar bloqueada.
+        options.onProgress?.(
+          `Não foi possível abrir a ficha técnica (${(error as Error).message}); mantenho a visão geral.`,
+        )
       } finally {
         await specsCapture.stop()
       }
@@ -657,20 +801,38 @@ export async function crawlVehicleDetails(
   }
   const start = parseSourceUrl(startUrl)
 
-  const { maxModels = 3, headless = true, timeoutMs = DEFAULT_TIMEOUT_MS, onProgress } = options
+  const {
+    maxModels = 3,
+    headless = true,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    delayMs = DEFAULT_PAGE_DELAY_MS,
+    settleMs = DEFAULT_SETTLE_MS,
+    retries = DEFAULT_RETRIES,
+    backoffBaseMs = DEFAULT_BACKOFF_BASE_MS,
+    backoffMaxMs = DEFAULT_BACKOFF_MAX_MS,
+    jitterRatio = DEFAULT_JITTER_RATIO,
+    signal,
+    onProgress,
+  } = options
   const visitOptions = visitOptionsFor(options)
 
-  let browser: Awaited<ReturnType<typeof localBrowser.launch>> | undefined
-  let stagehand: Stagehand | undefined
+  const session = await openCrawlerSession({
+    headless,
+    delayMs,
+    settleMs,
+    retries,
+    backoffBaseMs,
+    backoffMaxMs,
+    jitterRatio,
+    signal,
+    onProgress,
+  })
 
   try {
-    browser = await localBrowser.launch({ headless, chromiumSandbox: true })
-    // Sem modelo: o Stagehand serve só de browser.
-    stagehand = await Stagehand.create({ browser })
-    const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
+    const page = session.page
 
     onProgress?.(`A abrir a página principal ${start}…`)
-    await page.goto(start, { waitUntil: 'domcontentloaded', timeout: timeoutMs })
+    await session.navigate(start, { timeoutMs })
 
     let links = await collectLinks(page)
 
@@ -678,7 +840,7 @@ export async function crawlVehicleDetails(
     const entry = links.find(isAllModelsEntry)
     if (entry && entry.url !== start) {
       onProgress?.(`A abrir a entrada de gama: ${entry.url}`)
-      await page.goto(entry.url, { waitUntil: 'domcontentloaded', timeout: timeoutMs })
+      await session.navigate(entry.url, { timeoutMs })
       links = [...links, ...(await collectLinks(page))]
     }
 
@@ -698,7 +860,7 @@ export async function crawlVehicleDetails(
     let best: CachedVehicle | null = null
 
     for (const link of ranked) {
-      const result = await visitModel(page, link.url, term, visitOptions)
+      const result = await visitModel(session, link.url, term, visitOptions)
       if (!best || (result.complete && !best.complete)) best = result
       if (best.complete) break
     }
@@ -710,8 +872,7 @@ export async function crawlVehicleDetails(
     }
     return best.vehicle
   } finally {
-    await stagehand?.close().catch(() => undefined)
-    await browser?.close().catch(() => undefined)
+    await session.close().catch(() => undefined)
   }
 }
 
@@ -741,18 +902,30 @@ export async function scrapeModelDetails(
   const cached = await readCachedVehicle(url, visitOptions)
   if (cached) return cached
 
-  let browser: Awaited<ReturnType<typeof localBrowser.launch>> | undefined
-  let stagehand: Stagehand | undefined
+  // Uma sessão partilhada (uma por marca) não é fechada aqui; sem sessão,
+  // abre-se um browser só para esta página e fecha-se no fim.
+  let ownedSession: CrawlerSession | undefined
+  let session = options.session
+  if (!session && options.createSession) session = await options.createSession()
+  if (!session) {
+    ownedSession = await openCrawlerSession({
+      headless,
+      delayMs: options.delayMs,
+      settleMs: options.settleMs,
+      retries: options.retries,
+      backoffBaseMs: options.backoffBaseMs,
+      backoffMaxMs: options.backoffMaxMs,
+      jitterRatio: options.jitterRatio,
+      signal: options.signal,
+      onProgress: options.onProgress,
+    })
+    session = ownedSession
+  }
 
   try {
-    browser = await localBrowser.launch({ headless, chromiumSandbox: true })
-    stagehand = await Stagehand.create({ browser })
-    const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
-
-    const result = await visitModel(page, url, term, visitOptions)
+    const result = await visitModel(session, url, term, visitOptions)
     return { ...result.vehicle, imageUrls: result.imageUrls }
   } finally {
-    await stagehand?.close().catch(() => undefined)
-    await browser?.close().catch(() => undefined)
+    await ownedSession?.close().catch(() => undefined)
   }
 }

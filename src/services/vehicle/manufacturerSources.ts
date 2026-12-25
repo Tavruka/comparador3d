@@ -29,7 +29,7 @@ export const MANUFACTURER_SOURCES: ManufacturerSource[] = [
   { brand: 'Dacia', group: 'generalistas', url: 'https://www.dacia.pt/' },
   { brand: 'Toyota', group: 'generalistas', url: 'https://www.toyota.pt/' },
   { brand: 'Hyundai', group: 'generalistas', url: 'https://www.hyundai.pt/' },
-  { brand: 'Kia', group: 'generalistas', url: 'https://www.kia.com/pt/' },
+  { brand: 'Kia', group: 'generalistas', url: 'https://kia.pt/' },
   { brand: 'Opel', group: 'generalistas', url: 'https://www.opel.pt/' },
   { brand: 'Fiat', group: 'generalistas', url: 'https://www.fiat.pt/' },
   { brand: 'Ford', group: 'generalistas', url: 'https://www.ford.pt/' },

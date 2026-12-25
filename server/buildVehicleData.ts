@@ -17,13 +17,34 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { hasRealSize, type CatalogEntry } from '../src/lib/catalog'
 import { modelNameFromLink } from '../src/services/vehicle/linkDiscovery'
-import { scrapeModelDetails } from '../src/services/vehicle/manufacturerCrawler'
+import {
+  openCrawlerSession,
+  scrapeModelDetails,
+  type CrawlerSession,
+} from '../src/services/vehicle/manufacturerCrawler'
+import {
+  DEFAULT_BACKOFF_BASE_MS,
+  DEFAULT_PAGE_DELAY_MS,
+  DEFAULT_RETRIES,
+  DEFAULT_SETTLE_MS,
+} from '../src/services/vehicle/crawlPacing'
 import { slugify } from '../src/services/vehicle/normalizer'
+import { writeBrandStructure } from './brandStructure'
+
+const envNumber = (name: string, fallback: number): number => {
+  const raw = process.env[name]
+  if (raw == null || raw.trim() === '') return fallback
+  const value = Number(raw)
+  return Number.isFinite(value) && value >= 0 ? value : fallback
+}
 
 const OUT = 'data/sources/veiculos.json'
 const INPUT = process.env.INPUT ?? '.cache/catalog-all.json'
 const LIMIT = Number(process.env.LIMIT ?? 5) // modelos por marca
-const DELAY_MS = Number(process.env.DELAY_MS ?? 1200) // pausa entre páginas da mesma marca
+const DELAY_MS = envNumber('DELAY_MS', DEFAULT_PAGE_DELAY_MS) // pausa base entre páginas da mesma marca
+const SETTLE_MS = envNumber('SETTLE_MS', DEFAULT_SETTLE_MS) // espera depois de carregar
+const RETRIES = envNumber('RETRIES', DEFAULT_RETRIES) // repetições após bloqueio anti-bot
+const BACKOFF_MS = envNumber('BACKOFF_MS', DEFAULT_BACKOFF_BASE_MS) // base do recuo exponencial
 const CONCURRENCY = Math.max(1, Number(process.env.CONCURRENCY ?? 2)) // marcas em paralelo
 const ARCHIVE_ONLY = process.env.ARCHIVE_ONLY === '1' // só arquiva texto, não mexe no catálogo
 const COLLECT_IMAGES = process.env.COLLECT_IMAGES === '1' // desligado por omissão (direitos de autor)
@@ -72,59 +93,87 @@ function save(): Promise<void> {
 
 let visited = 0
 
-/** Uma marca de cada vez: páginas sequenciais, com pausa entre elas. */
+/** Uma marca de cada vez: um único browser para todas as páginas da marca. */
 async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
-  for (const link of linksToVisit(brand, links)) {
-    const model = modelNameFromLink(brand, link)
-    if (!model) continue
-    visited++
+  const targets = linksToVisit(brand, links)
+    .map((link) => ({ link, model: modelNameFromLink(brand, link) }))
+    .filter((target): target is { link: (typeof links)[number]; model: string } => Boolean(target.model))
+  if (!targets.length) return
 
-    try {
-      const scraped = await scrapeModelDetails(`${brand} ${model}`, link.url, {
-        collectImages: COLLECT_IMAGES,
-        refresh: REFRESH,
-        cacheTtlMs: CACHE_TTL_MS,
-      })
-      const { imageUrls, ...vehicle } = scraped
+  // O browser (e o ritmo) só é criado quando há uma página para abrir; se
+  // todas as fichas estiverem em cache, não se arranca o Chrome.
+  let sessionPromise: Promise<CrawlerSession> | undefined
+  const getSession = (): Promise<CrawlerSession> => {
+    sessionPromise ??= openCrawlerSession({
+      headless: true,
+      delayMs: DELAY_MS,
+      settleMs: SETTLE_MS,
+      retries: RETRIES,
+      backoffBaseMs: BACKOFF_MS,
+      onProgress: (message) => console.log(`  ${brand}: ${message}`),
+    }).catch((error) => {
+      sessionPromise = undefined
+      throw error
+    })
+    return sessionPromise
+  }
 
-      if (ARCHIVE_ONLY) {
-        console.log(`· ${brand} ${model}`)
-      } else {
-        if (!hasRealSize(vehicle)) {
-          console.log(`- ${brand} ${model}: sem medidas completas`)
-          continue
-        }
+  try {
+    for (const { link, model } of targets) {
+      visited++
 
-        const id = slugify(`${brand}-${model}`)
-        const existing = found.get(id)
-        // Mantém a grafia já existente quando só difere em maiúsculas (ex.: iX2).
-        const displayModel =
-          existing?.model && existing.model.toLowerCase() === model.toLowerCase() ? existing.model : model
-        found.set(id, {
-          ...existing,
-          ...vehicle,
-          id,
-          brand,
-          model: displayModel,
-          // A recolha de fichas técnicas não recolhe fotos nem modelos 3D.
-          // Mantém estes caminhos quando atualiza os restantes dados do veículo.
-          // bodyStyle preservado: correções manuais (ex.: SUV vs Sedan) não devem
-          // ser repostas por uma nova recolha.
-          bodyStyle: existing?.bodyStyle ?? vehicle.bodyStyle,
-          modelUrl: existing?.modelUrl,
-          images: existing?.images,
-          imageUrls: imageUrls?.length ? imageUrls : existing?.imageUrls,
-          sourceUrl: link.url,
-          updatedAt: new Date().toISOString(),
+      try {
+        const scraped = await scrapeModelDetails(`${brand} ${model}`, link.url, {
+          collectImages: COLLECT_IMAGES,
+          refresh: REFRESH,
+          cacheTtlMs: CACHE_TTL_MS,
+          createSession: getSession,
         })
-        await save()
-        console.log(`+ ${brand} ${model}`)
-      }
-    } catch (error) {
-      console.log(`! ${brand} ${model}: ${(error as Error).message}`)
-    }
+        const { imageUrls, ...vehicle } = scraped
 
-    if (DELAY_MS > 0) await new Promise((resolve) => setTimeout(resolve, DELAY_MS))
+        if (ARCHIVE_ONLY) {
+          console.log(`· ${brand} ${model}`)
+        } else {
+          if (!hasRealSize(vehicle)) {
+            console.log(`- ${brand} ${model}: sem medidas completas`)
+            continue
+          }
+
+          const id = slugify(`${brand}-${model}`)
+          const existing = found.get(id)
+          // Mantém a grafia já existente quando só difere em maiúsculas (ex.: iX2).
+          const displayModel =
+            existing?.model && existing.model.toLowerCase() === model.toLowerCase() ? existing.model : model
+          found.set(id, {
+            ...existing,
+            ...vehicle,
+            id,
+            brand,
+            model: displayModel,
+            // A recolha de fichas técnicas não recolhe fotos nem modelos 3D.
+            // Mantém estes caminhos quando atualiza os restantes dados do veículo.
+            // bodyStyle preservado: correções manuais (ex.: SUV vs Sedan) não devem
+            // ser repostas por uma nova recolha.
+            bodyStyle: existing?.bodyStyle ?? vehicle.bodyStyle,
+            modelUrl: existing?.modelUrl,
+            images: existing?.images,
+            imageUrls: imageUrls?.length ? imageUrls : existing?.imageUrls,
+            sourceUrl: link.url,
+            updatedAt: new Date().toISOString(),
+          })
+          await save()
+          console.log(`+ ${brand} ${model}`)
+        }
+      } catch (error) {
+        console.log(`! ${brand} ${model}: ${(error as Error).message}`)
+      }
+      // A pausa entre páginas é feita pelo `session.navigate` (com jitter).
+    }
+  } finally {
+    if (sessionPromise) {
+      const session = await sessionPromise.catch(() => undefined)
+      await session?.close().catch(() => undefined)
+    }
   }
 }
 
@@ -142,6 +191,7 @@ await Promise.all(
 )
 
 await save()
+await writeBrandStructure()
 console.log(
   ARCHIVE_ONLY
     ? `${visited} páginas visitadas, texto arquivado (${workers} marcas em paralelo)`

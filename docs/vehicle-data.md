@@ -39,6 +39,8 @@ Ver `docs/arquitetura-fontes.md`.
 | `vehicleService.ts` | Fachada: presets primeiro, Wikidata depois |
 | `advancedSearchClient.ts` | Cliente browser do endpoint avançado |
 | `linkDiscovery.ts` | Filtros/ordenação/diff de links de catálogo, `modelNameFromLink` |
+| `crawlPacing.ts` | Ritmo com jitter, recuo exponencial e deteção de bloqueio anti-bot |
+| `brandStructure.ts` | Estrutura por marca/veículo (site oficial, catálogo e fichas com `sourceUrl`) |
 | `sitemapDiscovery.ts` | Descoberta de sitemaps/entradas de gama |
 | `persistentCache.ts` | Cache JSON em disco (Node) com TTL e limpeza |
 | `manufacturerSources.ts` | 38 marcas e respetivos sites PT |
@@ -49,6 +51,22 @@ Ver `docs/arquitetura-fontes.md`.
 | `stagehandScraper.ts` | Browser local + extração de uma ficha (Node) |
 | `llmClient.ts` | Cliente de LLMs compatíveis com OpenAI (Node) |
 | `index.ts` | API pública para o browser |
+
+## Classificação da informação
+
+Não existe um classificador ML autónomo; a classificação é feita em camadas com
+regras e schema explícitos, todas testáveis sem browser:
+
+| Camada | Ficheiro | O que classifica |
+|---|---|---|
+| `parseSpecs` | `src/lib/parseSpecs.ts` | dimensões (`comprimento`, `largura`, `altura`, `distancia_eixos`), potência, peso, preço, extras (torque, 0–100, bateria, autonomia, carregamentos, CO2…) e lista de equipamento, com `warnings` |
+| normalizador | `src/services/vehicle/normalizer.ts` | unidades/limpeza, combustível (`inferFuelType`), carroçaria (`inferBodyStyle`), `slugify`; estimativas anotadas em `estimated` |
+| tipo de veículo | `src/lib/vehicleType.ts` | `citadino`, `compacto`, `berlina`, `carrinha`, `suv`, `coupe` (filtros da UI) |
+| equipamento | `src/lib/extractFeatures.ts` | features canónicas em 5 categorias (segurança, conforto, multimédia, assistência, elétrico) |
+| LLM opcional | `stagehandScraper.ts` (`extractedVehicleSchema`) + `llmClient.ts` | só quando as regras não fecham as medidas (ou `extractor: 'llm'`); enums fixos para `fuelType`/`bodyStyle` e `null` para o que não está na página |
+
+A classificação final é sempre associada a `brand` + `model`; o URL oficial fica em
+`sourceUrl` (e em `data/sources/marcas.json` por marca e por veículo).
 
 ## Extração de uma ficha
 
@@ -65,20 +83,48 @@ const vehicle = await scrapeVehicleDetails('BMW i4 eDrive40', {
 - `llm`: o texto é enviado ao modelo configurado em `llm`.
 - `auto`: tenta o texto e só chama o modelo se faltarem medidas.
 
-O browser é o Chromium local (`localBrowser.launch`), sem Browserbase; os três
-`launch` do crawler mantêm `chromiumSandbox: true`. O Stagehand v4.5 não aceita
+O browser é o Chromium local (`localBrowser.launch`), sem Browserbase; todas as
+sessões usam `chromiumSandbox: true`. `openCrawlerSession()` abre **um único browser
+por marca** e reutiliza-o em todas as páginas dessa marca (catálogo e fichas); sem
+sessão partilhada, cada função abre e fecha o seu browser. O Stagehand v4.5 não aceita
 `baseURL` no modelo, por isso o LLM é chamado diretamente pelo `llmClient`.
 (Para o Stagehand não desligar o sandbox, o ambiente dos processos filhos da recolha
 remove `CI`; `diagnoseLive.ts` recusa arrancar se `CI` estiver definida.)
 
 Opções úteis: `trimPage`, `cacheTtlMs`, `persistentTtlMs`, `timeoutMs`, `headless`,
-`extractor`, `onProgress`.
+`extractor`, `onProgress`, `session` (sessão já aberta) e `createSession` (criada só
+quando a cache falha). Ritmo: `delayMs`, `settleMs`, `retries`, `backoffBaseMs`,
+`backoffMaxMs`, `jitterRatio`.
 
 Para o crawler de modelos (`scrapeModelDetails(query, url, opções)`): `collectImages`
 (por omissão `false`), `refresh` (ignora a cache das fichas) e `cacheTtlMs` (validade;
 `0` força leitura nova). `crawlVehicleDetails` aceita as mesmas opções de cache; o
 texto integral fica em `.cache/vehicle-text/<hash>.txt` e o JSON da cache guarda só
 o caminho (`rawTextFile`).
+
+## Ritmo e anti-bot
+
+O crawler é deliberadamente lento e deteta bloqueios antes de interpretar a página
+(`crawlPacing.ts` + `CrawlerSession.navigate`):
+
+| Opção | Omissão | Comportamento |
+|---|---|---|
+| `delayMs` | 3500 ms | pausa base entre navegações da mesma sessão, com jitter ±35 % (`jitterRatio`) |
+| `settleMs` | 2000 ms | espera depois de a página carregar, para o JS assentar |
+| `retries` | 2 | repetições após bloqueio (até 3 tentativas) |
+| `backoffBaseMs` / `backoffMaxMs` | 8000 / 60000 ms | recuo exponencial com jitter: 8 s → 16 s → 32 s… limitado a 60 s |
+| `brandDelayMs` (catálogo) | 8000 ms | pausa entre marcas, também com jitter |
+
+São considerados bloqueios: HTTP 401/403/407/429/451/503 (401/407/451 não
+repetem) e páginas curtas de desafio (Akamai "Access Denied"/`Reference #`,
+Cloudflare "Just a moment", captcha, verificação humana, "unusual traffic"…). Se a
+ficha técnica secundária estiver bloqueada, a visão geral já lida é mantida. A sessão
+faz uma única instância do Chromium por marca; no lote de fichas isso evita abrir e
+fechar o browser página a página. O resumo do bloqueio fica no progresso e no log.
+
+Variáveis/CLI equivalentes na recolha: `DELAY_MS`, `SETTLE_MS`, `RETRIES`,
+`BACKOFF_MS`, `BRAND_DELAY_MS` e, em `npm run recolher`, `--delay-ms`,
+`--settle-ms`, `--retries`, `--backoff-ms`.
 
 ## LLM
 
@@ -108,7 +154,7 @@ import { discoverCatalogLinks } from './services/vehicle/manufacturerCrawler'
 
 const { links, diff } = await discoverCatalogLinks('https://www.bmw.pt/', {
   maxListingPages: 3,
-  delayMs: 2000, // pausa entre páginas
+  delayMs: 3500, // pausa base entre páginas (com jitter)
   refresh: true,
 })
 ```
@@ -119,8 +165,9 @@ stock, usados, serviços, configurador, campanhas, concept cars) → remoção d
 listagens intermédias (prefixos de URLs mais específicas).
 
 `discoverAllCatalogLinks()` corre o mesmo para `MANUFACTURER_SOURCES`,
-sequencialmente com pausa entre marcas (`brandDelayMs`), e aceita `brands`,
-`hosts`, `refresh`, `maxListingPages`, `settleMs`, `delayMs`, `timeoutMs`.
+sequencialmente com pausa entre marcas (`brandDelayMs`, 8000 ms por omissão), e
+aceita `brands`, `hosts`, `refresh`, `maxListingPages`, `settleMs`, `delayMs`,
+`retries`, `backoffBaseMs`, `backoffMaxMs`, `jitterRatio`, `timeoutMs`.
 
 `server/buildCatalog.example.ts` (`npm run catalogo`):
 
@@ -128,7 +175,9 @@ sequencialmente com pausa entre marcas (`brandDelayMs`), e aceita `brands`,
 - com `BRANDS`/`HOSTS`: corrida **parcial** — grava o resultado em
   `.cache/catalog-refresh.json` e **integra-o** em `.cache/catalog-all.json` pelo nome
   da marca, sem perder as outras marcas;
-- `REFRESH=1` ignora a cache de `catalog|…`; `SETTLE_MS` (1500 ms por omissão).
+- `REFRESH=1` ignora a cache de `catalog|…`; ritmo por `DELAY_MS` (3500),
+  `SETTLE_MS` (2000), `RETRIES` (2), `BACKOFF_MS` (8000) e `BRAND_DELAY_MS` (8000);
+- no fim regenera `data/sources/marcas.json`.
 
 Estado em 24/12/2026: 38 marcas, 35 com links, **1 153 links**, 0 erros. Tesla, Volvo
 e Ford devolvem 0 links (sites bloqueados ou renderizados por JS); distribuição:
@@ -136,6 +185,10 @@ Peugeot 139, DS 99, Audi 78, VW 77, Citroën 74, Opel 65, BMW 59, Mercedes 57,
 Polestar 50, SEAT 50, Hyundai 48, Smart 42, Kia 39, Land Rover 37, MINI 30, Toyota 24,
 CUPRA 20, Mazda 19, Fiat 16, Renault/Dacia 13, Alfa Romeo 13, Jaguar 10, Lexus 9,
 Nissan 6, XPENG 5, Honda 4, VOYAH 3, KGM 3, Dongfeng 2, Škoda 1.
+
+O Kia passou a apontar para `https://kia.pt/` (o anterior `https://www.kia.com/pt/`
+redirecionava para `http://www.kia.pt/`); os links `kia.pt` ficam assim dentro dos
+hosts permitidos por `isAllowedSource` (`server/allowedSources.ts`).
 
 ## Deteção de mudanças
 
@@ -205,7 +258,9 @@ npm run recolher -- --help
 | `--gpu` | ligado (CUDA) | compatibilidade: usa CUDA se disponível (já é a omissão) |
 | `--cpu` | desligado | força a segmentação no CPU no passo das imagens |
 | `--brands=BMW,Kia` | todas | limita catálogo e fichas a essas marcas (`REFRESH` do catálogo é parcial) |
-| `--limit=N` / `--concurrency=N` / `--delay-ms=N` | 5 / 2 / 1200 | modelos por marca, marcas em paralelo, pausa entre páginas |
+| `--limit=N` / `--concurrency=N` | 5 / 2 | modelos por marca, marcas em paralelo |
+| `--delay-ms=N` / `--settle-ms=N` | 3500 / 2000 | pausa base entre páginas (com jitter) e espera após carregar |
+| `--retries=N` / `--backoff-ms=N` | 2 / 8000 | repetições após bloqueio anti-bot e base do recuo exponencial |
 | `--cache-ttl-days=N` | 7 | validade da cache das fichas (`CACHE_TTL_DAYS`) |
 | `--no-collect-images` | recolhe imagens | `COLLECT_IMAGES=0` nas fichas |
 | `--python=CAMINHO` | `scripts\mesh-fitter\.venv\Scripts\python.exe` | interpretador do mesh-fitter |
@@ -243,13 +298,16 @@ corrida.
   cada marca visita no máximo `LIMIT` links (5): **primeiro os URLs já presentes em
   `veiculos.json`** (`sourceUrl`), para atualizar fichas existentes; os novos ocupam as
   vagas restantes.
-- `CONCURRENCY` (2) marcas em paralelo; dentro da marca as páginas são sequenciais com
-  `DELAY_MS` (1200 ms).
+- `CONCURRENCY` (2) marcas em paralelo; dentro da marca as páginas são sequenciais e
+  partilham **um único browser** (`openCrawlerSession`), criado só quando há uma página
+  para abrir (cache miss). O ritmo é `DELAY_MS` (3500 ms base, com jitter), `SETTLE_MS`
+  (2000), `RETRIES` (2) e `BACKOFF_MS` (8000); ver *Ritmo e anti-bot*.
 - `CACHE_TTL_DAYS` (7) define a validade da cache (`cacheTtlMs`); `REFRESH=1` ignora-a.
 - `COLLECT_IMAGES=0` não recolhe URLs de imagens; `ARCHIVE_ONLY=1` só arquiva texto.
 - Só grava veículos com `hasRealSize` (dimensões completas); preserva `modelUrl`,
   `images` e `imageUrls` existentes quando a nova leitura não os traz.
-- Escrita final em fila (`found` → `public/data/veiculos.json`).
+- Escrita final em fila (`found` → `data/sources/veiculos.json`), com `sourceUrl` e
+  `updatedAt` por veículo; no fim regenera `data/sources/marcas.json`.
 
 ### Passo `analise` (`server/analyzeTextArchive.ts`)
 
@@ -276,6 +334,25 @@ oficial do site fica em `sourcePath`. Preços/potências adicionais vêm da aná
 texto, sem inventar combinações. Env: `INPUT`, `OUT`, `ANALYSIS`. Estado atual: 7 marcas,
 16 variantes, 40 ficheiros, gerado em 23/12/2026 21:15 UTC. A UI não lê estes ficheiros
 diretamente (lê `veiculos.json`).
+
+### Estrutura por marca e por veículo (`data/sources/marcas.json`)
+
+`server/brandStructure.ts` (I/O) + `src/services/vehicle/brandStructure.ts` (lógica pura)
+e `npm run dados:estrutura` (`server/buildBrandStructure.ts`) geram
+`data/sources/marcas.json`:
+
+- uma entrada por marca de `MANUFACTURER_SOURCES` (mais marcas extra encontradas nas
+  fichas ou no catálogo, para nada ficar sem dono), na ordem da lista;
+- por marca: `brand`, `slug`, `group`, `sourceUrl` (site oficial, reutilizável manual
+  ou automaticamente), `updatedAt` e `vehicles[]` (fichas completas, cada uma com
+  `brand`, `model`, `sourceUrl` e `updatedAt`);
+- `catalog[]`: os links descobertos no site da marca, com `url`, `text` e o `model`
+  extraído (`modelNameFromLink`), deduplicados.
+
+O ficheiro é regenerado no fim de `npm run catalogo`, `npm run dados` e
+`npm run analisar`, e não altera `veiculos.json` nem o catálogo em cache. Estado
+inicial gerado em 25/12/2026: **38 marcas** (38 com site oficial, 7 com fichas, 35
+com catálogo), **16 veículos** e **1 153 links** (≈ 223 KB).
 
 ## Dados atuais e qualidade
 

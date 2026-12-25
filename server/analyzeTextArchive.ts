@@ -14,6 +14,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import type { CatalogEntry } from '../src/lib/catalog'
 import { parseSpecs, type ParsedSpecs } from '../src/lib/parseSpecs'
+import { writeBrandStructure } from './brandStructure'
 
 const CACHE = '.cache/vehicle-data.json'
 const OUT = '.cache/text-analysis.json'
@@ -82,6 +83,7 @@ for (const vehicle of vehicles) {
 }
 
 if (updated) await writeFile(VEHICLES, JSON.stringify(vehicles, null, 2), 'utf8')
+await writeBrandStructure()
 
 const withPrice = analyses.filter((analysis) => analysis.specs.preco_eur != null).length
 const withSize = analyses.filter(

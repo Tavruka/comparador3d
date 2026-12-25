@@ -33,6 +33,9 @@ interface Options {
   limit: number
   concurrency: number
   delayMs: number
+  settleMs: number
+  retries: number
+  backoffMs: number
   cacheTtlDays: number
   collectImages: boolean
 }
@@ -50,7 +53,10 @@ Alcance / ritmo:
   --brands=BMW,Kia       só estas marcas (nomes de manufacturerSources.ts)
   --limit=N              modelos por marca no passo dados (5)
   --concurrency=N        marcas em paralelo no passo dados (2)
-  --delay-ms=N           pausa entre páginas da mesma marca (1200)
+  --delay-ms=N           pausa base entre páginas da mesma marca (3500, com jitter)
+  --settle-ms=N          espera após carregar cada página (2000)
+  --retries=N            repetições após bloqueio anti-bot (2)
+  --backoff-ms=N         base do recuo exponencial entre repetições (8000)
   --cache-ttl-days=N     validade da cache das fichas (7)
   --collect-images       recolhe URLs de imagens nas fichas (desligado por omissão)
   --no-collect-images    não recolhe URLs de imagens nas fichas (omissão)
@@ -70,7 +76,10 @@ function parseArgs(argv: string[]): Options {
     analyze: true,
     limit: 5,
     concurrency: 2,
-    delayMs: 1200,
+    delayMs: 3500,
+    settleMs: 2000,
+    retries: 2,
+    backoffMs: 8000,
     cacheTtlDays: 7,
     collectImages: false,
   }
@@ -90,6 +99,9 @@ function parseArgs(argv: string[]): Options {
     } else if (arg.startsWith('--limit=')) opts.limit = numberArg(arg, 1)
     else if (arg.startsWith('--concurrency=')) opts.concurrency = numberArg(arg, 1)
     else if (arg.startsWith('--delay-ms=')) opts.delayMs = numberArg(arg, 0)
+    else if (arg.startsWith('--settle-ms=')) opts.settleMs = numberArg(arg, 0)
+    else if (arg.startsWith('--retries=')) opts.retries = numberArg(arg, 0)
+    else if (arg.startsWith('--backoff-ms=')) opts.backoffMs = numberArg(arg, 0)
     else if (arg.startsWith('--cache-ttl-days=')) opts.cacheTtlDays = numberArg(arg, 0)
     else throw new Error(`Opção desconhecida: ${arg} (usa --help)`)
   }
@@ -281,7 +293,10 @@ async function stats(): Promise<Record<string, unknown>> {
 
 function envForCatalog(opts: Options): Record<string, string | undefined> {
   return {
-    SETTLE_MS: '1500',
+    DELAY_MS: String(opts.delayMs),
+    SETTLE_MS: String(opts.settleMs),
+    RETRIES: String(opts.retries),
+    BACKOFF_MS: String(opts.backoffMs),
     ...(opts.refreshCatalog ? { REFRESH: '1' } : {}),
     ...(opts.brands?.length ? { BRANDS: opts.brands.join(',') } : {}),
   }
@@ -293,6 +308,9 @@ function envForData(opts: Options): Record<string, string | undefined> {
     LIMIT: String(opts.limit),
     CONCURRENCY: String(opts.concurrency),
     DELAY_MS: String(opts.delayMs),
+    SETTLE_MS: String(opts.settleMs),
+    RETRIES: String(opts.retries),
+    BACKOFF_MS: String(opts.backoffMs),
     CACHE_TTL_DAYS: String(opts.cacheTtlDays),
     ...(opts.refreshData ? { REFRESH: '1' } : {}),
     ...(opts.collectImages ? {} : { COLLECT_IMAGES: '0' }),
@@ -303,8 +321,9 @@ function envForData(opts: Options): Record<string, string | undefined> {
 function planLines(opts: Options, catalogBrands: number): string[] {
   const lines: string[] = []
   const brandScope = opts.brands?.length ? opts.brands.join(', ') : `${catalogBrands ? `${catalogBrands} marcas` : 'todas as marcas'}`
-  if (opts.catalog) lines.push(`catálogo: ${brandScope}${opts.refreshCatalog ? ' (refresh)' : ' (cache)'}`)
-  if (opts.data) lines.push(`dados: LIMIT=${opts.limit} CONCURRENCY=${opts.concurrency} DELAY_MS=${opts.delayMs}${opts.refreshData ? ' REFRESH=1' : ''} CACHE_TTL_DAYS=${opts.cacheTtlDays}`)
+  const pacing = `DELAY_MS=${opts.delayMs} SETTLE_MS=${opts.settleMs} RETRIES=${opts.retries} BACKOFF_MS=${opts.backoffMs}`
+  if (opts.catalog) lines.push(`catálogo: ${brandScope}${opts.refreshCatalog ? ' (refresh)' : ' (cache)'} · ${pacing}`)
+  if (opts.data) lines.push(`dados: LIMIT=${opts.limit} CONCURRENCY=${opts.concurrency} · ${pacing}${opts.refreshData ? ' REFRESH=1' : ''} CACHE_TTL_DAYS=${opts.cacheTtlDays}`)
   if (opts.analyze) lines.push('análise: texto arquivado → .cache/text-analysis.json')
   return lines
 }
