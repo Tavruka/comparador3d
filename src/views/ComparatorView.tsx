@@ -343,14 +343,12 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
       {specsOpen && !cinema && (
         <SpecsDrawer
           cars={cars}
-          open
           onClose={() => setSpecsOpen(false)}
           a={carA}
           b={carB}
           single={isSingle}
           garageBay={garageBay}
           onChangeGarageBay={changeGarageBay}
-          reports={reports}
         />
       )}
 

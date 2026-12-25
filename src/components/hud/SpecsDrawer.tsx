@@ -4,7 +4,6 @@ import RadarChart, { type RadarAxis } from './RadarChart'
 import ComparisonBar from '../infographics/ComparisonBar'
 import BlueprintOverlay from '../infographics/BlueprintOverlay'
 import GarageSchematic, { GarageControls } from '../infographics/GarageSchematic'
-import type { ModelReport } from '../CarModel'
 import { eur, num } from '../../lib/format'
 import { BAY, type GarageBay } from '../../lib/garage'
 import { DIMENSION_LEGEND, METRIC_DESCRIPTIONS } from '../../lib/measureDescriptions'
@@ -16,12 +15,14 @@ import {
   STATE_LABELS,
   carName,
   conclusionFor,
+  consumptionOf,
   costPer100Km,
   electricRows,
   formatEur2,
   formatEur2Delta,
-  originLabel,
+  rangeOf,
   singleConclusion,
+  sourceDetail,
   summaryRows,
   type Conclusion,
   type CostPer100,
@@ -55,9 +56,6 @@ const mm = (v: number) => `${num(v)} mm`
 const kw = (v: number) => `${num(v)} kW`
 const kg = (v: number) => `${num(v)} kg`
 
-const rangeValue = (c: Car) =>
-  c.autonomia_ou_consumo?.tipo === 'autonomia' ? c.autonomia_ou_consumo.valor : undefined
-
 const METRICS_BY_TAB: Record<Exclude<TabId, 'equipamento' | 'resumo'>, Metric[]> = {
   dimensoes: [
     { label: 'Comprimento', unit: 'mm', measureKey: 'comprimento', get: (c) => c.dimensoes_mm.comprimento, format: mm },
@@ -68,11 +66,11 @@ const METRICS_BY_TAB: Record<Exclude<TabId, 'equipamento' | 'resumo'>, Metric[]>
   ],
   energia: [
     { label: 'Preço', unit: '€', direction: 'lower', get: (c) => c.preco_eur, format: eur },
-    { label: 'Autonomia WLTP', unit: 'km', get: rangeValue, format: (v) => `${num(v)} km` },
+    { label: 'Autonomia WLTP', unit: 'km', get: rangeOf, format: (v) => `${num(v)} km` },
     {
       label: 'Consumo WLTP',
       direction: 'lower',
-      get: (c) => c.consumo_wltp?.valor ?? (c.autonomia_ou_consumo?.tipo === 'consumo' ? c.autonomia_ou_consumo.valor : undefined),
+      get: (c) => consumptionOf(c)?.value,
       format: (v) => num(v, 1),
     },
     { label: 'Bateria', unit: 'kWh', get: (c) => c.bateria_kwh, format: (v) => `${num(v, 1)} kWh` },
@@ -176,14 +174,12 @@ function SummaryTable({
   b,
   single,
   caption,
-  showDelta = true,
 }: {
   rows: SummaryRow[]
   a: Car
   b: Car
   single: boolean
   caption: string
-  showDelta?: boolean
 }) {
   const nameA = carName(a)
   const nameB = carName(b)
@@ -194,7 +190,7 @@ function SummaryTable({
         <col className={single ? 'w-[48%]' : 'w-[32%]'} />
         <col className={single ? 'w-[52%]' : 'w-[23%]'} />
         {!single && <col className="w-[23%]" />}
-        {!single && showDelta && <col className="w-[22%]" />}
+        {!single && <col className="w-[22%]" />}
       </colgroup>
       <thead>
         <tr className="border-b border-white/10 align-bottom text-[10px] tracking-[0.08em] text-white/50 uppercase">
@@ -209,7 +205,7 @@ function SummaryTable({
               <span className="mt-0.5 block text-[10px] leading-tight font-normal tracking-normal break-words normal-case text-white/70">{nameB}</span>
             </th>
           )}
-          {!single && showDelta && (
+          {!single && (
             <th scope="col" className="py-1.5 pl-1.5 text-right font-medium normal-case">B − A</th>
           )}
         </tr>
@@ -223,7 +219,7 @@ function SummaryTable({
             </th>
             <ValueCell slot="A" cell={row.a} better={row.better === 'A'} name={nameA} />
             {!single && <ValueCell slot="B" cell={row.b} better={row.better === 'B'} name={nameB} />}
-            {!single && showDelta && (
+            {!single && (
               <td className="py-2 pl-1.5 text-right align-top text-[11px] leading-snug tabular-nums text-white/80">
                 {row.deltaText ?? <span className="text-white/35" title="Sem dados comparáveis">—</span>}
               </td>
@@ -256,17 +252,14 @@ function ConclusionBlock({ conclusion, single }: { conclusion: Conclusion; singl
 }
 
 function CostBlock({
-  single,
   cost,
   tariffs,
-  setTariffs,
+  onChange,
 }: {
-  single: boolean
-  cost: CostPer100 | null
+  cost: CostPer100
   tariffs: Tariffs
-  setTariffs: (next: Tariffs) => void
+  onChange: (kind: keyof Tariffs, value: number) => void
 }) {
-  if (single || !cost) return null
   if (!cost.comparable) {
     return (
       <section className="space-y-1.5 rounded-xl border border-white/10 bg-white/[0.02] p-3">
@@ -277,7 +270,6 @@ function CostBlock({
   }
 
   const kinds = [...new Set(cost.entries.map((e) => e.tariffKind))]
-  const update = (kind: keyof Tariffs, value: number) => setTariffs({ ...tariffs, [kind]: value })
   return (
     <section className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3" aria-label="Custo por 100 km">
       <h4 className="text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">Custo por 100 km</h4>
@@ -296,7 +288,7 @@ function CostBlock({
                 value={Number.isFinite(tariffs[kind]) ? tariffs[kind] : ''}
                 aria-label={`Tarifa de ${e.tariffLabel} em ${e.tariffUnit}`}
                 title="Tarifa definida por ti; podes editá-la"
-                onChange={(event) => update(kind, Number(event.target.value))}
+                onChange={(event) => onChange(kind, Number(event.target.value))}
                 className="num w-20 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-right text-xs text-white"
               />
               <span className="text-white/45">{e.tariffUnit}</span>
@@ -341,19 +333,23 @@ function CostBlock({
 }
 
 function Resumo({ a, b, single }: { a: Car; b: Car; single: boolean }) {
-  const rows = summaryRows(a, b)
-  // No modo unitário o carro B está oculto: a secção do elétrico só olha para A.
-  const evRows = electricRows(a, single ? a : b)
+  // No modo unitário o carro B está oculto: as linhas comparam A consigo próprio.
+  const pair = single ? a : b
+  const rows = summaryRows(a, pair)
+  const evRows = electricRows(a, pair)
   const conclusion = single ? singleConclusion(a) : conclusionFor(a, b)
   const [tariffs, setTariffs] = useState<Tariffs>(loadTariffs)
 
-  useEffect(() => {
+  // A escrita no browser só acontece quando o utilizador muda uma tarifa.
+  const changeTariff = (kind: keyof Tariffs, value: number) => {
+    const next = { ...tariffs, [kind]: value }
+    setTariffs(next)
     try {
-      localStorage.setItem(TARIFF_KEY, JSON.stringify(tariffs))
+      localStorage.setItem(TARIFF_KEY, JSON.stringify(next))
     } catch {
       /* sem armazenamento: a tarifa dura só esta sessão */
     }
-  }, [tariffs])
+  }
 
   const cost = single ? null : costPer100Km(a, b, tariffs)
 
@@ -379,12 +375,11 @@ function Resumo({ a, b, single }: { a: Car; b: Car; single: boolean }) {
             b={b}
             single={single}
             caption="Autonomia, consumo e carregamento do veículo elétrico"
-            showDelta={!single}
           />
         </section>
       )}
 
-      <CostBlock single={single} cost={cost} tariffs={tariffs} setTariffs={setTariffs} />
+      {cost && <CostBlock cost={cost} tariffs={tariffs} onChange={changeTariff} />}
     </div>
   )
 }
@@ -419,20 +414,12 @@ function Sources({ a, b, single, rows }: { a: Car; b: Car; single: boolean; rows
             <ul className="space-y-1 border-t border-white/[0.06] pt-1.5">
               {rows.map((row) => {
                 const cell = row[slot === 'A' ? 'a' : 'b']
-                const hasValue = cell.raw !== undefined
-                const extra = hasValue && STATE_LABELS[cell.state] && cell.origin !== 'estimate' && cell.origin !== 'demo'
-                const detail =
-                  cell.state === 'missing'
-                    ? 'sem origem indicada'
-                    : cell.state === 'na'
-                      ? 'não se aplica a este carro'
-                      : `${originLabel(car, cell.origin)}${extra ? ` · ${STATE_LABELS[cell.state]}` : ''}`
                 return (
                   <li key={row.key} className="flex justify-between gap-3">
                     <span className="text-white/55">{row.label}</span>
                     <span className="text-right leading-snug tabular-nums text-white/75">
-                      {hasValue ? cell.text : STATE_LABELS[cell.state] || cell.text}
-                      <span className="block text-[10px] text-white/40">{detail}</span>
+                      {cell.text}
+                      <span className="block text-[10px] text-white/40">{sourceDetail(car, cell)}</span>
                     </span>
                   </li>
                 )
@@ -448,7 +435,6 @@ function Sources({ a, b, single, rows }: { a: Car; b: Car; single: boolean; rows
 // --- Painel ----------------------------------------------------------------
 
 interface SpecsDrawerProps {
-  open: boolean
   cars: Car[]
   onClose: () => void
   a: Car
@@ -456,11 +442,12 @@ interface SpecsDrawerProps {
   single?: boolean
   garageBay?: GarageBay
   onChangeGarageBay?: (next: GarageBay) => void
-  reports: Record<string, ModelReport>
 }
 
+/** Fichas de demonstração: as marcas fictícias do catálogo não têm a marca `demo`. */
+const DEMO_IDS = new Set(['aurora-terra', 'vela-s', 'lumo-go'])
+
 export default function SpecsDrawer({
-  open,
   cars,
   onClose,
   a,
@@ -472,9 +459,10 @@ export default function SpecsDrawer({
   const close = useRef<HTMLButtonElement>(null)
   const [tab, setTab] = useState<TabId>('resumo')
 
+  // O painel só existe quando está aberto: ao montar, o foco vai para o botão de fechar.
   useEffect(() => {
-    if (open) close.current?.focus({ preventScroll: true })
-  }, [open])
+    close.current?.focus({ preventScroll: true })
+  }, [])
 
   const axes: RadarAxis[] = RADAR.flatMap((m) => {
     const va = m.get(a)
@@ -485,13 +473,19 @@ export default function SpecsDrawer({
 
   const visibleCars = single ? [a] : [a, b]
   const allFeatureIds = [...new Set(visibleCars.flatMap((c) => c.features ?? []))]
-  const isDemoPair = visibleCars.some((c) => c.id === 'aurora-terra' || c.id === 'vela-s' || c.id === 'lumo-go' || c.demo)
-  const sourceRows = [...summaryRows(a, b), ...(electricRows(a, single ? a : b) ?? [])]
+  const isDemoPair = visibleCars.some((c) => c.demo || DEMO_IDS.has(c.id))
+
+  const pair = single ? a : b
+  const sourceRows = [...summaryRows(a, pair), ...(electricRows(a, pair) ?? [])]
+  const tabMetrics = tab === 'resumo' || tab === 'equipamento' ? [] : METRICS_BY_TAB[tab]
+  const presentMetrics = tabMetrics.filter((m) => m.get(a) !== undefined || (!single && m.get(b) !== undefined))
+  const hiddenCount = tabMetrics.length - presentMetrics.length
+  const metricUnit = (m: Metric) =>
+    m.label === 'Consumo WLTP' ? (consumptionOf(a)?.unit ?? (single ? undefined : consumptionOf(b)?.unit)) : m.unit
 
   return (
     <aside
       aria-label="Especificações"
-      inert={!open}
       className="z-30 flex w-full min-w-0 shrink-0 flex-col border-t border-white/10 bg-[#0a0c12]/90 text-white backdrop-blur-2xl lg:h-[calc(100dvh-4rem)] lg:w-[clamp(360px,30vw,560px)] lg:border-t-0 lg:border-l"
     >
       <header className="flex items-start justify-between px-6 pt-5 pb-2">
@@ -611,49 +605,37 @@ export default function SpecsDrawer({
             </div>
           )
         ) : tab === 'resumo' ? null : (
-          (() => {
-            const tabMetrics = METRICS_BY_TAB[tab]
-            const present = tabMetrics.filter(
-              (m) => m.get(a) !== undefined || (!single && m.get(b) !== undefined),
-            )
-            const hiddenCount = tabMetrics.length - present.length
-            return (
-              <div className="space-y-3">
-                {present.map((m) => {
-                  const unit =
-                    m.label === 'Consumo WLTP'
-                      ? (a.consumo_wltp?.unidade ?? (!single ? b.consumo_wltp?.unidade : undefined))
-                      : m.unit
-                  return (
-                    <ComparisonBar
-                      key={m.label}
-                      label={m.label}
-                      description={METRIC_DESCRIPTIONS[m.label]}
-                      note={m.label === 'Consumo WLTP' ? unit : m.note}
-                      unit={m.label === 'Consumo WLTP' ? unit : m.unit}
-                      measureKey={m.measureKey}
-                      direction={m.direction}
-                      aCar={a}
-                      bCar={single ? undefined : b}
-                      va={m.get(a)}
-                      vb={single ? undefined : m.get(b)}
-                      format={m.format}
-                    />
-                  )
-                })}
-                {present.length === 0 && (
-                  <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-white/60">
-                    Ainda não há dados desta categoria nesta fonte. Consulta a página oficial na secção abaixo.
-                  </p>
-                )}
-                {hiddenCount > 0 && present.length > 0 && (
-                  <p className="text-[10px] text-white/40">
-                    {hiddenCount} métrica{hiddenCount === 1 ? '' : 's'} sem dados nesta fonte (ocultada{hiddenCount === 1 ? '' : 's'} para clareza).
-                  </p>
-                )}
-              </div>
-            )
-          })()
+          <div className="space-y-3">
+            {presentMetrics.map((m) => {
+              const unit = metricUnit(m)
+              return (
+                <ComparisonBar
+                  key={m.label}
+                  label={m.label}
+                  description={METRIC_DESCRIPTIONS[m.label]}
+                  note={m.label === 'Consumo WLTP' ? unit : m.note}
+                  unit={unit}
+                  measureKey={m.measureKey}
+                  direction={m.direction}
+                  aCar={a}
+                  bCar={single ? undefined : b}
+                  va={m.get(a)}
+                  vb={single ? undefined : m.get(b)}
+                  format={m.format}
+                />
+              )
+            })}
+            {presentMetrics.length === 0 && (
+              <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-white/60">
+                Ainda não há dados desta categoria nesta fonte. Consulta a página oficial na secção abaixo.
+              </p>
+            )}
+            {hiddenCount > 0 && presentMetrics.length > 0 && (
+              <p className="text-[10px] text-white/40">
+                {hiddenCount} métrica{hiddenCount === 1 ? '' : 's'} sem dados nesta fonte (ocultada{hiddenCount === 1 ? '' : 's'} para clareza).
+              </p>
+            )}
+          </div>
         )}
 
         <Sources a={a} b={b} single={single} rows={sourceRows} />

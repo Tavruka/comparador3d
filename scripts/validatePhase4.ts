@@ -272,6 +272,31 @@ async function main() {
     check('foco visível em todos os elementos visitados por Tab', badFocus.length === 0, `${visited.length} paragens; sem anel: ${badFocus.length}${badFocus.length ? ' (' + badFocus.slice(0, 3).map((v) => v.label).join(', ') + ')' : ''}`)
   }
 
+  // 3b. O canvas reenquadra ao fechar e ao abrir o painel, sem ficar com a largura antiga.
+  await goto(url('preset-dacia-sandero-stepway-2025', 'demo-mercedes-cla-250-eq'))
+  await ui('side', 'lateral', true)
+  const sceneSize = () => evaluate(`(() => {
+    const c = document.querySelector('canvas')
+    return {
+      canvas: c.getBoundingClientRect().width,
+      attr: c.width / (window.devicePixelRatio || 1),
+      container: c.parentElement.getBoundingClientRect().width,
+      aside: Boolean(document.querySelector('aside[aria-label="Especificações"]')),
+    }
+  })()`)
+  const reframeNotes: string[] = []
+  let reframeOk = true
+  for (let i = 0; i < 8; i++) {
+    await ensurePanel(i % 2 === 1)
+    await sleep(500)
+    const s = await sceneSize()
+    const expected = s.aside ? 1360 : 1920
+    const fits = Math.abs(s.canvas - s.container) <= 1 && Math.abs(s.attr - s.container) <= 1.5 && Math.abs(s.container - expected) <= 2
+    if (!fits) reframeOk = false
+    reframeNotes.push(`${s.aside ? 'aberto' : 'fechado'}=${Math.round(s.canvas)}/${Math.round(s.container)}`)
+  }
+  check('canvas reenquadra ao abrir e fechar o painel (8 ciclos)', reframeOk, reframeNotes.join(' '))
+
   // 4. Razão entre comprimentos projetados na lateral ortográfica (4102 vs 4723 mm), em píxeis.
   await goto(url('custom-medida-a', 'custom-medida-b'))
   await ui('side', 'lateral', false)

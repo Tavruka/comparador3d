@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Canvas, useFrame, useStore, useThree, type ThreeEvent } from '@react-three/fiber'
 import { Line, PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
@@ -264,6 +264,48 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
   )
 }
 
+/**
+ * Mantém o canvas com o tamanho real do contentor. O observer aplica o novo tamanho no
+ * próprio instante da mudança, sem temporizadores nem re-renders pelo meio; o useFrame
+ * corrige o tamanho se outra configuração do React o tiver reposto com um valor antigo.
+ */
+function CanvasSizeSync() {
+  const store = useStore()
+  const measured = useRef<{ width: number; height: number; top: number; left: number } | null>(null)
+
+  const apply = useCallback(() => {
+    const next = measured.current
+    if (!next) return
+    const { size, setSize, invalidate } = store.getState()
+    if (size.width === next.width && size.height === next.height) return
+    setSize(next.width, next.height, next.top, next.left)
+    invalidate()
+  }, [store])
+
+  useEffect(() => {
+    const element = store.getState().gl.domElement.parentElement
+    if (!element) return
+    const measure = () => {
+      const rect = element.getBoundingClientRect()
+      measured.current = rect.width > 0 && rect.height > 0
+        ? { width: rect.width, height: rect.height, top: rect.top, left: rect.left }
+        : null
+      apply()
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [apply, store])
+
+  useFrame(apply)
+  return null
+}
+
 function useReducedMotion() {
   const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   return reduced
@@ -277,10 +319,14 @@ export default function Scene3D(props: Scene3DProps) {
 
   return (
     <Canvas
+      // Sem atraso na medição: o temporizador de 50 ms do useMeasure podia não disparar
+      // (ex.: Chrome sem GPU) e o canvas ficava com a largura antiga depois de fechar o painel.
+      resize={{ scroll: false, debounce: 0 }}
       dpr={lowQuality ? 1 : [1, 1.5]}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       camera={{ fov: 30, near: 0.5, far: 250, position: [9, 4, 10] }}
     >
+      <CanvasSizeSync />
       {!forced && <PerformanceMonitor onDecline={() => setLowQuality(true)} />}
       <Content {...props} animate={animate} lowQuality={lowQuality} />
 

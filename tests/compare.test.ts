@@ -5,13 +5,14 @@ import {
   DEFAULT_TARIFFS,
   carName,
   conclusionFor,
+  consumptionOf,
   costPer100Km,
   diffBA,
   electricRows,
   formatEurDelta,
   formatEur2Delta,
   formatSigned,
-  ratioBA,
+  sourceDetail,
   summaryRows,
 } from '../src/lib/compare.ts'
 
@@ -33,7 +34,7 @@ test('comprimento: diferença em mm antes de arredondar, em mm e cm', () => {
   const row = summaryRows(a, b).find((r) => r.key === 'comprimento')!
   assert.equal(plain(row.deltaText!), '+621 mm (+62,1 cm)')
   assert.equal(row.better, null)
-  assert.ok(Math.abs(ratioBA(a.dimensoes_mm.comprimento, b.dimensoes_mm.comprimento)! - 1.1514) < 0.01)
+  assert.ok(Math.abs(b.dimensoes_mm.comprimento / a.dimensoes_mm.comprimento - 1.1514) < 0.01)
 })
 
 test('preço: +38 900 € e conclusão que inverte com a troca', () => {
@@ -90,6 +91,12 @@ test('estados: Sem dados, Não aplicável e Estimado são distintos', () => {
   assert.equal(range.a.state, 'na')
   assert.equal(plain(range.b.text), '500 km')
   assert.equal(range.deltaText, undefined)
+
+  // Texto de origem para "Ver fontes": cada estado tem uma descrição própria.
+  assert.equal(sourceDetail(a, price.a), 'Estimado (dados de demonstração)')
+  assert.equal(sourceDetail(b, price.b), 'sem origem indicada')
+  assert.equal(sourceDetail(a, range.a), 'não se aplica a este carro')
+  assert.equal(sourceDetail(b, range.b), 'Catálogo (sem fonte indicada)')
 })
 
 test('larguras: com espelhos fica em linha própria e nunca é comparada com a sem espelhos', () => {
@@ -160,6 +167,45 @@ test('dados incompletos, nomes longos e carro sem modelo não rebentam', () => {
   const bareA = car({ id: 'x', dimensoes_mm: { comprimento: 0, largura: 0, altura: 0 } })
   const bareB = car({ id: 'y', dimensoes_mm: { comprimento: 0, largura: 0, altura: 0 } })
   assert.equal(conclusionFor(bareA, bareB).kind, 'none')
+})
+
+test('consumo: estimado só quando o campo usado está marcado como estimado', () => {
+  const outro = car({ id: 'a', consumo_wltp: { valor: 5, unidade: 'l/100 km' }, estimados: ['comprimento'] })
+  const wltp = consumptionOf(outro)!
+  assert.equal(wltp.source, 'consumo_wltp')
+  assert.equal(summaryRows(outro, outro).find((r) => r.key === 'energia')!.a.state, 'ok')
+
+  const estimado = car({ id: 'b', consumo_wltp: { valor: 5, unidade: 'l/100 km' }, estimados: ['consumo_wltp'] })
+  assert.equal(summaryRows(estimado, estimado).find((r) => r.key === 'energia')!.a.state, 'estimated')
+
+  // Sem consumo WLTP, usa a eficiência do catálogo e o estado segue esse campo.
+  const fallback = car({ id: 'c', autonomia_ou_consumo: { tipo: 'consumo', valor: 6, unidade: 'l/100 km' }, estimados: ['autonomia_ou_consumo'] })
+  assert.equal(consumptionOf(fallback)!.source, 'autonomia_ou_consumo')
+  assert.equal(consumptionOf(fallback)!.value, 6)
+})
+
+test('cálculos não alteram os carros nem as tarifas recebidas', () => {
+  const freeze = <T,>(value: T): T => {
+    if (value && typeof value === 'object') {
+      Object.values(value as object).forEach(freeze)
+      Object.freeze(value)
+    }
+    return value
+  }
+  const a = freeze(car({ id: 'a', marca: 'Alfa', modelo: 'Um', preco_eur: 20000, potencia_cv: 100, motorizacao: 'Elétrico', consumo_wltp: { valor: 15, unidade: 'kWh/100 km' }, autonomia_ou_consumo: { tipo: 'autonomia', valor: 400, unidade: 'km' }, carregamento_dc_kw: 100, fonte: { url: 'https://exemplo.pt' } }))
+  const b = freeze(car({ id: 'b', marca: 'Beta', modelo: 'Dois', preco_eur: 30000, potencia_cv: 150, motorizacao: 'Gasolina 1.0', consumo_wltp: { valor: 5, unidade: 'l/100 km' } }))
+  const tariffs = freeze({ ...DEFAULT_TARIFFS })
+  const before = JSON.stringify([a, b, tariffs])
+
+  summaryRows(a, b)
+  summaryRows(b, a)
+  electricRows(a, b)
+  conclusionFor(a, b)
+  conclusionFor(b, a)
+  costPer100Km(a, b, tariffs)
+  costPer100Km(b, a, tariffs)
+
+  assert.equal(JSON.stringify([a, b, tariffs]), before)
 })
 
 test('formatação pt-PT com sinais e arredondamento só no fim', () => {
