@@ -1,6 +1,7 @@
 import { SLOT_COLORS } from '../../lib/theme'
-import { num, signed } from '../../lib/format'
+import { num } from '../../lib/format'
 import { measureStatus } from '../../lib/measureStatus'
+import { STATE_LABELS, diffBA, formatSigned } from '../../lib/compare'
 import type { Car, MeasureKey } from '../../data/cars'
 import MeasureBadge from '../hud/MeasureBadge'
 
@@ -46,12 +47,13 @@ export default function ComparisonBar({
   const bWins = hasBoth && !isTie && (direction === 'higher' ? vb > va : vb < va)
 
   const deltaLabel = (() => {
-    if (!hasBoth) return null
+    const diff = hasBoth ? diffBA(va, vb) : undefined
+    if (diff === undefined) return null
     if (isTie) return 'igual'
-    const diff = vb - va
-    const pct = va !== 0 ? ` (${signed((diff / va) * 100, 1)} %)` : ''
+    const digits = Math.abs(diff) < 10 && !Number.isInteger(diff) ? 1 : 0
+    const pct = va !== undefined && va !== 0 ? ` (${formatSigned((diff / va) * 100, 1)} %)` : ''
     const suffix = unit ? ` ${unit}` : ''
-    return `B ${signed(diff, Math.abs(diff) < 10 && !Number.isInteger(diff) ? 1 : 0)}${suffix}${pct}`
+    return `B ${formatSigned(diff, digits)}${suffix}${pct}`
   })()
 
   return (
@@ -114,7 +116,7 @@ export default function ComparisonBar({
             <span className="w-20 shrink-0 text-right text-xs tabular-nums">
               <span className="sr-only">{slot}: </span>
               {missing ? (
-                <span className="text-white/40">{status === 'missing' ? 'em falta' : 'sem dados'}</span>
+                <span className="text-white/40">{STATE_LABELS.missing}</span>
               ) : (
                 <span className={wins ? 'font-semibold text-white' : 'text-white/85'}>
                   {format(value)}

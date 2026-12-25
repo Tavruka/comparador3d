@@ -9,12 +9,31 @@ import { eur, num } from '../../lib/format'
 import { BAY, type GarageBay } from '../../lib/garage'
 import { DIMENSION_LEGEND, METRIC_DESCRIPTIONS } from '../../lib/measureDescriptions'
 import { FEATURE_CATEGORY_LABELS, getFeatureDef, type FeatureCategory } from '../../lib/extractFeatures'
-import { SLOT_COLORS } from '../../lib/theme'
+import { SLOT_COLORS, type Slot } from '../../lib/theme'
 import type { Car, MeasureKey } from '../../data/cars'
+import {
+  DEFAULT_TARIFFS,
+  STATE_LABELS,
+  carName,
+  conclusionFor,
+  costPer100Km,
+  electricRows,
+  formatEur2,
+  formatEur2Delta,
+  originLabel,
+  singleConclusion,
+  summaryRows,
+  type Conclusion,
+  type CostPer100,
+  type SummaryCell,
+  type SummaryRow,
+  type Tariffs,
+} from '../../lib/compare'
 
-type TabId = 'dimensoes' | 'energia' | 'performance' | 'praticidade' | 'equipamento'
+type TabId = 'resumo' | 'dimensoes' | 'energia' | 'performance' | 'praticidade' | 'equipamento'
 
 const TABS: { id: TabId; label: string }[] = [
+  { id: 'resumo', label: 'Resumo' },
   { id: 'dimensoes', label: 'Dimensões' },
   { id: 'energia', label: 'Energia' },
   { id: 'performance', label: 'Performance' },
@@ -39,7 +58,7 @@ const kg = (v: number) => `${num(v)} kg`
 const rangeValue = (c: Car) =>
   c.autonomia_ou_consumo?.tipo === 'autonomia' ? c.autonomia_ou_consumo.valor : undefined
 
-const METRICS_BY_TAB: Record<Exclude<TabId, 'equipamento'>, Metric[]> = {
+const METRICS_BY_TAB: Record<Exclude<TabId, 'equipamento' | 'resumo'>, Metric[]> = {
   dimensoes: [
     { label: 'Comprimento', unit: 'mm', measureKey: 'comprimento', get: (c) => c.dimensoes_mm.comprimento, format: mm },
     { label: 'Largura', note: 'sem espelhos', unit: 'mm', measureKey: 'largura', get: (c) => c.dimensoes_mm.largura, format: mm },
@@ -76,8 +95,8 @@ const METRICS_BY_TAB: Record<Exclude<TabId, 'equipamento'>, Metric[]> = {
     },
   ],
   praticidade: [
-    { label: 'Peso (ordem de marcha)', unit: 'kg', direction: 'lower', get: (c) => c.peso_kg, format: kg },
-    { label: 'Tara (vazio)', unit: 'kg', direction: 'lower', get: (c) => c.peso_vazio_kg, format: kg },
+    { label: 'Peso (ordem de marcha)', unit: 'kg', get: (c) => c.peso_kg, format: kg },
+    { label: 'Tara (vazio)', unit: 'kg', get: (c) => c.peso_vazio_kg, format: kg },
     { label: 'Peso bruto máx.', unit: 'kg', get: (c) => c.peso_bruto_kg, format: kg },
     { label: 'Portas', get: (c) => c.portas, format: (v) => num(v) },
     { label: 'Lugares', get: (c) => c.lugares, format: (v) => num(v) },
@@ -95,6 +114,338 @@ const RADAR: Metric[] = [
   METRICS_BY_TAB.dimensoes[3],
   METRICS_BY_TAB.energia[1],
 ]
+
+// --- Resumo -----------------------------------------------------------------
+
+const TARIFF_KEY = 'comparador3d.tarifas.v1'
+
+function loadTariffs(): Tariffs {
+  try {
+    const raw = localStorage.getItem(TARIFF_KEY)
+    if (!raw) return DEFAULT_TARIFFS
+    const parsed = JSON.parse(raw) as Partial<Tariffs>
+    const pick = (value: unknown, fallback: number) => (typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : fallback)
+    return {
+      electricity: pick(parsed.electricity, DEFAULT_TARIFFS.electricity),
+      petrol: pick(parsed.petrol, DEFAULT_TARIFFS.petrol),
+      diesel: pick(parsed.diesel, DEFAULT_TARIFFS.diesel),
+    }
+  } catch {
+    return DEFAULT_TARIFFS
+  }
+}
+
+function SlotLetter({ slot }: { slot: Slot }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="num inline-grid size-4 shrink-0 place-items-center rounded border text-[9px] font-bold"
+      style={{ borderColor: SLOT_COLORS[slot], color: SLOT_COLORS[slot] }}
+    >
+      {slot}
+    </span>
+  )
+}
+
+function ValueCell({ slot, cell, better, name }: { slot: Slot; cell: SummaryCell; better: boolean; name: string }) {
+  const muted = cell.state === 'missing' || cell.state === 'na'
+  const tag = STATE_LABELS[cell.state]
+  return (
+    <td
+      className={`py-2 pl-1.5 text-right align-top text-[11px] leading-snug tabular-nums ${
+        muted ? 'text-white/40' : better ? 'font-semibold text-white' : 'text-white/85'
+      }`}
+    >
+      <span className="sr-only">{slot}, {name}: </span>
+      {cell.text}
+      {better && !muted && (
+        <span className="ml-1 inline-block rounded-full border border-emerald-400/30 bg-emerald-400/10 px-1 text-[9px] font-medium text-emerald-200">
+          melhor
+        </span>
+      )}
+      {!muted && tag && (
+        <span className={`block text-[9px] leading-tight font-normal ${cell.state === 'estimated' ? 'text-amber-200/85' : 'text-white/40'}`}>{tag}</span>
+      )}
+    </td>
+  )
+}
+
+function SummaryTable({
+  rows,
+  a,
+  b,
+  single,
+  caption,
+  showDelta = true,
+}: {
+  rows: SummaryRow[]
+  a: Car
+  b: Car
+  single: boolean
+  caption: string
+  showDelta?: boolean
+}) {
+  const nameA = carName(a)
+  const nameB = carName(b)
+  return (
+    <table className="w-full table-fixed border-collapse text-xs">
+      <caption className="sr-only">{caption}</caption>
+      <colgroup>
+        <col className={single ? 'w-[48%]' : 'w-[32%]'} />
+        <col className={single ? 'w-[52%]' : 'w-[23%]'} />
+        {!single && <col className="w-[23%]" />}
+        {!single && showDelta && <col className="w-[22%]" />}
+      </colgroup>
+      <thead>
+        <tr className="border-b border-white/10 align-bottom text-[10px] tracking-[0.08em] text-white/50 uppercase">
+          <th scope="col" className="py-1.5 pr-2 text-left font-medium">Critério</th>
+          <th scope="col" className="py-1.5 pl-1.5 text-right font-medium">
+            <span className="inline-flex items-center justify-end gap-1"><SlotLetter slot="A" />A</span>
+            <span className="mt-0.5 block text-[10px] leading-tight font-normal tracking-normal break-words normal-case text-white/70">{nameA}</span>
+          </th>
+          {!single && (
+            <th scope="col" className="py-1.5 pl-1.5 text-right font-medium">
+              <span className="inline-flex items-center justify-end gap-1"><SlotLetter slot="B" />B</span>
+              <span className="mt-0.5 block text-[10px] leading-tight font-normal tracking-normal break-words normal-case text-white/70">{nameB}</span>
+            </th>
+          )}
+          {!single && showDelta && (
+            <th scope="col" className="py-1.5 pl-1.5 text-right font-medium normal-case">B − A</th>
+          )}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.key} className="border-b border-white/[0.06] align-top">
+            <th scope="row" className="py-2 pr-2 text-left text-[11px] leading-snug font-normal text-white/75">
+              {row.label}
+              {row.note && <span className="block text-[10px] leading-snug text-white/40">{row.note}</span>}
+            </th>
+            <ValueCell slot="A" cell={row.a} better={row.better === 'A'} name={nameA} />
+            {!single && <ValueCell slot="B" cell={row.b} better={row.better === 'B'} name={nameB} />}
+            {!single && showDelta && (
+              <td className="py-2 pl-1.5 text-right align-top text-[11px] leading-snug tabular-nums text-white/80">
+                {row.deltaText ?? <span className="text-white/35" title="Sem dados comparáveis">—</span>}
+              </td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+function ConclusionBlock({ conclusion, single }: { conclusion: Conclusion; single: boolean }) {
+  return (
+    <section className="rounded-xl border border-white/10 bg-white/[0.03] p-3" aria-label="Conclusão">
+      <div className="flex flex-wrap items-center gap-2">
+        <h4 className="text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">Conclusão</h4>
+        {conclusion.estimated && conclusion.kind !== 'none' && (
+          <span className="rounded-full border border-amber-300/35 bg-amber-300/10 px-2 py-0.5 text-[9px] text-amber-200">Estimado</span>
+        )}
+      </div>
+      <p className="mt-1.5 font-serif text-xl leading-snug text-balance text-white">{conclusion.headline}</p>
+      {conclusion.note && <p className="mt-1.5 text-[10px] leading-snug text-white/45">{conclusion.note}</p>}
+      {!single && (
+        <p className="mt-1.5 text-[10px] leading-snug text-white/40">
+          Nenhum carro ganha só por ser maior ou mais pesado. "Melhor" só aparece em critérios com direção clara, como preço, potência, bagageira ou autonomia.
+        </p>
+      )}
+    </section>
+  )
+}
+
+function CostBlock({
+  single,
+  cost,
+  tariffs,
+  setTariffs,
+}: {
+  single: boolean
+  cost: CostPer100 | null
+  tariffs: Tariffs
+  setTariffs: (next: Tariffs) => void
+}) {
+  if (single || !cost) return null
+  if (!cost.comparable) {
+    return (
+      <section className="space-y-1.5 rounded-xl border border-white/10 bg-white/[0.02] p-3">
+        <h4 className="text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">Custo por 100 km</h4>
+        <p className="text-[11px] leading-snug text-white/55">{cost.reason} Sem comparação de custos por 100 km.</p>
+      </section>
+    )
+  }
+
+  const kinds = [...new Set(cost.entries.map((e) => e.tariffKind))]
+  const update = (kind: keyof Tariffs, value: number) => setTariffs({ ...tariffs, [kind]: value })
+  return (
+    <section className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3" aria-label="Custo por 100 km">
+      <h4 className="text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">Custo por 100 km</h4>
+      <div className="flex flex-wrap gap-x-4 gap-y-2">
+        {kinds.map((kind) => {
+          const e = cost.entries.find((entry) => entry.tariffKind === kind)!
+          return (
+            <label key={kind} className="flex items-center gap-1.5 text-[11px] text-white/70">
+              <span>{e.tariffLabel}</span>
+              <input
+                type="number"
+                inputMode="decimal"
+                min={0.01}
+                max={20}
+                step={0.01}
+                value={Number.isFinite(tariffs[kind]) ? tariffs[kind] : ''}
+                aria-label={`Tarifa de ${e.tariffLabel} em ${e.tariffUnit}`}
+                title="Tarifa definida por ti; podes editá-la"
+                onChange={(event) => update(kind, Number(event.target.value))}
+                className="num w-20 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-right text-xs text-white"
+              />
+              <span className="text-white/45">{e.tariffUnit}</span>
+            </label>
+          )
+        })}
+      </div>
+      <p className="text-[10px] leading-snug text-white/45">
+        Tarifa explícita definida por ti (não vem do catálogo). Custo estimado a partir do consumo WLTP.
+      </p>
+      <table className="w-full table-fixed border-collapse text-xs">
+        <caption className="sr-only">Custo por 100 km de cada carro com as tarifas escolhidas</caption>
+        <colgroup><col className="w-[34%]" /><col className="w-[33%]" /><col className="w-[33%]" /></colgroup>
+        <thead>
+          <tr className="border-b border-white/10 text-[10px] tracking-[0.08em] text-white/50 uppercase">
+            <th scope="col" className="py-1.5 text-left font-medium">Custo</th>
+            <th scope="col" className="py-1.5 text-right font-medium"><span className="inline-flex items-center gap-1"><SlotLetter slot="A" />A</span></th>
+            <th scope="col" className="py-1.5 text-right font-medium"><span className="inline-flex items-center gap-1"><SlotLetter slot="B" />B</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" className="py-2 text-left text-[11px] font-normal text-white/75">Por 100 km</th>
+            {cost.entries.map((entry) => (
+              <td key={entry.slot} className={`py-2 text-right align-top text-[11px] tabular-nums ${cost.better === entry.slot ? 'font-semibold text-white' : 'text-white/85'}`}>
+                <span className="sr-only">{entry.slot}: </span>
+                {formatEur2(entry.cost)}
+                {cost.better === entry.slot && (
+                  <span className="ml-1 inline-block rounded-full border border-emerald-400/30 bg-emerald-400/10 px-1 text-[9px] font-medium text-emerald-200">melhor</span>
+                )}
+                <span className="block text-[9px] leading-tight font-normal text-amber-200/85">Estimado</span>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+      <p className="text-right text-[11px] tabular-nums text-white/70">
+        B − A: {formatEur2Delta(cost.diff)}/100 km
+      </p>
+    </section>
+  )
+}
+
+function Resumo({ a, b, single }: { a: Car; b: Car; single: boolean }) {
+  const rows = summaryRows(a, b)
+  // No modo unitário o carro B está oculto: a secção do elétrico só olha para A.
+  const evRows = electricRows(a, single ? a : b)
+  const conclusion = single ? singleConclusion(a) : conclusionFor(a, b)
+  const [tariffs, setTariffs] = useState<Tariffs>(loadTariffs)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(TARIFF_KEY, JSON.stringify(tariffs))
+    } catch {
+      /* sem armazenamento: a tarifa dura só esta sessão */
+    }
+  }, [tariffs])
+
+  const cost = single ? null : costPer100Km(a, b, tariffs)
+
+  return (
+    <div className="space-y-4">
+      <ConclusionBlock conclusion={conclusion} single={single} />
+
+      <section className="space-y-2" aria-label={single ? 'Ficha resumida' : 'Resumo da comparação'}>
+        <SummaryTable rows={rows} a={a} b={b} single={single} caption={single ? 'Dados principais do veículo A' : 'Resumo da comparação entre A e B'} />
+      </section>
+
+      {evRows && (
+        <section className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3" aria-label="Secção do elétrico">
+          <div>
+            <h4 className="text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">Secção do elétrico</h4>
+            <p className="mt-0.5 text-[10px] leading-snug text-white/45">
+              Autonomia, consumo elétrico e carregamento. O carro não elétrico fica como «Não aplicável», sem barras vazias.
+            </p>
+          </div>
+          <SummaryTable
+            rows={evRows}
+            a={a}
+            b={b}
+            single={single}
+            caption="Autonomia, consumo e carregamento do veículo elétrico"
+            showDelta={!single}
+          />
+        </section>
+      )}
+
+      <CostBlock single={single} cost={cost} tariffs={tariffs} setTariffs={setTariffs} />
+    </div>
+  )
+}
+
+function Sources({ a, b, single, rows }: { a: Car; b: Car; single: boolean; rows: SummaryRow[] }) {
+  const cars: [Slot, Car][] = single ? [['A', a]] : [['A', a], ['B', b]]
+  return (
+    <details className="group rounded-xl border border-white/10 bg-white/[0.02]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-[11px] font-semibold tracking-[0.12em] text-white/65 uppercase select-none [&::-webkit-details-marker]:hidden">
+        <span>Ver fontes</span>
+        <span aria-hidden="true" className="text-white/40 transition-transform group-open:rotate-180">▾</span>
+      </summary>
+      <div className="space-y-3 px-3 pb-3 text-[11px]">
+        {cars.map(([slot, car]) => (
+          <div key={slot} className="space-y-1">
+            <p className="flex items-center gap-1.5 font-medium text-white/85">
+              <SlotLetter slot={slot} />
+              <span className="break-words">{carName(car)}</span>
+            </p>
+            <p className="leading-snug text-white/50">
+              {car.demo ? (
+                'Dados de demonstração (marca fictícia); não são valores oficiais.'
+              ) : car.fonte ? (
+                <>
+                  Origem: <a className="underline hover:text-white/80" href={car.fonte.url} target="_blank" rel="noreferrer">página oficial</a>
+                  {car.fonte.data ? ` (${car.fonte.data})` : ''}. Estado indicado em cada valor.
+                </>
+              ) : (
+                'Sem fonte indicada para este veículo.'
+              )}
+            </p>
+            <ul className="space-y-1 border-t border-white/[0.06] pt-1.5">
+              {rows.map((row) => {
+                const cell = row[slot === 'A' ? 'a' : 'b']
+                const hasValue = cell.raw !== undefined
+                const extra = hasValue && STATE_LABELS[cell.state] && cell.origin !== 'estimate' && cell.origin !== 'demo'
+                const detail =
+                  cell.state === 'missing'
+                    ? 'sem origem indicada'
+                    : cell.state === 'na'
+                      ? 'não se aplica a este carro'
+                      : `${originLabel(car, cell.origin)}${extra ? ` · ${STATE_LABELS[cell.state]}` : ''}`
+                return (
+                  <li key={row.key} className="flex justify-between gap-3">
+                    <span className="text-white/55">{row.label}</span>
+                    <span className="text-right leading-snug tabular-nums text-white/75">
+                      {hasValue ? cell.text : STATE_LABELS[cell.state] || cell.text}
+                      <span className="block text-[10px] text-white/40">{detail}</span>
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
+  )
+}
+
+// --- Painel ----------------------------------------------------------------
 
 interface SpecsDrawerProps {
   open: boolean
@@ -119,7 +470,7 @@ export default function SpecsDrawer({
   onChangeGarageBay,
 }: SpecsDrawerProps) {
   const close = useRef<HTMLButtonElement>(null)
-  const [tab, setTab] = useState<TabId>('dimensoes')
+  const [tab, setTab] = useState<TabId>('resumo')
 
   useEffect(() => {
     if (open) close.current?.focus({ preventScroll: true })
@@ -132,15 +483,10 @@ export default function SpecsDrawer({
     return [{ label: m.label, values: [va, vb], text: [m.format(va), m.format(vb)], max: Math.max(...cars.map((c) => m.get(c) ?? 0), 1) }]
   })
 
-  const efficiency = (c: Car) => {
-    if (c.consumo_wltp) return `Consumo WLTP: ${num(c.consumo_wltp.valor, 1)} ${c.consumo_wltp.unidade}`
-    const e = c.autonomia_ou_consumo
-    return e && `${e.tipo === 'consumo' ? 'Consumo' : 'Autonomia'}: ${num(e.valor, 1)} ${e.unidade}`
-  }
-
   const visibleCars = single ? [a] : [a, b]
   const allFeatureIds = [...new Set(visibleCars.flatMap((c) => c.features ?? []))]
-  const isDemoPair = visibleCars.some((c) => c.id === 'aurora-terra' || c.id === 'vela-s' || c.id === 'lumo-go')
+  const isDemoPair = visibleCars.some((c) => c.id === 'aurora-terra' || c.id === 'vela-s' || c.id === 'lumo-go' || c.demo)
+  const sourceRows = [...summaryRows(a, b), ...(electricRows(a, single ? a : b) ?? [])]
 
   return (
     <aside
@@ -175,6 +521,8 @@ export default function SpecsDrawer({
       </nav>
 
       <div className="space-y-5 overflow-y-auto px-6 py-4">
+        {tab === 'resumo' && <Resumo a={a} b={b} single={single} />}
+
         {tab === 'dimensoes' && (
           <div className="space-y-4">
             <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3">
@@ -262,7 +610,7 @@ export default function SpecsDrawer({
               })}
             </div>
           )
-        ) : (
+        ) : tab === 'resumo' ? null : (
           (() => {
             const tabMetrics = METRICS_BY_TAB[tab]
             const present = tabMetrics.filter(
@@ -308,27 +656,7 @@ export default function SpecsDrawer({
           })()
         )}
 
-        <dl className="space-y-3 border-t border-white/10 pt-4 text-xs">
-          {visibleCars.map((car, i) => (
-            <div key={car.id}>
-              <dt className="flex items-center gap-2 text-sm">
-                <span className="size-1.5 rounded-full" style={{ background: SLOT_COLORS[i ? 'B' : 'A'] }} />
-                {car.marca} {car.modelo}
-              </dt>
-              {car.motorizacao && <dd className="mt-1 text-white/70">{car.motorizacao}</dd>}
-              {efficiency(car) && <dd className="text-white/70">{efficiency(car)}</dd>}
-              {car.bateria_kwh && <dd className="text-white/70">Bateria: {num(car.bateria_kwh, 1)} kWh</dd>}
-              {car.homologacao_eu && <dd className="text-white/45 tabular-nums">Homologação UE: {car.homologacao_eu}</dd>}
-              {car.fonte && (
-                <dd>
-                  <a className="underline text-white/70" href={car.fonte.url} target="_blank" rel="noreferrer">
-                    Página oficial{car.fonte.data ? `, ${car.fonte.data}` : ''}
-                  </a>
-                </dd>
-              )}
-            </div>
-          ))}
-        </dl>
+        <Sources a={a} b={b} single={single} rows={sourceRows} />
         {isDemoPair && (
           <p className="text-xs text-white/45">Aurora, Vela e Lumo são marcas fictícias, com dados de demonstração.</p>
         )}

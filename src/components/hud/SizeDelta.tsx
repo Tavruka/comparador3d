@@ -1,7 +1,7 @@
 /** Diferenças de tamanho entre B e A, em centímetros (ex.: "+12 cm de comprimento"). */
 import type { Car, MeasureKey } from '../../data/cars'
-import { MEASURE_STATUS_META, measureStatus } from '../../lib/measureStatus'
-import { signed } from '../../lib/format'
+import { measureStatus } from '../../lib/measureStatus'
+import { STATE_LABELS, diffBA, formatSigned } from '../../lib/compare'
 
 const ROWS: { key: MeasureKey; label: string }[] = [
   { key: 'comprimento', label: 'de comprimento' },
@@ -14,23 +14,17 @@ export default function SizeDelta({ a, b }: { a: Car; b: Car }) {
   const rows = ROWS.map(({ key, label }) => {
     const sa = measureStatus(a, key)
     const sb = measureStatus(b, key)
-    const va = a.dimensoes_mm[key]
-    const vb = b.dimensoes_mm[key]
-    if (sa === 'missing' || sb === 'missing' || va == null || vb == null) {
-      return { key, text: `em falta ${label}`, note: MEASURE_STATUS_META.missing.tag, missing: true }
+    const raw = diffBA(a.dimensoes_mm[key], b.dimensoes_mm[key])
+    if (sa === 'missing' || sb === 'missing' || raw === undefined) {
+      return { key, text: `${STATE_LABELS.missing} ${label}`, note: '', missing: true }
     }
-    const cm = (vb - va) / 10
-    const base = Math.abs(cm) < 0.05 ? `igual ${label}` : `${signed(cm, 1)} cm ${label}`
-    const note =
-      sa === 'estimated' || sb === 'estimated'
-        ? '*'
-        : sa === 'to_confirm' || sb === 'to_confirm'
-          ? '·'
-          : ''
+    // Converte para cm só depois de calcular B − A em mm.
+    const base = raw === 0 ? `igual ${label}` : `${formatSigned(raw / 10, 1)} cm ${label}`
+    const note = sa === 'estimated' || sb === 'estimated' ? STATE_LABELS.estimated : sa === 'to_confirm' || sb === 'to_confirm' ? STATE_LABELS.to_confirm : ''
     return { key, text: base, note, missing: false }
   })
-  const anyEstimated = rows.some((row) => row.note === '*')
-  const anyToConfirm = rows.some((row) => row.note === '·')
+  const anyEstimated = rows.some((row) => row.note === STATE_LABELS.estimated)
+  const anyToConfirm = rows.some((row) => row.note === STATE_LABELS.to_confirm)
 
   return (
     <div
@@ -42,13 +36,13 @@ export default function SizeDelta({ a, b }: { a: Car; b: Car }) {
         {rows.map((row) => (
           <li key={row.key} className={row.missing ? 'opacity-50' : undefined}>
             {row.text}
-            {!row.missing && row.note ? ` ${row.note}` : ''}
+            {!row.missing && row.note ? ` · ${row.note}` : ''}
           </li>
         ))}
       </ul>
       {(anyEstimated || anyToConfirm) && (
         <p className="mt-1 text-[10px] opacity-60">
-          {[anyEstimated ? '* estimada' : '', anyToConfirm ? '· a confirmar' : ''].filter(Boolean).join('  ')}
+          {[anyEstimated ? `${STATE_LABELS.estimated}*` : '', anyToConfirm ? `· ${STATE_LABELS.to_confirm}` : ''].filter(Boolean).join('  ')}
         </p>
       )}
     </div>

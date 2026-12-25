@@ -1,46 +1,45 @@
-/** Micro-painel central com as 3 diferenças principais entre A e B. */
+/** Micro-painel central com as 3 diferenças principais, sempre B − A. */
 import type { Car } from '../../data/cars'
-import { eur, num } from '../../lib/format'
+import { diffBA, formatEurDelta, formatSigned, rangeOf } from '../../lib/compare'
 import { SLOT_COLORS } from '../../lib/theme'
-import { rangeKm } from '../../utils/chatRouter'
 
 interface Metric {
   label: string
   unit: string
   a?: number | null
   b?: number | null
-  higherIsBetter: boolean
-  format: (value: number) => string
+  digits: number
+  /** Critérios com direção inequívoca. Peso e tamanho ficam de fora. */
+  format: (diff: number) => string
 }
-
-const shortName = (car: Car): string => car.modelo.split(' ')[0]
 
 export default function DeltaPill({ a, b }: { a: Car; b: Car }) {
   const metrics: Metric[] = [
-    { label: 'potência', unit: 'cv', a: a.potencia_cv, b: b.potencia_cv, higherIsBetter: true, format: num },
-    { label: 'autonomia', unit: 'km', a: rangeKm(a), b: rangeKm(b), higherIsBetter: true, format: num },
-    { label: 'preço', unit: '€', a: a.preco_eur, b: b.preco_eur, higherIsBetter: false, format: eur },
-    { label: 'peso', unit: 'kg', a: a.peso_kg, b: b.peso_kg, higherIsBetter: false, format: num },
+    { label: 'potência', unit: 'cv', a: a.potencia_cv, b: b.potencia_cv, digits: 0, format: (d) => `${formatSigned(d)} cv` },
+    { label: 'autonomia', unit: 'km', a: rangeOf(a), b: rangeOf(b), digits: 0, format: (d) => `${formatSigned(d)} km` },
+    { label: 'preço', unit: '€', a: a.preco_eur, b: b.preco_eur, digits: 0, format: formatEurDelta },
     {
       label: 'bagageira',
-      unit: 'l',
+      unit: 'L',
       a: a.dimensoes_mm.bagageira_litros,
       b: b.dimensoes_mm.bagageira_litros,
-      higherIsBetter: true,
-      format: num,
+      digits: 0,
+      format: (d) => `${formatSigned(d)} L`,
     },
   ]
 
   const deltas = metrics
-    .filter((metric): metric is Metric & { a: number; b: number } => {
-      return metric.a != null && metric.b != null && metric.a !== metric.b
+    .map((metric) => {
+      const diff = diffBA(metric.a, metric.b)
+      if (diff === undefined || diff === 0) return null
+      return {
+        ...metric,
+        diff,
+        // Diferença relativa: destaca o que mais muda entre os dois carros.
+        score: Math.abs(diff) / Math.max(Math.abs(metric.a ?? 0), Math.abs(metric.b ?? 0), 1),
+      }
     })
-    .map((metric) => ({
-      ...metric,
-      diff: Math.abs(metric.a - metric.b),
-      // Diferença relativa: destaca o que mais muda entre os dois carros.
-      score: Math.abs(metric.a - metric.b) / Math.max(metric.a, metric.b, 1),
-    }))
+    .filter((item): item is Metric & { diff: number; score: number } => item !== null)
     .sort((x, y) => y.score - x.score)
     .slice(0, 3)
 
@@ -49,31 +48,20 @@ export default function DeltaPill({ a, b }: { a: Car; b: Car }) {
   return (
     <div
       className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-white/10 bg-zinc-900/70 px-3 py-1.5 text-[11px] backdrop-blur-xl"
-      aria-label="Principais diferenças entre os dois carros"
+      aria-label="Principais diferenças entre os dois carros, B menos A"
     >
-      {deltas.map((metric) => {
-        const winner = metric.higherIsBetter
-          ? metric.a > metric.b
-            ? a
-            : b
-          : metric.a < metric.b
-            ? a
-            : b
-        const isA = winner.id === a.id
-        const sign = metric.higherIsBetter ? '+' : '−'
-
-        return (
-          <span
-            key={metric.label}
-            className="tabular-nums font-medium"
-            style={{ color: isA ? SLOT_COLORS.A : SLOT_COLORS.B }}
-            title={metric.label}
-          >
-            {sign}
-            {metric.format(metric.diff)} {metric.unit === '€' ? '' : metric.unit} {shortName(winner)}
-          </span>
-        )
-      })}
+      {deltas.map((metric) => (
+        <span
+          key={metric.label}
+          className="font-medium tabular-nums"
+          style={{ color: metric.diff > 0 ? SLOT_COLORS.B : SLOT_COLORS.A }}
+          title={`${metric.label}: B − A`}
+        >
+          <span className="opacity-60">{metric.label} </span>
+          <span className="sr-only">B menos A: </span>
+          {metric.format(metric.diff)}
+        </span>
+      ))}
     </div>
   )
 }

@@ -64,15 +64,17 @@ async function main() {
     return res?.result?.value
   }
 
-  const capture = async (name: string, width: number, height: number, opts: { panel?: boolean; fullPage?: boolean; scrollAfter?: boolean; setup?: string } = {}) => {
+  const capture = async (name: string, width: number, height: number, opts: { panel?: boolean; fullPage?: boolean; scrollAfter?: boolean; setup?: string; after?: string; url?: string } = {}) => {
     await cmd('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 })
-    await cmd('Page.navigate', { url: `${base}${base.includes('?') ? '&' : '?'}_=${Date.now()}` })
+    const target = opts.url ?? base
+    await cmd('Page.navigate', { url: `${target}${target.includes('?') ? '&' : '?'}_=${Date.now()}` })
     for (let i = 0; i < 60; i++) {
       await sleep(250)
       if (await evaluate('Boolean(document.querySelector("canvas"))')) break
     }
     await sleep(2600)
     if (opts.setup) { await evaluate(opts.setup); await sleep(1700) }
+    if (opts.after) { await evaluate(opts.after); await sleep(600) }
     if (process.env.DIAG) {
       console.log(name, 'LABELS', await evaluate(`JSON.stringify([...document.querySelectorAll('[data-cota]')].map(e=>{const r=e.getBoundingClientRect();return [e.dataset.cota+e.dataset.slot, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), e.style.visibility]}))`))
       console.log(name, await evaluate(`(() => { const c = document.querySelector('canvas'); const r = c?.getBoundingClientRect(); const p = c?.parentElement?.parentElement?.getBoundingClientRect(); return JSON.stringify({ canvas: r && [r.x, r.y, r.width, r.height], parent: p && [p.x, p.y, p.width, p.height], scroll: [scrollY, document.documentElement.scrollHeight], vw: innerWidth, vh: innerHeight, canvasAttr: c && [c.width, c.height], pres: [...document.querySelectorAll('button[aria-pressed="true"]')].map(b => b.getAttribute('title')) }); })()`))
@@ -100,7 +102,25 @@ async function main() {
   const ensurePanel = (open: boolean) =>
     `(() => { const isOpen = Boolean(document.querySelector('aside[aria-label="Especificações"]')); if (isOpen !== ${open}) ${click('Especificações e comparação')} })()`
 
-  if (phase === 'diag') {
+  const scrollPanelTo = (selector: string) =>
+    `(() => { const panel = document.querySelector('aside[aria-label="Especificações"] .overflow-y-auto'); const target = document.querySelector('${selector}'); if (panel && target) panel.scrollTop = Math.max(0, target.offsetTop - panel.offsetTop - 16); })()`
+  const clickText = (text: string) => `[...document.querySelectorAll('button, summary')].find((b) => b.textContent?.trim().startsWith('${text}'))?.click()`
+
+  if (phase === 'fase3') {
+    const yarisI5 = 'http://127.0.0.1:5201/?view=compare&a=cat-toyota-yaris&b=cat-bmw-i5'
+    const evPair = 'http://127.0.0.1:5201/?view=compare&a=cat-bmw-i5&b=cat-bmw-ix3'
+    const pricePair = 'http://127.0.0.1:5201/?view=compare&a=preset-tesla-model-3-2024&b=preset-bmw-i4-2024'
+    const baseSetup = `${click('Lado a lado')}; ${click('Vista Lateral')}; ${ensurePanel(true)}`
+
+    await capture('1920-resumo-yaris-i5', 1920, 1080, { url: yarisI5, setup: baseSetup })
+    await capture('1920-resumo-trocado', 1920, 1080, { url: yarisI5, setup: `${click('Trocar A e B')}; ${baseSetup}` })
+    await capture('1920-resumo-fontes', 1920, 1080, { url: yarisI5, setup: baseSetup, after: `${clickText('Ver fontes')}; ${scrollPanelTo('[aria-label="Secção do elétrico"]')}` })
+    await capture('1920-resumo-eletricos', 1920, 1080, { url: evPair, setup: baseSetup, after: scrollPanelTo('[aria-label="Custo por 100 km"]') })
+    await capture('1920-resumo-preco', 1920, 1080, { url: pricePair, setup: baseSetup })
+    await capture('1920-medidas-cena', 1920, 1080, { url: yarisI5, setup: `${ensurePanel(false)}; ${click('Lado a lado')}; ${click('Vista Lateral')}`, after: clickText('Ver medidas') })
+    await capture('1366-resumo', 1366, 768, { url: yarisI5, setup: baseSetup })
+    await capture('390-resumo', 390, 844, { url: yarisI5, setup: baseSetup, after: `document.querySelector('aside[aria-label="Especificações"]')?.scrollIntoView({ block: 'start' })` })
+  } else if (phase === 'diag') {
     await capture('diag-overlay-3d', 390, 844, { setup: `${ensurePanel(false)}; ${click('Sobreposição holográfica')}; ${click('Vista 3D')}` })
   } else if (phase === 'fase2') {
     // Cada captura define o estado por cliques, para não depender das preferências guardadas.
