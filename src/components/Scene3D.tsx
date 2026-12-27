@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useFrame, useStore, useThree, type ThreeEvent } from '@react-three/fiber'
-import { Line, PerformanceMonitor } from '@react-three/drei'
+import { Html, Line, PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
@@ -49,6 +49,8 @@ interface Scene3DProps extends SceneSettings {
   b: SlotConfig
   reports: Record<string, ModelReport>
   onReport: (carId: string, report: ModelReport) => void
+  /** Etiquetas presas por cima de cada carro (só na vista 3D, fora da sobreposição). */
+  tags?: { A: ReactNode; B: ReactNode }
 }
 
 const metres = (car: Car): CarSize => ({
@@ -158,7 +160,7 @@ function Scanner({
   )
 }
 
-function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DProps & { animate: boolean; lowQuality: boolean }) {
+function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Scene3DProps & { animate: boolean; lowQuality: boolean }) {
   const { mode, view, atmosphere, cinema, garage } = settings
   const singleCar = mode === 'single'
   const overlay = mode === 'overlay'
@@ -180,6 +182,9 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
     cinema,
   })
   const cotas = settings.showDimensions && !cinema
+  const tagged = Boolean(tags) && view3d === '3d' && !overlay && !cinema && !garage
+  // Espaço livre por cima dos carros para as etiquetas não ficarem cortadas.
+  const bounds = tagged ? { ...layout.bounds, yMax: layout.bounds.yMax + 1.1 } : layout.bounds
   const dimensionKeys = (settings.dimensions ?? DEFAULT_DIMENSIONS[view3d]).filter((key) => VIEW_DIMENSIONS[view3d].includes(key))
 
   const activeSlots = singleCar
@@ -207,7 +212,7 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
 
   return (
     <>
-      <CameraDirector view={view3d} bounds={layout.bounds} cinema={cinema} raised={cotas && !overlay} rear={Boolean(settings.rear)} />
+      <CameraDirector view={view3d} bounds={bounds} cinema={cinema} raised={cotas && !overlay} rear={Boolean(settings.rear)} />
       <Atmosphere id={atmosphere} animate={animate} lowQuality={lowQuality} />
 
       {/* Lateral separada: guia vertical que alinha as extremidades dianteiras. */}
@@ -226,6 +231,11 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
       {activeSlots.map(([slot, config, size, placement]) => (
         <Stage key={slot} position={placement} turntable={!overlay && settings.turntable && !cinema && !garage} size={size}>
           {car(slot, config)}
+          {tagged && tags && (
+            <Html position={[0, size.height + 0.12, 0]} zIndexRange={[9, 0]} style={{ transform: 'translate(-50%, -100%)' }}>
+              {tags[slot]}
+            </Html>
+          )}
           {atmosphere === 'tunnel' && !overlay && <WindStreams length={size.length} width={size.width} height={size.height} animate={animate} />}
           {garage && !overlay && <BayLines status={assessGarage(config.car, activeBay).status} light={light} bay={activeBay} />}
           {garage && (

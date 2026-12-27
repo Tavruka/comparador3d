@@ -1,14 +1,14 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { ArrowLeftRight } from 'lucide-react'
 import Scene3D, { type SceneSettings } from '../components/Scene3D'
-import CarSummary from '../components/hud/CarSummary'
+import CarTag from '../components/hud/CarTag'
+import { resumoTroca } from '../lib/resumoTroca'
 import SeletorCarroModal from '../components/SeletorCarroModal'
 import ChatAssistant from '../components/hud/ChatAssistant'
 import DeltaPill from '../components/hud/DeltaPill'
 import Disclaimer from '../components/hud/Disclaimer'
 import SizeDelta from '../components/hud/SizeDelta'
 import KpiStrip from '../components/infographics/KpiStrip'
-import Destaques from '../components/infographics/Destaques'
 import GarageSchematic, { GarageControls } from '../components/infographics/GarageSchematic'
 import { loadGarageBay, saveGarageBay, type GarageBay } from '../lib/garage'
 import Dock from '../components/hud/Dock'
@@ -56,6 +56,21 @@ function loadPrefs(): Partial<SavedPrefs> | null {
   } catch {
     return null
   }
+}
+
+/** Ecrã estreito: as etiquetas passam a uma faixa fixa por cima da cena. */
+const NARROW = '(max-width: 639px)'
+/** Abaixo disto, as etiquetas presas aos carros colidem: ficam nos cantos. */
+const ROOMY = '(min-width: 1280px)'
+function useMedia(media: string) {
+  return useSyncExternalStore(
+    (notify) => {
+      const query = window.matchMedia(media)
+      query.addEventListener('change', notify)
+      return () => query.removeEventListener('change', notify)
+    },
+    () => window.matchMedia(media).matches,
+  )
 }
 
 interface Props {
@@ -187,6 +202,8 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
 
   const { cinema, mode } = settings
   const isSingle = mode === 'single'
+  const narrow = useMedia(NARROW)
+  const roomy = useMedia(ROOMY)
   const caption = sceneCaption(isSingle ? [['A', reports[carA.id]]] : [['A', reports[carA.id]], ['B', reports[carB.id]]])
   const swap = (
     <button
@@ -218,6 +235,22 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
     </>
   )
 
+  const tag = (slot: Slot, leader = false) => (
+    <CarTag
+      slot={slot}
+      car={slot === 'A' ? carA : carB}
+      other={isSingle ? undefined : slot === 'A' ? carB : carA}
+      garage={settings.garage}
+      leader={leader}
+      compact={narrow}
+      onOpenCatalog={() => setCatalogSlot(slot)}
+      onEdit={() => { setEditingSlot(slot); setEditing(slot === 'A' ? carA : carB) }}
+    />
+  )
+  // Na vista 3D lado a lado as etiquetas seguem os carros; nas outras ficam nos cantos.
+  const follow = roomy && !specsOpen && !cinema && !settings.garage && mode !== 'overlay' && settings.view === '3d'
+  const summary = isSingle ? null : resumoTroca(carA, carB)
+
   return (
     <div
       className={`relative flex min-h-[calc(100dvh-4rem)] w-full max-w-full min-w-0 flex-col overflow-x-clip lg:flex-row ${cinema ? 'h-[calc(100dvh-4rem)] overflow-hidden' : 'lg:h-[calc(100dvh-4rem)] lg:overflow-hidden'}`}
@@ -225,59 +258,62 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
     >
       <h1 className="sr-only">Comparador de Carros 3D</h1>
 
-      {/* Coluna esquerda: seletores, cena flexível e comandos. */}
+      {/* Coluna esquerda: cena a toda a altura e comandos. */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        {!cinema && (
-          <header className={`shrink-0 px-3 pt-3 sm:px-7 sm:pt-6 ${isSingle ? 'flex flex-wrap items-start justify-between gap-3' : 'flex flex-col gap-2'}`}>
-            {isSingle ? (
-              <>
-                <CarSummary slot="A" car={carA} align="left" garage={settings.garage} onOpenCatalog={() => setCatalogSlot('A')} onEdit={() => { setEditingSlot('A'); setEditing(carA) }} />
-                <div className="flex min-w-0 flex-col items-end gap-2">
-                  {!specsOpen && <KpiStrip a={carA} single />}
-                  {settings.garage && (
-                    <div className="pointer-events-auto w-72 max-w-full space-y-2">
-                      <GarageControls bay={garageBay} onChange={changeGarageBay} />
-                      <GarageSchematic car={carA} slot="A" bay={garageBay} />
-                    </div>
-                  )}
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 sm:gap-5">
-                  <CarSummary slot="A" car={carA} align="left" garage={settings.garage} onOpenCatalog={() => setCatalogSlot('A')} onEdit={() => { setEditingSlot('A'); setEditing(carA) }} />
-                  <div className="flex min-w-0 flex-col items-center gap-1.5">
-                    {/* Sem espaço no telemóvel: a troca fica só na linha de baixo. */}
-                    <div className="hidden sm:block">{swap}</div>
-                    {diffControls && <div className="hidden flex-col items-center gap-1.5 sm:flex">{diffControls}</div>}
-                  </div>
-                  <CarSummary slot="B" car={carB} align="right" garage={settings.garage} onOpenCatalog={() => setCatalogSlot('B')} onEdit={() => { setEditingSlot('B'); setEditing(carB) }} />
-                </div>
-                {/* Em ecrãs estreitos, indicadores e troca numa linha própria, sem sobrepor a cena. */}
-                {!specsOpen && (
-                  <div className="flex flex-col items-center gap-1.5 sm:hidden">
-                    {swap}
-                    {diffControls}
-                  </div>
-                )}
-              </>
-            )}
-          </header>
+        {!cinema && narrow && (
+          <div className={`grid shrink-0 items-stretch gap-2 px-2 pt-2 ${isSingle ? '' : 'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'}`}>
+            {tag('A')}
+            {!isSingle && <div className="self-center">{swap}</div>}
+            {!isSingle && tag('B')}
+          </div>
         )}
-
-        {!cinema && !isSingle && (
-          <details className="group px-0 lg:open" open>
-            <summary className="cursor-pointer px-4 pb-1 text-xs text-zinc-400 lg:hidden">Diferenças principais</summary>
-            <Destaques a={carA} b={carB} />
-          </details>
+        {!cinema && narrow && !specsOpen && (
+          <div className="flex shrink-0 flex-col items-center gap-1.5 px-2 pt-1.5">
+            {diffControls}
+            {isSingle && <KpiStrip a={carA} single />}
+            {isSingle && settings.garage && (
+              <div className="w-full max-w-72 space-y-2">
+                <GarageControls bay={garageBay} onChange={changeGarageBay} />
+                <GarageSchematic car={carA} slot="A" bay={garageBay} />
+              </div>
+            )}
+          </div>
         )}
 
         <div
-          className={`relative w-full min-w-0 touch-none ${cinema ? 'min-h-0 flex-1' : 'h-[44dvh] min-h-[300px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink'}`}
+          className={`relative w-full min-w-0 touch-none ${cinema ? 'min-h-0 flex-1' : 'h-[50dvh] min-h-[320px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink'} ${!cinema && !narrow ? 'sm:h-[64dvh]' : ''}`}
         >
-          <Scene3D a={config(carA)} b={config(carB)} {...settings} garageBay={garageBay} reports={reports} onReport={onReport} />
+          <Scene3D a={config(carA)} b={config(carB)} {...settings} garageBay={garageBay} reports={reports} onReport={onReport} tags={follow ? { A: tag('A', true), B: tag('B', true) } : undefined} />
+
+          {!cinema && !narrow && (
+            <>
+              {!follow && <div className="pointer-events-none absolute top-3 left-3 z-10">{tag('A')}</div>}
+              <div className="pointer-events-none absolute top-3 right-3 z-10 flex flex-col items-end gap-2">
+                {!follow && !isSingle && tag('B')}
+                {isSingle && !specsOpen && <KpiStrip a={carA} single />}
+                {isSingle && settings.garage && (
+                  <div className="pointer-events-auto w-72 max-w-full space-y-2">
+                    <GarageControls bay={garageBay} onChange={changeGarageBay} />
+                    <GarageSchematic car={carA} slot="A" bay={garageBay} />
+                  </div>
+                )}
+              </div>
+              {!isSingle && (
+                <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex flex-col items-center gap-1.5">
+                  {swap}
+                  {diffControls}
+                </div>
+              )}
+            </>
+          )}
+
+          {!cinema && summary && !specsOpen && (
+            <p className="pointer-events-none absolute inset-x-0 bottom-8 z-10 mx-auto w-fit max-w-[92%] rounded-full border border-white/10 bg-[#0b0f14]/90 px-4 py-1.5 text-center text-xs text-white sm:bottom-2 sm:text-sm">
+              {summary}
+            </p>
+          )}
           {!cinema && (
-            <span className="pointer-events-none absolute bottom-2 left-3 z-10 rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] text-white/55 backdrop-blur-sm sm:left-7">
+            <span className="pointer-events-none absolute bottom-2 left-3 z-10 max-w-[60%] truncate rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] text-white/55 backdrop-blur-sm sm:max-w-[22%]">
               {caption}
             </span>
           )}

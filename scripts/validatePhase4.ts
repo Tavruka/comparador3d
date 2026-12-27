@@ -212,7 +212,7 @@ async function main() {
 
   // Identificação A/B independente da cor: letras no cabeçalho e na tabela.
   const ab = await evaluate(`(() => {
-    const sections = [...document.querySelectorAll('header section[aria-label^="Veículo"]')].map((s) => ({
+    const sections = [...document.querySelectorAll('section[aria-label^="Veículo"]')].map((s) => ({
       label: s.getAttribute('aria-label'),
       badge: s.querySelector('span[aria-hidden="true"]')?.textContent?.trim(),
       text: s.innerText.replace(/\\s+/g, ' ').trim().slice(0, 90),
@@ -249,7 +249,7 @@ async function main() {
   if (swapFocus) {
     await press('Enter', 'Enter', 13)
     await sleep(700)
-    const headerA = norm(await evaluate(`document.querySelector('header section[aria-label="Veículo A"]')?.innerText ?? ''`))
+    const headerA = norm(await evaluate(`document.querySelector('section[aria-label="Veículo A"]')?.innerText ?? ''`))
     check('teclado: Enter na troca A/B troca os carros', /CLA/.test(headerA), headerA.slice(0, 70))
     let tabFocus: any = null
     for (let i = 1; i <= 70; i++) {
