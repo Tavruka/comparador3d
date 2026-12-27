@@ -1,5 +1,14 @@
 # Arquitetura de fontes e bases de dados (2026-12-24)
 
+> **Atualização de 26/12/2026:** o fluxo descrito abaixo (catálogo público só com dados
+> abertos de 16 veículos e `dados:publicar` a partir de `merged-public.json`) foi substituído.
+> O catálogo público é hoje `public/data/veiculos-abertos.json` com **94 carros** (16 oficiais +
+> 78 crawler), **sem preços**, gerado por `npm run dados:publicar` (`server/publishCatalog.ts`)
+> a partir das fontes em `data/sources/` e de `data/curation/catalog-overrides.json`; ver
+> [`curadoria-catalogo.md`](curadoria-catalogo.md), [`estado-dados.md`](estado-dados.md) e
+> [`cruzamento-astra.md`](cruzamento-astra.md). O resto do documento mantém-se como registo
+> histórico de 2026-12-24.
+
 ## Estado atual (24/12/2026)
 - `public/data/veiculos-abertos.json` tem 16 veículos com 13 potências, 13 autonomias WLTP, 16 pesos e 0 preços; é o ficheiro que a app lê por omissão.
 - As 7 marcas recolhidas continuam com `authorized: false` em `BRAND_ACCESS`.

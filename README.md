@@ -1,5 +1,12 @@
 # AXIS // 3D — Comparador de Carros 3D
 
+> **Atualização de 26/12/2026** (prevalece sobre o texto abaixo): catálogo público curado com
+> **94 carros** (16 oficiais + 78 crawler), **sem preços** (`priceEur: null`), gerado por
+> `npm run dados:publicar` a partir de `data/curation/catalog-overrides.json`; validação
+> automática com `npm run dados:validar` e `tests/publicCatalog.test.ts`; `npm test` 116/116.
+> Ver [`docs/curadoria-catalogo.md`](docs/curadoria-catalogo.md) e
+> [`docs/estado-dados.md`](docs/estado-dados.md).
+>
 > **Atualização de 25/12/2026** (prevalece sobre o texto abaixo): filtros por tipo de veículo;
 > preços retirados da app e guardados em `data/sources/precos-referencia.json`; `veiculos.json`
 > passou de `public/data/` para `data/sources/`; silhuetas com vidros, jantes e sombra, e carro B em
@@ -41,23 +48,29 @@ a resolução e desliga o Ambient Occlusion se detetar que o desempenho caiu.
 ## Dados públicos e autorização de marcas
 
 - Por omissão a aplicação lê `public/data/veiculos-abertos.json`, gerado por
-  `npm run dados:publicar`. Este catálogo só usa dados abertos (homologação europeia,
-  CC0) para marcas sem autorização escrita: medidas, peso, lugares, potência (quando
-  simples), autonomia WLTP e consumo elétrico. **Sem preços, sem imagens e sem menção à
-  entidade de origem.**
-- `src/config/brandAccess.ts` tem `BRAND_ACCESS` com todas as marcas a
-  `authorized: false`. Quando uma marca autorizar por escrito, muda-se a flag para `true`
-  e volta a correr `npm run dados:publicar`.
-- `public/data/veiculos.json` (recolha dos sites oficiais) e `data/sources/official.json`
-  ficam intactos como fonte privada. Não entram no build público.
-- Para testes locais privados com as duas fontes cruzadas (`data/sources/merged-local.json`):
+  `npm run dados:publicar` (`server/publishCatalog.ts`). O catálogo público junta os
+  16 registos oficiais (`official.json`, com dados completados pela base aberta) e os
+  candidatos do crawler com medidas reais (78), depois de aplicar a curadoria
+  (`data/curation/catalog-overrides.json`): **94 carros**, **sem preços**
+  (`priceEur: null`), sem imagens e sem menção à entidade de origem. Cada entrada leva
+  `astraMatch` e `dataConfidence` (derivado) para uso interno; a UI não mostra referências
+  ASTRA.
+- `data/sources/official.json`, `data/sources/veiculos.json` e `data/sources/rdw.json` são
+  fontes em bruto só-leitura: não se editam à mão. Correções de dados entram sempre na
+  camada de curadoria (`catalog-overrides.json`) e são reproduzíveis.
+- `npm run dados:validar` (`-- --check` não escreve) valida o catálogo publicado, exige
+  0 erros e regenera `data/sources/validation-report.json` + `docs/estado-dados.md`.
+- `src/config/brandAccess.ts` mantém `BRAND_ACCESS` com todas as marcas a
+  `authorized: false`; o catálogo público atual não usa esse flag (o antigo
+  `npm run dados:merge` fica como legado).
+- Para testes locais privados com `LOCAL_CATALOG=1 npm run dev`, o Vite serve em
+  `/__local/catalog` o `data/sources/merged-local.json` escrito por `npm run dados:publicar`
+  (igual ao catálogo público; nunca entra no `dist/`).
 
-```bash
-npm run dados:merge -- --mode=local
-LOCAL_CATALOG=1 npm run dev   # em dev serve /__local/catalog; nunca entra no dist/
-```
-
-Detalhes: [`docs/arquitetura-fontes.md`](docs/arquitetura-fontes.md) e
+Detalhes: [`docs/curadoria-catalogo.md`](docs/curadoria-catalogo.md),
+[`docs/estado-dados.md`](docs/estado-dados.md),
+[`docs/cruzamento-astra.md`](docs/cruzamento-astra.md),
+[`docs/arquitetura-fontes.md`](docs/arquitetura-fontes.md) (contexto histórico) e
 [`docs/feed-parceiro.md`](docs/feed-parceiro.md).
 
 ## Plataforma AXIS // 3D
@@ -236,15 +249,16 @@ npm run recolher -- --cpu                      # força a segmentação no CPU (
   --diagnose --extract`): 244 s no total — catálogo 7,0 s, dados 19,0 s, análise 1,8 s,
   dividir 0,2 s, imagens 216,2 s. A recolha completa ao vivo (38 marcas) não foi corrida.
 - **Não altera** `veiculos-abertos.json`: depois de uma recolha, correr
-  `npm run dados:abertos` (se necessário), `npm run dados:merge -- --mode=public` e
-  `npm run dados:publicar` para atualizar o catálogo público.
+  `npm run dados:publicar` (gera o catálogo público + relatórios a partir das fontes e da
+  curadoria) e `npm run dados:validar` (valida e atualiza `docs/estado-dados.md`).
 
 ## Golden sets e testes
 
-- `npm test` → **82 testes** em 13 ficheiros: `parseSpecs`, `vehicleNormalizer`,
+- `npm test` → **116 testes** em 18 ficheiros: `parseSpecs`, `vehicleNormalizer`,
   `presetVehicles`, `linkDiscovery`, `persistentCache`, `chatRouter`, `imageCandidates`,
-  `axisRules`, `goldenSpecs`, `measureStatus`, `mergeVehicleSources`,
-  `extractFeatures` e `partnerFeedSchema`.
+  `axisRules`, `goldenSpecs`, `measureStatus`, `compare`, `mergeVehicleSources`,
+  `extractFeatures`, `partnerFeedSchema`, `vehicleType`, `crawlPacing`, `brandStructure`
+  e `publicCatalog` (invariantes do catálogo público + camada de curadoria).
 - **Golden sets** em [`tests/golden/`](tests/golden/README.md):
   - `specs/`: 7 páginas reais arquivadas (BMW, Smart, Mercedes) com URL, data, SHA-256 e
     resultado esperado do `parseSpecs`;
