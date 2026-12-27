@@ -135,3 +135,8 @@ Os modelos reais por carro ficam para depois de os genéricos estarem afinados, 
 - Precisa de batch + revisão humana (QA) antes de publicar.
 - Um genérico por carroçaria deforma-se para caber em carros muito diferentes (ex.: Topolino vs Smart #3); o envelope e o entre-eixos seguem o catálogo, o desenho continua genérico.
 
+## Versões do sedan (comparação)
+- **Antes do Claude (pesado, na app antes do patch):** public/models/generic/sedan_antes_claude_pesado.glb — 8 641 640 B, 6 537 204 tri, sem UVs/sem textura (arestas/EdgesGeometry; pontinhos).
+- **Claude (patch textura 2048):** public/models/generic/sedan_claude_2048.glb (312 216 B, 80k tri) + sedan_claude_2048_linhas.webp (525 150 B, 2048×2048).
+- **Atual/refinado (o que está na app):** public/models/generic/sedan_concept_45.glb (1 056 952 B, 240k tri, UVs) + sedan_concept_45_linhas.webp (1 632 444 B, 4096×4096). Cópia nomeada: sedan_atual_4096.*.
+O manifesto (data/models.json, entrada generic-sedan-concept-45) aponta para a versão atual.
