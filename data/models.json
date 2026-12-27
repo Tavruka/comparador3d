@@ -1,0 +1,30 @@
+{
+  "$comment": "Modelos 3D (GLB) servidos a partir de public/. Ver docs/3d-pipeline.md. path é relativo a public/ (a app junta o BASE_URL).",
+  "version": 1,
+  "models": [
+    {
+      "id": "bmw-ix3-real",
+      "path": "models/bmw/ix3_real_car.glb",
+      "larguraCorpo": 0.919,
+      "carIds": [
+        "cat-bmw-ix3",
+        "cat-bmw-ix3-50-xdrive"
+      ],
+      "devOnly": true,
+      "sourceImage": "foto real do iX3 (3/4); sem licença para publicar",
+      "generatedAt": "2026-12-27",
+      "quality": "prototype"
+    },
+    {
+      "id": "generic-suv-concept-45",
+      "path": "models/generic/suv_concept_45.glb",
+      "larguraCorpo": 0.81,
+      "fallbackFor": [
+        "suv"
+      ],
+      "sourceImage": "conceito SUV genérico gerado (3/4 40°)",
+      "generatedAt": "2026-12-27",
+      "quality": "prototype"
+    }
+  ]
+}

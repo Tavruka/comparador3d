@@ -1,20 +1,19 @@
-export interface ModelAsset {
-  url: string
-  /** Fração da largura do ficheiro que é carroçaria, sem os espelhos. Nariz em +Z. */
-  larguraCorpo: number
-}
+import rawManifest from '../../data/models.json'
+import { parseModelManifest, resolveModelAsset, type ModelAsset } from '../lib/modelManifest'
+import type { VehicleType } from '../lib/vehicleType'
 
-const IX3: ModelAsset = { url: '/models/bmw/ix3_real_car.glb', larguraCorpo: 0.919 }
+export type { ModelAsset } from '../lib/modelManifest'
 
 /**
- * Por carro. O GLB do iX3 foi gerado a partir de uma foto do carro real:
- * só aparece em desenvolvimento (npm run dev), não na versão publicada.
+ * Modelos 3D registados em data/models.json (ver docs/3d-pipeline.md).
+ * Entradas inválidas ficam de fora com um aviso; os carros respetivos usam a silhueta.
  */
-export const MODEL_ASSETS: Record<string, ModelAsset> = import.meta.env?.DEV
-  ? { 'cat-bmw-ix3': IX3, 'cat-bmw-ix3-50-xdrive': IX3 }
-  : {}
+const { models, errors } = parseModelManifest(rawManifest)
+if (errors.length) console.warn('[models.json]', errors.join('; '))
 
-/** Modelos genéricos (sem marca) por tipo de silhueta. */
-export const GENERIC_ASSETS: Partial<Record<string, ModelAsset>> = {
-  suv: { url: '/models/generic/suv_concept_45.glb', larguraCorpo: 0.81 },
+export const MODEL_MANIFEST = models
+
+/** GLB do próprio carro ou o genérico do tipo; `devOnly` só em `npm run dev`. */
+export function modelAssetFor(carId: string, type: VehicleType): ModelAsset | undefined {
+  return resolveModelAsset(models, carId, type, { dev: Boolean(import.meta.env?.DEV), baseUrl: import.meta.env?.BASE_URL ?? '/' })
 }

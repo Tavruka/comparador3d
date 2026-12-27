@@ -5,7 +5,7 @@ import type { FitMode } from '../lib/normalize'
 import { createClayMaterial, createHologramMaterial } from '../three/materials'
 import { buildSilhouette, silhouetteType } from '../three/silhouette'
 import { applyHologram } from '../three/holograma'
-import { GENERIC_ASSETS, MODEL_ASSETS, type ModelAsset } from '../data/modelAssets'
+import { modelAssetFor, type ModelAsset } from '../data/modelAssets'
 import type { Car } from '../data/cars'
 
 /** original: maquete mate na cor do carro | clay: argila | hologram: sobreposição de medidas */
@@ -189,7 +189,7 @@ class GlbErrorBoundary extends Component<{ fallback: ReactNode; onError?: () => 
 
 /** Silhueta paramétrica ou GLB (quando existe asset mapeado). */
 export default function CarModel(props: CarModelProps) {
-  const asset = MODEL_ASSETS[props.car.id] ?? GENERIC_ASSETS[silhouetteType(props.car)]
+  const asset = modelAssetFor(props.car.id, silhouetteType(props.car))
   if (asset) {
     return (
       // A silhueta fica em cena enquanto o GLB carrega e se falhar (reporta 'loading'/'error').

@@ -5,7 +5,7 @@ Gerar modelos 3D (GLB) por veículo para usar no comparador, com fallback para a
 
 ## O que existe (validado)
 - GLBs em `public/models/` (todos convertidos para Draco nível 6, só `POSITION`+`NORMAL`, sem materiais/UVs):
-  - `bmw/ix3_real_car.glb` — a partir de foto real (3/4), normalizado, 40,7 KB (2,27 MB antes; só em dev via `MODEL_ASSETS`).
+  - `bmw/ix3_real_car.glb` — a partir de foto real (3/4), normalizado, 40,7 KB (2,27 MB antes; só em dev: `devOnly` no manifesto).
   - `generic/suv_concept_45.glb` — conceito SUV genérico (fallback de todos os SUVs), 30,8 KB (2,51 MB antes).
   - As texturas PBR originais não são usadas: o holograma e o clay substituem sempre os materiais.
 - Scripts:
@@ -41,11 +41,27 @@ blender -b --factory-startup --python scripts/car_3d_blender_post.py -- --input 
 ## Mapeamento para “todos os carros” (plano)
 1. **Fonte de imagem por veículo**: usar `imageUrls`/foto real do catálogo quando existir; caso contrário gerar conceito 3/4 40° (prompt controlado).
 2. **Normalização**: sempre passar dimensões reais (`length/width/height` mm) ao pós-processamento.
-3. **Saída estável**: guardar GLBs em `public/models/<brand>/<id>.glb` (ou CDN/storage externo) + manifesto `data/models.json` (`id`, `path`, `sourceImage`, `dimsMm`, `generatedAt`, `quality`).
-4. **Fallback**: app usa GLB se existir no manifesto; senão usa silhueta paramétrica.
+3. **Saída estável** (feito): GLBs em `public/models/<brand>/<id>.glb` + manifesto `data/models.json` (ver abaixo).
+4. **Fallback** (feito): GLB do próprio carro → GLB genérico do tipo → silhueta paramétrica.
 5. **Qualidade**: 1 vista = protótipo; para qualidade real usar multi-view (frente/lado/trás/3-4) e validação manual.
 6. **Otimização**: decimação/LOD por carro (target faces), Draco nível 6, sem materiais/UVs, tamanho típico <300 KB por GLB.
 7. **Licenças**: não publicar modelos/fotos sem licença; preferir renders próprios/conceitos gerados.
+
+## Manifesto `data/models.json`
+A app lê o manifesto em build (import estático em `src/data/modelAssets.ts`), valida-o em `src/lib/modelManifest.ts` e resolve o modelo de cada carro:
+1. entrada cujo `carIds` inclui o id do carro (ex.: `cat-bmw-ix3`);
+2. senão, entrada cujo `fallbackFor` inclui o tipo de carroçaria (`citadino`, `compacto`, `berlina`, `carrinha`, `suv`, `coupe`);
+3. senão, silhueta paramétrica.
+
+Entradas com `devOnly: true` só contam em `npm run dev`. Entradas inválidas são ignoradas com aviso na consola (e falham `tests/modelAssets.test.ts`, que também confirma que cada GLB existe em `public/`).
+
+Campos: `id` (único), `path` (relativo a `public/`, a app junta o `BASE_URL`), `larguraCorpo` (fração da largura sem espelhos, 0–1), `carIds`, `fallbackFor`, `devOnly`, `sourceImage`, `dimsMm` (`length`/`width`/`height`), `generatedAt`, `quality` (`prototype`/`reviewed`/`final`).
+
+Registar um GLB gerado pela pipeline (copia para `public/models/<brand>/<id>.glb` e faz upsert pelo `id`):
+```bash
+python scripts/car_3d_register.py --id kia-ev3 --glb .cache/car3d_ev3/EV3_car.glb --brand kia --car-id cat-kia-ev3 --largura-corpo 0.92 --length-mm 4300 --width-mm 1850 --height-mm 1560
+```
+Usar `--fallback-for <tipo>` para um modelo genérico, `--dev-only` para modelos sem licença de publicação e `--dry-run` para ver a entrada sem escrever. Depois: `npm test` (valida o manifesto).
 
 ## Limitações atuais
 - 1 imagem → o lado oculto é inventado (defeitos).
