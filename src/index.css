@@ -15,8 +15,8 @@
 :root {
   color-scheme: dark;
   /* Cores de marca; main.tsx volta a defini-las a partir de BRAND_CONFIG. */
-  --accent-a: #6f9bd1;
-  --accent-b: #e0a15a;
+  --accent-a: #00d8ff;
+  --accent-b: #ff8c00;
 }
 
 body {

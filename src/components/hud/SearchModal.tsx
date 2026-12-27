@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Globe, LoaderCircle, ScanText, Search, X } from 'lucide-react'
-import { eur, num } from '../../lib/format'
+import { num } from '../../lib/format'
 import { scrapeVehicleViaApi } from '../../services/vehicle/advancedSearchClient'
 import { searchPresetVehicles } from '../../services/vehicle/vehicleService'
 import { searchWikidataVehicles } from '../../services/vehicle/wikidataProvider'
@@ -97,7 +97,6 @@ export default function SearchModal({ open, onClose, onPick }: SearchModalProps)
                 <p className="text-xs tabular-nums text-white/55">
                   {num(vehicle.dimensions.lengthMm)} × {num(vehicle.dimensions.widthMm)} × {num(vehicle.dimensions.heightMm)} mm
                   {vehicle.powerHp ? ` · ${num(vehicle.powerHp)} cv` : ''}
-                  {vehicle.priceEur ? ` · ${eur(vehicle.priceEur)}` : ''}
                   {` · ${SOURCE[vehicle.source]}`}
                   {vehicle.estimated?.length ? ' · inclui dados estimados' : ''}
                 </p>

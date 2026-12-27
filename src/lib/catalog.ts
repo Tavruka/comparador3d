@@ -1,5 +1,6 @@
 import type { Car, MeasureKey, MeasureVerification } from '../data/cars'
 import type { VehicleData } from '../services/vehicle/types'
+import { isDataConfidence, type DataConfidence } from './dataQuality.ts'
 
 export type CatalogEntry = VehicleData & {
   sourceUrl?: string
@@ -33,6 +34,8 @@ export type CatalogEntry = VehicleData & {
   co2Gkm?: number | null
   /** IDs canónicos de equipamento/features. */
   features?: string[]
+  /** Confiança do cruzamento com a homologação (catálogo aberto publicado). */
+  dataConfidence?: DataConfidence | null
 }
 
 const mapVerification = (verification?: CatalogEntry['verification']): Partial<Record<MeasureKey, MeasureVerification>> | undefined => {
@@ -45,10 +48,12 @@ const mapVerification = (verification?: CatalogEntry['verification']): Partial<R
   return Object.keys(out).length ? out : undefined
 }
 
-/** Carroçarias que a recolha classifica mal. A correção é feita aqui para não mexer na fonte. */
+/**
+ * Carroçarias que a recolha classifica mal. A correção é feita aqui para não mexer na fonte.
+ * O cupra-formentor já vem como SUV da curadoria (data/curation/catalog-overrides.json).
+ */
 const BODY_FIXES: Record<string, VehicleData['bodyStyle']> = {
   'toyota-c-hr': 'SUV',
-  'cupra-formentor': 'SUV',
 }
 
 /** Converte para o formato da cena e preserva quais campos vieram estimados. */
@@ -66,7 +71,6 @@ export function toCar(v: CatalogEntry): Car {
     ano: real('year', v.year),
     segmento: bodyStyle === 'SUV' ? 'SUV' : bodyStyle === 'Hatchback' ? 'Citadino' : 'Sedan',
     motorizacao: real('fuelType', v.fuelType),
-    preco_eur: v.priceEur ?? undefined,
     potencia_cv: v.powerHp ?? undefined,
     binario_nm: v.torqueNm ?? undefined,
     aceleracao_0_100_s: v.accel0to100S ?? undefined,
@@ -112,6 +116,7 @@ export function toCar(v: CatalogEntry): Car {
                 : field === 'wheelbaseMm' ? 'distancia_eixos' : field,
     ),
     verificacao: mapVerification(v.verification),
+    dataConfidence: isDataConfidence(v.dataConfidence) ? v.dataConfidence : undefined,
     fonte: v.sourceUrl ? { url: v.sourceUrl, data: v.updatedAt?.slice(0, 10) } : undefined,
   }
 }

@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from 'react'
 import { ArrowLeftRight } from 'lucide-react'
 import Scene3D, { type SceneSettings } from '../components/Scene3D'
 import CarSummary from '../components/hud/CarSummary'
-import CatalogDrawer from '../components/hud/CatalogDrawer'
+import SeletorCarroModal from '../components/SeletorCarroModal'
 import ChatAssistant from '../components/hud/ChatAssistant'
 import DeltaPill from '../components/hud/DeltaPill'
 import Disclaimer from '../components/hud/Disclaimer'
 import SizeDelta from '../components/hud/SizeDelta'
 import KpiStrip from '../components/infographics/KpiStrip'
+import Destaques from '../components/infographics/Destaques'
 import GarageSchematic, { GarageControls } from '../components/infographics/GarageSchematic'
 import { loadGarageBay, saveGarageBay, type GarageBay } from '../lib/garage'
 import Dock from '../components/hud/Dock'
@@ -17,16 +18,19 @@ import SpecsDrawer from '../components/hud/SpecsDrawer'
 import type { useCatalog } from '../hooks/useCatalog'
 import type { Picks } from '../lib/axis'
 import { toCar } from '../lib/catalog'
+import { fuel } from '../lib/axis'
+import { VEHICLE_TYPE_LABELS, vehicleType } from '../lib/vehicleType'
 import type { VehicleData } from '../services/vehicle/types'
 import type { ModelReport } from '../components/CarModel'
 import { ATMOSPHERES, SLOT_COLORS, type Slot } from '../lib/theme'
 import { resolvePair } from '../lib/axisRules'
 import type { UIAction } from '../utils/chatRouter'
 import type { Car } from '../data/cars'
+import { nextSceneSettings, sceneCaption } from '../lib/sceneSettings'
 
 const INITIAL: SceneSettings = {
   mode: 'overlay',
-  view: '3d',
+  view: 'lateral',
   atmosphere: 'obsidian',
   fit: 'uniform',
   wireframe: false,
@@ -35,6 +39,7 @@ const INITIAL: SceneSettings = {
   overlayAlign: 'center',
   overlayOpacity: 0.55,
   turntable: false,
+  rear: false,
   cinema: false,
   garage: false,
 }
@@ -67,16 +72,15 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
     savedPrefs
       ? {
           ...INITIAL,
-          view: savedPrefs.view ?? INITIAL.view,
           mode: savedPrefs.mode ?? INITIAL.mode,
           showDimensions: savedPrefs.showDimensions ?? INITIAL.showDimensions,
           dimensions: savedPrefs.dimensions ?? null,
           overlayAlign: savedPrefs.overlayAlign ?? INITIAL.overlayAlign,
           overlayOpacity: savedPrefs.overlayOpacity ?? INITIAL.overlayOpacity,
         }
-      : { ...INITIAL, view: 'lateral', mode: 'side' },
+      : { ...INITIAL, mode: 'side' },
   )
-  const [specsOpen, setSpecsOpen] = useState(() => (savedPrefs ? Boolean(savedPrefs.specsOpen) : true))
+  const [specsOpen, setSpecsOpen] = useState(() => Boolean(savedPrefs?.specsOpen))
   const [showDetailedDiff, setShowDetailedDiff] = useState(false)
   const [garageBay, setGarageBay] = useState<GarageBay>(loadGarageBay)
 
@@ -115,13 +119,9 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
     }
   }, [settings.view, settings.mode, settings.showDimensions, settings.dimensions, settings.overlayAlign, settings.overlayOpacity, specsOpen])
 
+  // Regras (cotas na sobreposição, vista pedida, rodar/traseira) em lib/sceneSettings.
   const update = useCallback((patch: Partial<SceneSettings>) => {
-    // A sobreposição é sobre medidas: liga as cotas ao entrar.
-    setSettings((prev) => ({
-      ...prev,
-      ...(patch.mode === 'overlay' && prev.mode !== 'overlay' ? { showDimensions: true } : {}),
-      ...patch,
-    }))
+    setSettings((prev) => nextSceneSettings(prev, patch))
   }, [])
 
   const onReport = useCallback((carId: string, report: ModelReport) => {
@@ -145,8 +145,8 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
           update({ view: 'topo' })
           break
         case 'REAR_VIEW':
-          // Não há vista traseira dedicada: usa a órbita 3D.
-          update({ view: '3d', turntable: true })
+          // Vista 3D a partir da traseira (bagageira); arrastar o carro continua a rodá-lo.
+          update({ view: '3d', rear: true, turntable: true })
           break
       }
     },
@@ -185,6 +185,7 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
 
   const { cinema, mode } = settings
   const isSingle = mode === 'single'
+  const caption = sceneCaption(isSingle ? [['A', reports[carA.id]]] : [['A', reports[carA.id]], ['B', reports[carB.id]]])
   const swap = (
     <button
       type="button"
@@ -198,7 +199,6 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
   )
   const diffControls = !specsOpen && !isSingle && (
     <>
-      <KpiStrip a={carA} b={carB} />
       <button
         type="button"
         onClick={() => setShowDetailedDiff((v) => !v)}
@@ -263,13 +263,15 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
           </header>
         )}
 
+        {!cinema && !isSingle && <Destaques a={carA} b={carB} />}
+
         <div
           className={`relative w-full min-w-0 touch-none ${cinema ? 'min-h-0 flex-1' : 'h-[44dvh] min-h-[300px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink'}`}
         >
           <Scene3D a={config(carA)} b={config(carB)} {...settings} garageBay={garageBay} reports={reports} onReport={onReport} />
           {!cinema && (
             <span className="pointer-events-none absolute bottom-2 left-3 z-10 rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] text-white/55 backdrop-blur-sm sm:left-7">
-              Silhueta ilustrativa · aproximação pelas medidas
+              {caption}
             </span>
           )}
         </div>
@@ -357,12 +359,18 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
       />
 
       {catalogSlot && (
-        <CatalogDrawer
+        <SeletorCarroModal
+          carros={cars.map((car) => ({
+            id: car.id,
+            marca: car.marca,
+            modelo: car.modelo,
+            segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
+            motor: fuel(car) ?? '',
+            cv: car.potencia_cv ?? null,
+          }))}
           slot={catalogSlot}
-          cars={cars}
-          selectedId={catalogSlot === 'A' ? carA.id : carB.id}
-          onSelect={onChatLoadCar}
-          onClose={() => setCatalogSlot(null)}
+          onEscolher={(id, slot) => { onChatLoadCar(slot, id); setCatalogSlot(null) }}
+          onFechar={() => setCatalogSlot(null)}
         />
       )}
 

@@ -26,7 +26,9 @@ export function vehicleType(car: TypedCar): VehicleType {
   switch (car.bodyStyle) {
     case 'SUV': return 'suv'
     case 'Estate': return 'carrinha'
+    case 'Van': return 'carrinha'
     case 'Coupe': return 'coupe'
+    case 'Cabrio': return 'coupe'
     case 'Sedan': return 'berlina'
   }
   if (car.bodyStyle !== 'Hatchback') {

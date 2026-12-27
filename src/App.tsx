@@ -1,7 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { Heart, Search, X } from 'lucide-react'
 import BrandLogo from './components/BrandLogo'
-import Spotlight from './components/Picker'
+import SeletorCarroModal from './components/SeletorCarroModal'
+import { fuel } from './lib/axis'
+import { VEHICLE_TYPE_LABELS, vehicleType } from './lib/vehicleType'
 import { useCatalog } from './hooks/useCatalog'
 import { useFocusTrap } from './hooks/useFocusTrap'
 import { SHOWCASE_CARS } from './data/showcase'
@@ -39,6 +41,7 @@ export default function App() {
   const [types, setTypes] = useState<VehicleType[]>([])
   const [favs, setFavs] = useState<string[]>(load)
   const [search, setSearch] = useState(false)
+  const [searchSlot, setSearchSlot] = useState<Slot>('A')
   const [garage, setGarage] = useState(false)
   const garageRef = useFocusTrap<HTMLElement>(garage)
 
@@ -56,7 +59,10 @@ export default function App() {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setGarage(false)
-        setSearch((open) => !open)
+        setSearch((open) => {
+          if (!open) setSearchSlot((s) => s) // slot decidido no openSearch/estado
+          return !open
+        })
       }
       if (event.key === 'Escape') {
         setSearch(false)
@@ -169,16 +175,22 @@ export default function App() {
       </main>
 
       {search && (
-        <Spotlight
-          cars={cars}
-          types={types}
-          onTypes={setTypes}
-          onClose={() => setSearch(false)}
-          onPick={(id, slot) => {
+        <SeletorCarroModal
+          carros={cars.map((car) => ({
+            id: car.id,
+            marca: car.marca,
+            modelo: car.modelo,
+            segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
+            motor: fuel(car) ?? '',
+            cv: car.potencia_cv ?? null,
+          }))}
+          slot={searchSlot}
+          onEscolher={(id, slot) => {
             pick(slot, id)
             go('compare')
             setSearch(false)
           }}
+          onFechar={() => setSearch(false)}
         />
       )}
 

@@ -29,10 +29,14 @@ export function useCatalog() {
     // Com `LOCAL_CATALOG=1` em dev, o Vite expõe `merged-local.json` em `/__local/catalog`.
     const catalogUrl = `${import.meta.env.BASE_URL}data/veiculos-abertos.json`
     const useLocal = import.meta.env.DEV && import.meta.env.VITE_LOCAL_CATALOG === true
+    // Lê uma vez ao montar. 'no-cache' revalida no servidor (ETag → 304), sem descarregar
+    // de novo um ficheiro igual; em dev local o merged-local muda muito, por isso sem cache.
+    let loadedAt = 0
     const load = () => {
-      fetch(useLocal ? '/__local/catalog' : catalogUrl, { cache: 'no-store' })
+      fetch(useLocal ? '/__local/catalog' : catalogUrl, { cache: useLocal ? 'no-store' : 'no-cache' })
         .then((r) => (r.ok ? r.json() : []))
         .then((list: CatalogEntry[]) => {
+          loadedAt = Date.now()
           if (!cancelled) setCollected(list.filter(hasRealSize).map(toCar))
         })
         .catch((error) => console.warn('Catálogo indisponível', error))
@@ -41,16 +45,17 @@ export function useCatalog() {
         })
     }
 
+    // Ao voltar ao separador, só volta a ler se a última leitura tiver mais de 30 min
+    // (o catálogo é publicado no máximo uma vez por dia); nada de pedidos a cada alt-tab.
+    const STALE_MS = 30 * 60 * 1000
     const onVisibility = () => {
-      if (document.visibilityState === 'visible') load()
+      if (document.visibilityState === 'visible' && loadedAt > 0 && Date.now() - loadedAt > STALE_MS) load()
     }
 
     load()
-    window.addEventListener('focus', load)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       cancelled = true
-      window.removeEventListener('focus', load)
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])

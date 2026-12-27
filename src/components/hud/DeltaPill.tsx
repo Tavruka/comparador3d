@@ -1,6 +1,6 @@
 /** Micro-painel central com as 3 diferenças principais, sempre B − A. */
 import type { Car } from '../../data/cars'
-import { diffBA, formatEurDelta, formatSigned, rangeOf } from '../../lib/compare'
+import { diffBA, formatSigned, rangeOf } from '../../lib/compare'
 import { SLOT_COLORS } from '../../lib/theme'
 
 interface Metric {
@@ -17,7 +17,6 @@ export default function DeltaPill({ a, b }: { a: Car; b: Car }) {
   const metrics: Metric[] = [
     { label: 'potência', unit: 'cv', a: a.potencia_cv, b: b.potencia_cv, digits: 0, format: (d) => `${formatSigned(d)} cv` },
     { label: 'autonomia', unit: 'km', a: rangeOf(a), b: rangeOf(b), digits: 0, format: (d) => `${formatSigned(d)} km` },
-    { label: 'preço', unit: '€', a: a.preco_eur, b: b.preco_eur, digits: 0, format: formatEurDelta },
     {
       label: 'bagageira',
       unit: 'L',

@@ -2,18 +2,17 @@
 import { useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import type { Car } from '../../data/cars'
-import { eur, num } from '../../lib/format'
+import { num } from '../../lib/format'
 import type { Slot } from '../../lib/theme'
 import { rangeKm } from '../../utils/chatRouter'
 
-type FilterId = 'todos' | 'eletricos' | 'hibridos' | 'combustao' | 'ate-45000'
+type FilterId = 'todos' | 'eletricos' | 'hibridos' | 'combustao'
 
 const FILTERS: Array<{ id: FilterId; label: string }> = [
   { id: 'todos', label: 'Todos' },
   { id: 'eletricos', label: 'Elétricos' },
   { id: 'hibridos', label: 'Híbridos' },
   { id: 'combustao', label: 'Combustão' },
-  { id: 'ate-45000', label: 'Até 45.000€' },
 ]
 
 const isElectric = (car: Car): boolean =>
@@ -48,7 +47,6 @@ export default function CatalogDrawer({
       if (filter === 'eletricos') return isElectric(car)
       if (filter === 'hibridos') return isHybrid(car)
       if (filter === 'combustao') return !isElectric(car) && !isHybrid(car)
-      if (filter === 'ate-45000') return car.preco_eur != null && car.preco_eur <= 45000
       return true
     })
   }, [cars, filter, query])
@@ -121,8 +119,7 @@ export default function CatalogDrawer({
                   <span className="text-sm font-medium">{car.modelo}</span>
                   <span className="tabular-nums opacity-70">
                     {car.potencia_cv ? `${num(car.potencia_cv)} cv` : '— cv'} ·{' '}
-                    {range != null ? `${num(range)} km` : '— km'} ·{' '}
-                    {car.preco_eur ? eur(car.preco_eur) : '— €'}
+                    {range != null ? `${num(range)} km` : '— km'}
                   </span>
                   {car.estimados?.length ? <span className="text-[10px] text-amber-200/75">Inclui dados estimados</span> : null}
                 </button>

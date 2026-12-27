@@ -36,6 +36,8 @@ export interface SceneSettings {
   overlayOpacity: number
   /** Lado a lado: arrastar um carro roda só esse carro. */
   turntable: boolean
+  /** Vista 3D a partir da traseira (ex.: pedido do consultor para ver a bagageira). */
+  rear?: boolean
   cinema: boolean
   /** Teste de garagem: lugar configurável em mm. */
   garage: boolean
@@ -197,6 +199,7 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
       wireframe={settings.wireframe}
       fit={settings.fit}
       showBox={false}
+      overlay={overlay}
       opacity={overlay && slot === 'B' ? settings.overlayOpacity : 1}
       onReport={onReport}
     />
@@ -204,7 +207,7 @@ function Content({ a, b, onReport, animate, lowQuality, ...settings }: Scene3DPr
 
   return (
     <>
-      <CameraDirector view={view3d} bounds={layout.bounds} cinema={cinema} raised={cotas && !overlay} />
+      <CameraDirector view={view3d} bounds={layout.bounds} cinema={cinema} raised={cotas && !overlay} rear={Boolean(settings.rear)} />
       <Atmosphere id={atmosphere} animate={animate} lowQuality={lowQuality} />
 
       {/* Lateral separada: guia vertical que alinha as extremidades dianteiras. */}
@@ -312,6 +315,9 @@ export default function Scene3D(props: Scene3DProps) {
   const [forced] = useState(() => new URLSearchParams(location.search).get('qualidade') === 'alta')
   const [lowQuality, setLowQuality] = useState(false)
   const animate = !useReducedMotion()
+  // A oclusão ambiente põe grão no holograma: só fica quando há silhuetas mates em cena.
+  const onScreen = props.mode === 'single' ? [props.a] : [props.a, props.b]
+  const allHologram = onScreen.every((slot) => props.reports[slot.car.id]?.origem === 'glb')
 
   return (
     <Canvas
@@ -328,7 +334,7 @@ export default function Scene3D(props: Scene3DProps) {
 
       <EffectComposer multisampling={0}>
         {/* Em máquinas lentas o AO é o primeiro a sair. */}
-        {lowQuality ? <></> : <N8AO halfRes quality="medium" aoRadius={0.55} distanceFalloff={1} intensity={2.2} />}
+        {lowQuality || allHologram ? <></> : <N8AO halfRes quality="medium" aoRadius={0.55} distanceFalloff={1} intensity={2.2} />}
         {/* Bloom mínimo: só acima de 1,35, para as silhuetas mates nunca brilharem. */}
         <Bloom mipmapBlur luminanceThreshold={1.35} intensity={0.06} />
         {/* O compositor desliga o tone mapping do renderer: Neutral preserva o ciano e o âmbar. */}

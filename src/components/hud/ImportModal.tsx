@@ -18,7 +18,6 @@ const NUMERIC_FIELDS: { key: NumericField; label: string; required?: boolean }[]
   { key: 'largura_com_espelhos', label: 'Largura com espelhos (mm)' },
   { key: 'bagageira_litros', label: 'Bagageira (L)' },
   { key: 'potencia_cv', label: 'Potência (cv)' },
-  { key: 'preco_eur', label: 'Preço (€)' },
   { key: 'peso_kg', label: 'Peso (kg)' },
   { key: 'bateria_kwh', label: 'Bateria (kWh)' },
   { key: 'autonomia_km', label: 'Autonomia (km)' },
@@ -32,8 +31,17 @@ type Form = Partial<Record<NumericField | 'marca' | 'modelo' | 'ano' | 'motoriza
 
 const EMPTY: Form = { segmento: 'SUV', consumo_unidade: 'l/100 km' }
 
+/** Só os campos técnicos do formulário entram na ficha; os restantes valores extraídos ficam de fora. */
+const ALLOWED_KEYS = new Set<string>([...NUMERIC_FIELDS.map((field) => field.key), 'consumo_unidade'])
+
 const fromSpecs = (specs: ParsedSpecs): Partial<Form> =>
-  Object.fromEntries(Object.entries(specs).map(([k, v]) => [k, String(v).replace('.', k === 'consumo_unidade' ? '.' : ',')]))
+  Object.fromEntries(
+    Object.entries(specs)
+      .filter(([key]) => ALLOWED_KEYS.has(key))
+      .map(([k, v]) => [k, String(v).replace('.', k === 'consumo_unidade' ? '.' : ',')]),
+  )
+
+const visibleWarnings = (warnings: string[]) => warnings.filter((warning) => /pot[eê]ncias?/i.test(warning))
 
 interface ImportModalProps {
   open: boolean
@@ -50,7 +58,6 @@ const toForm = (car: Car): Form => {
   const values: Record<string, unknown> = {
     ...car.dimensoes_mm,
     potencia_cv: car.potencia_cv,
-    preco_eur: car.preco_eur,
     peso_kg: car.peso_kg,
     bateria_kwh: car.bateria_kwh,
     autonomia_km: efficiency?.tipo === 'autonomia' ? efficiency.valor : undefined,
@@ -105,16 +112,16 @@ export default function ImportModal({ open, editing, editingSlot, onClose, onSav
       altura: v.estimated?.includes('heightMm') ? '' : String(v.dimensions.heightMm),
       distancia_eixos: String(car.dimensoes_mm.distancia_eixos ?? ''),
       potencia_cv: v.powerHp ? String(v.powerHp) : '',
-      preco_eur: v.priceEur ? String(v.priceEur) : '',
       segmento: v.bodyStyle === 'SUV' ? 'SUV' : v.bodyStyle === 'Hatchback' ? 'Citadino' : 'Sedan',
     })
   }
 
   const extract = () => {
     const { specs, warnings } = parseSpecs(text)
-    const count = Object.keys(specs).filter((k) => k !== 'consumo_unidade').length
-    set(fromSpecs(specs))
-    setMessages([count ? `${count} valores encontrados. Confirma antes de guardar.` : 'Não encontrei valores. Preenche à mão.', ...warnings])
+    const visible = fromSpecs(specs)
+    const count = Object.keys(visible).filter((k) => k !== 'consumo_unidade').length
+    set(visible)
+    setMessages([count ? `${count} valores encontrados. Confirma antes de guardar.` : 'Não encontrei valores. Preenche à mão.', ...visibleWarnings(warnings)])
   }
 
   const connect = async () => {
@@ -137,17 +144,17 @@ export default function ImportModal({ open, editing, editingSlot, onClose, onSav
       const ai = await extractWithOllama(model, text, abort.current.signal)
       const regex = parseSpecs(text)
       // O que as expressões regulares encontram no texto tem prioridade.
-      const merged = { ...ai.specs, ...regex.specs }
-      const doubtful = ai.unverified.filter((k) => !(k in regex.specs))
+      const merged = { ...fromSpecs(ai.specs), ...fromSpecs(regex.specs) }
+      const doubtful = ai.unverified.filter((k) => ALLOWED_KEYS.has(k) && !(k in regex.specs))
       set({
-        ...fromSpecs(merged),
+        ...merged,
         ...Object.fromEntries(
           Object.entries({ marca: ai.marca, modelo: ai.modelo, motorizacao: ai.motorizacao, segmento: ai.segmento, ano: ai.ano && String(ai.ano) }).filter(([, v]) => v),
         ),
       })
       setMessages([
         `${Object.keys(merged).length} valores extraídos. Confirma antes de guardar.`,
-        ...regex.warnings,
+        ...visibleWarnings(regex.warnings),
         ...(doubtful.length
           ? [`Confirma na ficha original, não aparecem no texto: ${doubtful.map((k) => NUMERIC_FIELDS.find((f) => f.key === k)?.label ?? k).join(', ')}.`]
           : []),
@@ -199,7 +206,6 @@ export default function ImportModal({ open, editing, editingSlot, onClose, onSav
         ano: Number(form.ano) || undefined,
         motorizacao: form.motorizacao?.trim() || undefined,
         potencia_cv: values.potencia_cv,
-        preco_eur: values.preco_eur,
         peso_kg: values.peso_kg,
         bateria_kwh: values.bateria_kwh,
         autonomia_ou_consumo: values.autonomia_km

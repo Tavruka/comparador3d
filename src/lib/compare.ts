@@ -37,13 +37,9 @@ const eurFormat = (digits: number, withSign = false) =>
     useGrouping: true,
     ...(withSign ? { signDisplay: 'exceptZero' as const } : {}),
   })
-const EUR = eurFormat(0)
-const EUR_SIGNED = eurFormat(0, true)
 const EUR2 = eurFormat(2)
 const EUR2_SIGNED = eurFormat(2, true)
 
-export const formatEur = (value: number) => EUR.format(dropZero(value, 0))
-export const formatEurDelta = (value: number) => EUR_SIGNED.format(dropZero(value, 0))
 export const formatEur2 = (value: number) => EUR2.format(dropZero(value, 2))
 export const formatEur2Delta = (value: number) => EUR2_SIGNED.format(dropZero(value, 2))
 
@@ -177,23 +173,9 @@ function energyCell(car: Car): SummaryCell {
   return consumption ? consumptionCell(car, consumption) : missingCell()
 }
 
-/** Linhas do Resumo, pela ordem pedida: preço, consumo ou autonomia, bagageira, potência, comprimento, largura. */
+/** Linhas do Resumo, pela ordem pedida: consumo ou autonomia, bagageira, potência, comprimento, largura. */
 export function summaryRows(a: Car, b: Car): SummaryRow[] {
   const rows: SummaryRow[] = []
-
-  rows.push(
-    buildRow(
-      {
-        key: 'preco',
-        label: 'Preço',
-        unit: '€',
-        a: scalarCell(a, a.preco_eur, 'preco_eur', '€', formatEur),
-        b: scalarCell(b, b.preco_eur, 'preco_eur', '€', formatEur),
-        direction: 'lower',
-      },
-      formatEurDelta,
-    ),
-  )
 
   const ca = consumptionOf(a)
   const cb = consumptionOf(b)
@@ -413,7 +395,7 @@ export function electricRows(a: Car, b: Car): SummaryRow[] | null {
 }
 
 export interface Conclusion {
-  kind: 'price' | 'fallback' | 'none'
+  kind: 'fallback' | 'none'
   headline: string
   note?: string
   estimated: boolean
@@ -424,36 +406,12 @@ const FALLBACK_ORDER = ['potencia', 'energia', 'bagageira', 'comprimento', 'larg
 const isEstimated = (row: SummaryRow) => row.a.state === 'estimated' || row.b.state === 'estimated'
 
 /**
- * Conclusão principal do Resumo: a diferença de preço.
- * Se faltar o preço, usa a primeira métrica comparável (potência, consumo/autonomia, bagageira, comprimento, largura).
+ * Conclusão principal do Resumo: a primeira métrica comparável (potência, consumo/autonomia, bagageira, comprimento, largura).
  */
 export function conclusionFor(a: Car, b: Car): Conclusion {
   const rows = summaryRows(a, b)
-  const price = rows.find((row) => row.key === 'preco')
   const nameA = carName(a)
   const nameB = carName(b)
-
-  if (price && price.a.raw != null && price.b.raw != null) {
-    const diff = price.b.raw - price.a.raw
-    const headline =
-      diff === 0
-        ? `${nameA} e ${nameB} têm o mesmo preço: ${formatEur(price.a.raw)}.`
-        : diff > 0
-          ? `${nameB} custa mais ${formatEur(Math.abs(diff))} do que ${nameA}.`
-          : `${nameB} custa menos ${formatEur(Math.abs(diff))} do que ${nameA}.`
-    const estimated = isEstimated(price)
-    return {
-      kind: 'price',
-      headline,
-      estimated,
-      note: estimated ? 'Preço de demonstração, não oficial.' : `Diferença de preço: ${formatEurDelta(diff)} (B − A).`,
-    }
-  }
-
-  const priceNote =
-    price && price.a.raw == null && price.b.raw == null
-      ? 'Preço sem dados nos dois carros.'
-      : 'Preço sem dados num dos carros.'
 
   for (const key of FALLBACK_ORDER) {
     const row = rows.find((r) => r.key === key)
@@ -499,11 +457,11 @@ export function conclusionFor(a: Car, b: Car): Conclusion {
       kind: 'fallback',
       headline,
       estimated: isEstimated(row),
-      note: `${priceNote} Conclusão baseada em: ${row.label.toLowerCase()}.`,
+      note: `Conclusão baseada em: ${row.label.toLowerCase()}.`,
     }
   }
 
-  return { kind: 'none', headline: 'Sem dados suficientes para comparar estes dois carros.', estimated: false, note: priceNote }
+  return { kind: 'none', headline: 'Sem dados suficientes para comparar estes dois carros.', estimated: false }
 }
 
 export interface Tariffs {
@@ -580,17 +538,9 @@ export function sourceDetail(car: Car, cell: SummaryCell): string {
 /** Usado no modo unitário para o resumo de um carro. */
 export function singleConclusion(car: Car): Conclusion {
   const name = carName(car)
-  if (car.preco_eur != null && Number.isFinite(car.preco_eur)) {
-    return {
-      kind: 'price',
-      headline: `${name}: ${formatEur(car.preco_eur)}.`,
-      note: 'Preço de referência do catálogo.',
-      estimated: Boolean(car.demo),
-    }
-  }
   const r = rangeOf(car)
   if (r != null) return { kind: 'fallback', headline: `${name}: ${fmtKm(r)} de autonomia WLTP.`, estimated: Boolean(car.demo) }
   const c = consumptionOf(car)
   if (c) return { kind: 'fallback', headline: `${name}: ${formatNum(c.value, 1)} ${c.unit}.`, estimated: Boolean(car.demo) }
-  return { kind: 'none', headline: `${name}. Sem preço nem consumo nesta fonte.`, estimated: false }
+  return { kind: 'none', headline: `${name}. Sem consumo nesta fonte.`, estimated: false }
 }

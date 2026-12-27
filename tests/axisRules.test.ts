@@ -25,7 +25,6 @@ const preset = car({
   id: 'preset-i4',
   marca: 'BMW',
   modelo: 'i4 eDrive40',
-  preco_eur: 59900,
   potencia_cv: 340,
 })
 
@@ -34,7 +33,6 @@ const demo = car({
   marca: 'BMW',
   modelo: 'i4 eDrive40',
   demo: true,
-  preco_eur: 64700,
   potencia_cv: 340,
   autonomia_ou_consumo: { tipo: 'autonomia', valor: 590, unidade: 'km' },
 })
@@ -67,21 +65,21 @@ test('dedupeCars prefere ficha real a ficha de demonstração, mesmo com menos c
   const result = dedupeCars([demo, preset], [])
   assert.equal(result.length, 1)
   assert.equal(result[0].id, 'preset-i4')
-  assert.equal(result[0].preco_eur, 59900)
+  assert.equal(result[0].potencia_cv, 340)
   // A ordem não muda o vencedor.
   assert.equal(dedupeCars([preset, demo], [])[0].id, 'preset-i4')
 })
 
 test('dedupeCars entre fichas do mesmo tipo fica com a mais completa', () => {
   const sparse = car({ id: 'a', marca: 'Marca', modelo: 'Modelo' })
-  const rich = car({ id: 'b', marca: 'Marca', modelo: 'Modelo', preco_eur: 30000, potencia_cv: 150 })
+  const rich = car({ id: 'b', marca: 'Marca', modelo: 'Modelo', potencia_cv: 150 })
   assert.equal(dedupeCars([sparse, rich], [])[0].id, 'b')
   assert.equal(dedupeCars([rich, sparse], [])[0].id, 'b')
 })
 
 test('dedupeCars junta nomes com acentos ou capitalização diferentes', () => {
   const one = car({ id: 'a', marca: 'Citroën', modelo: 'C4' })
-  const two = car({ id: 'b', marca: 'CITROEN', modelo: 'c4', preco_eur: 25000 })
+  const two = car({ id: 'b', marca: 'CITROEN', modelo: 'c4', potencia_cv: 120 })
   const result = dedupeCars([one, two], [])
   assert.deepEqual(result.map((entry) => entry.id), ['b'])
 })

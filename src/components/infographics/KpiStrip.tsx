@@ -1,6 +1,6 @@
 import type { Car } from '../../data/cars'
 import { num } from '../../lib/format'
-import { diffBA, formatEurDelta, formatSigned, rangeOf } from '../../lib/compare'
+import { diffBA, formatSigned, rangeOf } from '../../lib/compare'
 import { SLOT_COLORS } from '../../lib/theme'
 import { silhouetteType } from '../../three/silhouette'
 
@@ -16,7 +16,7 @@ interface KpiItem {
  * - modo unitário: comprimento, peso, autonomia WLTP e potência;
  * - modo comparação:
  *   - mesma família/carroçaria -> destaca comprimento, entre eixos, peso e WLTP;
- *   - famílias diferentes -> destaca WLTP, potência, peso e preço (evita focar só no óbvio de tamanho).
+ *   - famílias diferentes -> destaca WLTP, potência e peso (evita focar só no óbvio de tamanho).
  * Todas as diferenças são B − A, calculadas antes de arredondar (ver lib/compare).
  */
 export default function KpiStrip({ a, b, single = false }: { a: Car; b?: Car; single?: boolean }) {
@@ -95,23 +95,16 @@ export default function KpiStrip({ a, b, single = false }: { a: Car; b?: Car; si
       unit: diff === 0 ? undefined : 'cv',
     }))
 
-  const pushPrice = () =>
-    pushDelta('Preço (B−A)', diffBA(a.preco_eur, b.preco_eur), false, (diff) => ({
-      value: diff === 0 ? 'igual' : formatEurDelta(diff),
-    }))
-
   if (sameFamily) {
     pushLength()
     pushWheelbase()
     pushRange()
     pushWeight()
     pushPower()
-    pushPrice()
   } else {
     pushRange()
     pushPower()
     pushWeight()
-    pushPrice()
     pushLength()
   }
 

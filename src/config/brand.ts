@@ -7,8 +7,8 @@
 export const BRAND_CONFIG = {
   name: 'AXIS // 3D',
   tagline: 'Spatial Automotive Studio',
-  accentA: '#6f9bd1',
-  accentB: '#e0a15a',
+  accentA: '#00d8ff',
+  accentB: '#ff8c00',
 } as const
 
 export type BrandConfig = typeof BRAND_CONFIG

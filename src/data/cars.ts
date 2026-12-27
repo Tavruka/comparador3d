@@ -1,4 +1,5 @@
 import type { BodyStyle } from '../services/vehicle/types'
+import type { DataConfidence } from '../lib/dataQuality'
 
 /**
  * Catálogo de veículos.
@@ -32,7 +33,6 @@ export interface Car {
   modelo: string
   segmento: Segmento
   ano?: number
-  preco_eur?: number
   motorizacao?: string
   potencia_cv?: number
   binario_nm?: number
@@ -75,6 +75,8 @@ export interface Car {
   fonte?: { url: string; data?: string }
   /** Ficha de demonstração (não oficial), usada enquanto faltam dados reais. */
   demo?: boolean
+  /** Confiança do cruzamento com a homologação (só carros do catálogo aberto). */
+  dataConfidence?: DataConfidence
 }
 
 export const cars: Car[] = [
@@ -84,7 +86,6 @@ export const cars: Car[] = [
     modelo: 'Terra',
     segmento: 'SUV',
     ano: 2026,
-    preco_eur: 44900,
     motorizacao: 'Híbrido 1.6 turbo',
     potencia_cv: 215,
     peso_kg: 1780,
@@ -98,7 +99,6 @@ export const cars: Car[] = [
     modelo: 'S',
     segmento: 'Sedan',
     ano: 2026,
-    preco_eur: 49500,
     motorizacao: 'Elétrico, tração traseira',
     potencia_cv: 283,
     peso_kg: 1850,
@@ -112,7 +112,6 @@ export const cars: Car[] = [
     modelo: 'Go',
     segmento: 'Citadino',
     ano: 2025,
-    preco_eur: 18750,
     motorizacao: 'Gasolina 1.0',
     potencia_cv: 92,
     peso_kg: 1050,

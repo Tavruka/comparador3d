@@ -1,10 +1,13 @@
+import { Box, Car as CarIcon, ChevronDown } from 'lucide-react'
+import { useState } from 'react'
 import type { Car } from '../data/cars'
 import { BRAND_CONFIG } from '../config/brand'
 import { ACCENT, fuel, name, range, type Shared } from '../lib/axis'
 import { num, signed } from '../lib/format'
 import TypeFilter from '../components/TypeFilter'
-import { filterByType, vehicleType } from '../lib/vehicleType'
+import { VEHICLE_TYPE_LABELS, vehicleType } from '../lib/vehicleType'
 import BlueprintOverlay from '../components/infographics/BlueprintOverlay'
+import SeletorCarroModal from '../components/SeletorCarroModal'
 
 interface Duel {
   title: string
@@ -12,6 +15,15 @@ interface Duel {
   a: Car
   b: Car
 }
+
+// Cada carro é um recorte de public/background-entry.jpg (1344×756):
+// x = 60 (A) ou 710 (B), y = 340, 580×340 px. Se a imagem mudar, ajustar estes valores.
+const HERO_CARS = [
+  { slot: 'A', position: '7.85% 81.73%', side: 'lg:left-[max(-1rem,calc(50%-35rem))]' },
+  { slot: 'B', position: '92.93% 81.73%', side: 'lg:right-[max(-1rem,calc(50%-35rem))]' },
+] as const
+
+const HERO_MASK = 'radial-gradient(closest-side, #000 68%, transparent 100%)'
 
 function pairSummary(a: Car, b: Car) {
   const items: { label: string; value: string }[] = []
@@ -31,7 +43,7 @@ function pairSummary(a: Car, b: Car) {
 }
 
 export default function HomeView({ cars, picks, pick, duel, types, setTypes }: Shared) {
-  const pool = filterByType(cars, types)
+  const [slotOpen, setSlotOpen] = useState<'A' | 'B' | null>(null)
   const byName = (pattern: RegExp) => cars.find((car) => pattern.test(name(car)))
   const electricSuv = cars.filter((car) => car.segmento === 'SUV' && fuel(car) === 'Elétrico')
   const city = cars
@@ -63,65 +75,100 @@ export default function HomeView({ cars, picks, pick, duel, types, setTypes }: S
   const canDuel = Boolean(picks.A && picks.B && !same)
 
   return (
-    <div
-      className="px-4 py-16 md:py-24"
-      style={{
-        background:
-          'radial-gradient(60% 45% at 25% 0, color-mix(in srgb, var(--accent-a) 16%, transparent), transparent), radial-gradient(60% 45% at 75% 0, color-mix(in srgb, var(--accent-b) 16%, transparent), transparent)',
-      }}
-    >
-      <div className="mx-auto max-w-4xl text-center">
-        <p className="text-[11px] font-medium tracking-[0.28em] text-zinc-400 uppercase">{BRAND_CONFIG.tagline}</p>
-        <h1 className="mt-4 font-title text-4xl font-semibold tracking-tight md:text-6xl">
-          Compara carros novos lado a lado.
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-sm text-zinc-400 md:text-base">
-          Autonomia, consumos, potência, equipamento, garagem e proporções em 3D num só sítio.
-        </p>
-        <p className="mx-auto mt-2 text-[11px] text-zinc-500">
-          Silhuetas ilustrativas à escala real · Dados abertos e fichas de referência por confirmar · Sem ligação às marcas
-        </p>
+    <div className="relative isolate overflow-hidden px-4 py-10 md:py-16">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem]"
+        style={{
+          background:
+            'radial-gradient(45% 60% at 15% 30%, color-mix(in srgb, var(--accent-a) 14%, transparent), transparent), radial-gradient(45% 60% at 85% 30%, color-mix(in srgb, var(--accent-b) 14%, transparent), transparent)',
+        }}
+      />
+      {/* Grelha de chão em perspetiva, por trás dos carros. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-40 hidden h-72 overflow-hidden [mask-image:linear-gradient(transparent,#000_40%,transparent)] lg:block">
+        <div className="absolute -inset-x-1/2 -top-1/2 h-[200%] [background-image:linear-gradient(rgba(125,170,210,0.13)_1px,transparent_1px),linear-gradient(90deg,rgba(125,170,210,0.13)_1px,transparent_1px)] [background-size:56px_56px] [transform:perspective(420px)_rotateX(62deg)]" />
+      </div>
 
-        <TypeFilter cars={cars} selected={types} onChange={setTypes} className="mt-10 justify-center" />
-
-        <div className="mt-4 grid gap-4 text-left md:grid-cols-2">
-          {(['A', 'B'] as const).map((slot) => (
-            <label key={slot} className="flex flex-col gap-2">
-              <span className="pl-1 text-[11px] tracking-[0.2em] text-zinc-400 uppercase">Veículo {slot}</span>
-              <select
-                aria-label={`Escolher Veículo ${slot}`}
-                value={picks[slot] ?? ''}
-                onChange={(event) => {
-                  if (event.target.value) pick(slot, event.target.value)
-                }}
-                className="field"
-                style={{ borderColor: ACCENT[slot] }}
-              >
-                <option value="" disabled>
-                  Escolher Veículo {slot}
-                </option>
-                {/* O carro já escolhido fica sempre na lista, mesmo fora do filtro. */}
-                {cars.filter((car) => car.id === picks[slot] || pool.includes(car)).map((car) => (
-                  <option key={car.id} value={car.id}>
-                    {name(car)}
-                    {car.demo ? ' · demonstração' : ''}
-                  </option>
-                ))}
-              </select>
-            </label>
+      <div className="relative">
+        {/* Telemóvel: os dois carros lado a lado. Desktop: um de cada lado do título. */}
+        <div aria-hidden="true" className="pointer-events-none mx-auto grid max-w-xl grid-cols-2 lg:static lg:block lg:max-w-none">
+          {HERO_CARS.map(({ slot, position, side }) => (
+            <div
+              key={slot}
+              className={`aspect-[58/34] mix-blend-lighten lg:absolute lg:top-4 lg:w-[min(22rem,26vw)] ${side}`}
+              style={{
+                backgroundImage: 'url(/background-entry.jpg)',
+                backgroundSize: '231.72% auto',
+                backgroundPosition: position,
+                maskImage: HERO_MASK,
+                WebkitMaskImage: HERO_MASK,
+              }}
+            />
           ))}
         </div>
-        <button
-          type="button"
-          disabled={!canDuel}
-          onClick={() => picks.A && picks.B && duel(picks.A, picks.B)}
-          className="mt-6 rounded-full bg-white px-8 py-3 font-semibold text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Comparar em 3D
-        </button>
-        {same && <p className="mt-3 text-xs text-amber-200/80">Escolhe dois carros diferentes para iniciar a comparação.</p>}
 
-        <h2 className="mt-20 mb-1 text-left font-title text-2xl">Duelos da mesma família</h2>
+        <div className="relative mx-auto max-w-xl text-center lg:min-h-56">
+          <p className="text-[11px] font-medium tracking-[0.28em] text-zinc-400 uppercase">{BRAND_CONFIG.tagline}</p>
+          <h1 className="mt-4 font-title text-4xl font-semibold tracking-tight text-balance md:text-5xl">
+            Compara carros novos lado a lado.
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-sm text-zinc-400 md:text-base">
+            Autonomia, consumos, potência, equipamento, garagem e proporções em 3D num só sítio.
+          </p>
+          <p className="mt-2 text-[11px] text-zinc-500">
+            Silhuetas ilustrativas à escala real · Dados abertos e fichas de referência por confirmar · Sem ligação às marcas
+          </p>
+        </div>
+      </div>
+
+      <div className="relative mx-auto mt-6 max-w-3xl text-center">
+        <div className="glass rounded-2xl p-4 shadow-2xl shadow-black/50 md:p-5">
+          <TypeFilter cars={cars} selected={types} onChange={setTypes} className="justify-center" />
+
+          <div className="mt-4 grid items-end gap-3 text-left md:grid-cols-[1fr_auto_1fr]">
+            {(['A', 'B'] as const).map((slot) => {
+              const selected = cars.find((car) => car.id === picks[slot])
+              return (
+                <div key={slot} className={`flex min-w-0 flex-col gap-2 ${slot === 'B' ? 'md:order-3' : ''}`}>
+                  <span className="pl-1 text-[11px] tracking-[0.2em] text-zinc-400 uppercase">Veículo {slot}</span>
+                  <button
+                    type="button"
+                    aria-label={`Escolher Veículo ${slot}`}
+                    onClick={() => setSlotOpen(slot)}
+                    className="field flex w-full items-center gap-2 pr-3! pl-3! text-left"
+                    style={{ borderColor: ACCENT[slot] }}
+                  >
+                    <CarIcon aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />
+                    <span className={`min-w-0 flex-1 truncate ${selected ? 'text-white' : 'text-zinc-400'}`}>
+                      {selected ? name(selected) : `Escolher Veículo ${slot}`}
+                    </span>
+                    <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />
+                  </button>
+                </div>
+              )
+            })}
+            <span
+              aria-hidden="true"
+              className="hidden h-12 w-11 place-items-center bg-cyan-400/60 [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)] md:order-2 md:grid"
+            >
+              <span className="grid h-[calc(100%-3px)] w-[calc(100%-3px)] place-items-center bg-[#0b1a22] font-title text-base font-bold text-cyan-300 [clip-path:inherit]">
+                VS
+              </span>
+            </span>
+          </div>
+
+          <button
+            type="button"
+            disabled={!canDuel}
+            onClick={() => picks.A && picks.B && duel(picks.A, picks.B)}
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-300 to-sky-500 px-8 py-2.5 font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.45)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
+          >
+            <Box aria-hidden="true" className="size-4" />
+            Comparar em 3D
+          </button>
+          {same && <p className="mt-3 text-xs text-amber-200/80">Escolhe dois carros diferentes para iniciar a comparação.</p>}
+        </div>
+
+        <h2 className="mt-12 mb-1 text-left font-title text-2xl">Duelos da mesma família</h2>
         <p className="mb-4 text-left text-xs text-zinc-500">
           Comparar dentro do mesmo segmento destaca melhor autonomia, potência, peso e diferenças reais de porte.
         </p>
@@ -173,6 +220,22 @@ export default function HomeView({ cars, picks, pick, duel, types, setTypes }: S
         </div>
         {!duels.length && <p className="text-left text-sm text-zinc-400">Ainda não há carros suficientes para sugerir duelos.</p>}
       </div>
+
+      {slotOpen && (
+        <SeletorCarroModal
+          carros={cars.map((car) => ({
+            id: car.id,
+            marca: car.marca,
+            modelo: car.modelo,
+            segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
+            motor: fuel(car) ?? '',
+            cv: car.potencia_cv ?? null,
+          }))}
+          slot={slotOpen}
+          onEscolher={(id, slot) => { pick(slot, id); setSlotOpen(null) }}
+          onFechar={() => setSlotOpen(null)}
+        />
+      )}
     </div>
   )
 }

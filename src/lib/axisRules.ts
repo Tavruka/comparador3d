@@ -36,7 +36,7 @@ export function rangeOf(car: Car): number | undefined {
 
 /** Quantos campos úteis a ficha traz preenchidos (desempata duplicados). */
 export function filledFields(car: Car): number {
-  return [car.preco_eur, car.potencia_cv, rangeOf(car), car.modelUrl].filter((value) => value !== undefined && value !== null && value !== '').length
+  return [car.potencia_cv, rangeOf(car), car.modelUrl].filter((value) => value !== undefined && value !== null && value !== '').length
 }
 
 /**

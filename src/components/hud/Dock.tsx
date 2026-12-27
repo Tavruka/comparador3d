@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BarChart3, CarFront, Columns2, Disc3, Layers, MessageCircle, MoreHorizontal, Ruler, Scaling, Search, Spline, Square } from 'lucide-react'
+import { BarChart3, CarFront, Columns2, Layers, MessageCircle, MoreHorizontal, RotateCw, Ruler, Search, Spline, Square } from 'lucide-react'
 import type { SceneSettings } from '../Scene3D'
 import type { CameraView } from '../../lib/theme'
 import type { MeasureKey } from '../../data/cars'
@@ -15,12 +15,6 @@ interface DockProps {
   onOpenSearch: () => void
 }
 
-const VIEWS: [CameraView, string][] = [
-  ['3d', '3D'],
-  ['lateral', 'Lateral'],
-  ['frente', 'Frente'],
-  ['topo', 'Topo'],
-]
 
 function Button({ active, onClick, title, children, ...rest }: {
   active?: boolean
@@ -62,15 +56,19 @@ export default function Dock({ settings: s, update, onOpenSpecs, specsOpen, onTo
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onDown) }
   }, [moreOpen])
 
+  // Sem botão de escala: silhuetas e modelos 3D já são sempre ajustados às medidas reais.
   const secondary: { title: string; active?: boolean; onClick: () => void; icon: ReactNode; label: string }[] = [
     { title: 'Teste de garagem', active: s.garage, onClick: () => update({ garage: !s.garage }), icon: <CarFront size={14} />, label: 'Garagem' },
-    ...(s.mode !== 'overlay'
-      ? [{ title: 'Rodar cada carro separadamente', active: s.turntable, onClick: () => update({ turntable: !s.turntable }), icon: <Disc3 size={14} />, label: 'Rodar individual' }]
+    // Rodar cada carro só funciona fora da sobreposição e do teste de garagem.
+    ...(s.mode !== 'overlay' && !s.garage
+      ? [{ title: 'Rodar cada carro (arrasta sobre o carro)', active: s.turntable, onClick: () => update({ turntable: !s.turntable }), icon: <RotateCw size={14} />, label: 'Rodar carros' }]
       : []),
-    { title: 'Medidas exatas (ajusta largura e altura do modelo)', active: s.fit === 'exact', onClick: () => update({ fit: s.fit === 'exact' ? 'uniform' : 'exact' }), icon: <Scaling size={14} />, label: 'Escala exata' },
     { title: 'Wireframe', active: s.wireframe, onClick: () => update({ wireframe: !s.wireframe }), icon: <Spline size={14} />, label: 'Wireframe' },
     { title: 'Pesquisar veículos', onClick: onOpenSearch, icon: <Search size={14} />, label: 'Pesquisar' },
   ]
+  // Topo só aparece quando faz sentido (garagem) ou quando o consultor o pediu.
+  const views: CameraView[] = s.view === 'topo' || s.garage ? ['lateral', 'topo', '3d'] : ['lateral', '3d']
+  const VIEW_LABELS: Partial<Record<CameraView, [string, string]>> = { lateral: ['Lateral', 'Vista Lateral'], topo: ['Topo', 'Vista de topo'], '3d': ['3D', 'Vista 3D'] }
 
   return (
     <div ref={moreRef} className="pointer-events-auto relative flex max-w-full flex-col items-center gap-2">
@@ -114,9 +112,9 @@ export default function Dock({ settings: s, update, onOpenSpecs, specsOpen, onTo
         </div>
 
         <div role="group" aria-label="Orientação" className="chip flex">
-          {VIEWS.map(([id, label]) => (
-            <Button key={id} title={`Vista ${label}`} active={s.view === id} onClick={() => update({ view: id })}>
-              {label}
+          {views.map((id) => (
+            <Button key={id} title={VIEW_LABELS[id]?.[1] ?? id} active={s.view === id} onClick={() => update({ view: id })}>
+              {VIEW_LABELS[id]?.[0] ?? id}
             </Button>
           ))}
         </div>

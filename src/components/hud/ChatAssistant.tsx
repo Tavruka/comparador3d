@@ -1,8 +1,8 @@
 /**
  * Consultor automóvel híbrido (painel visual).
  *
- * Camada 1: `processUserQuery` responde localmente (preço, garagem, bagageira,
- * autonomia, orçamento) sem qualquer pedido de rede.
+ * Camada 1: `processUserQuery` responde localmente (garagem, bagageira,
+ * autonomia, potência) sem qualquer pedido de rede.
  * Camada 2: se não houver regra local, `askConsultant` chama o backend
  * (`/api/chat`), que fala com Groq/Gemini/Ollama. As tags devolvidas são
  * convertidas em ações na cena 3D.
@@ -76,10 +76,10 @@ interface Message {
 }
 
 const QUICK_QUESTIONS = [
-  'Qual compensa no preço?',
   'Cabe numa garagem?',
   'Comparar bagageiras',
-  'Alternativas mais baratas',
+  'Qual tem mais autonomia?',
+  'Qual é mais potente?',
 ]
 
 let nextMessageId = 0
@@ -117,7 +117,7 @@ export default function ChatAssistant({
       setInput('')
       push({ role: 'user', text: query })
 
-      // Camada 1: 0 €, resposta imediata.
+      // Camada 1: resposta local imediata, sem custo.
       const local = processUserQuery(query, carA, carB, cars)
       if (!local.needsAi) {
         push({ role: 'assistant', text: local.text, suggestedCars: local.suggestedCars })
@@ -130,7 +130,7 @@ export default function ChatAssistant({
       if (current.recentTs.length >= AI_LIMIT_PER_MIN) {
         push({
           role: 'assistant',
-          text: `Atingiste o limite de ${AI_LIMIT_PER_MIN} perguntas de IA por minuto. Aguarda alguns segundos — perguntas diretas sobre preço, garagem, bagageira, autonomia ou potência funcionam sempre sem limite.`,
+          text: `Atingiste o limite de ${AI_LIMIT_PER_MIN} perguntas de IA por minuto. Aguarda alguns segundos — perguntas diretas sobre garagem, bagageira, autonomia ou potência funcionam sempre sem limite.`,
         })
         setQuota(current)
         return
@@ -165,7 +165,7 @@ export default function ChatAssistant({
           : msg
         push({
           role: 'assistant',
-          text: `${friendly} Experimenta uma pergunta direta sobre preço, garagem, bagageira, autonomia, potência ou orçamento.`,
+          text: `${friendly} Experimenta uma pergunta direta sobre garagem, bagageira, autonomia ou potência.`,
         })
       } finally {
         setBusy(false)

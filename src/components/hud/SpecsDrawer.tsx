@@ -4,12 +4,13 @@ import RadarChart, { type RadarAxis } from './RadarChart'
 import ComparisonBar from '../infographics/ComparisonBar'
 import BlueprintOverlay from '../infographics/BlueprintOverlay'
 import GarageSchematic, { GarageControls } from '../infographics/GarageSchematic'
-import { eur, num } from '../../lib/format'
+import { num } from '../../lib/format'
 import { BAY, type GarageBay } from '../../lib/garage'
 import { DIMENSION_LEGEND, METRIC_DESCRIPTIONS } from '../../lib/measureDescriptions'
 import { FEATURE_CATEGORY_LABELS, getFeatureDef, type FeatureCategory } from '../../lib/extractFeatures'
 import { SLOT_COLORS, type Slot } from '../../lib/theme'
 import type { Car, MeasureKey } from '../../data/cars'
+import { DATA_CONFIDENCE, TOM_CLASSE } from '../../lib/dataQuality'
 import {
   DEFAULT_TARIFFS,
   STATE_LABELS,
@@ -65,7 +66,6 @@ const METRICS_BY_TAB: Record<Exclude<TabId, 'equipamento' | 'resumo'>, Metric[]>
     { label: 'Entre eixos', unit: 'mm', measureKey: 'distancia_eixos', get: (c) => c.dimensoes_mm.distancia_eixos, format: mm },
   ],
   energia: [
-    { label: 'Preço', unit: '€', direction: 'lower', get: (c) => c.preco_eur, format: eur },
     { label: 'Autonomia WLTP', unit: 'km', get: rangeOf, format: (v) => `${num(v)} km` },
     {
       label: 'Consumo WLTP',
@@ -110,7 +110,7 @@ const RADAR: Metric[] = [
   METRICS_BY_TAB.dimensoes[0],
   METRICS_BY_TAB.dimensoes[1],
   METRICS_BY_TAB.dimensoes[3],
-  METRICS_BY_TAB.energia[1],
+  METRICS_BY_TAB.energia[0],
 ]
 
 // --- Resumo -----------------------------------------------------------------
@@ -244,7 +244,7 @@ function ConclusionBlock({ conclusion, single }: { conclusion: Conclusion; singl
       {conclusion.note && <p className="mt-1.5 text-[10px] leading-snug text-white/45">{conclusion.note}</p>}
       {!single && (
         <p className="mt-1.5 text-[10px] leading-snug text-white/40">
-          Nenhum carro ganha só por ser maior ou mais pesado. "Melhor" só aparece em critérios com direção clara, como preço, potência, bagageira ou autonomia.
+          Nenhum carro ganha só por ser maior ou mais pesado. "Melhor" só aparece em critérios com direção clara, como potência, bagageira ou autonomia.
         </p>
       )}
     </section>
@@ -433,6 +433,13 @@ function Sources({ a, b, single, rows }: { a: Car; b: Car; single: boolean; rows
                 'Sem fonte indicada para este veículo.'
               )}
             </p>
+            {car.dataConfidence && (
+              <p className="leading-snug text-white/50" title={DATA_CONFIDENCE[car.dataConfidence].descricao}>
+                Confiança dos dados:{' '}
+                <span className={TOM_CLASSE[DATA_CONFIDENCE[car.dataConfidence].tom]}>{DATA_CONFIDENCE[car.dataConfidence].label}</span>
+                {' · '}{DATA_CONFIDENCE[car.dataConfidence].descricao}
+              </p>
+            )}
             <ul className="space-y-1 border-t border-white/[0.06] pt-1.5">
               {rows.map((row) => {
                 const cell = row[slot === 'A' ? 'a' : 'b']

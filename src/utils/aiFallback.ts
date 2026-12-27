@@ -2,7 +2,7 @@
  * Camada 2 do consultor: fallback de IA enxuto.
  *
  * O prompt leva só os dois carros completos e uma lista minificada dos
- * restantes (`id|marca modelo|preço|autonomia|cv`), para gastar poucos tokens.
+ * restantes (`id|marca modelo|autonomia|cv`), para gastar poucos tokens.
  * O modelo responde em português e pode terminar com uma tag leve:
  *   [ACTION:GARAGE_VIEW] [ACTION:HOLOGRAM] [ACTION:SIDE_VIEW]
  *   [ACTION:TOP_VIEW] [LOAD_B:id-do-carro]
@@ -27,6 +27,10 @@ const ACTION_TAGS: Record<string, UIAction> = {
   REAR_VIEW: 'REAR_VIEW',
 }
 
+/** Nunca envia campos de preço no payload, mesmo em fichas antigas guardadas localmente. */
+const withoutPriceFields = (value: unknown) =>
+  JSON.stringify(value, (key, item) => (/price|pre[cç]o/i.test(key) ? undefined : item))
+
 /** Prompt curto e determinístico para o consultor. */
 export function buildConsultantPrompt(
   query: string,
@@ -39,16 +43,17 @@ export function buildConsultantPrompt(
     .slice(0, 60)
     .map(
       (car) =>
-        `${car.id}|${car.marca} ${car.modelo}|${car.preco_eur ?? '-'}|${rangeKm(car) ?? '-'}|${car.potencia_cv ?? '-'}`,
+        `${car.id}|${car.marca} ${car.modelo}|${rangeKm(car) ?? '-'}|${car.potencia_cv ?? '-'}`,
     )
     .join('\n')
 
   return `És um consultor automóvel para o mercado português. Responde em português, no máximo 3 frases objetivas.
-CARRO A: ${JSON.stringify(carA)}
-CARRO B: ${JSON.stringify(carB)}
-OUTROS CARROS (id|nome|preço €|autonomia km|potência cv):
+CARRO A: ${withoutPriceFields(carA)}
+CARRO B: ${withoutPriceFields(carB)}
+OUTROS CARROS (id|nome|autonomia km|potência cv):
 ${mini || '(nenhum)'}
 PERGUNTA: ${query}
+Não tens preços nem valores de aquisição dos veículos: nunca inventes nem apresentes preços; se perguntarem por preço, diz que essa informação não está disponível e sugere comparar dimensões, autonomia, potência ou bagageira.
 Se fizer sentido visual, termina com uma única tag: [ACTION:GARAGE_VIEW], [ACTION:HOLOGRAM], [ACTION:SIDE_VIEW], [ACTION:TOP_VIEW] ou [LOAD_B:id].`
 }
 
