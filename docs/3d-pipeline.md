@@ -1,4 +1,4 @@
-# Pipeline 3D (carros) — estado e mapeamento
+﻿# Pipeline 3D (carros) — estado e mapeamento
 
 ## Objetivo
 Gerar modelos 3D (GLB) por veículo para usar no comparador, com fallback para a silhueta paramétrica (`src/three/silhouette.ts`) quando não houver GLB.
@@ -134,3 +134,4 @@ Os modelos reais por carro ficam para depois de os genéricos estarem afinados, 
 - Interior gerado é aproximado (não é cockpit real detalhado).
 - Precisa de batch + revisão humana (QA) antes de publicar.
 - Um genérico por carroçaria deforma-se para caber em carros muito diferentes (ex.: Topolino vs Smart #3); o envelope e o entre-eixos seguem o catálogo, o desenho continua genérico.
+
