@@ -8,7 +8,7 @@
 
 export type FuelType = 'EV' | 'PHEV' | 'HEV' | 'Petrol' | 'Diesel'
 
-export type BodyStyle = 'Sedan' | 'SUV' | 'Hatchback' | 'Estate' | 'Coupe'
+export type BodyStyle = 'Sedan' | 'SUV' | 'Hatchback' | 'Estate' | 'Coupe' | 'Van' | 'Cabrio'
 
 export type VehicleSource = 'wikidata' | 'stagehand' | 'preset'
 
@@ -53,7 +53,7 @@ export type VehicleDataInput = Partial<Omit<VehicleData, 'dimensions'>> & {
 
 export const FUEL_TYPES: readonly FuelType[] = ['EV', 'PHEV', 'HEV', 'Petrol', 'Diesel']
 
-export const BODY_STYLES: readonly BodyStyle[] = ['Sedan', 'SUV', 'Hatchback', 'Estate', 'Coupe']
+export const BODY_STYLES: readonly BodyStyle[] = ['Sedan', 'SUV', 'Hatchback', 'Estate', 'Coupe', 'Van', 'Cabrio']
 
 export const VEHICLE_SOURCES: readonly VehicleSource[] = ['wikidata', 'stagehand', 'preset']
 

@@ -77,6 +77,8 @@ export interface CrawlVehicleOptions extends PacingOptions {
    * substitui a entrada em cache). Útil na recolha diária/forçada.
    */
   refresh?: boolean
+  /** Reabre entradas em cache sem medidas reais (incompletas/junk). */
+  refreshIncomplete?: boolean
   /** Sessão de browser já aberta (ex.: uma por marca no lote de fichas). */
   session?: CrawlerSession
   /**
@@ -660,6 +662,8 @@ interface VisitOptions extends ReadOptions {
   cacheTtlMs: number
   /** Ignora a cache na leitura (mesmo dentro do TTL). */
   refresh?: boolean
+  /** Reabre entradas em cache sem medidas reais (incompletas/junk). */
+  refreshIncomplete?: boolean
 }
 
 const DEFAULT_SCRAPE_OPTIONS = {
@@ -672,6 +676,7 @@ const DEFAULT_SCRAPE_OPTIONS = {
   // Desligado por direitos de autor: a app não usa nem mostra imagens de fabricantes.
   collectImages: false,
   refresh: false,
+  refreshIncomplete: false,
 }
 
 /** Opções por omissão + as passadas, já no formato interno de visita. */
@@ -685,13 +690,36 @@ function visitOptionsFor(options: CrawlVehicleOptions): VisitOptions {
     maxTextChars = DEFAULT_SCRAPE_OPTIONS.maxTextChars,
     collectImages = DEFAULT_SCRAPE_OPTIONS.collectImages,
     refresh = DEFAULT_SCRAPE_OPTIONS.refresh,
+    refreshIncomplete = DEFAULT_SCRAPE_OPTIONS.refreshIncomplete,
     onProgress,
   } = options
-  return { extractor, llm, timeoutMs, trimPage, cacheTtlMs, maxTextChars, collectImages, refresh, onProgress }
+  return {
+    extractor,
+    llm,
+    timeoutMs,
+    trimPage,
+    cacheTtlMs,
+    maxTextChars,
+    collectImages,
+    refresh,
+    refreshIncomplete,
+    onProgress,
+  }
 }
 
 function modelCacheKey(url: string, options: VisitOptions): string {
   return `crawl|${url}|${options.extractor}|${options.llm.model ?? ''}|${options.trimPage ? 'trim' : 'full'}`
+}
+
+function cachedHasRealSize(cached: CachedVehicle): boolean {
+  const dims = cached.vehicle.dimensions
+  const estimated = cached.vehicle.estimated ?? []
+  return (
+    dims.lengthMm != null &&
+    dims.widthMm != null &&
+    dims.heightMm != null &&
+    !['lengthMm', 'widthMm', 'heightMm'].some((key) => estimated.includes(key))
+  )
 }
 
 /**
@@ -707,6 +735,7 @@ async function readCachedVehicle(url: string, options: VisitOptions): Promise<Cr
   const hasText = !wantsText || Boolean(cached.rawTextFile || cached.rawText)
   const hasImages = options.collectImages === false || Boolean(cached.imageUrls?.length)
   if (!hasText || !hasImages) return undefined
+  if (options.refreshIncomplete && !cachedHasRealSize(cached)) return undefined
   options.onProgress?.(`A usar cache para ${url}`)
   return { ...cached.vehicle, imageUrls: cached.imageUrls }
 }
@@ -728,11 +757,12 @@ async function visitModel(
     const hasText = !wantsText || cached.rawTextFile || cached.rawText
     const wantsImages = options.collectImages !== false
     const hasImages = !wantsImages || Boolean(cached.imageUrls?.length)
-    if (hasText && hasImages) {
+    const usable = !options.refreshIncomplete || cachedHasRealSize(cached)
+    if (hasText && hasImages && usable) {
       options.onProgress?.(`A usar cache para ${url}`)
       return cached
     }
-    // Entrada antiga sem texto/imagens: volta a abrir para arquivar a página.
+    // Entrada antiga sem texto/imagens, ou incompleta quando se pediu refreshIncomplete: volta a abrir.
   }
 
   const page = session.page

@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "description": "Camada de curadoria do catálogo público (exclusões e overrides por id). É a única fonte de decisões manuais: data/sources/veiculos.json e data/sources/official.json são lidos em modo só-leitura por server/publishCatalog.ts.",
+  "updatedAt": "2026-12-26",
+  "notes": [
+    "Nomes de marca/modelo são os nomes de loja em PT (MAIÚSCULAS), não a nomenclatura ASTRA; as referências ASTRA ficam em astraMatch (metadados internos).",
+    "priceEur é forçado a null na publicação: sem preços enquanto as modalidades (compra, leasing, empresa) não forem comparáveis.",
+    "Campos em falta ficam null; nunca se inventam valores.",
+    "Cada override deve ter source, reason e confidence; cada exclusão deve ter id, category, reason e evidence.",
+    "`astraMatch` num override substitui a referência ASTRA automática (casos em que o matcher por nome falha ou escolhe a variante errada); `astraNote` anexa uma nota à referência automática."
+  ],
+  "exclusions": [
+    {
+      "id": "renault-simular-autonomia",
+      "category": "non_vehicle_page",
+      "reason": "Página de simulador de autonomia/carregamento do Scénic E-Tech, não é um modelo.",
+      "sourceUrl": "https://www.renault.pt/veiculos-eletricos/scenic-e-tech-eletrico/carregamento.html",
+      "evidence": "Nome extraído 'RENAULT SIMULAR AUTONOMIA'; URL é a página de carregamento."
+    },
+    {
+      "id": "bmw-x5-modelos-m",
+      "category": "non_vehicle_page",
+      "reason": "Página de listagem 'Modelos M' da gama X5, não é um modelo.",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/suv/bmw-x5-modelos-m.html",
+      "evidence": "Nome extraído 'BMW X5 MODELOS M'."
+    },
+    {
+      "id": "bmw-modelos-bmw-serie-7-m-berlina",
+      "category": "non_vehicle_page",
+      "reason": "Página de listagem 'Modelos M' da Série 7, não é um modelo.",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/berlina/modelos-bmw-serie-7-m-berlina.html",
+      "evidence": "Nome extraído 'BMW MODELOS BMW SERIE 7 M BERLINA'."
+    },
+    {
+      "id": "bmw-serie-3-berlina-modelos-m",
+      "category": "non_vehicle_page",
+      "reason": "Página de listagem 'Modelos M' da Série 3 berlinas, não é um modelo.",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/berlina/bmw-serie-3-berlina-modelos-m.html",
+      "evidence": "Nome extraído 'BMW SERIE 3 BERLINA MODELOS M'."
+    },
+    {
+      "id": "bmw-serie",
+      "category": "invalid_name",
+      "reason": "Entrada sem modelo identificável: nome genérico 'BMW SERIE' (página da Série 1). Excluir até curadoria de nome/versão.",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/1-series/bmw-1-series/bmw-serie-1.html",
+      "evidence": "Nome extraído 'BMW SERIE'; medidas 4361/1800/1459/2670."
+    },
+    {
+      "id": "dacia-comparar-2-versoes",
+      "category": "non_vehicle_page",
+      "reason": "Página comparador de características do Sandero, não é um modelo.",
+      "sourceUrl": "https://www.dacia.pt/gama/sandero-citadino/comparador-caracteristicas.html",
+      "evidence": "Nome extraído 'DACIA COMPARAR 2 VERSÕES'; URL /comparador-caracteristicas.html."
+    },
+    {
+      "id": "mini-versoes-versao-e-preco",
+      "category": "non_vehicle_page",
+      "reason": "Página de versões e preços (John Cooper Works), não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/john-cooper-works/opcoes-precos.html",
+      "evidence": "Nome extraído 'MINI VERSÕES (VERSÃO E PREÇO)'; URL /opcoes-precos.html."
+    },
+    {
+      "id": "mini-desempenho",
+      "category": "non_vehicle_page",
+      "reason": "Página institucional de desempenho (John Cooper Works), não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/john-cooper-works/desempenho.html",
+      "evidence": "Nome extraído 'MINI DESEMPENHO'; URL /desempenho.html."
+    },
+    {
+      "id": "mini-design",
+      "category": "non_vehicle_page",
+      "reason": "Página institucional de design (John Cooper Works), não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/john-cooper-works/design.html",
+      "evidence": "Nome extraído 'MINI DESIGN'; URL /design.html."
+    },
+    {
+      "id": "mini-experiencia-digital",
+      "category": "non_vehicle_page",
+      "reason": "Página institucional de experiência digital (John Cooper Works), não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/john-cooper-works/experiencia-digital.html",
+      "evidence": "Nome extraído 'MINI EXPERIÊNCIA DIGITAL'; URL /experiencia-digital.html."
+    },
+    {
+      "id": "mini-heranca",
+      "category": "non_vehicle_page",
+      "reason": "Página de história da marca (John Cooper Works), não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/john-cooper-works/historia.html",
+      "evidence": "Nome extraído 'MINI HERANÇA'; URL /historia.html."
+    },
+    {
+      "id": "alfa-romeo-ibrida-diesel",
+      "category": "non_vehicle_page",
+      "reason": "Página de campanha 'Híbridos & Diesel' do Tonale, não é um modelo.",
+      "sourceUrl": "https://www.alfaromeo.pt/modelos/tonale",
+      "evidence": "Nome extraído 'ALFA ROMEO IBRIDA & DIESEL'."
+    },
+    {
+      "id": "mini-comparador-de-viaturas",
+      "category": "non_vehicle_page",
+      "reason": "Página comparador de viaturas, não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/compare-models.html",
+      "evidence": "Nome extraído 'MINI COMPARADOR DE VIATURAS'; URL /compare-models.html."
+    },
+    {
+      "id": "mini-comparar-modelos",
+      "category": "non_vehicle_page",
+      "reason": "Página comparador de modelos, não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/compare-models.html?modelRange=J05&modelCode=81GC&trimCode=S07EP",
+      "evidence": "Nome extraído 'MINI COMPARAR MODELOS'; URL /compare-models.html."
+    },
+    {
+      "id": "mini-blackyard",
+      "category": "non_vehicle_page",
+      "reason": "Página de campanha 'MINI Blackyard', não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/blackyard.html",
+      "evidence": "Nome extraído 'MINI BLACKYARD'; URL /blackyard.html."
+    },
+    {
+      "id": "mini-modelos-precos",
+      "category": "non_vehicle_page",
+      "reason": "Página de listagem 'Modelos & Preços', não é um modelo.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-countryman/modelos.html",
+      "evidence": "Nome extraído 'MINI MODELOS & PREÇOS'; URL /modelos.html."
+    },
+    {
+      "id": "bmw-i7-berlina",
+      "category": "duplicate_entry",
+      "reason": "Duplicado do BMW i7 oficial: mesmas medidas (5395/1950/1558/3215) e mesma geração; manter apenas a entrada oficial `bmw-i7`.",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina.html",
+      "evidence": "Medidas iguais a `bmw-i7` (oficial); página da berlina i7."
+    },
+    {
+      "id": "xpeng-p7mais",
+      "category": "unverified_dims",
+      "reason": "XPeng P7+ é um modelo real, mas as medidas 5071/1937/1512/3000 duplicam exatamente o XPeng P7 oficial (o P7+ tem ~5056 mm). Excluir até confirmar ficha do P7+.",
+      "sourceUrl": "https://www.xpeng-auto.pt/modelos/p7mais",
+      "evidence": "Medidas iguais a `xpeng-p7` (oficial 5071/1937/1512/3000)."
+    }
+  ],
+  "overrides": {
+    "smart-1": {
+      "source": "ASTRA eDatenblatt (e1*2018/858*00227, variante 0010) + ficha da loja SMART",
+      "reason": "Potência de 30 cv estava errada e foi removida; versão/potência por confirmar na gama ASTRA #1.",
+      "confidence": "medium",
+      "fields": {
+        "powerHp": null,
+        "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW."
+      },
+      "astraNote": "Dims batem com ASTRA #1 (e1*2018/858*00227). Variantes de potência 110-200kW."
+    },
+    "smart-3": {
+      "source": "ASTRA eDatenblatt (e1*2018/858*00349, variante 0010) + ficha da loja SMART",
+      "reason": "Potência de 30 cv estava errada e foi removida; versão/potência por confirmar na gama ASTRA #3.",
+      "confidence": "medium",
+      "fields": {
+        "powerHp": null,
+        "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW."
+      },
+      "astraNote": "Dims batem com ASTRA #3 (e1*2018/858*00349)."
+    },
+    "smart-5": {
+      "source": "ASTRA eDatenblatt (e1*2018/858*00532, variante 0010) + ficha da loja SMART",
+      "reason": "Potência de 30 cv estava errada e foi removida; versão/potência por confirmar na gama ASTRA #5.",
+      "confidence": "medium",
+      "fields": {
+        "powerHp": null,
+        "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW."
+      },
+      "astraNote": "Dims batem com ASTRA #5 (e1*2018/858*00532)."
+    },
+    "bmw-xm": {
+      "source": "ASTRA eDatenblatt (e1*2007/46*2066, variante 31CS)",
+      "reason": "Referência ASTRA por nome; dimensões iguais em XM/XM 50e/XM Label — versão por confirmar.",
+      "confidence": "low",
+      "astraNote": "Dims iguais para XM/XM 50e/XM Label; versão (Label/50e) por confirmar."
+    },
+    "toyota-bz4x": {
+      "source": "ASTRA eDatenblatt (e6*2018/858*00144, variante XEAM10(W)) + ficha Toyota PT",
+      "reason": "O matcher automático por nome escolhe bZ4X Touring (mais recente) porque o nome de loja é o tronco 'BZ4X'; as medidas 4690 mm confirmam o bZ4X (não Touring). Referência manual fixada.",
+      "confidence": "high",
+      "fields": {
+        "versionNote": "catalog matches bZ4X (4690mm), not bZ4X Touring (4830mm)"
+      },
+      "astraMatch": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e6*2018/858*00144",
+        "matchedName": "BZ4X",
+        "matchedVariant": "XEAM10(W)",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "non-Touring; catalog dims match 4690mm"
+      }
+    },
+    "toyota-gr-yaris": {
+      "source": "ASTRA eDatenblatt (e6*2007/46*0454, variante GXPA16(G)) + ficha Toyota PT",
+      "reason": "Dimensões 3995/1805/1455/2560 batem com o GR Yaris da ASTRA.",
+      "confidence": "medium",
+      "astraNote": "Dims batem com ASTRA GR YARIS (e6*2007/46*0454)."
+    },
+    "toyota-proace-city": {
+      "source": "Página oficial Toyota PT (Proace City) + cache local",
+      "reason": "Veículo comercial/furgão; \"Hatchback\" estava incorreto. Motorização elétrica a confirmar (existe versão diesel).",
+      "confidence": "medium",
+      "astraNote": "Mesma família ASTRA que City Verso (4403/2785 L1). Confirmar se City vs City Verso.",
+      "fields": {
+        "bodyStyle": "Van"
+      }
+    },
+    "toyota-proace-city-verso": {
+      "source": "Página oficial Toyota PT (Proace City Verso) + cache local",
+      "reason": "Veículo comercial/passageiros; \"Hatchback\" estava incorreto. Motorização elétrica a confirmar (existe versão diesel).",
+      "confidence": "medium",
+      "astraNote": "L1 4403/2785 confirmado. Existe versão longa 4753/2975; elétrica vs combustão por confirmar.",
+      "fields": {
+        "bodyStyle": "Van"
+      }
+    },
+    "toyota-proace": {
+      "source": "Página oficial Toyota PT (Proace) + cache local",
+      "reason": "Veículo comercial/furgão; \"SUV\" estava incorreto. Motorização elétrica a confirmar (existe versão diesel).",
+      "confidence": "medium",
+      "astraNote": "Dims compatíveis com PROACE L2 (3275mm WB). Versão L1/L2/Combi por confirmar.",
+      "fields": {
+        "bodyStyle": "Van"
+      }
+    },
+    "cupra-leon": {
+      "source": "Ficha CUPRA PT (Leon Sportstourer) + ASTRA eDatenblatt (e9*2007/46*3167)",
+      "reason": "Versão Sportstourer é carrinha (Estate); \"Hatchback\" estava incorreto. PHEV 272 cv compatível com E-HYBRID 200 (130+85 kW).",
+      "confidence": "high",
+      "fields": {
+        "model": "LEON SPORTSTOURER",
+        "version": "Sportstourer",
+        "dimensions": {
+          "lengthMm": 4657,
+          "widthMm": 1799,
+          "heightMm": 1437,
+          "wheelbaseMm": 2679
+        },
+        "bodyStyle": "Estate"
+      },
+      "astraMatch": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2007/46*3167",
+        "matchedName": "LEON SP",
+        "matchedVariant": "CFDXDBX0",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "Sportstourer (CFDXDBX0); nome de loja mantido."
+      }
+    },
+    "cupra-terramar": {
+      "source": "ASTRA eDatenblatt (e9*2018/858*04014, variante XDXDBX0)",
+      "reason": "Medidas alinhadas à variante ASTRA TERRAMAR (a ficha da loja não batia no entre-eixos).",
+      "confidence": "high",
+      "fields": {
+        "dimensions": {
+          "lengthMm": 4519,
+          "widthMm": 1869,
+          "heightMm": 1586,
+          "wheelbaseMm": 2676
+        }
+      },
+      "astraNote": "Dims alinhadas à variante ASTRA TERRAMAR (XDXDBX0)."
+    },
+    "alfa-romeo-stelvio-quadrifoglio": {
+      "source": "ASTRA eDatenblatt (e3*2007/46*0435, variante AXS2A) + ficha Alfa Romeo",
+      "reason": "A largura 1955 mm é a largura sem espelhos (ASTRA); 2163 mm é a largura com espelhos.",
+      "confidence": "high",
+      "fields": {
+        "dimensions": {
+          "widthMm": 1955
+        },
+        "widthWithMirrorsMm": 2163
+      },
+      "astraNote": "Largura 1955 mm sem espelhos (ASTRA); 2163 mm com espelhos."
+    },
+    "alfa-romeo-giulia-quadrifoglio": {
+      "source": "ASTRA eDatenblatt (e3*2007/46*0382, variante AXA2)",
+      "reason": "Altura e distância entre eixos alinhadas à variante ASTRA (deltas pequenos dentro da tolerância).",
+      "confidence": "high",
+      "fields": {
+        "dimensions": {
+          "heightMm": 1433,
+          "wheelbaseMm": 2820
+        }
+      }
+    },
+    "xpeng-g9": {
+      "source": "ASTRA eDatenblatt (e4*2018/858*00277, correspondência ta_only)",
+      "reason": "Correspondência ta_only (variante não exata): a altura oficial 1680 mm difere 10 mm da ASTRA (1670 mm, dentro da tolerância de 15 mm). Mantém-se o valor oficial e revê-se manualmente.",
+      "confidence": "medium",
+      "astraNote": "ta_only: altura oficial 1680 mm vs ASTRA 1670 mm (Δ10 mm, dentro da tolerância); mantido o valor oficial."
+    },
+    "toyota-corolla": {
+      "source": "Página oficial Toyota PT (Corolla Hatchback) + cache local",
+      "reason": "Página oficial indica motorização híbrida (1.8 Hybrid 140); \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "HEV"
+      }
+    },
+    "bmw-m3-berlina": {
+      "source": "Página oficial BMW PT (M3 Competition M xDrive Berlina) + cache local",
+      "reason": "Motor M TwinPower Turbo a gasolina; \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-m4-coupe": {
+      "source": "Página oficial BMW PT (M4 Coupé) + cache local",
+      "reason": "Modelo M a gasolina; \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-m4-convertible": {
+      "source": "Página oficial BMW PT (M4 Cabrio) + cache local",
+      "reason": "Conversível/cabrio; \"Coupe\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "bodyStyle": "Cabrio"
+      }
+    },
+    "bmw-m3-touring": {
+      "source": "Página oficial BMW PT (M3 Touring) + cache local",
+      "reason": "Modelo M a gasolina; \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-m2-coupe": {
+      "source": "Página oficial BMW PT (M2 Coupé) + cache local",
+      "reason": "Modelo M a gasolina; \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-z4-roadster": {
+      "source": "Página oficial BMW PT (Z4 M40i Roadster) + cache local",
+      "reason": "Roadster a gasolina; \"EV\" e \"Coupe\" estavam incorretos.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "bodyStyle": "Cabrio"
+      }
+    },
+    "bmw-x2-m35ixdrive": {
+      "source": "Página oficial BMW PT (X2 M35i xDrive) + cache local",
+      "reason": "Página oficial indica gasolina (M35i xDrive); \"EV\" e \"Sedan\" estavam incorretos.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "bodyStyle": "SUV"
+      }
+    },
+    "bmw-x1-m35i-xdrive-suv": {
+      "source": "Página oficial BMW PT (X1 M35i xDrive) + cache local",
+      "reason": "M35i a gasolina; \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-m135": {
+      "source": "Página oficial BMW PT (M135) + cache local",
+      "reason": "Modelo M Performance a gasolina; \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-m235-xdrive-gran-coupe": {
+      "source": "Página oficial BMW PT (M235 xDrive Gran Coupé) + cache local",
+      "reason": "Modelo M Performance a gasolina; \"EV\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "mini-cooper-cabrio": {
+      "source": "Página oficial MINI PT (Cooper Cabrio dados técnicos) + cache local",
+      "reason": "Ficha técnica indica motor gasolina TwinPower Turbo (C/S); \"EV\" e \"Coupe\" estavam incorretos.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "bodyStyle": "Cabrio"
+      }
+    },
+    "cupra-formentor": {
+      "source": "ASTRA eDatenblatt (e9*2007/46*4008) + ficha CUPRA PT",
+      "reason": "Formentor é SUV/crossover; \"Sedan\" estava incorreto. Motorização PHEV mantida (E-HYBRID 204 cv compatível).",
+      "confidence": "high",
+      "fields": {
+        "bodyStyle": "SUV"
+      }
+    },
+    "toyota-proace-max": {
+      "source": "Página oficial Toyota PT (Proace Max) + cache local",
+      "reason": "Veículo comercial/furgão grande; \"SUV\" estava incorreto. Motorização elétrica a confirmar.",
+      "confidence": "medium",
+      "fields": {
+        "bodyStyle": "Van"
+      }
+    },
+    "bmw-4-series-convertible": {
+      "source": "Página oficial BMW PT (Série 4 Cabrio) + cache local",
+      "reason": "Conversível/cabrio; \"Coupe\" estava incorreto.",
+      "confidence": "high",
+      "fields": {
+        "bodyStyle": "Cabrio"
+      }
+    },
+    "toyota-mirai": {
+      "source": "Página oficial Toyota PT (Mirai)",
+      "reason": "Mirai é elétrico a hidrogénio (fuel cell). Sem tipo FCEV no esquema, classificado como EV com nota; rever quando o esquema suportar hidrogénio.",
+      "confidence": "low",
+      "astraNote": "Fuel cell (hidrogénio); tipo FCEV não existe no esquema atual.",
+      "fields": {
+        "fuelType": "EV"
+      }
+    },
+    "bmw-serie-5-berlina": {
+      "source": "Revisão de coerência catálogo BMW (entrada separada do i5)",
+      "reason": "Entrada \"Série 5 Berlina\" (não i5) com 340 cv marcada EV é inconsistente; provável PHEV/combustão. Definido como PHEV por precaução; requer confirmação de versão exata.",
+      "confidence": "low",
+      "powerNote": "Versão exata por confirmar (entrada genérica Série 5, separada do i5).",
+      "fields": {
+        "fuelType": "PHEV"
+      }
+    },
+    "bmw-serie-2-active-tourer": {
+      "source": "Revisão de coerência catálogo BMW (Active Tourer)",
+      "reason": "Active Tourer 225e/230e é PHEV; \"EV\" estava incorreto. Versão exata por confirmar.",
+      "confidence": "medium",
+      "fields": {
+        "fuelType": "PHEV"
+      }
+    },
+    "mini-aceman": {
+      "source": "ASTRA eDatenblatt (e1*2018/858*00382) + catálogo MINI PT",
+      "reason": "Potência no catálogo (184 cv) não coincide com Aceman SE 160 kW (218 cv) nem Aceman E 135 kW (184 cv) do ASTRA; manter valor mas versão por confirmar.",
+      "confidence": "low",
+      "astraNote": "Catálogo 184 cv: coincide com Aceman E 135 kW (184 cv), não com SE 160 kW (218 cv) da referência ASTRA atual (SE/81GC). Rever referência de variante.",
+      "fields": {}
+    },
+    "bmw-ix3": {
+      "source": "BMW Group Portugal, comunicado do iX3 40",
+      "reason": "A entrada herdava autonomia, consumo, peso e velocidade do iX3 50 xDrive (base aberta, variante 31HR).",
+      "confidence": "medium",
+      "semReferencia": true,
+      "astraNote": "Sem referência para o iX3 40; a 31HR é do 50 xDrive.",
+      "fields": {
+        "model": "IX3 40",
+        "powerHp": 320,
+        "rangeWltpKm": 635,
+        "consumptionValue": 14.6,
+        "topSpeedKmh": 200,
+        "batteryKwh": 82.6,
+        "chargeDcKw": 300,
+        "weightKg": null,
+        "emptyKg": null,
+        "maxPermissibleKg": null,
+        "typeApproval": null
+      }
+    },
+    "bmw-i7": {
+      "source": "Página oficial BMW PT (i7 60 xDrive) + ASTRA eDatenblatt",
+      "reason": "Catálogo 544 cv corresponde a i7 60 xDrive (400 kW). Referência ASTRA atual (81HY i7 M70 xDrive 500 kW) é variante errada; dims coincidem.",
+      "confidence": "medium",
+      "astraNote": "Catálogo = i7 60 xDrive (400 kW/544 cv). Match ASTRA 81HY = i7 M70 xDrive (500 kW) — variante errada; dims coincidem.",
+      "fields": {}
+    },
+    "bmw-4-series-coupe": {
+      "source": "Página oficial BMW PT (gama não-i, cache local)",
+      "reason": "Coupé Série 4 (não i4) com versões gasolina/diesel; \"EV\" incorreto.",
+      "confidence": "medium",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-4-series-gran-coupe": {
+      "source": "Página oficial BMW PT (gama não-i, cache local)",
+      "reason": "Gran Coupé Série 4 (não i4) com versões gasolina/diesel; \"EV\" incorreto.",
+      "confidence": "medium",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-m440i-xdrive-gran-coupe": {
+      "source": "Página oficial BMW PT (gama não-i, cache local)",
+      "reason": "M440i é gasolina mild-hybrid (não BEV); \"EV\" incorreto.",
+      "confidence": "medium",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-3-series-touring": {
+      "source": "Página oficial BMW PT (gama não-i, cache local)",
+      "reason": "Série 3 Touring (não i3) com versões gasolina/diesel/plug-in; \"EV\" incorreto. Versão exata por confirmar.",
+      "confidence": "medium",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-serie-2-coupe": {
+      "source": "Página oficial BMW PT (gama não-i, cache local)",
+      "reason": "Série 2 Coupé (não elétrico) com versões gasolina; \"EV\" incorreto.",
+      "confidence": "medium",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    },
+    "bmw-serie-3-berlina": {
+      "source": "Página oficial BMW PT (gama não-i, cache local)",
+      "reason": "Série 3 Berlina 320i/330i etc. (não i3) é gasolina/diesel mild-hybrid; marcado HEV mas versão exata por confirmar.",
+      "confidence": "medium",
+      "fields": {
+        "fuelType": "Petrol"
+      }
+    }
+  },
+  "additions": [
+    {
+      "id": "bmw-ix3-50-xdrive",
+      "brand": "BMW",
+      "model": "IX3 50 XDRIVE",
+      "year": 2026,
+      "priceEur": null,
+      "powerHp": 469,
+      "fuelType": "EV",
+      "bodyStyle": "SUV",
+      "weightKg": 2360,
+      "emptyKg": 2260,
+      "maxPermissibleKg": 2825,
+      "doors": 5,
+      "seats": 5,
+      "topSpeedKmh": 210,
+      "accel0to100S": null,
+      "torqueNm": null,
+      "typeApproval": "e1*2018/858*00579*04",
+      "widthWithMirrorsMm": null,
+      "bootLitres": null,
+      "frunkLitres": null,
+      "batteryKwh": 108.7,
+      "rangeWltpKm": 805,
+      "consumptionValue": 15.1,
+      "consumptionUnit": "kWh/100 km",
+      "chargeAcKw": null,
+      "chargeDcKw": 400,
+      "charge10to80Min": null,
+      "co2Gkm": null,
+      "dimensions": {
+        "lengthMm": 4782,
+        "widthMm": 1895,
+        "heightMm": 1635,
+        "wheelbaseMm": 2897
+      },
+      "estimated": [
+        "year"
+      ],
+      "verification": {
+        "lengthMm": "verified",
+        "widthMm": "verified",
+        "heightMm": "verified",
+        "wheelbaseMm": "verified"
+      },
+      "source": "stagehand",
+      "sourceUrl": "https://newsroom.bmwgroup.com/emea/pt-pt/nova-motorizacao-de-entrada-adicionada-ao-modelo-bmw-ix3/",
+      "updatedAt": "2026-12-24T11:26:48.060Z"
+    }
+  ]
+}

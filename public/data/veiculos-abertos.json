@@ -2,45 +2,65 @@
   {
     "id": "bmw-ix3",
     "brand": "BMW",
-    "model": "ix3",
+    "model": "IX3 40",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 469,
+    "powerHp": 320,
     "fuelType": "EV",
     "bodyStyle": "SUV",
-    "weightKg": 2360,
-    "emptyKg": 2260,
-    "maxPermissibleKg": 2825,
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
     "doors": 5,
     "seats": 5,
-    "topSpeedKmh": 210,
-    "typeApproval": "e1*2018/858*00579*04",
-    "rangeWltpKm": 745,
-    "consumptionValue": 17.3,
+    "topSpeedKmh": 200,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 82.6,
+    "rangeWltpKm": 635,
+    "consumptionValue": 14.6,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": 300,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4780,
-      "widthMm": 1900,
-      "heightMm": 1640,
-      "wheelbaseMm": 2900
+      "lengthMm": 4782,
+      "widthMm": 1895,
+      "heightMm": 1635,
+      "wheelbaseMm": 2897
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
-    "updatedAt": "2026-12-24T17:00:04.471Z"
+    "updatedAt": "2026-12-24T11:26:48.060Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Sem referência para o iX3 40; a 31HR é do 50 xDrive."
+    },
+    "dataConfidence": "unverified"
   },
   {
     "id": "bmw-ix2",
     "brand": "BMW",
-    "model": "iX2",
+    "model": "IX2",
     "year": 2026,
     "priceEur": null,
     "powerHp": 204,
@@ -52,33 +72,52 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 170,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e1*2018/858*00371*06",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 512,
     "consumptionValue": 14.4,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4550,
-      "widthMm": 1850,
+      "lengthMm": 4554,
+      "widthMm": 1845,
       "heightMm": 1560,
-      "wheelbaseMm": 2690
+      "wheelbaseMm": 2692
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-visao-geral.html",
-    "updatedAt": "2026-12-24T17:00:05.249Z"
+    "updatedAt": "2026-12-24T11:26:57.593Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e1*2018/858*00371",
+      "matchedName": "iX2 eDrive20",
+      "matchedVariant": "71GN",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "bmw-ix1",
     "brand": "BMW",
-    "model": "iX1",
+    "model": "IX1",
     "year": 2026,
     "priceEur": null,
     "powerHp": 204,
@@ -90,74 +129,112 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 170,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e1*2018/858*00153*11",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 486,
     "consumptionValue": 15.1,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
       "lengthMm": 4500,
-      "widthMm": 1850,
-      "heightMm": 1620,
-      "wheelbaseMm": 2690
+      "widthMm": 1845,
+      "heightMm": 1616,
+      "wheelbaseMm": 2692
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix1/bmw-ix1.html",
-    "updatedAt": "2026-12-24T17:00:05.952Z"
+    "updatedAt": "2026-12-23T20:39:09.193Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e1*2018/858*00153",
+      "matchedName": "iX1 eDrive20",
+      "matchedVariant": "11HM",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "polestar-3",
-    "brand": "Polestar",
+    "brand": "POLESTAR",
     "model": "3",
     "year": 2026,
     "priceEur": null,
     "powerHp": 333,
     "fuelType": "EV",
     "bodyStyle": "SUV",
-    "weightKg": 2390,
+    "weightKg": 2315,
     "emptyKg": 2290,
     "maxPermissibleKg": 2960,
     "doors": 5,
     "seats": 5,
     "topSpeedKmh": 210,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e9*2018/858*11452*04",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 595,
     "consumptionValue": 17.9,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
       "lengthMm": 4900,
-      "widthMm": 1970,
-      "heightMm": 1610,
-      "wheelbaseMm": 2990
+      "widthMm": 1968,
+      "heightMm": 1614,
+      "wheelbaseMm": 2985
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.polestar.com/pt/polestar-3",
-    "updatedAt": "2026-12-24T17:00:07.235Z"
+    "updatedAt": "2026-12-23T19:50:07.879Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e9*2018/858*11452",
+      "matchedName": "3",
+      "matchedVariant": "YKDD",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "bmw-i7",
     "brand": "BMW",
-    "model": "i7",
+    "model": "I7",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 680,
+    "powerHp": 544,
     "fuelType": "EV",
     "bodyStyle": "Sedan",
     "weightKg": 2845,
@@ -166,33 +243,53 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 250,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e1*2018/858*00154*13",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 634,
     "consumptionValue": 20.1,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 5400,
+      "lengthMm": 5395,
       "widthMm": 1950,
-      "heightMm": 1560,
-      "wheelbaseMm": 3220
+      "heightMm": 1558,
+      "wheelbaseMm": 3215
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina.html",
-    "updatedAt": "2026-12-24T17:00:09.436Z"
+    "updatedAt": "2026-12-23T19:51:00.853Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e1*2018/858*00154",
+      "matchedName": "i7 M70 xDrive",
+      "matchedVariant": "81HY",
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Catálogo = i7 60 xDrive (400 kW/544 cv). Match ASTRA 81HY = i7 M70 xDrive (500 kW) — variante errada; dims coincidem."
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "bmw-i5",
     "brand": "BMW",
-    "model": "i5",
+    "model": "I5",
     "year": 2026,
     "priceEur": null,
     "powerHp": 340,
@@ -204,36 +301,55 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 193,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e1*2018/858*00317*08",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 519,
     "consumptionValue": 17.9,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
-      "heightMm": 1520,
-      "wheelbaseMm": 3000
+      "heightMm": 1515,
+      "wheelbaseMm": 2995
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/i5/bmw-i5-visao-geral.html",
-    "updatedAt": "2026-12-24T17:00:09.888Z"
+    "updatedAt": "2026-12-23T20:39:13.096Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e1*2018/858*00317",
+      "matchedName": "i5 eDrive40",
+      "matchedVariant": "71HH",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "toyota-yaris",
-    "brand": "Toyota",
-    "model": "Yaris",
+    "brand": "TOYOTA",
+    "model": "YARIS",
     "year": 2026,
     "priceEur": null,
-    "powerHp": null,
+    "powerHp": 116,
     "fuelType": "HEV",
     "bodyStyle": "Hatchback",
     "weightKg": 1190,
@@ -242,13 +358,23 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 175,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e6*2007/46*0437*11",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 3960,
-      "widthMm": 1750,
+      "lengthMm": 3940,
+      "widthMm": 1745,
       "heightMm": 1500,
       "wheelbaseMm": 2560
     },
@@ -256,22 +382,31 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.toyota.pt/carros/yaris",
-    "updatedAt": "2026-12-24T17:00:10.456Z"
+    "updatedAt": "2026-12-23T20:39:44.273Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e6*2007/46*0437",
+      "matchedName": "YARIS",
+      "matchedVariant": "MXPH11(H)",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "toyota-c-hr",
-    "brand": "Toyota",
+    "brand": "TOYOTA",
     "model": "C-HR",
     "year": 2026,
     "priceEur": null,
-    "powerHp": null,
+    "powerHp": 140,
     "fuelType": "HEV",
     "bodyStyle": "Hatchback",
     "weightKg": 1520,
@@ -280,36 +415,55 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 175,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e6*2018/858*00294*05",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4360,
-      "widthMm": 1830,
-      "heightMm": 1560,
+      "lengthMm": 4362,
+      "widthMm": 1832,
+      "heightMm": 1558,
       "wheelbaseMm": 2640
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.toyota.pt/carros/c-hr",
-    "updatedAt": "2026-12-24T17:00:10.966Z"
+    "updatedAt": "2026-12-23T20:39:47.101Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e6*2018/858*00294",
+      "matchedName": "C-HR",
+      "matchedVariant": "ZYX20(H)",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "cupra-raval",
     "brand": "CUPRA",
-    "model": "Raval",
+    "model": "RAVAL",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 135,
+    "powerHp": 226,
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": 1589,
@@ -318,36 +472,53 @@
     "doors": 5,
     "seats": 5,
     "topSpeedKmh": 160,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e9*2018/858*11812*01",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 328,
     "consumptionValue": 13.8,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4050,
-      "widthMm": 1780,
-      "heightMm": 1510,
-      "wheelbaseMm": 2590
+      "lengthMm": 4046,
+      "widthMm": 1784,
+      "heightMm": 1514,
+      "wheelbaseMm": 2593
     },
-    "estimated": [
-      "year"
-    ],
+    "estimated": [],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.cupraofficial.pt/cupra-raval/cupra-raval",
-    "updatedAt": "2026-12-24T17:00:12.141Z"
+    "updatedAt": "2026-12-23T20:40:31.652Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e9*2018/858*11812",
+      "matchedName": "RAVAL 99kW",
+      "matchedVariant": "ACEEEFMA1X0",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "cupra-born",
     "brand": "CUPRA",
-    "model": "Born",
+    "model": "BORN",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 231,
+    "powerHp": 326,
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": 1964,
@@ -356,74 +527,110 @@
     "doors": 5,
     "seats": 5,
     "topSpeedKmh": 160,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e9*2018/858*04001*20",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 625,
     "consumptionValue": 14.5,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4340,
-      "widthMm": 1810,
-      "heightMm": 1540,
-      "wheelbaseMm": 2770
+      "lengthMm": 4336,
+      "widthMm": 1809,
+      "heightMm": 1543,
+      "wheelbaseMm": 2771
     },
-    "estimated": [
-      "year"
-    ],
+    "estimated": [],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.cupraofficial.pt/cupra-born/cupra-born",
-    "updatedAt": "2026-12-24T17:00:12.697Z"
+    "updatedAt": "2026-12-23T20:40:34.365Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e9*2018/858*04001",
+      "matchedName": "BORN 170 KW 79/84 KWH",
+      "matchedVariant": "BEEJAD8SX2",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "cupra-formentor",
     "brand": "CUPRA",
-    "model": "Formentor",
+    "model": "FORMENTOR",
     "year": 2026,
     "priceEur": null,
-    "powerHp": null,
-    "fuelType": "HEV",
-    "bodyStyle": "Sedan",
+    "powerHp": 204,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
     "weightKg": 1742,
     "emptyKg": 1642,
     "maxPermissibleKg": 2200,
     "doors": 5,
     "seats": 5,
     "topSpeedKmh": 220,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e9*2007/46*4008*34",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4450,
-      "widthMm": 1840,
-      "heightMm": 1540,
-      "wheelbaseMm": 2680
+      "lengthMm": 4451,
+      "widthMm": 1839,
+      "heightMm": 1537,
+      "wheelbaseMm": 2679
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.cupraofficial.pt/cupra-formentor/cupra-formentor",
-    "updatedAt": "2026-12-24T17:00:13.245Z"
+    "updatedAt": "2026-12-23T20:40:37.047Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e9*2007/46*4008",
+      "matchedName": "FORMENTOR E-HYBRID",
+      "matchedVariant": "CXDUCAX0",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "lexus-es",
-    "brand": "Lexus",
+    "brand": "LEXUS",
     "model": "ES",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 227,
+    "powerHp": 224,
     "fuelType": "EV",
     "bodyStyle": "Sedan",
     "weightKg": 2225,
@@ -432,12 +639,22 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 160,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e5*2018/858*00527*01",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 530,
     "consumptionValue": 16,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 5150,
+      "lengthMm": 5145,
       "widthMm": 1920,
       "heightMm": 1560,
       "wheelbaseMm": 2950
@@ -446,22 +663,31 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.lexus.pt/new-cars/es/overview",
-    "updatedAt": "2026-12-24T17:00:14.092Z"
+    "updatedAt": "2026-12-23T20:40:39.741Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e5*2018/858*00527",
+      "matchedName": "ES350E",
+      "matchedVariant": "XXZM21(E)",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "mini-aceman",
     "brand": "MINI",
-    "model": "Aceman",
+    "model": "ACEMAN",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 218,
+    "powerHp": 184,
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": 1785,
@@ -470,28 +696,48 @@
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 170,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e1*2018/858*00382*04",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 388,
     "consumptionValue": 14.6,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4080,
-      "widthMm": 1750,
-      "heightMm": 1510,
-      "wheelbaseMm": 2610
+      "lengthMm": 4079,
+      "widthMm": 1754,
+      "heightMm": 1514,
+      "wheelbaseMm": 2606
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-aceman/ofertas.html",
-    "updatedAt": "2026-12-24T17:00:15.671Z"
+    "updatedAt": "2026-12-23T20:40:46.625Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e1*2018/858*00382",
+      "matchedName": "Aceman SE",
+      "matchedVariant": "81GC",
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Catálogo 184 cv: coincide com Aceman E 135 kW (184 cv), não com SE 160 kW (218 cv) da referência ASTRA atual (SE/81GC). Rever referência de variante."
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "xpeng-g6",
@@ -499,7 +745,7 @@
     "model": "G6",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 190,
+    "powerHp": 487,
     "fuelType": "EV",
     "bodyStyle": "SUV",
     "weightKg": 2195,
@@ -508,12 +754,22 @@
     "doors": 5,
     "seats": 5,
     "topSpeedKmh": 200,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e4*2018/858*00205*00",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 550,
     "consumptionValue": 17.9,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4750,
+      "lengthMm": 4758,
       "widthMm": 1920,
       "heightMm": 1650,
       "wheelbaseMm": 2890
@@ -522,14 +778,23 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.xpeng-auto.pt/modelos/g6",
-    "updatedAt": "2026-12-24T17:00:16.181Z"
+    "updatedAt": "2026-12-23T20:41:31.421Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e4*2018/858*00205",
+      "matchedName": "G6",
+      "matchedVariant": "A0B0",
+      "strictVariant": true,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
   },
   {
     "id": "xpeng-g9",
@@ -537,7 +802,7 @@
     "model": "G9",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 351,
+    "powerHp": 575,
     "fuelType": "EV",
     "bodyStyle": "SUV",
     "weightKg": 2390,
@@ -546,28 +811,48 @@
     "doors": 5,
     "seats": 5,
     "topSpeedKmh": 200,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e4*2018/858*00277*02",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 585,
     "consumptionValue": 18.6,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 4890,
-      "widthMm": 1940,
+      "lengthMm": 4891,
+      "widthMm": 1937,
       "heightMm": 1680,
-      "wheelbaseMm": 3000
+      "wheelbaseMm": 2998
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.xpeng-auto.pt/modelos/g9",
-    "updatedAt": "2026-12-24T17:00:16.798Z"
+    "updatedAt": "2026-12-23T20:41:33.385Z",
+    "astraMatch": {
+      "method": "ta_only",
+      "typeApprovalBase": "e4*2018/858*00277",
+      "matchedName": "G9",
+      "matchedVariant": "A0B0",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "ta_only: altura oficial 1680 mm vs ASTRA 1670 mm (Δ10 mm, dentro da tolerância); mantido o valor oficial."
+    },
+    "dataConfidence": "medium"
   },
   {
     "id": "xpeng-p7",
@@ -575,7 +860,7 @@
     "model": "P7+",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 313,
+    "powerHp": 606,
     "fuelType": "EV",
     "bodyStyle": "Sedan",
     "weightKg": 2200,
@@ -584,27 +869,2622 @@
     "doors": 5,
     "seats": 5,
     "topSpeedKmh": 200,
+    "accel0to100S": null,
+    "torqueNm": null,
     "typeApproval": "e5*2018/858*00541*01",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
     "rangeWltpKm": 530,
     "consumptionValue": 16.4,
     "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
     "dimensions": {
-      "lengthMm": 5070,
-      "widthMm": 1940,
-      "heightMm": 1510,
+      "lengthMm": 5071,
+      "widthMm": 1937,
+      "heightMm": 1512,
       "wheelbaseMm": 3000
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
-    "source": "preset",
+    "source": "stagehand",
     "sourceUrl": "https://www.xpeng-auto.pt/modelos/p7mais",
-    "updatedAt": "2026-12-24T17:00:17.253Z"
+    "updatedAt": "2026-12-23T20:41:35.352Z",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e5*2018/858*00541",
+      "matchedName": "P7+",
+      "matchedVariant": "A0A0",
+      "strictVariant": true,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
+  },
+  {
+    "id": "smart-3",
+    "brand": "SMART",
+    "model": "#3",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4400,
+      "widthMm": 1844,
+      "heightMm": 1556,
+      "wheelbaseMm": 2785
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://pt.smart.com/pt/models/hashtag-three",
+    "updatedAt": "2026-12-25T15:42:33.334Z",
+    "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e1*2018/858*00349",
+      "matchedName": "#3",
+      "matchedVariant": "0010",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "Dims batem com ASTRA #3 (e1*2018/858*00349)."
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "fiat-topolino",
+    "brand": "FIAT",
+    "model": "TOPOLINO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 2558,
+      "widthMm": 1400,
+      "heightMm": 1400,
+      "wheelbaseMm": 1535
+    },
+    "estimated": [
+      "year",
+      "wheelbaseMm"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.fiat.pt/modelos/topolino/caracteristicas-tecnicas",
+    "updatedAt": "2026-12-25T15:09:25.721Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "renault-clio",
+    "brand": "RENAULT",
+    "model": "CLIO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4116,
+      "widthMm": 1768,
+      "heightMm": 1451,
+      "wheelbaseMm": 2591
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.renault.pt/veiculos-hibridos/clio.html",
+    "updatedAt": "2026-12-25T15:09:52.918Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "polestar-4-coupe",
+    "brand": "POLESTAR",
+    "model": "4 COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 272,
+    "fuelType": "EV",
+    "bodyStyle": "Coupe",
+    "weightKg": 2230,
+    "dimensions": {
+      "lengthMm": 4840,
+      "widthMm": 1994,
+      "heightMm": 1534,
+      "wheelbaseMm": 2999
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.polestar.com/pt/polestar-4-models/polestar-4-coupe",
+    "updatedAt": "2026-12-25T15:43:29.487Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "smart-1",
+    "brand": "SMART",
+    "model": "#1",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4270,
+      "widthMm": 1822,
+      "heightMm": 1636,
+      "wheelbaseMm": 2750
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://pt.smart.com/pt/models/hashtag-one",
+    "updatedAt": "2026-12-25T15:42:50.814Z",
+    "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e1*2018/858*00227",
+      "matchedName": "#1",
+      "matchedVariant": "0010",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "Dims batem com ASTRA #1 (e1*2018/858*00227). Variantes de potência 110-200kW."
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "polestar-4-suv",
+    "brand": "POLESTAR",
+    "model": "4 SUV",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 272,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2265,
+    "dimensions": {
+      "lengthMm": 4840,
+      "widthMm": 1994,
+      "heightMm": 1556,
+      "wheelbaseMm": 2999
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.polestar.com/pt/polestar-4-models/polestar-4-suv",
+    "updatedAt": "2026-12-25T15:43:29.487Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "smart-5",
+    "brand": "SMART",
+    "model": "#5",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1920,
+      "heightMm": 1705,
+      "wheelbaseMm": 2900
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://pt.smart.com/pt/models/hashtag-five",
+    "updatedAt": "2026-12-25T15:43:05.341Z",
+    "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e1*2018/858*00532",
+      "matchedName": "#5",
+      "matchedVariant": "0010",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "Dims batem com ASTRA #5 (e1*2018/858*00532)."
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "bmw-ix5",
+    "brand": "BMW",
+    "model": "IX5",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 578,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4994,
+      "widthMm": 2000,
+      "heightMm": 1748,
+      "wheelbaseMm": 3035
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/suv/bmw-ix5.html",
+    "updatedAt": "2026-12-25T15:46:45.710Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-ix4",
+    "brand": "BMW",
+    "model": "IX4",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 469,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4782,
+      "widthMm": 1895,
+      "heightMm": 1595,
+      "wheelbaseMm": 2897
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/suv/bmw-ix4.html",
+    "updatedAt": "2026-12-25T15:46:45.711Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x5",
+    "brand": "BMW",
+    "model": "X5",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 400,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4994,
+      "widthMm": 2000,
+      "heightMm": 1751,
+      "wheelbaseMm": 3035
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/suv/bmw-x5.html",
+    "updatedAt": "2026-12-25T15:47:04.038Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-5-berlina-phev",
+    "brand": "BMW",
+    "model": "SERIE 5 BERLINA PHEV",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "PHEV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1515,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-serie-5-visao-geral/sedan/bmw-serie-5-berlina-phev-visao-geral.html",
+    "updatedAt": "2026-12-25T15:47:04.040Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-5-berlina",
+    "brand": "BMW",
+    "model": "SERIE 5 BERLINA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "PHEV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1515,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-serie-5-visao-geral/sedan/bmw-serie-5-berlina-visao-geral.html",
+    "updatedAt": "2026-12-25T15:47:04.041Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-4-series-coupe",
+    "brand": "BMW",
+    "model": "4 SERIES COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 184,
+    "fuelType": "Petrol",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4768,
+      "widthMm": 1852,
+      "heightMm": 1383,
+      "wheelbaseMm": 2851
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/4-series/coupe/bmw-4-series-coupe.html",
+    "updatedAt": "2026-12-25T15:47:04.042Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-i5-touring",
+    "brand": "BMW",
+    "model": "I5 TOURING",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "EV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1515,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/i5/bmw-i5-touring.html",
+    "updatedAt": "2026-12-25T15:47:04.043Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-i3-berlina",
+    "brand": "BMW",
+    "model": "I3 BERLINA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 469,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4760,
+      "widthMm": 1865,
+      "heightMm": 1480,
+      "wheelbaseMm": 2897
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/3-series/berlina/bmw-i3-berlina.html",
+    "updatedAt": "2026-12-25T15:47:04.044Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-i5-touring-m60-xdrive",
+    "brand": "BMW",
+    "model": "I5 TOURING M60 XDRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "EV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1515,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/i5-m60/bmw-i5-touring-m60-xdrive.html",
+    "updatedAt": "2026-12-25T15:47:04.047Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-i4-gran-coupe",
+    "brand": "BMW",
+    "model": "I4 GRAN COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "EV",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4783,
+      "widthMm": 1852,
+      "heightMm": 1448,
+      "wheelbaseMm": 2856
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/i4/bmw-i4-gran-coupe.html",
+    "updatedAt": "2026-12-25T15:47:04.048Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-i4-m60-xdrive-gran-coupe",
+    "brand": "BMW",
+    "model": "I4 M60 XDRIVE GRAN COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 601,
+    "fuelType": "EV",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4783,
+      "widthMm": 1852,
+      "heightMm": 1448,
+      "wheelbaseMm": 2856
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/bmw-i4-m60/bmw-i4-m60-xdrive-gran-coupe.html",
+    "updatedAt": "2026-12-25T15:47:04.049Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-xm",
+    "brand": "BMW",
+    "model": "XM",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 748,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5110,
+      "widthMm": 2005,
+      "heightMm": 1755,
+      "wheelbaseMm": 3105
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/xm/bmw-xm.html",
+    "updatedAt": "2026-12-25T15:47:04.052Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e1*2007/46*2066",
+      "matchedName": "XM Label",
+      "matchedVariant": "31CS",
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Dims iguais para XM/XM 50e/XM Label; versão (Label/50e) por confirmar."
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "bmw-x3-phev",
+    "brand": "BMW",
+    "model": "X3 PHEV",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 272,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4755,
+      "widthMm": 1920,
+      "heightMm": 1660,
+      "wheelbaseMm": 2865
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/x3/bmw-x3-phev.html",
+    "updatedAt": "2026-12-25T15:47:04.053Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-7-berlina",
+    "brand": "BMW",
+    "model": "SERIE 7 BERLINA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 489,
+    "fuelType": "PHEV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5395,
+      "widthMm": 1950,
+      "heightMm": 1550,
+      "wheelbaseMm": 3215
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-serie-7-berlina.html",
+    "updatedAt": "2026-12-25T15:47:17.128Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m5-berlina",
+    "brand": "BMW",
+    "model": "M5 BERLINA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 727,
+    "fuelType": "PHEV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5096,
+      "widthMm": 1970,
+      "heightMm": 1510,
+      "wheelbaseMm": 2857
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/m5-series/bmw-m5-berlina.html",
+    "updatedAt": "2026-12-25T15:47:17.130Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-5-series-touring-phev",
+    "brand": "BMW",
+    "model": "5 SERIES TOURING PHEV",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "PHEV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1515,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-serie-5-visao-geral/5-series-touring/bmw-5-series-touring-phev.html",
+    "updatedAt": "2026-12-25T15:47:17.131Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m5-touring",
+    "brand": "BMW",
+    "model": "M5 TOURING",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 727,
+    "fuelType": "PHEV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5096,
+      "widthMm": 1970,
+      "heightMm": 1516,
+      "wheelbaseMm": 3006
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/m5-series/bmw-m5-touring.html",
+    "updatedAt": "2026-12-25T15:47:17.132Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-3-berlina-hibrido-plug-in",
+    "brand": "BMW",
+    "model": "SERIE 3 BERLINA HIBRIDO PLUG IN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 292,
+    "fuelType": "PHEV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4713,
+      "widthMm": 1827,
+      "heightMm": 1446,
+      "wheelbaseMm": 2851
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/3-series/bmw-serie-3-berlina/bmw-serie-3-berlina-hibrido-plug-in.html",
+    "updatedAt": "2026-12-25T15:47:17.133Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-3-touring-hibrido-plug-in",
+    "brand": "BMW",
+    "model": "SERIE 3 TOURING HIBRIDO PLUG IN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 292,
+    "fuelType": "PHEV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4713,
+      "widthMm": 1827,
+      "heightMm": 1448,
+      "wheelbaseMm": 2851
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/3-series/bmw-3-series-touring/bmw-serie-3-touring-hibrido-plug-in.html",
+    "updatedAt": "2026-12-25T15:47:17.134Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-2-active-tourer",
+    "brand": "BMW",
+    "model": "SERIE 2 ACTIVE TOURER",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 122,
+    "fuelType": "PHEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4386,
+      "widthMm": 1824,
+      "heightMm": 1576,
+      "wheelbaseMm": 2670
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/Serie-2/2-series-active-tourer/bmw-serie-2-active-tourer.html",
+    "updatedAt": "2026-12-25T15:47:17.136Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x7",
+    "brand": "BMW",
+    "model": "X7",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 381,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5181,
+      "widthMm": 2000,
+      "heightMm": 1835,
+      "wheelbaseMm": 3105
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/x7/bmw-x7.html",
+    "updatedAt": "2026-12-25T15:47:17.137Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x7-m60i",
+    "brand": "BMW",
+    "model": "X7 M60I",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 530,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5181,
+      "widthMm": 2000,
+      "heightMm": 1835,
+      "wheelbaseMm": 3105
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/x7-m60i/bmw-x7-m60i.html",
+    "updatedAt": "2026-12-25T15:47:17.138Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x6",
+    "brand": "BMW",
+    "model": "X6",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 530,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4960,
+      "widthMm": 2004,
+      "heightMm": 1700,
+      "wheelbaseMm": 2975
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/x6/bmw-x6.html",
+    "updatedAt": "2026-12-25T15:47:17.140Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x6-m-models",
+    "brand": "BMW",
+    "model": "X6 M MODELS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 625,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4948,
+      "widthMm": 2019,
+      "heightMm": 1695,
+      "wheelbaseMm": 2972
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/x6-m/bmw-x6-m-models.html",
+    "updatedAt": "2026-12-25T15:47:17.141Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x3",
+    "brand": "BMW",
+    "model": "X3",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 443,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4755,
+      "widthMm": 1920,
+      "heightMm": 1660,
+      "wheelbaseMm": 2865
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/x3/bmw-x3.html",
+    "updatedAt": "2026-12-25T15:47:17.142Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x3-m50",
+    "brand": "BMW",
+    "model": "X3 M50",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 443,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4755,
+      "widthMm": 1920,
+      "heightMm": 1660,
+      "wheelbaseMm": 2865
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/x3-m50/bmw-x3-m50.html",
+    "updatedAt": "2026-12-25T15:47:17.143Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x2",
+    "brand": "BMW",
+    "model": "X2",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 170,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4554,
+      "widthMm": 1845,
+      "heightMm": 1590,
+      "wheelbaseMm": 2692
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/X2/bmw-x2-visao-geral.html",
+    "updatedAt": "2026-12-25T15:47:17.144Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x2-m35ixdrive",
+    "brand": "BMW",
+    "model": "X2 M35IXDRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 300,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4567,
+      "widthMm": 1845,
+      "heightMm": 1575,
+      "wheelbaseMm": 2692
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/x2-m35i/bmw-x2-m35ixdrive-visao-geral.html",
+    "updatedAt": "2026-12-25T15:47:17.145Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-x1-m35i-xdrive-suv",
+    "brand": "BMW",
+    "model": "X1 M35I XDRIVE SUV",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 136,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4500,
+      "widthMm": 1845,
+      "heightMm": 1642,
+      "wheelbaseMm": 2692
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/x1-m35i/bmw-x1-m35i-xdrive-suv.html",
+    "updatedAt": "2026-12-25T15:47:17.147Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-5-series-touring",
+    "brand": "BMW",
+    "model": "5 SERIES TOURING",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 197,
+    "fuelType": "HEV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 5060,
+      "widthMm": 1900,
+      "heightMm": 1515,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-serie-5-visao-geral/5-series-touring/bmw-5-series-touring.html",
+    "updatedAt": "2026-12-25T15:47:17.149Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m4-coupe",
+    "brand": "BMW",
+    "model": "M4 COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 551,
+    "fuelType": "Petrol",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4801,
+      "widthMm": 1918,
+      "heightMm": 1399,
+      "wheelbaseMm": 2857
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/4-modelos/bmw-m4-coupe.html",
+    "updatedAt": "2026-12-25T15:47:17.151Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-4-series-gran-coupe",
+    "brand": "BMW",
+    "model": "4 SERIES GRAN COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 245,
+    "fuelType": "Petrol",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4783,
+      "widthMm": 1852,
+      "heightMm": 1442,
+      "wheelbaseMm": 2856
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/4-series/gran-coupe/bmw-4-series-gran-coupe.html",
+    "updatedAt": "2026-12-25T15:47:17.152Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m440i-xdrive-gran-coupe",
+    "brand": "BMW",
+    "model": "M440I XDRIVE GRAN COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 184,
+    "fuelType": "Petrol",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4783,
+      "widthMm": 1852,
+      "heightMm": 1442,
+      "wheelbaseMm": 2856
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/m440i-xdrive-gran-coupe/bmw-m440i-xdrive-gran-coupe.html",
+    "updatedAt": "2026-12-25T15:47:17.154Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-4-series-convertible",
+    "brand": "BMW",
+    "model": "4 SERIES CONVERTIBLE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 392,
+    "fuelType": "HEV",
+    "bodyStyle": "Cabrio",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4770,
+      "widthMm": 1852,
+      "heightMm": 1394,
+      "wheelbaseMm": 2851
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/4-series/convertible/bmw-4-series-convertible.html",
+    "updatedAt": "2026-12-25T15:47:17.155Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m4-convertible",
+    "brand": "BMW",
+    "model": "M4 CONVERTIBLE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 530,
+    "fuelType": "Petrol",
+    "bodyStyle": "Cabrio",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4801,
+      "widthMm": 1887,
+      "heightMm": 1399,
+      "wheelbaseMm": 2857
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/4-modelos/bmw-m4-convertible.html",
+    "updatedAt": "2026-12-25T15:47:17.157Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-3-berlina",
+    "brand": "BMW",
+    "model": "SERIE 3 BERLINA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 211,
+    "fuelType": "Petrol",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4765,
+      "widthMm": 1850,
+      "heightMm": 1455,
+      "wheelbaseMm": 2860
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/3-series/berlina/bmw-serie-3-berlina.html",
+    "updatedAt": "2026-12-25T15:47:17.158Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m3-berlina",
+    "brand": "BMW",
+    "model": "M3 BERLINA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 530,
+    "fuelType": "Petrol",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4801,
+      "widthMm": 1903,
+      "heightMm": 1438,
+      "wheelbaseMm": 2857
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/modelos-m-bmw-serie-3/bmw-m3-berlina.html",
+    "updatedAt": "2026-12-25T15:47:17.159Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-3-series-touring",
+    "brand": "BMW",
+    "model": "3 SERIES TOURING",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 245,
+    "fuelType": "Petrol",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4713,
+      "widthMm": 1827,
+      "heightMm": 1445,
+      "wheelbaseMm": 2851
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/3-series/bmw-3-series-touring/bmw-3-series-touring.html",
+    "updatedAt": "2026-12-25T15:47:17.160Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m3-touring",
+    "brand": "BMW",
+    "model": "M3 TOURING",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 530,
+    "fuelType": "Petrol",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4801,
+      "widthMm": 1903,
+      "heightMm": 1446,
+      "wheelbaseMm": 2857
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/modelos-m-bmw-serie-3/bmw-m3-touring.html",
+    "updatedAt": "2026-12-25T15:47:17.161Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-serie-2-coupe",
+    "brand": "BMW",
+    "model": "SERIE 2 COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 156,
+    "fuelType": "Petrol",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4537,
+      "widthMm": 1838,
+      "heightMm": 1390,
+      "wheelbaseMm": 2741
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/Serie-2/2-serie-coupe/bmw-serie-2-coupe.html",
+    "updatedAt": "2026-12-25T15:47:17.162Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m2-coupe",
+    "brand": "BMW",
+    "model": "M2 COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 480,
+    "fuelType": "Petrol",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4580,
+      "widthMm": 1887,
+      "heightMm": 1404,
+      "wheelbaseMm": 2747
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/bmw-2-series-m-models/bmw-m2-coupe.html",
+    "updatedAt": "2026-12-25T15:47:17.163Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-2-series-gran-coupe",
+    "brand": "BMW",
+    "model": "2 SERIES GRAN COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 170,
+    "fuelType": "HEV",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4546,
+      "widthMm": 1800,
+      "heightMm": 1445,
+      "wheelbaseMm": 2670
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/Serie-2/gran-coupe/bmw-2-series-gran-coupe.html",
+    "updatedAt": "2026-12-25T15:47:17.164Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m235-xdrive-gran-coupe",
+    "brand": "BMW",
+    "model": "M235 XDRIVE GRAN COUPE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 300,
+    "fuelType": "Petrol",
+    "bodyStyle": "Coupe",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4546,
+      "widthMm": 1800,
+      "heightMm": 1445,
+      "wheelbaseMm": 2670
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/m235-xdrive-gran-coupe/bmw-m235-xdrive-gran-coupe.html",
+    "updatedAt": "2026-12-25T15:47:17.165Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-m135",
+    "brand": "BMW",
+    "model": "M135",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 300,
+    "fuelType": "Petrol",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4361,
+      "widthMm": 1800,
+      "heightMm": 1459,
+      "wheelbaseMm": 2670
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/bmw-m-135/bmw-m135.html",
+    "updatedAt": "2026-12-25T15:47:17.168Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e1*2018/858*00397",
+      "matchedName": "M135 xDrive",
+      "matchedVariant": "21GE",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "bmw-z4-roadster",
+    "brand": "BMW",
+    "model": "Z4 ROADSTER",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 340,
+    "fuelType": "Petrol",
+    "bodyStyle": "Cabrio",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4324,
+      "widthMm": 1864,
+      "heightMm": 1303,
+      "wheelbaseMm": 2470
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/z4-m40i/bmw-z4-roadster.html",
+    "updatedAt": "2026-12-25T15:47:17.170Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "renault-4-roland-garros",
+    "brand": "RENAULT",
+    "model": "4 ROLAND GARROS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 150,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4144,
+      "widthMm": 1808,
+      "heightMm": 1552,
+      "wheelbaseMm": 2624
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.renault.pt/veiculos-eletricos/renault-4-roland-garros.html",
+    "updatedAt": "2026-12-25T16:04:22.830Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-yaris-cross",
+    "brand": "TOYOTA",
+    "model": "YARIS CROSS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 116,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4172,
+      "widthMm": 1765,
+      "heightMm": 1595,
+      "wheelbaseMm": 2560
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/yaris-cross",
+    "updatedAt": "2026-12-25T16:06:51.686Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-corolla",
+    "brand": "TOYOTA",
+    "model": "COROLLA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 140,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4370,
+      "widthMm": 1790,
+      "heightMm": 1460,
+      "wheelbaseMm": 2640
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/corolla-hatchback",
+    "updatedAt": "2026-12-25T16:07:24.195Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-corolla-sedan",
+    "brand": "TOYOTA",
+    "model": "COROLLA SEDAN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 140,
+    "fuelType": "HEV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4630,
+      "widthMm": 1780,
+      "heightMm": 1435,
+      "wheelbaseMm": 2700
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/corolla-sedan",
+    "updatedAt": "2026-12-25T16:07:57.880Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-corolla-cross",
+    "brand": "TOYOTA",
+    "model": "COROLLA CROSS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 140,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4460,
+      "widthMm": 1825,
+      "heightMm": 1620,
+      "wheelbaseMm": 2640
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/corolla-cross",
+    "updatedAt": "2026-12-25T16:08:15.714Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-prius-plug-in",
+    "brand": "TOYOTA",
+    "model": "PRIUS PLUG-IN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 223,
+    "fuelType": "PHEV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4599,
+      "widthMm": 1782,
+      "heightMm": 1420,
+      "wheelbaseMm": 2750
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/prius-plugin",
+    "updatedAt": "2026-12-25T16:08:31.928Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-rav4",
+    "brand": "TOYOTA",
+    "model": "RAV4",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 272,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4600,
+      "widthMm": 1855,
+      "heightMm": 1685,
+      "wheelbaseMm": 2690
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/rav4",
+    "updatedAt": "2026-12-25T16:08:49.103Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-bz4x",
+    "brand": "TOYOTA",
+    "model": "BZ4X",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 167,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4690,
+      "widthMm": 1860,
+      "heightMm": 1650,
+      "wheelbaseMm": 2850
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/bz4x",
+    "updatedAt": "2026-12-25T16:09:06.509Z",
+    "versionNote": "catalog matches bZ4X (4690mm), not bZ4X Touring (4830mm)",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e6*2018/858*00144",
+      "matchedName": "BZ4X",
+      "matchedVariant": "XEAM10(W)",
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "non-Touring; catalog dims match 4690mm"
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "toyota-bz4x-touring",
+    "brand": "TOYOTA",
+    "model": "BZ4X TOURING",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 224,
+    "fuelType": "EV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4830,
+      "widthMm": 1860,
+      "heightMm": 1675,
+      "wheelbaseMm": 2850
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/bz4x-touring",
+    "updatedAt": "2026-12-25T16:09:21.970Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e6*2018/858*00388",
+      "matchedName": "BZ4X TOURING",
+      "matchedVariant": "XEAM17(W)",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "toyota-land-cruiser-250",
+    "brand": "TOYOTA",
+    "model": "LAND CRUISER 250",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 205,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4925,
+      "widthMm": 1980,
+      "heightMm": 1935,
+      "wheelbaseMm": 2850
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/land-cruiser",
+    "updatedAt": "2026-12-25T16:09:37.144Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-mirai",
+    "brand": "TOYOTA",
+    "model": "MIRAI",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 182,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4975,
+      "widthMm": 1885,
+      "heightMm": 1470,
+      "wheelbaseMm": 2920
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/mirai",
+    "updatedAt": "2026-12-25T16:09:54.045Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Fuel cell (hidrogénio); tipo FCEV não existe no esquema atual."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "toyota-gr-yaris",
+    "brand": "TOYOTA",
+    "model": "GR YARIS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 280,
+    "fuelType": "Petrol",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 3995,
+      "widthMm": 1805,
+      "heightMm": 1455,
+      "wheelbaseMm": 2560
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/gr-yaris",
+    "updatedAt": "2026-12-25T16:10:09.763Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e6*2007/46*0454",
+      "matchedName": "GR YARIS",
+      "matchedVariant": "GXPA16(G)",
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Dims batem com ASTRA GR YARIS (e6*2007/46*0454)."
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "toyota-proace-city",
+    "brand": "TOYOTA",
+    "model": "PROACE CITY",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 100,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4403,
+      "widthMm": 1848,
+      "heightMm": 1880,
+      "wheelbaseMm": 2785
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/proace-city",
+    "updatedAt": "2026-12-25T16:10:39.227Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e2*2007/46*0685",
+      "matchedName": "Proace City Verso Electric",
+      "matchedVariant": "M",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "Mesma família ASTRA que City Verso (4403/2785 L1). Confirmar se City vs City Verso."
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "toyota-proace-city-verso",
+    "brand": "TOYOTA",
+    "model": "PROACE CITY VERSO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 110,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4403,
+      "widthMm": 1848,
+      "heightMm": 1880,
+      "wheelbaseMm": 2785
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/proace-city-verso",
+    "updatedAt": "2026-12-25T16:10:53.908Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e2*2007/46*0685",
+      "matchedName": "Proace City Verso Electric",
+      "matchedVariant": "M",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "L1 4403/2785 confirmado. Existe versão longa 4753/2975; elétrica vs combustão por confirmar."
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "toyota-proace",
+    "brand": "TOYOTA",
+    "model": "PROACE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 120,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4980,
+      "widthMm": 1920,
+      "heightMm": 1910,
+      "wheelbaseMm": 3275
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/proace",
+    "updatedAt": "2026-12-25T16:11:09.158Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e2*2007/46*0537",
+      "matchedName": "PROACE",
+      "matchedVariant": "S",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "Dims compatíveis com PROACE L2 (3275mm WB). Versão L1/L2/Combi por confirmar."
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "toyota-proace-max",
+    "brand": "TOYOTA",
+    "model": "PROACE MAX",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 140,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 1985,
+    "dimensions": {
+      "lengthMm": 5943,
+      "widthMm": 2050,
+      "heightMm": 2254,
+      "wheelbaseMm": 4035
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.toyota.pt/carros/proace-max",
+    "updatedAt": "2026-12-25T16:11:38.453Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "cupra-terramar",
+    "brand": "CUPRA",
+    "model": "TERRAMAR",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4519,
+      "widthMm": 1869,
+      "heightMm": 1586,
+      "wheelbaseMm": 2676
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.cupraofficial.pt/cupra-terramar/cupra-terramar",
+    "updatedAt": "2026-12-25T16:44:02.803Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e9*2018/858*04014",
+      "matchedName": "TERRAMAR",
+      "matchedVariant": "XDXDBX0",
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Dims alinhadas à variante ASTRA TERRAMAR (XDXDBX0)."
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "cupra-leon",
+    "brand": "CUPRA",
+    "model": "LEON SPORTSTOURER",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 272,
+    "fuelType": "PHEV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4657,
+      "widthMm": 1799,
+      "heightMm": 1437,
+      "wheelbaseMm": 2679
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.cupraofficial.pt/cupra-leon-sportstourer/cupra-leon-sportstourer",
+    "updatedAt": "2026-12-25T16:44:31.109Z",
+    "version": "Sportstourer",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e9*2007/46*3167",
+      "matchedName": "LEON SP",
+      "matchedVariant": "CFDXDBX0",
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Sportstourer (CFDXDBX0); nome de loja mantido."
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "mini-cooper-5-portas",
+    "brand": "MINI",
+    "model": "COOPER 5 PORTAS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 184,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4079,
+      "widthMm": 1754,
+      "heightMm": 1514,
+      "wheelbaseMm": 2606
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-cooper-5-portas/ofertas.html",
+    "updatedAt": "2026-12-25T16:47:59.416Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "mini-cooper-cabrio",
+    "brand": "MINI",
+    "model": "COOPER CABRIO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "Petrol",
+    "bodyStyle": "Cabrio",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 3879,
+      "widthMm": 1744,
+      "heightMm": 1431,
+      "wheelbaseMm": 2495
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-cooper-cabrio/dados-tecnicos.html",
+    "updatedAt": "2026-12-25T16:47:16.507Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "mini-cooper-3-portas",
+    "brand": "MINI",
+    "model": "COOPER 3 PORTAS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 184,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4079,
+      "widthMm": 1754,
+      "heightMm": 1514,
+      "wheelbaseMm": 2606
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-cooper-3-portas/ofertas.html",
+    "updatedAt": "2026-12-25T16:49:39.073Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "mini-cooper-eletrico",
+    "brand": "MINI",
+    "model": "COOPER ELETRICO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 184,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4079,
+      "widthMm": 1754,
+      "heightMm": 1514,
+      "wheelbaseMm": 2606
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-cooper-eletrico/ofertas.html",
+    "updatedAt": "2026-12-25T16:49:53.809Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "alfa-romeo-stelvio-quadrifoglio",
+    "brand": "ALFA ROMEO",
+    "model": "STELVIO QUADRIFOGLIO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 527,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "widthWithMirrorsMm": 2163,
+    "dimensions": {
+      "lengthMm": 4701,
+      "widthMm": 1955,
+      "heightMm": 1689,
+      "wheelbaseMm": 2821
+    },
+    "estimated": [
+      "year",
+      "wheelbaseMm"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.alfaromeo.pt/modelos/quadrifoglio/stelvio-quadrifoglio",
+    "updatedAt": "2026-12-25T16:49:45.348Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e3*2007/46*0435",
+      "matchedName": "STELVIO QUADRIFOGLIO",
+      "matchedVariant": "AXS2A",
+      "strictVariant": true,
+      "conflicts": 0,
+      "note": "Largura 1955 mm sem espelhos (ASTRA); 2163 mm com espelhos."
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "alfa-romeo-giulia-quadrifoglio",
+    "brand": "ALFA ROMEO",
+    "model": "GIULIA QUADRIFOGLIO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 527,
+    "fuelType": "Petrol",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4643,
+      "widthMm": 1860,
+      "heightMm": 1433,
+      "wheelbaseMm": 2820
+    },
+    "estimated": [
+      "year",
+      "wheelbaseMm"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.alfaromeo.pt/modelos/quadrifoglio/giulia-quadrifoglio",
+    "updatedAt": "2026-12-25T16:50:00.298Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e3*2007/46*0382",
+      "matchedName": "GIULIA QUADRIFOGLIO VERDE",
+      "matchedVariant": "AXA2",
+      "strictVariant": true,
+      "conflicts": 0
+    },
+    "dataConfidence": "medium"
+  },
+  {
+    "id": "mini-clubman",
+    "brand": "MINI",
+    "model": "CLUBMAN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 184,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4079,
+      "widthMm": 1754,
+      "heightMm": 1514,
+      "wheelbaseMm": 2606
+    },
+    "estimated": [
+      "year"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-clubman.html",
+    "updatedAt": "2026-12-25T16:50:36.433Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "alfa-romeo-tonale-ibrida-plug-in",
+    "brand": "ALFA ROMEO",
+    "model": "TONALE IBRIDA PLUG-IN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 270,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "dimensions": {
+      "lengthMm": 4522,
+      "widthMm": 1841,
+      "heightMm": 1614,
+      "wheelbaseMm": 2713
+    },
+    "estimated": [
+      "year",
+      "wheelbaseMm"
+    ],
+    "source": "stagehand",
+    "sourceUrl": "https://www.alfaromeo.pt/modelos/tonale-ibrida-plug-in",
+    "updatedAt": "2026-12-25T16:51:44.213Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-ix3-50-xdrive",
+    "brand": "BMW",
+    "model": "IX3 50 XDRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 469,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2360,
+    "emptyKg": 2260,
+    "maxPermissibleKg": 2825,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 210,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": "e1*2018/858*00579*04",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 108.7,
+    "rangeWltpKm": 805,
+    "consumptionValue": 15.1,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": 400,
+    "charge10to80Min": null,
+    "co2Gkm": null,
+    "dimensions": {
+      "lengthMm": 4782,
+      "widthMm": 1895,
+      "heightMm": 1635,
+      "wheelbaseMm": 2897
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "stagehand",
+    "sourceUrl": "https://newsroom.bmwgroup.com/emea/pt-pt/nova-motorizacao-de-entrada-adicionada-ao-modelo-bmw-ix3/",
+    "updatedAt": "2026-12-24T11:26:48.060Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e1*2018/858*00579",
+      "matchedName": "iX3 50 xDrive",
+      "matchedVariant": "31HR",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
   }
 ]

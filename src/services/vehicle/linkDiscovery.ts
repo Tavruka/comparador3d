@@ -43,7 +43,7 @@ const LISTING_SEGMENT = /^(modelos|models|gama|range|all-models|veiculos|vehicle
 
 /** Páginas com a ficha técnica completa de um modelo. */
 const SPECIFICATIONS =
-  /\b(dados tecnicos|technical data|especificacoes|specifications|ficha tecnica|technical specifications)\b/
+  /\b(dados tecnicos|technical data|especificacoes(?: tecnicas)?|specifications|ficha tecnica|technical specifications|caracteristicas(?: tecnicas)?|dimensoes|medidas|dimensiones|features and specs)\b/
 
 /** Resolve um href para URL absoluto, sem fragmento nem parâmetros de tracking. */
 export function normalizeLinkUrl(raw: string, base: string): string | null {
@@ -151,7 +151,7 @@ const NAME_CTA = /^(descobrir|conhecer|explorar|explore|ver|configurar|comprar|r
 const NAME_SLUG_NOISE = /\s+(visao geral|overview|configurador|modelos?|gama|range)$/i
 /** Segmentos que são páginas do modelo, não o modelo em si. */
 const NAME_AUXILIARY =
-  /^(dados-tecnicos|visao-geral|produto|configurar|configurador|ofertas?|modelos-precos|precos?|especificacoes|technical-data|specs?|overview)$/i
+  /^(dados-tecnicos|visao-geral|produto|configurar|configurador|ofertas?|modelos-precos|precos?|especificacoes|technical-data|specs?|overview|descobrir|descubrir|discover|explore|detalhes|details|index)$/i
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

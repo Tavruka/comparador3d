@@ -25,7 +25,7 @@ export const VEHICLE_LIMITS = {
 
 type LimitKey = keyof typeof VEHICLE_LIMITS
 
-const BODY_STYLES: readonly BodyStyle[] = ['Sedan', 'SUV', 'Hatchback', 'Estate', 'Coupe']
+const BODY_STYLES: readonly BodyStyle[] = ['Sedan', 'SUV', 'Hatchback', 'Estate', 'Coupe', 'Van', 'Cabrio']
 const FUEL_TYPES: readonly FuelType[] = ['EV', 'PHEV', 'HEV', 'Petrol', 'Diesel']
 const SOURCES: readonly VehicleSource[] = ['wikidata', 'stagehand', 'preset']
 
@@ -35,6 +35,8 @@ const DEFAULT_LENGTH_MM: Record<BodyStyle, number> = {
   Hatchback: 4050,
   Estate: 4700,
   Coupe: 4500,
+  Van: 4700,
+  Cabrio: 4300,
 }
 
 /** Minúsculas e sem diacríticos: "Híbrido" -> "hibrido". */
@@ -272,7 +274,7 @@ export function normalizeVehicleData(
     issues,
   )
 
-  const widthFallback = bodyStyle === 'SUV' ? 1850 : 1800
+  const widthFallback = bodyStyle === 'SUV' || bodyStyle === 'Van' ? 1850 : 1800
   const widthMm = withFallback(
     measured(input.dimensions?.widthMm, 'widthMm'),
     widthFallback,
@@ -280,7 +282,7 @@ export function normalizeVehicleData(
     issues,
   )
 
-  const heightFallback = bodyStyle === 'SUV' ? 1620 : 1450
+  const heightFallback = bodyStyle === 'SUV' ? 1620 : bodyStyle === 'Van' ? 1850 : 1450
   const heightMm = withFallback(
     measured(input.dimensions?.heightMm, 'heightMm'),
     heightFallback,

@@ -1,0 +1,495 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import test from 'node:test'
+import {
+  applyAstraToOfficialEntries,
+  applyOverrideFields,
+  attachAstraMetadata,
+  buildBaseEntries,
+  buildManualMatches,
+  computeDataConfidence,
+  DEFAULT_DIMS,
+  isDefaultDims,
+  isRealCrawlerCandidate,
+} from '../server/publishCatalog.ts'
+import type { CatalogEntryJson, Curation } from '../server/publishCatalog.ts'
+import type { CrossCheckRow } from '../server/crossCheckAstra.ts'
+import {
+  buildCrawlerValidationReport,
+  renderEstadoDados,
+  stableStringify,
+  validatePublicCatalog,
+} from '../server/validateCatalog.ts'
+
+const ROOT = process.cwd()
+
+function readJson(rel: string): any {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'))
+}
+
+function officialFixture(overrides: Partial<CatalogEntryJson> = {}): CatalogEntryJson {
+  return {
+    id: 'of-1',
+    brand: 'MARCA',
+    model: 'MODELO',
+    year: 2026,
+    priceEur: 30000,
+    powerHp: 150,
+    fuelType: 'EV',
+    bodyStyle: 'SUV',
+    weightKg: null,
+    dimensions: { lengthMm: 4200, widthMm: 1800, heightMm: 1550, wheelbaseMm: 2600 },
+    estimated: ['year'],
+    source: 'stagehand',
+    sourceUrl: 'https://example.pt/modelo',
+    updatedAt: '2026-12-01T00:00:00.000Z',
+    ...overrides,
+  }
+}
+
+function crawlerFixture(overrides: Partial<CatalogEntryJson> = {}): CatalogEntryJson {
+  return {
+    id: 'cr-1',
+    brand: 'Outra',
+    model: 'Viatura',
+    year: 2026,
+    priceEur: 19990,
+    powerHp: 120,
+    fuelType: 'EV',
+    bodyStyle: 'Hatchback',
+    weightKg: null,
+    dimensions: { lengthMm: 4000, widthMm: 1750, heightMm: 1500, wheelbaseMm: 2500 },
+    estimated: ['year'],
+    source: 'stagehand',
+    sourceUrl: 'https://example.pt/viatura',
+    updatedAt: '2026-12-01T00:00:00.000Z',
+    imageUrls: ['https://example.pt/a.jpg'],
+    dimensionStatus: { lengthMm: 'store' },
+    junkCandidate: false,
+    versionConflict: null,
+    ...overrides,
+  }
+}
+
+function rowFixture(overrides: Partial<CrossCheckRow> = {}): CrossCheckRow {
+  return {
+    id: 'x',
+    brand: 'X',
+    model: 'X',
+    powertrain: 'EV',
+    matchMethod: 'unmatched',
+    tasStrictVariantMatched: false,
+    typeApprovalBase: null,
+    matchedName: null,
+    matchedVariant: null,
+    dimensionsMm: { astra: null, rdw: null, official: null },
+    conflicts: [],
+    extras: {},
+    ...overrides,
+  }
+}
+
+function emptyCuration(): Curation {
+  return { schemaVersion: 1, exclusions: [], overrides: {} }
+}
+
+const exclusion = (id: string) => ({
+  id,
+  category: 'non_vehicle_page' as const,
+  reason: 'teste',
+  evidence: 'fixture',
+})
+
+/* ------------------------------------------------------------------ */
+/* Funções puras do publicador                                         */
+/* ------------------------------------------------------------------ */
+
+test('computeDataConfidence deriva de astraMatch', () => {
+  assert.equal(computeDataConfidence(null), 'unverified')
+  assert.equal(computeDataConfidence({ method: 'unmatched' }), 'unverified')
+  assert.equal(computeDataConfidence({ method: 'ta_and_variant', conflicts: 0 }), 'high')
+  assert.equal(computeDataConfidence({ method: 'ta_and_variant', conflicts: 1 }), 'needs_review')
+  assert.equal(computeDataConfidence({ method: 'ta_only', conflicts: 0 }), 'medium')
+  assert.equal(computeDataConfidence({ method: 'name_fallback', strictVariant: true, conflicts: 0 }), 'medium')
+  assert.equal(computeDataConfidence({ method: 'name_fallback', strictVariant: false, conflicts: 0 }), 'low')
+  assert.equal(computeDataConfidence({ method: 'name_fallback', strictVariant: true, conflicts: 2 }), 'needs_review')
+})
+
+test('isRealCrawlerCandidate rejeita placeholders, lixo e dimensões estimadas', () => {
+  assert.equal(isDefaultDims(DEFAULT_DIMS), true)
+  assert.equal(isDefaultDims({ lengthMm: 4000, widthMm: 1800, heightMm: 1450, wheelbaseMm: 2430 }), false)
+  assert.equal(isRealCrawlerCandidate(crawlerFixture()), true)
+  assert.equal(isRealCrawlerCandidate(crawlerFixture({ junkCandidate: true })), false)
+  assert.equal(isRealCrawlerCandidate(crawlerFixture({ dimensions: { ...DEFAULT_DIMS } })), false)
+  assert.equal(isRealCrawlerCandidate(crawlerFixture({ estimated: ['lengthMm'] })), false)
+  assert.equal(isRealCrawlerCandidate(crawlerFixture({ estimated: ['wheelbaseMm'] })), true)
+  assert.equal(
+    isRealCrawlerCandidate(crawlerFixture({ dimensions: { lengthMm: 4000, widthMm: 1750, heightMm: 1500, wheelbaseMm: null } })),
+    false,
+  )
+  assert.equal(isRealCrawlerCandidate(null), false)
+})
+
+test('buildBaseEntries: oficiais + crawler elegível, exclusões e validações', () => {
+  const official = officialFixture()
+  const raw = [
+    crawlerFixture(),
+    crawlerFixture({ id: 'cr-2', model: 'Placeholder', dimensions: { ...DEFAULT_DIMS } }),
+    crawlerFixture({ id: 'cr-3', model: 'Estimado', estimated: ['heightMm'] }),
+    crawlerFixture({ id: 'cr-4', model: 'Lixo', junkCandidate: true }),
+    crawlerFixture({ id: 'cr-5', model: 'Excluido' }),
+    crawlerFixture({ id: 'of-1', model: 'Duplicado oficial', dimensions: { lengthMm: null, widthMm: null, heightMm: null, wheelbaseMm: null } }),
+  ]
+  const curation = emptyCuration()
+  curation.exclusions.push(exclusion('cr-5'))
+
+  const res = buildBaseEntries({ officialList: [official], rawList: raw, rdwList: [], curation })
+  assert.deepEqual(res.entries.map((e) => e.id), ['of-1', 'cr-1'])
+  assert.deepEqual(res.crawlerIds, ['cr-1'])
+
+  const of = res.entries[0]
+  assert.equal(of.priceEur, null)
+  assert.equal(of.brand, 'MARCA')
+  assert.equal(of.verification?.lengthMm, 'to_confirm')
+
+  const cr = res.entries[1]
+  assert.equal(cr.priceEur, null)
+  assert.equal(cr.brand, 'OUTRA')
+  assert.equal(cr.model, 'VIATURA')
+  for (const k of ['imageUrls', 'dimensionStatus', 'junkCandidate', 'versionConflict']) {
+    assert.equal(k in cr, false, `campo interno ${k} não deve passar ao público`)
+  }
+  assert.equal('verification' in cr, false)
+
+  const exclOfficial = emptyCuration()
+  exclOfficial.exclusions.push(exclusion('of-1'))
+  assert.throws(
+    () => buildBaseEntries({ officialList: [official], rawList: raw, rdwList: [], curation: exclOfficial }),
+    /id oficial/,
+  )
+
+  const exclUnknown = emptyCuration()
+  exclUnknown.exclusions.push(exclusion('nao-existe'))
+  assert.throws(
+    () => buildBaseEntries({ officialList: [official], rawList: raw, rdwList: [], curation: exclUnknown }),
+    /id inexistente/,
+  )
+
+  const ovUnknown = emptyCuration()
+  ovUnknown.overrides['nao-existe'] = { source: 'x', reason: 'y', confidence: 'low' }
+  assert.throws(
+    () => buildBaseEntries({ officialList: [official], rawList: raw, rdwList: [], curation: ovUnknown }),
+    /fora do catálogo/,
+  )
+
+  const ovExcluded = emptyCuration()
+  ovExcluded.exclusions.push(exclusion('cr-5'))
+  ovExcluded.overrides['cr-5'] = { source: 'x', reason: 'y', confidence: 'low' }
+  assert.throws(
+    () => buildBaseEntries({ officialList: [official], rawList: raw, rdwList: [], curation: ovExcluded }),
+    /id excluído/,
+  )
+})
+
+test('applyAstraToOfficialEntries: escalar/intervalo em ta_and_variant, ta_only intacto', () => {
+  const entries = [
+    officialFixture({ id: 'of-1', estimated: ['year', 'wheelbaseMm'] }),
+    officialFixture({ id: 'of-2', dimensions: { lengthMm: 4200, widthMm: 1800, heightMm: 1700, wheelbaseMm: 2600 } }),
+    crawlerFixture({ id: 'cr-1' }),
+  ]
+  const astraA = {
+    lengthMm: 4100,
+    widthMm: [1790, 1810] as [number, number],
+    heightMm: 1490,
+    wheelbaseMm: [2500, 2700] as [number, number],
+    frontOverhangMm: null,
+    rearOverhangMm: null,
+  }
+  const astraB = {
+    lengthMm: 4200,
+    widthMm: 1800,
+    heightMm: [1500, 1510] as [number, number],
+    wheelbaseMm: 2600,
+    frontOverhangMm: null,
+    rearOverhangMm: null,
+  }
+  const astraC = { ...astraA, lengthMm: 3900 }
+  const rows = new Map<string, CrossCheckRow>([
+    ['of-1', rowFixture({ id: 'of-1', matchMethod: 'ta_and_variant', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', dimensionsMm: { astra: astraA, rdw: null, official: null } })],
+    ['of-2', rowFixture({ id: 'of-2', matchMethod: 'ta_and_variant', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', dimensionsMm: { astra: astraB, rdw: null, official: null } })],
+    ['cr-1', rowFixture({ id: 'cr-1', matchMethod: 'ta_and_variant', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', dimensionsMm: { astra: astraC, rdw: null, official: null } })],
+  ])
+
+  applyAstraToOfficialEntries(entries, new Set(['of-1', 'of-2']), rows)
+
+  assert.deepEqual(entries[0].dimensions, { lengthMm: 4100, widthMm: 1800, heightMm: 1490, wheelbaseMm: 2600 })
+  assert.deepEqual(entries[0].estimated, ['year'])
+  assert.deepEqual(entries[0].verification, { lengthMm: 'verified', widthMm: 'verified', heightMm: 'verified', wheelbaseMm: 'verified' })
+
+  assert.deepEqual(entries[1].dimensions, { lengthMm: 4200, widthMm: 1800, heightMm: 1700, wheelbaseMm: 2600 })
+  assert.equal(entries[1].verification.heightMm, 'to_confirm')
+  assert.equal(entries[1].verification.lengthMm, 'verified')
+
+  // Crawler: nunca recebe dimensões ASTRA diretamente (só via override da curadoria).
+  assert.deepEqual(entries[2].dimensions, { lengthMm: 4000, widthMm: 1750, heightMm: 1500, wheelbaseMm: 2500 })
+  assert.equal(entries[2].verification, undefined)
+})
+
+test('applyOverrideFields faz merge parcial de dimensions/verification', () => {
+  const e = crawlerFixture()
+  applyOverrideFields(e, { dimensions: { wheelbaseMm: 2679 }, verification: { heightMm: 'verified' }, model: 'NOVO', version: 'V' })
+  assert.deepEqual(e.dimensions, { lengthMm: 4000, widthMm: 1750, heightMm: 1500, wheelbaseMm: 2679 })
+  assert.deepEqual(e.verification, { heightMm: 'verified' })
+  assert.equal(e.model, 'NOVO')
+  assert.equal(e.version, 'V')
+})
+
+test('attachAstraMetadata deriva do relatório e aplica notas da curadoria', () => {
+  const entries = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => officialFixture({ id }))
+  const rows = new Map<string, CrossCheckRow>([
+    ['a', rowFixture({ id: 'a', matchMethod: 'ta_and_variant', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', dimensionsMm: { astra: { lengthMm: 4200, widthMm: 1800, heightMm: 1550, wheelbaseMm: 2600, frontOverhangMm: null, rearOverhangMm: null }, rdw: null, official: null } })],
+    ['b', rowFixture({ id: 'b', matchMethod: 'ta_only', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V' })],
+    ['c', rowFixture({ id: 'c', matchMethod: 'name_fallback', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', tasStrictVariantMatched: true })],
+    ['d', rowFixture({ id: 'd', matchMethod: 'name_fallback', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', tasStrictVariantMatched: false })],
+    ['e', rowFixture({ id: 'e', matchMethod: 'unmatched' })],
+    ['f', rowFixture({ id: 'f', matchMethod: 'name_fallback', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', conflicts: [{ field: 'lengthMm', pair: 'astra_vs_official', astra: 4300, other: 4200, deltaMm: -100 }] })],
+  ])
+  const curation: Curation = {
+    schemaVersion: 1,
+    exclusions: [],
+    overrides: {
+      c: {
+        source: 's',
+        reason: 'r',
+        confidence: 'high',
+        astraMatch: { method: 'name_fallback', typeApprovalBase: 'e9*1*2', matchedName: 'N', matchedVariant: 'V', strictVariant: true, conflicts: 0, note: 'nota manual' },
+      },
+      e: { source: 's', reason: 'r', confidence: 'high', astraNote: 'nota E' },
+    },
+  }
+
+  attachAstraMetadata(entries, rows, curation)
+
+  const byId = new Map(entries.map((e) => [e.id, e]))
+  assert.equal(byId.get('a')!.dataConfidence, 'high')
+  assert.deepEqual(byId.get('a')!.astraMatch, {
+    method: 'ta_and_variant',
+    typeApprovalBase: 'e9*1*2',
+    matchedName: 'N',
+    matchedVariant: 'V',
+    strictVariant: false,
+    conflicts: 0,
+  })
+  assert.equal(byId.get('b')!.dataConfidence, 'medium')
+  assert.equal(byId.get('c')!.dataConfidence, 'medium')
+  assert.equal(byId.get('c')!.astraMatch.note, 'nota manual')
+  assert.equal(byId.get('d')!.dataConfidence, 'low')
+  assert.equal(byId.get('e')!.dataConfidence, 'unverified')
+  assert.equal(byId.get('e')!.astraMatch.method, 'unmatched')
+  assert.equal(byId.get('e')!.astraMatch.note, 'nota E')
+  assert.equal(byId.get('f')!.dataConfidence, 'needs_review')
+  assert.equal(byId.get('f')!.astraMatch.conflicts, 1)
+
+  const manual = buildManualMatches(curation)
+  assert.deepEqual(manual, { c: { method: 'name_fallback', typeApprovalBase: 'e9*1*2', matchedVariant: 'V' } })
+})
+
+/* ------------------------------------------------------------------ */
+/* Catálogo público real                                               */
+/* ------------------------------------------------------------------ */
+
+function loadRealInputs() {
+  const catalog = readJson('public/data/veiculos-abertos.json') as CatalogEntryJson[]
+  const mergedLocal = readJson('data/sources/merged-local.json') as CatalogEntryJson[]
+  const report = readJson('data/sources/astra-cross-report-public.json')
+  const curation = readJson('data/curation/catalog-overrides.json') as Curation
+  const rawList = readJson('data/sources/veiculos.json') as CatalogEntryJson[]
+  const officialList = readJson('data/sources/official.json') as CatalogEntryJson[]
+  const rdwList = readJson('data/sources/rdw.json') as Array<{ id: string; dimensionsMm?: Record<string, number | null> }>
+  const generatedAt = String(report?.summary?.generatedAt ?? '')
+  const rawReport = buildCrawlerValidationReport(rawList, generatedAt || '2026-12-26T00:00:00.000Z')
+  return { catalog, mergedLocal, report, curation, rawList, officialList, rdwList, rawReport }
+}
+
+test('catálogo público publicado: validação sem erros e invariantes de curadoria', () => {
+  const base = loadRealInputs()
+  const result = validatePublicCatalog(base)
+  assert.deepEqual(result.errors, [])
+  assert.deepEqual(base.mergedLocal, base.catalog)
+  assert.equal(stableStringify({ b: 1, a: 2 }), stableStringify({ a: 2, b: 1 }))
+
+  const byId = new Map(base.catalog.map((e) => [e.id, e]))
+  const officialIds = new Set(base.officialList.map((o) => o.id))
+
+  // Sem preços, sem campos internos herdados do crawler, sem duplicados.
+  assert.equal(base.catalog.length, new Set(base.catalog.map((e) => e.id)).size)
+  for (const e of base.catalog) {
+    assert.equal(e.priceEur, null, `${e.id} tem priceEur`)
+    for (const k of ['imageUrls', 'dimensionStatus', 'junkCandidate', 'versionConflict', 'vin']) {
+      assert.equal(k in e, false, `${e.id} contém campo proibido ${k}`)
+    }
+  }
+  assert.equal(/rdw/i.test(JSON.stringify(base.catalog)), false)
+  assert.equal(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(JSON.stringify(base.catalog)), false)
+
+  // Exclusões: todos os ids da curadoria estão fora do catálogo; oficiais nunca excluídos.
+  assert.equal(result.stats.official, base.officialList.length)
+  assert.equal(result.stats.excluded, base.curation.exclusions.length)
+  for (const ex of base.curation.exclusions) {
+    assert.equal(byId.has(ex.id), false, `${ex.id} excluído continua no catálogo`)
+    assert.equal(officialIds.has(ex.id), false)
+  }
+  assert.equal(byId.has('xpeng-p7mais'), false)
+  assert.equal(byId.has('bmw-i7-berlina'), false)
+
+  // Relatório ASTRA coerente com o catálogo (inclui referências manuais).
+  assert.equal(base.report.rows.length, base.catalog.length)
+  assert.equal(base.report.summary.rowsWithConflicts, 0)
+  assert.equal(base.report.summary.totalConflicts, 0)
+  for (const row of base.report.rows as CrossCheckRow[]) {
+    assert.equal(row.conflicts.length, 0, `${row.id} tem conflitos ASTRA`)
+  }
+  for (const [id, ov] of Object.entries(base.curation.overrides)) {
+    if (!ov.astraMatch) continue
+    const row = (base.report.rows as CrossCheckRow[]).find((r) => r.id === id)
+    assert.equal(row?.manualReference, true, `${id} sem manualReference no relatório`)
+    assert.equal(row?.matchMethod, ov.astraMatch.method)
+    assert.equal(row?.matchedVariant, ov.astraMatch.matchedVariant)
+  }
+
+  // Valores de referência da curadoria / regras ASTRA.
+  const formentor = byId.get('cupra-formentor')!
+  assert.deepEqual(formentor.dimensions, { lengthMm: 4451, widthMm: 1839, heightMm: 1537, wheelbaseMm: 2679 })
+  assert.equal(formentor.astraMatch.method, 'ta_and_variant')
+  assert.equal(formentor.dataConfidence, 'high')
+
+  const polestar = byId.get('polestar-3')!
+  assert.equal(polestar.dimensions.heightMm, 1614)
+  assert.equal(polestar.weightKg, 2315)
+
+  const xpengG9 = byId.get('xpeng-g9')!
+  assert.equal(xpengG9.dimensions.heightMm, 1680, 'ta_only não pode substituir dimensões oficiais')
+  assert.equal(xpengG9.astraMatch.method, 'ta_only')
+
+  // iX3 40 e 50 xDrive são fichas separadas: nenhum campo passa de uma para a outra.
+  const ix3 = byId.get('bmw-ix3')!
+  assert.deepEqual([ix3.powerHp, ix3.rangeWltpKm, ix3.consumptionValue, ix3.topSpeedKmh, ix3.batteryKwh], [320, 635, 14.6, 200, 82.6])
+  assert.equal(ix3.weightKg, null)
+  assert.equal(ix3.dataConfidence, 'unverified')
+  assert.equal(ix3.astraMatch.method, 'unmatched')
+
+  const ix350 = byId.get('bmw-ix3-50-xdrive')!
+  assert.deepEqual([ix350.powerHp, ix350.rangeWltpKm, ix350.consumptionValue, ix350.topSpeedKmh, ix350.batteryKwh], [469, 805, 15.1, 210, 108.7])
+  assert.equal(ix350.weightKg, 2360)
+
+  const leon = byId.get('cupra-leon')!
+  assert.equal(leon.model, 'LEON SPORTSTOURER')
+  assert.equal(leon.version, 'Sportstourer')
+  assert.deepEqual(leon.dimensions, { lengthMm: 4657, widthMm: 1799, heightMm: 1437, wheelbaseMm: 2679 })
+  assert.equal(leon.astraMatch.matchedVariant, 'CFDXDBX0')
+
+  const bz4x = byId.get('toyota-bz4x')!
+  assert.equal(bz4x.astraMatch.matchedName, 'BZ4X')
+  assert.equal(bz4x.astraMatch.matchedVariant, 'XEAM10(W)')
+  assert.equal(bz4x.astraMatch.conflicts, 0)
+
+  const terramar = byId.get('cupra-terramar')!
+  assert.deepEqual(terramar.dimensions, { lengthMm: 4519, widthMm: 1869, heightMm: 1586, wheelbaseMm: 2676 })
+
+  const stelvio = byId.get('alfa-romeo-stelvio-quadrifoglio')!
+  assert.equal(stelvio.dimensions.widthMm, 1955)
+  assert.equal(stelvio.widthWithMirrorsMm, 2163)
+
+  const giulia = byId.get('alfa-romeo-giulia-quadrifoglio')!
+  assert.equal(giulia.dimensions.heightMm, 1433)
+  assert.equal(giulia.dimensions.wheelbaseMm, 2820)
+
+  for (const id of ['smart-1', 'smart-3', 'smart-5']) {
+    const smart = byId.get(id)!
+    assert.equal(smart.powerHp, null)
+    assert.ok(smart.powerNote, `${id} sem powerNote`)
+  }
+
+  // O documento gerado reflete os dados reais.
+  const md = renderEstadoDados({
+    generatedAt: '2026-12-26T00:00:00.000Z',
+    curation: base.curation,
+    stats: result.stats,
+    catalog: base.catalog,
+    report: base.report,
+  })
+  assert.match(md, /# Estado da base de dados/)
+  assert.ok(md.includes(`**${base.catalog.length} carros**`))
+  assert.match(md, /Preços: 0/)
+  assert.match(md, /Linhas com conflitos: nenhuma\./)
+})
+
+test('validatePublicCatalog deteta violações introduzidas no catálogo', () => {
+  const base = loadRealInputs()
+  const run = (mutate: (catalog: CatalogEntryJson[]) => void, curation?: Curation) => {
+    const catalog = structuredClone(base.catalog)
+    mutate(catalog)
+    return validatePublicCatalog({ ...base, catalog, curation: curation ?? base.curation })
+  }
+
+  const price = run((c) => {
+    c[0].priceEur = 25000
+  })
+  assert.ok(price.errors.some((e) => /priceEur tem de ser null/.test(e)))
+
+  const dims = run((c) => {
+    const e = c.find((x) => x.id === 'cupra-formentor')!
+    e.dimensions.wheelbaseMm = 2680
+  })
+  assert.ok(dims.errors.some((e) => /!= ASTRA 2679/.test(e)))
+
+  const conflict = run((c) => {
+    const e = c.find((x) => x.id === 'polestar-3')!
+    e.astraMatch.conflicts = 1
+  })
+  assert.ok(conflict.errors.some((e) => /astraMatch não coincide/.test(e)))
+
+  const dup = run((c) => {
+    c.push(structuredClone(c[0]))
+  })
+  assert.ok(dup.errors.some((e) => /id duplicado/.test(e)))
+
+  const extra = run((c) => {
+    c[0].imageUrls = ['https://example.pt/a.jpg']
+  })
+  assert.ok(extra.errors.some((e) => /campo desconhecido 'imageUrls'/.test(e)))
+
+  const email = run((c) => {
+    c[0].versionNote = 'contacto alguem@example.pt'
+  })
+  assert.ok(email.errors.some((e) => /contém email/.test(e)))
+
+  const rdw = run((c) => {
+    c[0].versionNote = 'fonte rdw interna'
+  })
+  assert.ok(rdw.errors.some((e) => /menciona RDW/.test(e)))
+
+  const estimated = run((c) => {
+    c[0].estimated = ['lengthMm']
+  })
+  assert.ok(estimated.errors.some((e) => /dimensão 'lengthMm' não pode estar em estimated/.test(e)))
+
+  const placeholder = run((c) => {
+    c[0].dimensions = { ...DEFAULT_DIMS }
+  })
+  assert.ok(placeholder.errors.some((e) => /placeholder/.test(e)))
+
+  const missing = run((c) => {
+    const idx = c.findIndex((x) => x.id === 'cupra-leon')
+    c.splice(idx, 1)
+  })
+  assert.ok(missing.errors.some((e) => /candidato crawler em falta \(cupra-leon\)/.test(e)))
+
+  const badCuration = structuredClone(base.curation)
+  badCuration.exclusions.push(exclusion('toyota-yaris'))
+  badCuration.overrides['nao-existe'] = { source: 'x', reason: 'y', confidence: 'low' }
+  const curationErrors = run(() => {}, badCuration)
+  assert.ok(curationErrors.errors.some((e) => /não é permitido excluir um id oficial/.test(e)))
+  assert.ok(curationErrors.errors.some((e) => /id não existe no catálogo público/.test(e)))
+})

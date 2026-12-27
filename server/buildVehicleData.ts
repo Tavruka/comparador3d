@@ -49,6 +49,8 @@ const CONCURRENCY = Math.max(1, Number(process.env.CONCURRENCY ?? 2)) // marcas 
 const ARCHIVE_ONLY = process.env.ARCHIVE_ONLY === '1' // só arquiva texto, não mexe no catálogo
 const COLLECT_IMAGES = process.env.COLLECT_IMAGES === '1' // desligado por omissão (direitos de autor)
 const REFRESH = process.env.REFRESH === '1' // ignora a cache das fichas (recolha diária forçada)
+const REFRESH_INCOMPLETE = process.env.REFRESH_INCOMPLETE === '1' // reabre fichas em cache sem medidas reais
+const SAVE_INCOMPLETE = process.env.SAVE_INCOMPLETE === '1' // grava ficha mesmo sem medidas completas
 const CACHE_TTL_DAYS = Number(process.env.CACHE_TTL_DAYS ?? 7)
 const CACHE_TTL_MS = Math.max(0, CACHE_TTL_DAYS) * 24 * 60 * 60 * 1000
 const brands = process.env.BRANDS?.split(',').map((brand) => brand.trim())
@@ -75,10 +77,54 @@ for (const vehicle of previous) {
   trackedByBrand.set(vehicle.brand, set)
 }
 
+const JUNK_URL =
+  /\/(configur|oferta|campanh|promoc|servic|manutenc|assistenc|garanti|acessor|pecas|loja|store|shop|blog|noticia|news|imprensa|press|carreir|career|sustentab|legal|privacid|cookie|recall|oficina|reparac|agendar|marcar|compar|used|seminov|usad|stock|frota|fleet|empres|business|profission|comercial|concession|dealer|rede|stand|test-?drive|newsletter|contact|financ|leasing|renting|seguro|insurance|my[-_]|login|conta|account|app|download|pdf|brochur|catalogo-geral|links-uteis|mencoes-legais|politica|termos|aviso)(\/|[-_.?]|$)/i
+
+function modelCandidateScore(brand: string, link: CatalogBrand['links'][number]): number {
+  const url = link.url
+  const text = `${link.text ?? ''}`.trim()
+  const lower = url.toLowerCase()
+  let score = 0
+
+  // páginas de modelo/detalhe tendem a ter estes sinais
+  if (/\/(models?|modelos|carros|gama|veiculos|vehicles|showroom)\//i.test(lower)) score += 4
+  if (/\/(suv|sedan|hatchback|estate|coupe|cabrio|eletric|hybrid|hev|phev|ev)\b/i.test(lower)) score += 1
+  if (/\/(overview|visao-geral|descobrir|discover|detalhe|details|spec|ficha|dados-tecnicos|technical-data|caracteristicas)\b/i.test(lower)) score += 2
+  // preferir páginas de modelo concreto (mais segmentos) em vez de listagens
+  const segments = new URL(url).pathname.split('/').filter(Boolean).length
+  score += Math.min(segments, 6) * 0.3
+  // texto curto tipo nome de modelo é bom sinal
+  if (text.length > 0 && text.length <= 40) score += 1
+  // penalizar junk
+  if (JUNK_URL.test(lower)) score -= 8
+  if (/\.(pdf|jpg|png|svg|zip)(\?|$)/i.test(lower)) score -= 10
+  if (/youtube\.com|linkedin\.com|facebook\.com|instagram\.com|onetrust\.com|google\.com/i.test(lower)) score -= 10
+  // configuradores raramente têm specs legíveis
+  if (/configur/i.test(lower)) score -= 6
+  // páginas "overview" de gama sem modelo específico
+  if (/\/(overview|models|modelos|gama)\.html?$|\/models\/?$|\/modelos\/?$/i.test(lower)) score -= 5
+  // evitar âncoras vazias/externas irrelevantes
+  if (!modelNameFromLink(brand, link)) score -= 6
+  return score
+}
+
 function linksToVisit(brand: string, links: CatalogBrand['links']): CatalogBrand['links'] {
   const tracked = trackedByBrand.get(brand) ?? new Set<string>()
-  const known = links.filter((link) => tracked.has(link.url))
-  const fresh = links.filter((link) => !tracked.has(link.url))
+  const seen = new Set<string>()
+  const unique = links.filter((link) => {
+    if (!link?.url || seen.has(link.url)) return false
+    seen.add(link.url)
+    return true
+  })
+
+  const known = unique.filter((link) => tracked.has(link.url))
+  const fresh = unique
+    .filter((link) => !tracked.has(link.url))
+    .map((link) => ({ link, score: modelCandidateScore(brand, link) }))
+    .filter((entry) => entry.score > -2)
+    .sort((a, b) => b.score - a.score)
+    .map((entry) => entry.link)
+
   return [...known, ...fresh].slice(0, LIMIT)
 }
 
@@ -126,6 +172,7 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
         const scraped = await scrapeModelDetails(`${brand} ${model}`, link.url, {
           collectImages: COLLECT_IMAGES,
           refresh: REFRESH,
+          refreshIncomplete: REFRESH_INCOMPLETE,
           cacheTtlMs: CACHE_TTL_MS,
           createSession: getSession,
         })
@@ -134,7 +181,8 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
         if (ARCHIVE_ONLY) {
           console.log(`· ${brand} ${model}`)
         } else {
-          if (!hasRealSize(vehicle)) {
+          const realSize = hasRealSize(vehicle)
+          if (!realSize && !SAVE_INCOMPLETE) {
             console.log(`- ${brand} ${model}: sem medidas completas`)
             continue
           }
@@ -162,7 +210,7 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
             updatedAt: new Date().toISOString(),
           })
           await save()
-          console.log(`+ ${brand} ${model}`)
+          console.log(`${realSize ? '+' : '~'} ${brand} ${model}${realSize ? '' : ' (incompleto, guardado)'}`)
         }
       } catch (error) {
         console.log(`! ${brand} ${model}: ${(error as Error).message}`)

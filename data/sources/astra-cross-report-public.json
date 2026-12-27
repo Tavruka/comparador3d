@@ -1,0 +1,4044 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-27T09:12:16.277Z",
+    "totalCatalogIds": 95,
+    "matchedTaAndVariant": 15,
+    "matchedTaOnly": 1,
+    "matchedNameFallback": 16,
+    "unmatched": 63,
+    "tasStrictVariantMatched": 11,
+    "rowsWithConflicts": 0,
+    "totalConflicts": 0
+  },
+  "rows": [
+    {
+      "id": "bmw-ix3",
+      "brand": "BMW",
+      "model": "IX3 40",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00579",
+      "matchedName": "iX3 50 xDrive",
+      "matchedVariant": "31HR",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": {
+          "lengthMm": 4780,
+          "widthMm": 1900,
+          "heightMm": 1640,
+          "wheelbaseMm": 2900
+        },
+        "official": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1628,
+        "axleTrack2Mm": 1633,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          152,
+          171
+        ],
+        "wltpElecRangeKm": [
+          717,
+          804
+        ],
+        "wltpElecRangeCityKm": [
+          910,
+          1011
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 2000,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "polestar-3",
+      "brand": "POLESTAR",
+      "model": "3",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e9*2018/858*11452",
+      "matchedName": "3",
+      "matchedVariant": "YKDD",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4900,
+          "widthMm": 1968,
+          "heightMm": 1614,
+          "wheelbaseMm": 2985,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 995
+        },
+        "rdw": {
+          "lengthMm": 4900,
+          "widthMm": 1970,
+          "heightMm": 1610,
+          "wheelbaseMm": 2990
+        },
+        "official": {
+          "lengthMm": 4900,
+          "widthMm": 1968,
+          "heightMm": 1614,
+          "wheelbaseMm": 2985
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1675,
+        "axleTrack2Mm": 1680,
+        "frontalAreaM2": 2.66,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": 177,
+        "wltpElecRangeKm": 602,
+        "wltpElecRangeCityKm": 800,
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "toyota-yaris",
+      "brand": "TOYOTA",
+      "model": "YARIS",
+      "powertrain": "PHEV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e6*2007/46*0437",
+      "matchedName": "YARIS",
+      "matchedVariant": "MXPH11(H)",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": [
+            3940,
+            3955
+          ],
+          "widthMm": 1745,
+          "heightMm": 1500,
+          "wheelbaseMm": 2560,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 580
+        },
+        "rdw": {
+          "lengthMm": 3960,
+          "widthMm": 1750,
+          "heightMm": 1500,
+          "wheelbaseMm": 2560
+        },
+        "official": {
+          "lengthMm": 3940,
+          "widthMm": 1745,
+          "heightMm": 1500,
+          "wheelbaseMm": 2560
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1520,
+          1530
+        ],
+        "axleTrack2Mm": [
+          1520,
+          1530
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": 450,
+        "towingUnbrakedKg": 450
+      }
+    },
+    {
+      "id": "cupra-raval",
+      "brand": "CUPRA",
+      "model": "RAVAL",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e9*2018/858*11812",
+      "matchedName": "RAVAL 99kW",
+      "matchedVariant": "ACEEEFMA1X0",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4046,
+          "widthMm": 1784,
+          "heightMm": 1514,
+          "wheelbaseMm": 2593,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": {
+          "lengthMm": 4050,
+          "widthMm": 1780,
+          "heightMm": 1510,
+          "wheelbaseMm": 2590
+        },
+        "official": {
+          "lengthMm": 4046,
+          "widthMm": 1784,
+          "heightMm": 1514,
+          "wheelbaseMm": 2593
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1528,
+        "axleTrack2Mm": 1526,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          138,
+          143
+        ],
+        "wltpElecRangeKm": [
+          319,
+          328
+        ],
+        "wltpElecRangeCityKm": [
+          418,
+          438
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 500,
+        "towingUnbrakedKg": 500
+      }
+    },
+    {
+      "id": "lexus-es",
+      "brand": "LEXUS",
+      "model": "ES",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e5*2018/858*00527",
+      "matchedName": "ES350E",
+      "matchedVariant": "XXZM21(E)",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 5145,
+          "widthMm": 1920,
+          "heightMm": 1560,
+          "wheelbaseMm": 2950,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": {
+          "lengthMm": 5150,
+          "widthMm": 1920,
+          "heightMm": 1560,
+          "wheelbaseMm": 2950
+        },
+        "official": {
+          "lengthMm": 5145,
+          "widthMm": 1920,
+          "heightMm": 1560,
+          "wheelbaseMm": 2950
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1655,
+        "axleTrack2Mm": 1695,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          160,
+          162
+        ],
+        "wltpElecRangeKm": [
+          525,
+          531
+        ],
+        "wltpElecRangeCityKm": [
+          665,
+          676
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mini-aceman",
+      "brand": "MINI",
+      "model": "ACEMAN",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00382",
+      "matchedName": "Aceman SE",
+      "matchedVariant": "81GC",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": {
+          "lengthMm": 4080,
+          "widthMm": 1750,
+          "heightMm": 1510,
+          "wheelbaseMm": 2610
+        },
+        "official": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1522,
+        "axleTrack2Mm": 1521,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          140,
+          147
+        ],
+        "wltpElecRangeKm": [
+          383,
+          405
+        ],
+        "wltpElecRangeCityKm": [
+          482,
+          511
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 750,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "xpeng-g6",
+      "brand": "XPENG",
+      "model": "G6",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e4*2018/858*00205",
+      "matchedName": "G6",
+      "matchedVariant": "A0B0",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": [
+            4753,
+            4758
+          ],
+          "widthMm": 1920,
+          "heightMm": 1650,
+          "wheelbaseMm": 2890,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 965
+        },
+        "rdw": {
+          "lengthMm": 4750,
+          "widthMm": 1920,
+          "heightMm": 1650,
+          "wheelbaseMm": 2890
+        },
+        "official": {
+          "lengthMm": 4758,
+          "widthMm": 1920,
+          "heightMm": 1650,
+          "wheelbaseMm": 2890
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1633,
+          1635
+        ],
+        "axleTrack2Mm": [
+          1649,
+          1650
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          179,
+          184
+        ],
+        "wltpElecRangeKm": [
+          510,
+          550
+        ],
+        "wltpElecRangeCityKm": [
+          669,
+          708
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "bmw-ix2",
+      "brand": "BMW",
+      "model": "IX2",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00371",
+      "matchedName": "iX2 eDrive20",
+      "matchedVariant": "71GN",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4554,
+          "widthMm": 1845,
+          "heightMm": 1560,
+          "wheelbaseMm": 2692,
+          "frontOverhangMm": null,
+          "rearOverhangMm": [
+            933,
+            983
+          ]
+        },
+        "rdw": {
+          "lengthMm": 4550,
+          "widthMm": 1850,
+          "heightMm": 1560,
+          "wheelbaseMm": 2690
+        },
+        "official": {
+          "lengthMm": 4554,
+          "widthMm": 1845,
+          "heightMm": 1560,
+          "wheelbaseMm": 2692
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1577,
+          1585
+        ],
+        "axleTrack2Mm": [
+          1579,
+          1587
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          142,
+          153
+        ],
+        "wltpElecRangeKm": [
+          481,
+          516
+        ],
+        "wltpElecRangeCityKm": [
+          610,
+          674
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 750,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "bmw-ix1",
+      "brand": "BMW",
+      "model": "IX1",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00153",
+      "matchedName": "iX1 eDrive20",
+      "matchedVariant": "11HM",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1616,
+          "wheelbaseMm": 2692,
+          "frontOverhangMm": null,
+          "rearOverhangMm": [
+            933,
+            983
+          ]
+        },
+        "rdw": {
+          "lengthMm": 4500,
+          "widthMm": 1850,
+          "heightMm": 1620,
+          "wheelbaseMm": 2690
+        },
+        "official": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1616,
+          "wheelbaseMm": 2692
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1585,
+          1591
+        ],
+        "axleTrack2Mm": [
+          1587,
+          1593
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          142,
+          157
+        ],
+        "wltpElecRangeKm": [
+          466,
+          516
+        ],
+        "wltpElecRangeCityKm": [
+          612,
+          676
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 750,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "bmw-i7",
+      "brand": "BMW",
+      "model": "I7",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00154",
+      "matchedName": "i7 M70 xDrive",
+      "matchedVariant": "81HY",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 5395,
+          "widthMm": 1950,
+          "heightMm": 1558,
+          "wheelbaseMm": 3215,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1194
+        },
+        "rdw": {
+          "lengthMm": 5400,
+          "widthMm": 1950,
+          "heightMm": 1560,
+          "wheelbaseMm": 3220
+        },
+        "official": {
+          "lengthMm": 5395,
+          "widthMm": 1950,
+          "heightMm": 1558,
+          "wheelbaseMm": 3215
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1664,
+        "axleTrack2Mm": 1646,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          189,
+          199
+        ],
+        "wltpElecRangeKm": [
+          641,
+          675
+        ],
+        "wltpElecRangeCityKm": [
+          716,
+          742
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-i5",
+      "brand": "BMW",
+      "model": "I5",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00317",
+      "matchedName": "i5 eDrive40",
+      "matchedVariant": "71HH",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": [
+            1505,
+            1515
+          ],
+          "wheelbaseMm": 2995,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1120
+        },
+        "rdw": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1520,
+          "wheelbaseMm": 3000
+        },
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1622,
+        "axleTrack2Mm": 1625,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          158,
+          170
+        ],
+        "wltpElecRangeKm": [
+          548,
+          587
+        ],
+        "wltpElecRangeCityKm": [
+          672,
+          734
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "toyota-c-hr",
+      "brand": "TOYOTA",
+      "model": "C-HR",
+      "powertrain": "PHEV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e6*2018/858*00294",
+      "matchedName": "C-HR",
+      "matchedVariant": "ZYX20(H)",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4362,
+          "widthMm": 1832,
+          "heightMm": 1558,
+          "wheelbaseMm": 2640,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 805
+        },
+        "rdw": {
+          "lengthMm": 4360,
+          "widthMm": 1830,
+          "heightMm": 1560,
+          "wheelbaseMm": 2640
+        },
+        "official": {
+          "lengthMm": 4362,
+          "widthMm": 1832,
+          "heightMm": 1558,
+          "wheelbaseMm": 2640
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1570,
+          1580
+        ],
+        "axleTrack2Mm": [
+          1585,
+          1595
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": 725,
+        "towingUnbrakedKg": 725
+      }
+    },
+    {
+      "id": "cupra-born",
+      "brand": "CUPRA",
+      "model": "BORN",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e9*2018/858*04001",
+      "matchedName": "BORN 170 KW 79/84 KWH",
+      "matchedVariant": "BEEJAD8SX2",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4336,
+          "widthMm": 1809,
+          "heightMm": 1543,
+          "wheelbaseMm": 2771,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": {
+          "lengthMm": 4340,
+          "widthMm": 1810,
+          "heightMm": 1540,
+          "wheelbaseMm": 2770
+        },
+        "official": {
+          "lengthMm": 4336,
+          "widthMm": 1809,
+          "heightMm": 1543,
+          "wheelbaseMm": 2771
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1538,
+        "axleTrack2Mm": 1517,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          147,
+          168
+        ],
+        "wltpElecRangeKm": [
+          537,
+          616
+        ],
+        "wltpElecRangeCityKm": [
+          701,
+          803
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "cupra-formentor",
+      "brand": "CUPRA",
+      "model": "FORMENTOR",
+      "powertrain": "PHEV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e9*2007/46*4008",
+      "matchedName": "FORMENTOR E-HYBRID",
+      "matchedVariant": "CXDUCAX0",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4451,
+          "widthMm": 1839,
+          "heightMm": 1537,
+          "wheelbaseMm": 2679,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 877
+        },
+        "rdw": {
+          "lengthMm": 4450,
+          "widthMm": 1840,
+          "heightMm": 1540,
+          "wheelbaseMm": 2680
+        },
+        "official": {
+          "lengthMm": 4451,
+          "widthMm": 1839,
+          "heightMm": 1537,
+          "wheelbaseMm": 2679
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1583,
+        "axleTrack2Mm": 1555,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": [
+          0.4,
+          1.7
+        ],
+        "wltpCo2Gkm": [
+          10,
+          38
+        ],
+        "wltpElecWhKm": [
+          136,
+          181
+        ],
+        "wltpElecRangeKm": [
+          112,
+          118
+        ],
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": 1700,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "xpeng-g9",
+      "brand": "XPENG",
+      "model": "G9",
+      "powertrain": "EV",
+      "matchMethod": "ta_only",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e4*2018/858*00277",
+      "matchedName": "G9",
+      "matchedVariant": "A0B0",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4891,
+          "widthMm": 1937,
+          "heightMm": 1670,
+          "wheelbaseMm": 2998,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1032
+        },
+        "rdw": {
+          "lengthMm": 4890,
+          "widthMm": 1940,
+          "heightMm": 1680,
+          "wheelbaseMm": 3000
+        },
+        "official": {
+          "lengthMm": 4891,
+          "widthMm": 1937,
+          "heightMm": 1680,
+          "wheelbaseMm": 2998
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1656,
+        "axleTrack2Mm": 1663,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": 201,
+        "wltpElecRangeKm": 540,
+        "wltpElecRangeCityKm": 695,
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "xpeng-p7",
+      "brand": "XPENG",
+      "model": "P7+",
+      "powertrain": "EV",
+      "matchMethod": "ta_and_variant",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e5*2018/858*00541",
+      "matchedName": "P7+",
+      "matchedVariant": "A0A0",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 5071,
+          "widthMm": 1937,
+          "heightMm": 1512,
+          "wheelbaseMm": 3000,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1106
+        },
+        "rdw": {
+          "lengthMm": 5070,
+          "widthMm": 1940,
+          "heightMm": 1510,
+          "wheelbaseMm": 3000
+        },
+        "official": {
+          "lengthMm": 5071,
+          "widthMm": 1937,
+          "heightMm": 1512,
+          "wheelbaseMm": 3000
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1642,
+        "axleTrack2Mm": 1681,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": 164,
+        "wltpElecRangeKm": 530,
+        "wltpElecRangeCityKm": 676,
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "smart-3",
+      "brand": "SMART",
+      "model": "#3",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e1*2018/858*00349",
+      "matchedName": "#3",
+      "matchedVariant": "0010",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4400,
+          "widthMm": 1844,
+          "heightMm": 1556,
+          "wheelbaseMm": 2785,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 829
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4400,
+          "widthMm": 1844,
+          "heightMm": 1556,
+          "wheelbaseMm": 2785
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1584,
+        "axleTrack2Mm": 1601,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": 176,
+        "wltpElecRangeKm": 415,
+        "wltpElecRangeCityKm": 551,
+        "euroLevel": "AX",
+        "towingBrakedKg": 1600,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "fiat-topolino",
+      "brand": "FIAT",
+      "model": "TOPOLINO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 2558,
+          "widthMm": 1400,
+          "heightMm": 1400,
+          "wheelbaseMm": 1535
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "renault-clio",
+      "brand": "RENAULT",
+      "model": "CLIO",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4116,
+          "widthMm": 1768,
+          "heightMm": 1451,
+          "wheelbaseMm": 2591
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "polestar-4-coupe",
+      "brand": "POLESTAR",
+      "model": "4 COUPE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4840,
+          "widthMm": 1994,
+          "heightMm": 1534,
+          "wheelbaseMm": 2999
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "smart-1",
+      "brand": "SMART",
+      "model": "#1",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e1*2018/858*00227",
+      "matchedName": "#1",
+      "matchedVariant": "0010",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": [
+            4270,
+            4300
+          ],
+          "widthMm": 1822,
+          "heightMm": 1636,
+          "wheelbaseMm": 2750,
+          "frontOverhangMm": null,
+          "rearOverhangMm": [
+            726,
+            736
+          ]
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4270,
+          "widthMm": 1822,
+          "heightMm": 1636,
+          "wheelbaseMm": 2750
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1585,
+        "axleTrack2Mm": 1590,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          179,
+          182
+        ],
+        "wltpElecRangeKm": 400,
+        "wltpElecRangeCityKm": [
+          514,
+          535
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1600,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "polestar-4-suv",
+      "brand": "POLESTAR",
+      "model": "4 SUV",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4840,
+          "widthMm": 1994,
+          "heightMm": 1556,
+          "wheelbaseMm": 2999
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "smart-5",
+      "brand": "SMART",
+      "model": "#5",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e1*2018/858*00532",
+      "matchedName": "#5",
+      "matchedVariant": "0010",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4695,
+          "widthMm": 1920,
+          "heightMm": 1705,
+          "wheelbaseMm": 2900,
+          "frontOverhangMm": 940,
+          "rearOverhangMm": 940
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1920,
+          "heightMm": 1705,
+          "wheelbaseMm": 2900
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1653,
+        "axleTrack2Mm": 1658,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          199,
+          1990
+        ],
+        "wltpElecRangeKm": [
+          540,
+          5400
+        ],
+        "wltpElecRangeCityKm": [
+          701,
+          729
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1600,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "bmw-ix5",
+      "brand": "BMW",
+      "model": "IX5",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4994,
+          "widthMm": 2000,
+          "heightMm": 1748,
+          "wheelbaseMm": 3035
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-ix4",
+      "brand": "BMW",
+      "model": "IX4",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1595,
+          "wheelbaseMm": 2897
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x5",
+      "brand": "BMW",
+      "model": "X5",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4994,
+          "widthMm": 2000,
+          "heightMm": 1751,
+          "wheelbaseMm": 3035
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-5-berlina-phev",
+      "brand": "BMW",
+      "model": "SERIE 5 BERLINA PHEV",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-5-berlina",
+      "brand": "BMW",
+      "model": "SERIE 5 BERLINA",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-4-series-coupe",
+      "brand": "BMW",
+      "model": "4 SERIES COUPE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4768,
+          "widthMm": 1852,
+          "heightMm": 1383,
+          "wheelbaseMm": 2851
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-i5-touring",
+      "brand": "BMW",
+      "model": "I5 TOURING",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-i3-berlina",
+      "brand": "BMW",
+      "model": "I3 BERLINA",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4760,
+          "widthMm": 1865,
+          "heightMm": 1480,
+          "wheelbaseMm": 2897
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-i5-touring-m60-xdrive",
+      "brand": "BMW",
+      "model": "I5 TOURING M60 XDRIVE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-i4-gran-coupe",
+      "brand": "BMW",
+      "model": "I4 GRAN COUPE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4783,
+          "widthMm": 1852,
+          "heightMm": 1448,
+          "wheelbaseMm": 2856
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-i4-m60-xdrive-gran-coupe",
+      "brand": "BMW",
+      "model": "I4 M60 XDRIVE GRAN COUPE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4783,
+          "widthMm": 1852,
+          "heightMm": 1448,
+          "wheelbaseMm": 2856
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-xm",
+      "brand": "BMW",
+      "model": "XM",
+      "powertrain": "PHEV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2007/46*2066",
+      "matchedName": "XM Label",
+      "matchedVariant": "31CS",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 5110,
+          "widthMm": 2005,
+          "heightMm": 1755,
+          "wheelbaseMm": 3105,
+          "frontOverhangMm": null,
+          "rearOverhangMm": [
+            1086,
+            1090
+          ]
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 5110,
+          "widthMm": 2005,
+          "heightMm": 1755,
+          "wheelbaseMm": 3105
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1726,
+        "axleTrack2Mm": 1690,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": [
+          1.7,
+          6.2
+        ],
+        "wltpCo2Gkm": [
+          38,
+          140
+        ],
+        "wltpElecWhKm": [
+          226,
+          338
+        ],
+        "wltpElecRangeKm": [
+          76,
+          81
+        ],
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": 2700,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "bmw-x3-phev",
+      "brand": "BMW",
+      "model": "X3 PHEV",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4755,
+          "widthMm": 1920,
+          "heightMm": 1660,
+          "wheelbaseMm": 2865
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-7-berlina",
+      "brand": "BMW",
+      "model": "SERIE 7 BERLINA",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5395,
+          "widthMm": 1950,
+          "heightMm": 1550,
+          "wheelbaseMm": 3215
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m5-berlina",
+      "brand": "BMW",
+      "model": "M5 BERLINA",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5096,
+          "widthMm": 1970,
+          "heightMm": 1510,
+          "wheelbaseMm": 2857
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-5-series-touring-phev",
+      "brand": "BMW",
+      "model": "5 SERIES TOURING PHEV",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m5-touring",
+      "brand": "BMW",
+      "model": "M5 TOURING",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5096,
+          "widthMm": 1970,
+          "heightMm": 1516,
+          "wheelbaseMm": 3006
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-3-berlina-hibrido-plug-in",
+      "brand": "BMW",
+      "model": "SERIE 3 BERLINA HIBRIDO PLUG IN",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4713,
+          "widthMm": 1827,
+          "heightMm": 1446,
+          "wheelbaseMm": 2851
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-3-touring-hibrido-plug-in",
+      "brand": "BMW",
+      "model": "SERIE 3 TOURING HIBRIDO PLUG IN",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4713,
+          "widthMm": 1827,
+          "heightMm": 1448,
+          "wheelbaseMm": 2851
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-2-active-tourer",
+      "brand": "BMW",
+      "model": "SERIE 2 ACTIVE TOURER",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4386,
+          "widthMm": 1824,
+          "heightMm": 1576,
+          "wheelbaseMm": 2670
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x7",
+      "brand": "BMW",
+      "model": "X7",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5181,
+          "widthMm": 2000,
+          "heightMm": 1835,
+          "wheelbaseMm": 3105
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x7-m60i",
+      "brand": "BMW",
+      "model": "X7 M60I",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5181,
+          "widthMm": 2000,
+          "heightMm": 1835,
+          "wheelbaseMm": 3105
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x6",
+      "brand": "BMW",
+      "model": "X6",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4960,
+          "widthMm": 2004,
+          "heightMm": 1700,
+          "wheelbaseMm": 2975
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x6-m-models",
+      "brand": "BMW",
+      "model": "X6 M MODELS",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4948,
+          "widthMm": 2019,
+          "heightMm": 1695,
+          "wheelbaseMm": 2972
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x3",
+      "brand": "BMW",
+      "model": "X3",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4755,
+          "widthMm": 1920,
+          "heightMm": 1660,
+          "wheelbaseMm": 2865
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x3-m50",
+      "brand": "BMW",
+      "model": "X3 M50",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4755,
+          "widthMm": 1920,
+          "heightMm": 1660,
+          "wheelbaseMm": 2865
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x2",
+      "brand": "BMW",
+      "model": "X2",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4554,
+          "widthMm": 1845,
+          "heightMm": 1590,
+          "wheelbaseMm": 2692
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x2-m35ixdrive",
+      "brand": "BMW",
+      "model": "X2 M35IXDRIVE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4567,
+          "widthMm": 1845,
+          "heightMm": 1575,
+          "wheelbaseMm": 2692
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x1-m35i-xdrive-suv",
+      "brand": "BMW",
+      "model": "X1 M35I XDRIVE SUV",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1642,
+          "wheelbaseMm": 2692
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-5-series-touring",
+      "brand": "BMW",
+      "model": "5 SERIES TOURING",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m4-coupe",
+      "brand": "BMW",
+      "model": "M4 COUPE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4801,
+          "widthMm": 1918,
+          "heightMm": 1399,
+          "wheelbaseMm": 2857
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-4-series-gran-coupe",
+      "brand": "BMW",
+      "model": "4 SERIES GRAN COUPE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4783,
+          "widthMm": 1852,
+          "heightMm": 1442,
+          "wheelbaseMm": 2856
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m440i-xdrive-gran-coupe",
+      "brand": "BMW",
+      "model": "M440I XDRIVE GRAN COUPE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4783,
+          "widthMm": 1852,
+          "heightMm": 1442,
+          "wheelbaseMm": 2856
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-4-series-convertible",
+      "brand": "BMW",
+      "model": "4 SERIES CONVERTIBLE",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4770,
+          "widthMm": 1852,
+          "heightMm": 1394,
+          "wheelbaseMm": 2851
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m4-convertible",
+      "brand": "BMW",
+      "model": "M4 CONVERTIBLE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4801,
+          "widthMm": 1887,
+          "heightMm": 1399,
+          "wheelbaseMm": 2857
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-3-berlina",
+      "brand": "BMW",
+      "model": "SERIE 3 BERLINA",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4765,
+          "widthMm": 1850,
+          "heightMm": 1455,
+          "wheelbaseMm": 2860
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m3-berlina",
+      "brand": "BMW",
+      "model": "M3 BERLINA",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4801,
+          "widthMm": 1903,
+          "heightMm": 1438,
+          "wheelbaseMm": 2857
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-3-series-touring",
+      "brand": "BMW",
+      "model": "3 SERIES TOURING",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4713,
+          "widthMm": 1827,
+          "heightMm": 1445,
+          "wheelbaseMm": 2851
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m3-touring",
+      "brand": "BMW",
+      "model": "M3 TOURING",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4801,
+          "widthMm": 1903,
+          "heightMm": 1446,
+          "wheelbaseMm": 2857
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-serie-2-coupe",
+      "brand": "BMW",
+      "model": "SERIE 2 COUPE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4537,
+          "widthMm": 1838,
+          "heightMm": 1390,
+          "wheelbaseMm": 2741
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m2-coupe",
+      "brand": "BMW",
+      "model": "M2 COUPE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4580,
+          "widthMm": 1887,
+          "heightMm": 1404,
+          "wheelbaseMm": 2747
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-2-series-gran-coupe",
+      "brand": "BMW",
+      "model": "2 SERIES GRAN COUPE",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4546,
+          "widthMm": 1800,
+          "heightMm": 1445,
+          "wheelbaseMm": 2670
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m235-xdrive-gran-coupe",
+      "brand": "BMW",
+      "model": "M235 XDRIVE GRAN COUPE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4546,
+          "widthMm": 1800,
+          "heightMm": 1445,
+          "wheelbaseMm": 2670
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-m135",
+      "brand": "BMW",
+      "model": "M135",
+      "powertrain": "ICE",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00397",
+      "matchedName": "M135 xDrive",
+      "matchedVariant": "21GE",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1562,
+          1564
+        ],
+        "axleTrack2Mm": [
+          1562,
+          1564
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": [
+          7.6,
+          8.1
+        ],
+        "wltpCo2Gkm": [
+          173,
+          184
+        ],
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EC",
+        "towingBrakedKg": 750,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "bmw-z4-roadster",
+      "brand": "BMW",
+      "model": "Z4 ROADSTER",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4324,
+          "widthMm": 1864,
+          "heightMm": 1303,
+          "wheelbaseMm": 2470
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "renault-4-roland-garros",
+      "brand": "RENAULT",
+      "model": "4 ROLAND GARROS",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4144,
+          "widthMm": 1808,
+          "heightMm": 1552,
+          "wheelbaseMm": 2624
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-yaris-cross",
+      "brand": "TOYOTA",
+      "model": "YARIS CROSS",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4172,
+          "widthMm": 1765,
+          "heightMm": 1595,
+          "wheelbaseMm": 2560
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-corolla",
+      "brand": "TOYOTA",
+      "model": "COROLLA",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4370,
+          "widthMm": 1790,
+          "heightMm": 1460,
+          "wheelbaseMm": 2640
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-corolla-sedan",
+      "brand": "TOYOTA",
+      "model": "COROLLA SEDAN",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4630,
+          "widthMm": 1780,
+          "heightMm": 1435,
+          "wheelbaseMm": 2700
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-corolla-cross",
+      "brand": "TOYOTA",
+      "model": "COROLLA CROSS",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4460,
+          "widthMm": 1825,
+          "heightMm": 1620,
+          "wheelbaseMm": 2640
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-prius-plug-in",
+      "brand": "TOYOTA",
+      "model": "PRIUS PLUG-IN",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4599,
+          "widthMm": 1782,
+          "heightMm": 1420,
+          "wheelbaseMm": 2750
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-rav4",
+      "brand": "TOYOTA",
+      "model": "RAV4",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4600,
+          "widthMm": 1855,
+          "heightMm": 1685,
+          "wheelbaseMm": 2690
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-bz4x",
+      "brand": "TOYOTA",
+      "model": "BZ4X",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e6*2018/858*00144",
+      "matchedName": "BZ4X",
+      "matchedVariant": "XEAM10(W)",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4690,
+          "widthMm": 1860,
+          "heightMm": 1650,
+          "wheelbaseMm": 2850,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 925
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4690,
+          "widthMm": 1860,
+          "heightMm": 1650,
+          "wheelbaseMm": 2850
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1600,
+        "axleTrack2Mm": 1610,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          144,
+          169
+        ],
+        "wltpElecRangeKm": [
+          437,
+          513
+        ],
+        "wltpElecRangeCityKm": [
+          583,
+          684
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 750,
+        "towingUnbrakedKg": 750
+      },
+      "manualReference": true
+    },
+    {
+      "id": "toyota-bz4x-touring",
+      "brand": "TOYOTA",
+      "model": "BZ4X TOURING",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e6*2018/858*00388",
+      "matchedName": "BZ4X TOURING",
+      "matchedVariant": "XEAM17(W)",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4830,
+          "widthMm": 1860,
+          "heightMm": 1675,
+          "wheelbaseMm": 2850,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4830,
+          "widthMm": 1860,
+          "heightMm": 1675,
+          "wheelbaseMm": 2850
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1600,
+        "axleTrack2Mm": 1610,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          153,
+          168
+        ],
+        "wltpElecRangeKm": [
+          472,
+          528
+        ],
+        "wltpElecRangeCityKm": [
+          636,
+          720
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "toyota-land-cruiser-250",
+      "brand": "TOYOTA",
+      "model": "LAND CRUISER 250",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4925,
+          "widthMm": 1980,
+          "heightMm": 1935,
+          "wheelbaseMm": 2850
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-mirai",
+      "brand": "TOYOTA",
+      "model": "MIRAI",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4975,
+          "widthMm": 1885,
+          "heightMm": 1470,
+          "wheelbaseMm": 2920
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-gr-yaris",
+      "brand": "TOYOTA",
+      "model": "GR YARIS",
+      "powertrain": "ICE",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e6*2007/46*0454",
+      "matchedName": "GR YARIS",
+      "matchedVariant": "GXPA16(G)",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 3995,
+          "widthMm": 1805,
+          "heightMm": 1455,
+          "wheelbaseMm": 2560,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 605
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 3995,
+          "widthMm": 1805,
+          "heightMm": 1455,
+          "wheelbaseMm": 2560
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1535,
+        "axleTrack2Mm": 1570,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": [
+          8.2,
+          9.6
+        ],
+        "wltpCo2Gkm": [
+          186,
+          215
+        ],
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "toyota-proace-city",
+      "brand": "TOYOTA",
+      "model": "PROACE CITY",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e2*2007/46*0685",
+      "matchedName": "Proace City Verso Electric",
+      "matchedVariant": "M",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": [
+            4403,
+            4753
+          ],
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": [
+            2785,
+            2975
+          ],
+          "frontOverhangMm": null,
+          "rearOverhangMm": [
+            726,
+            886
+          ]
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1563,
+        "axleTrack2Mm": 1577,
+        "frontalAreaM2": null,
+        "torqueNm": 270,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          181,
+          189
+        ],
+        "wltpElecRangeKm": [
+          330,
+          341
+        ],
+        "wltpElecRangeCityKm": [
+          441,
+          463
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 750,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "toyota-proace-city-verso",
+      "brand": "TOYOTA",
+      "model": "PROACE CITY VERSO",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e2*2007/46*0685",
+      "matchedName": "Proace City Verso Electric",
+      "matchedVariant": "M",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": [
+            4403,
+            4753
+          ],
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": [
+            2785,
+            2975
+          ],
+          "frontOverhangMm": null,
+          "rearOverhangMm": [
+            726,
+            886
+          ]
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1563,
+        "axleTrack2Mm": 1577,
+        "frontalAreaM2": null,
+        "torqueNm": 270,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          181,
+          189
+        ],
+        "wltpElecRangeKm": [
+          330,
+          341
+        ],
+        "wltpElecRangeCityKm": [
+          441,
+          463
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 750,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "toyota-proace",
+      "brand": "TOYOTA",
+      "model": "PROACE",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e2*2007/46*0537",
+      "matchedName": "PROACE",
+      "matchedVariant": "S",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": [
+            4981,
+            5331
+          ],
+          "widthMm": 1924,
+          "heightMm": [
+            1910,
+            1955
+          ],
+          "wheelbaseMm": 3275,
+          "frontOverhangMm": null,
+          "rearOverhangMm": [
+            803,
+            1153
+          ]
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4980,
+          "widthMm": 1920,
+          "heightMm": 1910,
+          "wheelbaseMm": 3275
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1630,
+        "axleTrack2Mm": 1618,
+        "frontalAreaM2": null,
+        "torqueNm": 270,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          239,
+          247
+        ],
+        "wltpElecRangeKm": [
+          217,
+          348
+        ],
+        "wltpElecRangeCityKm": [
+          296,
+          461
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1000,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "toyota-proace-max",
+      "brand": "TOYOTA",
+      "model": "PROACE MAX",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5943,
+          "widthMm": 2050,
+          "heightMm": 2254,
+          "wheelbaseMm": 4035
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "cupra-terramar",
+      "brand": "CUPRA",
+      "model": "TERRAMAR",
+      "powertrain": "PHEV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e9*2018/858*04014",
+      "matchedName": "TERRAMAR",
+      "matchedVariant": "XDXDBX0",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4519,
+          "widthMm": 1869,
+          "heightMm": 1586,
+          "wheelbaseMm": 2676,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4519,
+          "widthMm": 1869,
+          "heightMm": 1586,
+          "wheelbaseMm": 2676
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1590,
+        "axleTrack2Mm": 1578,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EB",
+        "towingBrakedKg": 1800,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "cupra-leon",
+      "brand": "CUPRA",
+      "model": "LEON SPORTSTOURER",
+      "powertrain": "PHEV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e9*2007/46*3167",
+      "matchedName": "LEON SP",
+      "matchedVariant": "CFDXDBX0",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": [
+            4656,
+            4657
+          ],
+          "widthMm": 1799,
+          "heightMm": [
+            1437,
+            1438
+          ],
+          "wheelbaseMm": [
+            2670,
+            2679
+          ],
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1068
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4657,
+          "widthMm": 1799,
+          "heightMm": 1437,
+          "wheelbaseMm": 2679
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1539,
+          1560
+        ],
+        "axleTrack2Mm": [
+          1508,
+          1526
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": [
+          710,
+          740
+        ]
+      },
+      "manualReference": true
+    },
+    {
+      "id": "mini-cooper-5-portas",
+      "brand": "MINI",
+      "model": "COOPER 5 PORTAS",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mini-cooper-cabrio",
+      "brand": "MINI",
+      "model": "COOPER CABRIO",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 3879,
+          "widthMm": 1744,
+          "heightMm": 1431,
+          "wheelbaseMm": 2495
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mini-cooper-3-portas",
+      "brand": "MINI",
+      "model": "COOPER 3 PORTAS",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mini-cooper-eletrico",
+      "brand": "MINI",
+      "model": "COOPER ELETRICO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "alfa-romeo-stelvio-quadrifoglio",
+      "brand": "ALFA ROMEO",
+      "model": "STELVIO QUADRIFOGLIO",
+      "powertrain": "ICE",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e3*2007/46*0435",
+      "matchedName": "STELVIO QUADRIFOGLIO",
+      "matchedVariant": "AXS2A",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4701,
+          "widthMm": 1955,
+          "heightMm": 1689,
+          "wheelbaseMm": 2818,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1015
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4701,
+          "widthMm": 1955,
+          "heightMm": 1689,
+          "wheelbaseMm": 2821
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1623,
+        "axleTrack2Mm": 1675,
+        "frontalAreaM2": null,
+        "torqueNm": 600,
+        "wltpFuelL100": 11.8,
+        "wltpCo2Gkm": 267,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "alfa-romeo-giulia-quadrifoglio",
+      "brand": "ALFA ROMEO",
+      "model": "GIULIA QUADRIFOGLIO",
+      "powertrain": "ICE",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e3*2007/46*0382",
+      "matchedName": "GIULIA QUADRIFOGLIO VERDE",
+      "matchedVariant": "AXA2",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4639,
+          "widthMm": 1874,
+          "heightMm": 1433,
+          "wheelbaseMm": 2820,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1024
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4643,
+          "widthMm": 1860,
+          "heightMm": 1433,
+          "wheelbaseMm": 2820
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1553,
+        "axleTrack2Mm": 1609,
+        "frontalAreaM2": 2.317,
+        "torqueNm": 600,
+        "wltpFuelL100": 10.1,
+        "wltpCo2Gkm": [
+          227,
+          229
+        ],
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EA",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mini-clubman",
+      "brand": "MINI",
+      "model": "CLUBMAN",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "alfa-romeo-tonale-ibrida-plug-in",
+      "brand": "ALFA ROMEO",
+      "model": "TONALE IBRIDA PLUG-IN",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4522,
+          "widthMm": 1841,
+          "heightMm": 1614,
+          "wheelbaseMm": 2713
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-ix3-50-xdrive",
+      "brand": "BMW",
+      "model": "IX3 50 XDRIVE",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00579",
+      "matchedName": "iX3 50 xDrive",
+      "matchedVariant": "31HR",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1628,
+        "axleTrack2Mm": 1633,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          152,
+          171
+        ],
+        "wltpElecRangeKm": [
+          717,
+          804
+        ],
+        "wltpElecRangeCityKm": [
+          910,
+          1011
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 2000,
+        "towingUnbrakedKg": 750
+      }
+    }
+  ]
+}
