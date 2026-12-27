@@ -1,22 +1,23 @@
-import * as THREE from 'three'
+﻿import * as THREE from 'three'
 import { cachedEdgesGeometry, cachedPreparedGeometry, isCachedGeometry } from './modelCache.ts'
 
 /** Valores para afinar o holograma. */
 export const HOLO = {
   /** Graus entre faces a partir dos quais se desenha uma linha. Menor = mais linhas. */
   edgeThreshold: 18,
-  /** Maior = o brilho fica mais encostado ao contorno. */
-  fresnelPower: 2.5,
+  /** Maior = o brilho fica mais encostado ao contorno; menor = brilho mais espalhado. */
+  fresnelPower: 1.5,
   fresnelStrength: 0.8,
   /** Preenchimento do interior (0 = só contorno). */
-  baseAlpha: 0.02,
-  lineOpacity: 0.55,
-  /** Modelos com textura de linhas. */
-  texBase: 0.015,
-  texRim: 0.45,
-  texLines: 0.85,
+  baseAlpha: 0.05,
+  lineOpacity: 0.65,
+  /** Modelos com textura de linhas (shader tipo Gemini: volume + linhas vivas). */
+  texBase: 0.10,
+  texRim: 0.65,
+  texLines: 1.6,
+  texWhite: 0,
   /** Intensidade do lado escondido (0 = opaco). */
-  hiddenStrength: 0.35,
+  hiddenStrength: 0,
 }
 
 export interface HoloOptions {
@@ -61,12 +62,22 @@ const texturedVertex = /* glsl */ `
 
 const texturedFragment = /* glsl */ `
   uniform vec3 uColor; uniform float uPower; uniform float uRim; uniform float uBase;
-  uniform float uLines; uniform float uOpacity; uniform float uK; uniform sampler2D uMap;
+  uniform float uLines; uniform float uOpacity; uniform float uK; uniform float uWhite; uniform sampler2D uMap;
   varying vec3 vNormal; varying vec3 vView; varying vec2 vUv;
   void main() {
-    float rim = pow(clamp(1.0 - abs(dot(normalize(vNormal), normalize(vView))), 0.0, 1.0), uPower);
-    float line = texture2D(uMap, vUv).r;
-    gl_FragColor = vec4(mix(uColor, vec3(1.0), line * 0.35), (uBase + rim * uRim + line * uLines) * uOpacity * uK);
+    vec3 normal = normalize(vNormal);
+    vec3 viewDir = normalize(vView);
+    // Fresnel suave: espalha brilho para o interior (volume, menos "oco").
+    float fresnel = pow(1.0 - abs(dot(normal, viewDir)), uPower);
+    // Linhas com contraste (smoothstep) e emissão.
+    float rawLine = texture2D(uMap, vUv).r;
+    float lines = smoothstep(0.15, 0.85, rawLine) * uLines;
+    // Mistura base com núcleo claro azulado nas linhas/bordas.
+    float glowFactor = clamp(fresnel * 0.55 + lines * 0.45, 0.0, 1.0);
+    vec3 finalColor = mix(uColor, vec3(0.72, 0.96, 1.0), glowFactor * uWhite);
+    // Opacidade: corpo translúcido vivo + linhas marcadas.
+    float alpha = clamp(uBase + (fresnel * uRim) + lines, 0.0, 0.95) * uOpacity * uK;
+    gl_FragColor = vec4(finalColor, alpha);
     #include <colorspace_fragment>
   }`
 
@@ -109,6 +120,7 @@ export function applyHologram(root: THREE.Object3D, color: string, options: Holo
         uLines: { value: HOLO.texLines },
         uOpacity: { value: opacity },
         uK: { value: k },
+        uWhite: { value: HOLO.texWhite },
         uMap: { value: lineMap },
       },
       vertexShader: texturedVertex,
@@ -121,7 +133,7 @@ export function applyHologram(root: THREE.Object3D, color: string, options: Holo
       wireframe,
     })
   const front = lineMap ? textured(1, THREE.LessEqualDepth) : null
-  const behind = lineMap && occlude ? textured(HOLO.hiddenStrength, THREE.GreaterDepth) : null
+  const behind = lineMap && occlude && HOLO.hiddenStrength > 0 ? textured(HOLO.hiddenStrength, THREE.GreaterDepth) : null
   // "transparent" para ser desenhado depois da grelha do chão, que assim continua visível.
   const prepass = lineMap && occlude
     ? new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
@@ -205,3 +217,5 @@ export function applyHologram(root: THREE.Object3D, color: string, options: Holo
     prepass?.dispose()
   }
 }
+
+

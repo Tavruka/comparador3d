@@ -26,6 +26,8 @@ def parse_args():
     p.add_argument("--length-mm", type=float, default=0)
     p.add_argument("--width-mm", type=float, default=0)
     p.add_argument("--height-mm", type=float, default=0)
+    p.add_argument("--planar-angle", type=float, default=0.0, help="Decimate planar (graus) antes do shading; 0 desliga. Recomendado 3-5 para limpar superfícies planas.")
+    p.add_argument("--edge-split-angle", type=float, default=60.0, help="Ângulo EdgeSplit em graus; 0 desliga. 60 evita partir curvas suaves.")
     return p.parse_args(argv)
 
 
@@ -161,14 +163,6 @@ def normalize_vehicle(obj, target_l=0, target_w=0, target_h=0):
 
     # shade smooth
     bpy.ops.object.shade_smooth()
-
-    # clean creases for Three.js EdgesGeometry: no triangulation noise from AI mesh
-    edge = obj.modifiers.new(name="EdgeSplit", type="EDGE_SPLIT")
-    edge.use_edge_angle = True
-    edge.use_edge_sharp = True
-    edge.split_angle = math.radians(30)
-    weighted = obj.modifiers.new(name="WeightedNormal", type="WEIGHTED_NORMAL")
-    weighted.keep_sharp = True
     return obj
 
 
@@ -187,6 +181,27 @@ def export_glb(path: Path):
     )
 
 
+def apply_shading(obj, planar_angle: float, edge_split_angle: float):
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    # Opcional: limpa triângulos inúteis em superfícies quase planas antes do shading.
+    if planar_angle and planar_angle > 0:
+        dec = obj.modifiers.new(name="DecimatePlanar", type="DECIMATE")
+        dec.decimate_type = "DISSOLVE"
+        dec.angle_limit = math.radians(planar_angle)
+        bpy.ops.object.modifier_apply(modifier=dec.name)
+        print(f"[car-post] planar decimate angle={planar_angle}°")
+    # Normais: WeightedNormal suaviza; EdgeSplit só se ângulo alto (evita partir curvas suaves).
+    if edge_split_angle and edge_split_angle > 0:
+        edge = obj.modifiers.new(name="EdgeSplit", type="EDGE_SPLIT")
+        edge.use_edge_angle = True
+        edge.use_edge_sharp = True
+        edge.split_angle = math.radians(edge_split_angle)
+    weighted = obj.modifiers.new(name="WeightedNormal", type="WEIGHTED_NORMAL")
+    weighted.keep_sharp = True
+
+
 def main():
     args = parse_args()
     clear_scene()
@@ -194,6 +209,7 @@ def main():
     obj = join_meshes(meshes)
     cleanup(obj)
     normalize_vehicle(obj, args.length_mm, args.width_mm, args.height_mm)
+    apply_shading(obj, args.planar_angle, args.edge_split_angle)
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
