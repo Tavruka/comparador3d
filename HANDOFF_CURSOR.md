@@ -21,7 +21,7 @@ Resultado: as 7 carroçarias (95 carros do catálogo aberto) têm GLB + 16 sprit
 - `src/data/modelAssets.ts` — importa o manifesto e expõe `modelAssetFor(id, tipo, bodyStyle)` e `spritesFor(...)` com `import.meta.env`.
 - `src/components/CarModel.tsx` — GLB (Draco local em `public/draco/`) escalado às medidas reais + holograma; silhueta paramétrica enquanto carrega ou se falhar.
 - `src/components/Silhueta.tsx` — sprite do modelo (cartões: 3/4 com rotação ao passar o rato; listas: perfil) com recurso a `public/silhuetas/<tipo>.webp`.
-- `scripts/car_3d_pipeline.py` — conceito (ComfyUI `127.0.0.1:8188`) → TRELLIS.2 → Blender (`car_3d_blender_post.py`: orientação, escala em mm, Draco).
+- `scripts/car_3d_pipeline.py` — conceito → Qwen Edit (limpa + 4 vistas) → TRELLIS.2 multiview → Blender (`car_3d_blender_post.py`: orientação, escala em mm, Draco).
 - `scripts/car_3d_sprites_blender.py` — 16 vistas WEBP 480×270, sem browser. 00 = frente, 02 = 3/4, 04 = lateral (frente à direita), 08 = traseira.
 - `scripts/car_3d_register.py` — copia GLB + sprites para `public/` e faz upsert no manifesto.
 
