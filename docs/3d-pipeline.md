@@ -63,6 +63,9 @@ python scripts/car_3d_register.py --id kia-ev3 --glb .cache/car3d_ev3/EV3_car.gl
 ```
 Usar `--fallback-for <tipo>` para um modelo genérico, `--dev-only` para modelos sem licença de publicação e `--dry-run` para ver a entrada sem escrever. Depois: `npm test` (valida o manifesto).
 
+### Genéricos por carroçaria (`bodyStyles`)
+Além de `fallbackFor` (tipo da app: citadino, compacto, berlina, carrinha, suv, coupe), uma entrada pode declarar `bodyStyles` (carroçaria do catálogo: Sedan, SUV, Hatchback, Estate, Coupe, Van, Cabrio). Ordem de resolução: `carIds` → `bodyStyles` → `fallbackFor`. Assim o Cabrio e a Van têm modelo próprio apesar de partilharem o tipo com o Coupé e a Carrinha. No registo: `--body-style Cabrio`.
+
 ## Sprites (vistas pré-renderizadas)
 Uma entrada do manifesto pode declarar `sprites`: `{ "dir": "sprites/<brand>/<id>", "count": 16, "ext": "webp", "defaultFrame": 2, "width": 480, "height": 270 }` (só `dir` é obrigatório; os outros têm estes valores por omissão, `defaultFrame` = count/8). Ficheiros: `public/<dir>/00.webp … 15.webp`.
 

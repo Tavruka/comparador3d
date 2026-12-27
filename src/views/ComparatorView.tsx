@@ -366,6 +366,7 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
             modelo: car.modelo,
             segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
             tipo: vehicleType(car),
+            carroceria: car.bodyStyle,
             motor: fuel(car) ?? '',
             cv: car.potencia_cv ?? null,
           }))}

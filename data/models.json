@@ -46,6 +46,163 @@
         "width": 480,
         "height": 270
       }
+    },
+    {
+      "id": "generic-hatchback-concept-45",
+      "path": "models/generic/hatchback_concept_45.glb",
+      "larguraCorpo": 0.86,
+      "fallbackFor": [
+        "citadino",
+        "compacto"
+      ],
+      "bodyStyles": [
+        "Hatchback"
+      ],
+      "sourceImage": "conceito hatchback 5 portas genérico gerado (3/4 40°)",
+      "dimsMm": {
+        "length": 4300.0,
+        "width": 1800.0,
+        "height": 1460.0
+      },
+      "generatedAt": "2026-12-27",
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/generic/generic-hatchback-concept-45",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
+    },
+    {
+      "id": "generic-sedan-concept-45",
+      "path": "models/generic/sedan_concept_45.glb",
+      "larguraCorpo": 0.86,
+      "fallbackFor": [
+        "berlina"
+      ],
+      "bodyStyles": [
+        "Sedan"
+      ],
+      "sourceImage": "conceito berlina 4 portas genérica gerada (3/4 40°)",
+      "dimsMm": {
+        "length": 4720.0,
+        "width": 1850.0,
+        "height": 1440.0
+      },
+      "generatedAt": "2026-12-27",
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/generic/generic-sedan-concept-45",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
+    },
+    {
+      "id": "generic-coupe-concept-45",
+      "path": "models/generic/coupe_concept_45.glb",
+      "larguraCorpo": 0.87,
+      "fallbackFor": [
+        "coupe"
+      ],
+      "bodyStyles": [
+        "Coupe"
+      ],
+      "sourceImage": "conceito coupé 2 portas genérico gerado (3/4 40°)",
+      "dimsMm": {
+        "length": 4650.0,
+        "width": 1860.0,
+        "height": 1370.0
+      },
+      "generatedAt": "2026-12-27",
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/generic/generic-coupe-concept-45",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
+    },
+    {
+      "id": "generic-estate-concept-45",
+      "path": "models/generic/estate_concept_45.glb",
+      "larguraCorpo": 0.86,
+      "fallbackFor": [
+        "carrinha"
+      ],
+      "bodyStyles": [
+        "Estate"
+      ],
+      "sourceImage": "conceito carrinha (estate) genérica gerada (3/4 40°)",
+      "dimsMm": {
+        "length": 4750.0,
+        "width": 1850.0,
+        "height": 1470.0
+      },
+      "generatedAt": "2026-12-27",
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/generic/generic-estate-concept-45",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
+    },
+    {
+      "id": "generic-cabrio-concept-45",
+      "path": "models/generic/cabrio_concept_45.glb",
+      "larguraCorpo": 0.87,
+      "bodyStyles": [
+        "Cabrio"
+      ],
+      "sourceImage": "conceito cabrio (capota aberta) genérico gerado (3/4 40°)",
+      "dimsMm": {
+        "length": 4650.0,
+        "width": 1850.0,
+        "height": 1380.0
+      },
+      "generatedAt": "2026-12-27",
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/generic/generic-cabrio-concept-45",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
+    },
+    {
+      "id": "generic-van-concept-45",
+      "path": "models/generic/van_concept_45.glb",
+      "larguraCorpo": 0.86,
+      "bodyStyles": [
+        "Van"
+      ],
+      "sourceImage": "conceito monovolume/van genérico gerado (3/4 40°)",
+      "dimsMm": {
+        "length": 4850.0,
+        "width": 1920.0,
+        "height": 1880.0
+      },
+      "generatedAt": "2026-12-27",
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/generic/generic-van-concept-45",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
     }
   ]
 }

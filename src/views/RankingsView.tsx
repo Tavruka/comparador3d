@@ -128,7 +128,7 @@ export default function RankingsView({ cars, picks, duel, types, setTypes }: Sha
                 <span className={`tabular-nums ${n < 3 ? 'text-[10px] font-bold' : 'text-sm text-zinc-500'}`}>#{n + 1}</span>
               </span>
               <span className="grid h-12 w-24 shrink-0 place-items-center">
-                <Silhueta tipo={VEHICLE_TYPE_LABELS[vehicleType(car)]} carro={{ id: car.id, tipo: vehicleType(car) }} className="w-24" />
+                <Silhueta tipo={VEHICLE_TYPE_LABELS[vehicleType(car)]} carro={{ id: car.id, tipo: vehicleType(car), carroceria: car.bodyStyle }} className="w-24" />
               </span>
               <div className="min-w-0 flex-1 sm:w-32 sm:flex-none">
                 <p className="text-[10px] text-zinc-500 uppercase">{car.marca}</p>

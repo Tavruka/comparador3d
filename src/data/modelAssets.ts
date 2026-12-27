@@ -16,11 +16,11 @@ export const MODEL_MANIFEST = models
 const env = () => ({ dev: Boolean(import.meta.env?.DEV), baseUrl: import.meta.env?.BASE_URL ?? '/' })
 
 /** GLB do próprio carro ou o genérico do tipo; `devOnly` só em `npm run dev`. */
-export function modelAssetFor(carId: string, type: VehicleType): ModelAsset | undefined {
-  return resolveModelAsset(models, carId, type, env())
+export function modelAssetFor(carId: string, type: VehicleType, bodyStyle?: string): ModelAsset | undefined {
+  return resolveModelAsset(models, carId, type, { ...env(), bodyStyle })
 }
 
 /** Vistas pré-renderizadas do carro (ou do genérico do tipo), quando registadas no manifesto. */
-export function spritesFor(carId: string, type: VehicleType): SpriteSet | undefined {
-  return resolveSprites(models, carId, type, env())
+export function spritesFor(carId: string, type: VehicleType, bodyStyle?: string): SpriteSet | undefined {
+  return resolveSprites(models, carId, type, { ...env(), bodyStyle })
 }

@@ -25,7 +25,7 @@ interface Props {
   tipo: string
   className?: string
   /** Com o carro, usa as vistas pré-renderizadas do manifesto (data/models.json) quando existem. */
-  carro?: { id: string; tipo: VehicleType }
+  carro?: { id: string; tipo: VehicleType; carroceria?: string }
   /** Vista inicial do sprite: perfil (como as silhuetas) ou 3/4 dianteiro. */
   vista?: 'lateral' | 'tres-quartos'
   /** Arrastar/passar o rato roda o carro (360°). */
@@ -80,7 +80,7 @@ function Sprite({ sprites, tipo, className, vista, rodar }: { sprites: SpriteSet
 
 /** Sprite do modelo 3D quando registado; senão (ou se falhar a carregar) a silhueta do tipo. */
 export default function Silhueta({ tipo, className = 'w-36', carro, vista = 'lateral', rodar = false }: Props) {
-  const sprites = carro ? spritesFor(carro.id, carro.tipo) : undefined
+  const sprites = carro ? spritesFor(carro.id, carro.tipo, carro.carroceria) : undefined
   if (!sprites) return <SilhuetaTipo tipo={tipo} className={className} />
   // key: novo carro/modelo repõe o estado (erro e vista).
   return <Sprite key={sprites.frames[0]} sprites={sprites} tipo={tipo} className={className} vista={vista} rodar={rodar} />

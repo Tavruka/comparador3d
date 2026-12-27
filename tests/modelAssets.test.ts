@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { modelUrl, parseModelManifest, parseSprites, resolveModelAsset, resolveSprites, spriteFrames, type ModelManifestEntry } from '../src/lib/modelManifest.ts'
-import { VEHICLE_TYPES } from '../src/lib/vehicleType.ts'
+import { BODY_STYLES, modelUrl, parseModelManifest, parseSprites, resolveModelAsset, resolveSprites, spriteFrames, type ModelManifestEntry } from '../src/lib/modelManifest.ts'
+import { VEHICLE_TYPES, vehicleType } from '../src/lib/vehicleType.ts'
+import { toCar, type CatalogEntry } from '../src/lib/catalog.ts'
 
 const MODELS: ModelManifestEntry[] = [
   { id: 'ix3', path: 'models/bmw/ix3_real_car.glb', larguraCorpo: 0.919, carIds: ['cat-bmw-ix3'], devOnly: true },
@@ -110,4 +111,37 @@ test('sprites: próprio do carro, genérico do tipo, devOnly e BASE_URL', () => 
   assert.equal(resolveSprites(SPRITE_MODELS, 'cat-fiat-500', 'citadino', { dev: true }), undefined)
   // Manifesto antigo (sem sprites) continua válido.
   assert.equal(resolveSprites(MODELS, 'cat-bmw-ix3', 'suv', { dev: true }), undefined)
+})
+
+test('bodyStyles: genérico da carroçaria tem prioridade sobre o tipo; próprio continua primeiro', () => {
+  const models: ModelManifestEntry[] = [
+    { id: 'coupe', path: 'models/generic/coupe.glb', larguraCorpo: 0.87, fallbackFor: ['coupe'], bodyStyles: ['Coupe'] },
+    { id: 'cabrio', path: 'models/generic/cabrio.glb', larguraCorpo: 0.87, bodyStyles: ['Cabrio'], sprites: { dir: 'sprites/generic/cabrio', count: 16, ext: 'webp', defaultFrame: 2, width: 480, height: 270 } },
+    { id: 'mx5', path: 'models/mazda/mx5.glb', larguraCorpo: 0.9, carIds: ['cat-mazda-mx5'] },
+  ]
+  assert.equal(resolveModelAsset(models, 'cat-bmw-z4', 'coupe', { dev: false, bodyStyle: 'Cabrio' })?.url, '/models/generic/cabrio.glb')
+  assert.equal(resolveModelAsset(models, 'cat-bmw-m4', 'coupe', { dev: false, bodyStyle: 'Coupe' })?.url, '/models/generic/coupe.glb')
+  assert.equal(resolveModelAsset(models, 'cat-x', 'coupe', { dev: false })?.url, '/models/generic/coupe.glb')
+  assert.equal(resolveModelAsset(models, 'cat-mazda-mx5', 'coupe', { dev: false, bodyStyle: 'Cabrio' })?.url, '/models/mazda/mx5.glb')
+  // Sprites: o próprio (mx5) não tem sprites → os da carroçaria.
+  assert.equal(resolveSprites(models, 'cat-mazda-mx5', 'coupe', { dev: false, bodyStyle: 'Cabrio' })?.frames[0], '/sprites/generic/cabrio/00.webp')
+  const bad = parseModelManifest({ models: [{ id: 'x', path: 'models/x.glb', larguraCorpo: 0.9, bodyStyles: ['Limousine'] }] })
+  assert.equal(bad.models.length, 0)
+  assert.match(bad.errors[0], /bodyStyles/)
+  assert.equal(parseModelManifest({ models: [{ id: 'y', path: 'models/y.glb', larguraCorpo: 0.9, bodyStyles: ['Van'] }] }).models.length, 1)
+})
+
+test('todos os carros do catálogo aberto têm GLB e sprites em produção', () => {
+  const raw = JSON.parse(readFileSync(new URL('../data/models.json', import.meta.url), 'utf8'))
+  const { models } = parseModelManifest(raw)
+  const catalog = JSON.parse(readFileSync(new URL('../public/data/veiculos-abertos.json', import.meta.url), 'utf8')) as CatalogEntry[]
+  const bodies = new Set<string>()
+  for (const entry of catalog) {
+    const car = toCar(entry)
+    if (car.bodyStyle) bodies.add(car.bodyStyle)
+    const opts = { dev: false, bodyStyle: car.bodyStyle }
+    assert.ok(resolveModelAsset(models, car.id, vehicleType(car), opts), `${car.id} tem GLB`)
+    assert.equal(resolveSprites(models, car.id, vehicleType(car), opts)?.frames.length, 16, `${car.id} tem 16 sprites`)
+  }
+  for (const b of bodies) assert.ok((BODY_STYLES as readonly string[]).includes(b), `${b} é uma carroçaria conhecida`)
 })

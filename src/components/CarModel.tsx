@@ -189,7 +189,7 @@ class GlbErrorBoundary extends Component<{ fallback: ReactNode; onError?: () => 
 
 /** Silhueta paramétrica ou GLB (quando existe asset mapeado). */
 export default function CarModel(props: CarModelProps) {
-  const asset = modelAssetFor(props.car.id, silhouetteType(props.car))
+  const asset = modelAssetFor(props.car.id, silhouetteType(props.car), props.car.bodyStyle)
   if (asset) {
     return (
       // A silhueta fica em cena enquanto o GLB carrega e se falhar (reporta 'loading'/'error').

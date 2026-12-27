@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "models.json"
 PUBLIC = ROOT / "public"
 TYPES = ["citadino", "compacto", "berlina", "carrinha", "suv", "coupe"]
+BODY_STYLES = ["Sedan", "SUV", "Hatchback", "Estate", "Coupe", "Van", "Cabrio"]
 BLENDER_EXE = Path(r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe")
 SPRITES_SCRIPT = ROOT / "scripts" / "car_3d_sprites_blender.py"
 FRAME_RE = re.compile(r"(?:^|_)(\d{2,3})\.(webp|png)$", re.IGNORECASE)
@@ -70,6 +71,7 @@ def main() -> None:
     p.add_argument("--brand", default="generic", help="pasta em public/models/ e public/sprites/")
     p.add_argument("--car-id", action="append", default=[], help="id do carro na app (ex.: cat-bmw-ix3); repetível")
     p.add_argument("--fallback-for", action="append", default=[], choices=TYPES, help="tipo de carroçaria; repetível")
+    p.add_argument("--body-style", action="append", default=[], choices=BODY_STYLES, help="carroçaria do catálogo (prioridade sobre --fallback-for); repetível")
     p.add_argument("--largura-corpo", type=float, required=True, help="fração da largura sem espelhos (0-1]")
     p.add_argument("--dev-only", action="store_true", help="só em npm run dev (ex.: foto sem licença)")
     p.add_argument("--source-image", default=None)
@@ -84,8 +86,8 @@ def main() -> None:
     p.add_argument("--dry-run", action="store_true", help="mostra a entrada sem escrever nada")
     a = p.parse_args()
 
-    if not a.car_id and not a.fallback_for:
-        sys.exit("Indica pelo menos um --car-id ou --fallback-for.")
+    if not a.car_id and not a.fallback_for and not a.body_style:
+        sys.exit("Indica pelo menos um --car-id, --body-style ou --fallback-for.")
     if not 0 < a.largura_corpo <= 1:
         sys.exit("--largura-corpo tem de estar entre 0 e 1.")
     if not 1 <= a.sprites_count <= 72:
@@ -106,6 +108,8 @@ def main() -> None:
         entry["carIds"] = sorted(set(a.car_id))
     if a.fallback_for:
         entry["fallbackFor"] = sorted(set(a.fallback_for))
+    if a.body_style:
+        entry["bodyStyles"] = sorted(set(a.body_style))
     if a.dev_only:
         entry["devOnly"] = True
     if a.source_image:

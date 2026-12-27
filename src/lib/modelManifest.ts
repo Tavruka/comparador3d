@@ -4,6 +4,10 @@
  */
 import { VEHICLE_TYPES, type VehicleType } from './vehicleType.ts'
 
+/** Carroçarias do catálogo (BodyStyle em services/vehicle/types.ts). */
+export const BODY_STYLES = ['Sedan', 'SUV', 'Hatchback', 'Estate', 'Coupe', 'Van', 'Cabrio'] as const
+export type BodyStyleName = (typeof BODY_STYLES)[number]
+
 export type ModelQuality = 'prototype' | 'reviewed' | 'final'
 export type SpriteExt = 'webp' | 'png'
 
@@ -42,6 +46,11 @@ export interface ModelManifestEntry {
   carIds?: string[]
   /** Modelo genérico (sem marca) para estes tipos de carroçaria, quando o carro não tem modelo próprio. */
   fallbackFor?: VehicleType[]
+  /**
+   * Modelo genérico para estas carroçarias (ex.: "Cabrio", "Van"). Tem prioridade sobre `fallbackFor`,
+   * que agrupa carroçarias (Coupe+Cabrio = coupe, Estate+Van = carrinha).
+   */
+  bodyStyles?: BodyStyleName[]
   /** Só em desenvolvimento (npm run dev), ex.: modelos feitos a partir de fotos sem licença. */
   devOnly?: boolean
   sourceImage?: string
@@ -96,7 +105,7 @@ export function parseModelManifest(raw: unknown): ParsedManifest {
     const where = isRecord(item) && typeof item.id === 'string' ? `"${item.id}"` : `#${index}`
     const fail = (reason: string) => errors.push(`modelo ${where}: ${reason}`)
     if (!isRecord(item)) return fail('não é um objeto')
-    const { id, path, larguraCorpo, carIds, fallbackFor, devOnly, quality, dimsMm } = item
+    const { id, path, larguraCorpo, carIds, fallbackFor, bodyStyles, devOnly, quality, dimsMm } = item
     if (typeof id !== 'string' || !id.trim()) return fail('sem id')
     if (ids.has(id)) return fail('id repetido')
     if (typeof path !== 'string' || !/\.glb$/i.test(path) || /^[a-z]+:\/\//i.test(path) || path.includes('..')) return fail('path tem de ser um .glb relativo a public/')
@@ -105,7 +114,12 @@ export function parseModelManifest(raw: unknown): ParsedManifest {
     if (fallbackFor !== undefined && !(Array.isArray(fallbackFor) && fallbackFor.every((t) => (VEHICLE_TYPES as readonly unknown[]).includes(t)))) {
       return fail(`fallbackFor só aceita ${VEHICLE_TYPES.join(', ')}`)
     }
-    if (!carIds?.length && !(fallbackFor as unknown[] | undefined)?.length) return fail('sem carIds nem fallbackFor (nunca seria usado)')
+    if (bodyStyles !== undefined && !(Array.isArray(bodyStyles) && bodyStyles.every((b) => (BODY_STYLES as readonly unknown[]).includes(b)))) {
+      return fail(`bodyStyles só aceita ${BODY_STYLES.join(', ')}`)
+    }
+    if (!carIds?.length && !(fallbackFor as unknown[] | undefined)?.length && !(bodyStyles as unknown[] | undefined)?.length) {
+      return fail('sem carIds, bodyStyles nem fallbackFor (nunca seria usado)')
+    }
     if (devOnly !== undefined && typeof devOnly !== 'boolean') return fail('devOnly tem de ser true/false')
     if (quality !== undefined && !QUALITIES.includes(quality as ModelQuality)) return fail(`quality só aceita ${QUALITIES.join(', ')}`)
     if (dimsMm !== undefined && !(isRecord(dimsMm) && positive(dimsMm.length) && positive(dimsMm.width) && positive(dimsMm.height))) return fail('dimsMm inválido')
@@ -131,26 +145,31 @@ export const modelUrl = (path: string, baseUrl = '/') => `${baseUrl.endsWith('/'
 export interface ResolveOptions {
   dev: boolean
   baseUrl?: string
+  /** Carroçaria do carro (Car.bodyStyle), para os genéricos por `bodyStyles`. */
+  bodyStyle?: string
 }
 
-/**
- * Modelo para um carro: primeiro o próprio (carIds), depois o genérico do tipo (fallbackFor).
- * Os `devOnly` só contam em desenvolvimento. Sem resultado, a app usa a silhueta paramétrica.
- */
+/** Primeira entrada aplicável: própria (carIds) → carroçaria (bodyStyles) → tipo (fallbackFor). */
+function pick(usable: readonly ModelManifestEntry[], carId: string, type: VehicleType, bodyStyle: string | undefined) {
+  return (
+    usable.find((m) => m.carIds?.includes(carId)) ??
+    (bodyStyle ? usable.find((m) => (m.bodyStyles as readonly string[] | undefined)?.includes(bodyStyle)) : undefined) ??
+    usable.find((m) => m.fallbackFor?.includes(type))
+  )
+}
+
 /** URLs das vistas de um SpriteConfig (00…count-1), com o BASE_URL. */
 export function spriteFrames(sprites: SpriteConfig, baseUrl = '/'): string[] {
   return Array.from({ length: sprites.count }, (_, i) => modelUrl(`${sprites.dir}/${String(i).padStart(2, '0')}.${sprites.ext}`, baseUrl))
 }
 
 /**
- * Sprites para um carro: os do próprio modelo (carIds) ou, se este não os tiver, os do genérico do tipo.
+ * Sprites para um carro, pela mesma ordem do modelo (próprio → carroçaria → tipo), saltando entradas sem sprites.
  * Sem sprites devolve undefined e a app usa a silhueta de public/silhuetas.
  */
-export function resolveSprites(models: readonly ModelManifestEntry[], carId: string, type: VehicleType, { dev, baseUrl = '/' }: ResolveOptions): SpriteSet | undefined {
-  const usable = models.filter((m) => dev || !m.devOnly)
-  const own = usable.find((m) => m.carIds?.includes(carId))
-  const entry = own?.sprites ? own : usable.find((m) => m.sprites && m.fallbackFor?.includes(type))
-  const sprites = entry?.sprites
+export function resolveSprites(models: readonly ModelManifestEntry[], carId: string, type: VehicleType, { dev, baseUrl = '/', bodyStyle }: ResolveOptions): SpriteSet | undefined {
+  const usable = models.filter((m) => (dev || !m.devOnly) && m.sprites)
+  const sprites = pick(usable, carId, type, bodyStyle)?.sprites
   if (!sprites) return undefined
   return {
     frames: spriteFrames(sprites, baseUrl),
@@ -161,8 +180,12 @@ export function resolveSprites(models: readonly ModelManifestEntry[], carId: str
   }
 }
 
-export function resolveModelAsset(models: readonly ModelManifestEntry[], carId: string, type: VehicleType, { dev, baseUrl = '/' }: ResolveOptions): ModelAsset | undefined {
+/**
+ * Modelo para um carro: o próprio (carIds), depois o genérico da carroçaria (bodyStyles), depois o do tipo (fallbackFor).
+ * Os `devOnly` só contam em desenvolvimento. Sem resultado, a app usa a silhueta paramétrica.
+ */
+export function resolveModelAsset(models: readonly ModelManifestEntry[], carId: string, type: VehicleType, { dev, baseUrl = '/', bodyStyle }: ResolveOptions): ModelAsset | undefined {
   const usable = models.filter((m) => dev || !m.devOnly)
-  const entry = usable.find((m) => m.carIds?.includes(carId)) ?? usable.find((m) => m.fallbackFor?.includes(type))
+  const entry = pick(usable, carId, type, bodyStyle)
   return entry ? { url: modelUrl(entry.path, baseUrl), larguraCorpo: entry.larguraCorpo } : undefined
 }

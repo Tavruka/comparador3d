@@ -12,6 +12,8 @@ export interface CarroOpcao {
   cv?: number | null
   /** Tipo de carroçaria: com ele, a lista mostra o sprite do modelo quando existe. */
   tipo?: VehicleType
+  /** Carroçaria (Car.bodyStyle), para os modelos genéricos de cabrio/van. */
+  carroceria?: string
 }
 
 interface Props {
@@ -125,7 +127,7 @@ export default function SeletorCarroModal({ carros, slot, onEscolher, onFechar }
                   <span className="block truncate text-sm font-semibold">{c.modelo}</span>
                   <span className="block text-xs text-zinc-400">{c.cv != null ? `${c.cv} cv · ` : ''}{c.motor}</span>
                 </span>
-                <Silhueta tipo={c.segmento} carro={c.tipo ? { id: c.id, tipo: c.tipo } : undefined} className={`w-20 shrink-0 ${TOM[tipoMotor(c.motor)]}`} />
+                <Silhueta tipo={c.segmento} carro={c.tipo ? { id: c.id, tipo: c.tipo, carroceria: c.carroceria } : undefined} className={`w-20 shrink-0 ${TOM[tipoMotor(c.motor)]}`} />
                 <Plus aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />
               </button>
             </li>
