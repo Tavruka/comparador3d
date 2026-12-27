@@ -59,9 +59,12 @@ export interface ModelManifestEntry {
   quality?: ModelQuality
   /** Opcional: vistas pré-renderizadas para cartões e listas (ver SpriteConfig). */
   sprites?: SpriteConfig
+  /** Textura de linhas cozida para os UVs do GLB, relativa a public/. */
+  linhas?: string
 }
 
 export interface ModelAsset {
+  linhas?: string
   url: string
   /** Fração da largura do ficheiro que é carroçaria, sem os espelhos. Nariz em +Z. */
   larguraCorpo: number
@@ -123,6 +126,7 @@ export function parseModelManifest(raw: unknown): ParsedManifest {
     if (devOnly !== undefined && typeof devOnly !== 'boolean') return fail('devOnly tem de ser true/false')
     if (quality !== undefined && !QUALITIES.includes(quality as ModelQuality)) return fail(`quality só aceita ${QUALITIES.join(', ')}`)
     if (dimsMm !== undefined && !(isRecord(dimsMm) && positive(dimsMm.length) && positive(dimsMm.width) && positive(dimsMm.height))) return fail('dimsMm inválido')
+    if (item.linhas !== undefined && !(isPublicPath(item.linhas) && /\.(webp|png)$/i.test(item.linhas))) return fail('linhas tem de ser um .webp/.png relativo a public/')
     ids.add(id)
     const entry = { ...item } as unknown as ModelManifestEntry
     // Sprites inválidos não invalidam o modelo: fica sem sprites (a app usa a silhueta) e regista-se o motivo.
@@ -187,5 +191,8 @@ export function resolveSprites(models: readonly ModelManifestEntry[], carId: str
 export function resolveModelAsset(models: readonly ModelManifestEntry[], carId: string, type: VehicleType, { dev, baseUrl = '/', bodyStyle }: ResolveOptions): ModelAsset | undefined {
   const usable = models.filter((m) => dev || !m.devOnly)
   const entry = pick(usable, carId, type, bodyStyle)
-  return entry ? { url: modelUrl(entry.path, baseUrl), larguraCorpo: entry.larguraCorpo } : undefined
+  if (!entry) return undefined
+  const asset: ModelAsset = { url: modelUrl(entry.path, baseUrl), larguraCorpo: entry.larguraCorpo }
+  if (entry.linhas) asset.linhas = modelUrl(entry.linhas, baseUrl)
+  return asset
 }

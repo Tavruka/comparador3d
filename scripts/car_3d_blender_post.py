@@ -4,7 +4,7 @@
 - optional target dimensions (mm)
 - faces -Y in Blender (= +Z in glTF), detects front vs. rear by third-zone vertex height
 - clean shading for EdgesGeometry (EdgeSplit 30 deg + WeightedNormal)
-- exports ultra-light Draco GLB (no materials, no texcoords)
+- exports ultra-light Draco GLB (no materials; keeps UVs for the line texture)
 Usage:
   blender -b --factory-startup --python car_3d_blender_post.py -- --input in.glb --output out.glb [--length-mm 4500 --width-mm 1800 --height-mm 1600]
 """
@@ -180,7 +180,7 @@ def export_glb(path: Path):
         use_selection=True,
         export_apply=True,
         export_normals=True,
-        export_texcoords=False,
+        export_texcoords=True,
         export_materials="NONE",
         export_draco_mesh_compression_enable=True,
         export_draco_mesh_compression_level=6,

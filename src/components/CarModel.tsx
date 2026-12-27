@@ -1,10 +1,12 @@
 ﻿import { Component, Suspense, useEffect, useLayoutEffect, useMemo, type ReactNode } from 'react'
 import { Edges, useGLTF } from '@react-three/drei'
+import { useLoader } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { FitMode } from '../lib/normalize'
 import { createClayMaterial, createHologramMaterial } from '../three/materials'
 import { buildSilhouette, silhouetteType } from '../three/silhouette'
 import { applyHologram } from '../three/holograma'
+import { fittedSceneClone, modelFitKey } from '../three/modelCache'
 import { modelAssetFor, type ModelAsset } from '../data/modelAssets'
 import type { Car } from '../data/cars'
 
@@ -122,31 +124,36 @@ function SilhouetteCar({ status = 'ready', ...props }: CarModelProps & { status?
 
 /**
  * GLB com tratamento holograma (fresnel + occluder de profundidade), como no demo.
- * Escala sempre às medidas reais (comprimento, largura sem espelhos via `larguraCorpo`, altura):
- * o `fit` não se aplica aqui, tal como na silhueta paramétrica.
+ * Escala sempre às medidas reais (comprimento, largura sem espelhos via `larguraCorpo`, altura)
+ * e, quando o catálogo tem entre-eixos, reposiciona os eixos. O `fit` não se aplica aqui,
+ * tal como na silhueta paramétrica.
  */
+// 1x1 transparente: o hook corre sempre, mesmo em modelos sem textura.
+const SEM_LINHAS = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
 function GltfCar(props: CarModelProps & ModelAsset) {
-  const { car, color, look, showBox, lightBackground, onReport, url, larguraCorpo, opacity = 1, overlay = false, wireframe } = props
+  const { car, color, look, showBox, lightBackground, onReport, url, larguraCorpo, linhas, opacity = 1, overlay = false, wireframe } = props
   // Decoder Draco servido localmente (public/draco) em vez do CDN.
   const gltf = useGLTF(url, `${import.meta.env.BASE_URL}draco/`)
-  const { comprimento, largura, altura } = car.dimensoes_mm
+  const { comprimento, largura, altura, distancia_eixos } = car.dimensoes_mm
 
-  const root = useMemo(() => {
-    const scene = gltf.scene.clone(true)
-    const box = new THREE.Box3().setFromObject(scene)
-    const size = new THREE.Vector3()
-    box.getSize(size)
-    if (size.x > 0 && size.y > 0 && size.z > 0) {
-      scene.scale.set((largura / 1000) / (size.x * larguraCorpo), (altura / 1000) / size.y, (comprimento / 1000) / size.z)
-    }
-    const sb = new THREE.Box3().setFromObject(scene)
-    const c = new THREE.Vector3()
-    sb.getCenter(c)
-    scene.position.x -= c.x
-    scene.position.y -= sb.min.y
-    scene.position.z -= c.z
-    return scene
-  }, [gltf.scene, comprimento, largura, altura, larguraCorpo])
+  const texture = useLoader(THREE.TextureLoader, linhas ?? SEM_LINHAS)
+  const lineMap = useMemo(() => {
+    if (!linhas) return null
+    // Convenção dos UVs do glTF: sem inverter na vertical. São dados, não cor.
+    texture.flipY = false
+    texture.colorSpace = THREE.NoColorSpace
+    texture.anisotropy = 4
+    texture.needsUpdate = true
+    return texture
+  }, [texture, linhas])
+
+  const dims = { comprimento, largura, altura, distancia_eixos }
+  const fitKey = modelFitKey(url, dims, larguraCorpo)
+  const root = useMemo(
+    () => fittedSceneClone(gltf.scene, fitKey, dims, larguraCorpo),
+    [gltf.scene, fitKey, comprimento, largura, altura, distancia_eixos, larguraCorpo],
+  )
 
   useLayoutEffect(() => {
     if (look === 'clay') {
@@ -164,8 +171,8 @@ function GltfCar(props: CarModelProps & ModelAsset) {
       }
     }
     // 'outline' e opacidade < 1 só acontecem na sobreposição: sem máscara de profundidade.
-    return applyHologram(root, color, { opacity, occlude: !overlay, wireframe })
-  }, [root, color, look, opacity, overlay, wireframe])
+    return applyHologram(root, color, { opacity, occlude: !overlay, wireframe, cacheKey: fitKey, lineMap })
+  }, [root, color, look, opacity, overlay, wireframe, fitKey, lineMap])
 
   useEffect(() => {
     onReport(car.id, { status: 'ready', origem: 'glb' })

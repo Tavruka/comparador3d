@@ -69,6 +69,7 @@ def main() -> None:
     p.add_argument("--id", required=True, help="id do modelo no manifesto (único)")
     p.add_argument("--glb", required=True, help="GLB normalizado (*_car.glb, Draco)")
     p.add_argument("--brand", default="generic", help="pasta em public/models/ e public/sprites/")
+    p.add_argument("--linhas", default=None, help="textura de linhas (webp) cozida para os UVs deste GLB")
     p.add_argument("--car-id", action="append", default=[], help="id do carro na app (ex.: cat-bmw-ix3); repetível")
     p.add_argument("--fallback-for", action="append", default=[], choices=TYPES, help="tipo de carroçaria; repetível")
     p.add_argument("--body-style", action="append", default=[], choices=BODY_STYLES, help="carroçaria do catálogo (prioridade sobre --fallback-for); repetível")
@@ -103,7 +104,19 @@ def main() -> None:
         dst = PUBLIC / "models" / a.brand / f"{a.id}.glb"
         rel = dst.relative_to(PUBLIC)
 
+    lines_src = Path(a.linhas).resolve() if a.linhas else None
+    if lines_src:
+        if not lines_src.exists():
+            sys.exit(f"Textura não encontrada: {lines_src}")
+        raw = src.read_bytes()
+        gltf = json.loads(raw[20:20 + int.from_bytes(raw[12:16], "little")])
+        if not all("TEXCOORD_0" in prim["attributes"] for mesh in gltf["meshes"] for prim in mesh["primitives"]):
+            sys.exit("O GLB não tem UVs (TEXCOORD_0): exporta-o com export_texcoords=True.")
+
     entry: dict = {"id": a.id, "path": rel.as_posix(), "larguraCorpo": round(a.largura_corpo, 3)}
+    if lines_src:
+        lines_dst = dst.with_name(f"{a.id}_linhas{lines_src.suffix.lower()}")
+        entry["linhas"] = lines_dst.relative_to(PUBLIC).as_posix()
     if a.car_id:
         entry["carIds"] = sorted(set(a.car_id))
     if a.fallback_for:
@@ -164,6 +177,9 @@ def main() -> None:
     if dst != src:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
+    if lines_src and lines_src != lines_dst:
+        lines_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(lines_src, lines_dst)
     if copies:
         target = copies[0][1].parent
         if target.exists():

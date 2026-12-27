@@ -5,7 +5,7 @@
     {
       "id": "bmw-ix3-real",
       "path": "models/bmw/ix3_real_car.glb",
-      "larguraCorpo": 0.919,
+      "larguraCorpo": 0.9,
       "carIds": [
         "cat-bmw-ix3",
         "cat-bmw-ix3-50-xdrive"
@@ -31,11 +31,16 @@
     {
       "id": "generic-suv-concept-45",
       "path": "models/generic/suv_concept_45.glb",
-      "larguraCorpo": 0.81,
+      "larguraCorpo": 0.854,
       "fallbackFor": [
         "suv"
       ],
       "sourceImage": "conceito SUV genérico gerado (3/4 40°)",
+      "dimsMm": {
+        "length": 4500.0,
+        "width": 1850.0,
+        "height": 1650.0
+      },
       "generatedAt": "2026-12-27",
       "quality": "prototype",
       "sprites": {
@@ -50,7 +55,7 @@
     {
       "id": "generic-hatchback-concept-45",
       "path": "models/generic/hatchback_concept_45.glb",
-      "larguraCorpo": 0.86,
+      "larguraCorpo": 0.855,
       "fallbackFor": [
         "citadino",
         "compacto"
@@ -78,14 +83,15 @@
     {
       "id": "generic-sedan-concept-45",
       "path": "models/generic/sedan_concept_45.glb",
-      "larguraCorpo": 0.86,
+      "linhas": "models/generic/sedan_concept_45_linhas.webp",
+      "larguraCorpo": 0.835,
       "fallbackFor": [
         "berlina"
       ],
       "bodyStyles": [
         "Sedan"
       ],
-      "sourceImage": "conceito berlina 4 portas genérica gerada (3/4 40°)",
+      "sourceImage": "berlina generica Direct3D-V3 1024 + WTiVo 768",
       "dimsMm": {
         "length": 4720.0,
         "width": 1850.0,
@@ -105,7 +111,7 @@
     {
       "id": "generic-coupe-concept-45",
       "path": "models/generic/coupe_concept_45.glb",
-      "larguraCorpo": 0.87,
+      "larguraCorpo": 0.855,
       "fallbackFor": [
         "coupe"
       ],
@@ -132,7 +138,7 @@
     {
       "id": "generic-estate-concept-45",
       "path": "models/generic/estate_concept_45.glb",
-      "larguraCorpo": 0.86,
+      "larguraCorpo": 0.846,
       "fallbackFor": [
         "carrinha"
       ],
@@ -159,7 +165,7 @@
     {
       "id": "generic-cabrio-concept-45",
       "path": "models/generic/cabrio_concept_45.glb",
-      "larguraCorpo": 0.87,
+      "larguraCorpo": 0.884,
       "bodyStyles": [
         "Cabrio"
       ],
@@ -183,7 +189,7 @@
     {
       "id": "generic-van-concept-45",
       "path": "models/generic/van_concept_45.glb",
-      "larguraCorpo": 0.86,
+      "larguraCorpo": 0.795,
       "bodyStyles": [
         "Van"
       ],

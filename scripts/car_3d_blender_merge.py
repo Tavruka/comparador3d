@@ -85,7 +85,7 @@ def main():
         use_selection=True,
         export_apply=True,
         export_normals=True,
-        export_texcoords=False,
+        export_texcoords=True,
         export_materials="NONE",
         export_draco_mesh_compression_enable=True,
         export_draco_mesh_compression_level=6,
