@@ -1,0 +1,13 @@
+---
+description: Regras do comparador-3d (domínios por executor, contratos, portas de verificação, git)
+alwaysApply: true
+---
+- UI em pt-PT. Detalhes completos em HANDOFF_CURSOR.md e docs/3d-pipeline.md.
+- Domínios (um executor por domínio, nunca ficheiros sobrepostos em paralelo):
+  - 3D/Pipeline: scripts/car_3d_*, public/models/, public/sprites/, public/draco/, data/models.json, src/three/, src/components/CarModel.tsx, src/utils/exportSprites.ts
+  - Dados/Curadoria: data/curation/, data/sources/, server/, public/data/veiculos-abertos.json, tests/goldenSpecs.test.ts, tests/publicCatalog.test.ts
+  - Frontend/UX: src/views/, src/components/hud/, src/components/infographics/, src/components/Silhueta.tsx, src/hooks/, src/lib/
+  - QA/Visual: Playwright MCP a 390/1024/1440 e testes; só leitura no código de produção
+- Contratos: 3D ↔ Frontend só via data/models.json + scripts/car_3d_register.py; Dados ↔ Frontend só via public/data/veiculos-abertos.json + npm run dados:validar. Mudar um contrato = atualizar o teste respetivo no mesmo commit.
+- Antes de cada commit: npx tsc --noEmit, npm test e npm run build a passar. Consultar Context7 antes de usar APIs de React 19, Three.js 0.187, R3F v9, Tailwind v4, Zod v4.
+- Nunca commitar data/sources/official.json, data/sources/merged-local.json, *.zip, *.patch, dist/, .cache/. Commits pequenos por tema; sem --no-verify; sem push sem pedido explícito.
