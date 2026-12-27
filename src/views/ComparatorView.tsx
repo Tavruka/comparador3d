@@ -19,6 +19,7 @@ import type { useCatalog } from '../hooks/useCatalog'
 import type { Picks } from '../lib/axis'
 import { toCar } from '../lib/catalog'
 import { fuel } from '../lib/axis'
+import { brandLabel, energyKpi } from '../lib/catalogPresentation'
 import { VEHICLE_TYPE_LABELS, vehicleType } from '../lib/vehicleType'
 import type { VehicleData } from '../services/vehicle/types'
 import type { ModelReport } from '../components/CarModel'
@@ -62,9 +63,10 @@ interface Props {
   cars: Car[]
   picks: Picks
   pick: (slot: Slot, id: string) => void
+  swap: () => void
 }
 
-export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
+export default function ComparatorView({ catalog, cars, picks, pick, swap: swapCars }: Props) {
   const { addCar, updateCar, exportJson, importJson } = catalog
   const [savedPrefs] = useState(loadPrefs)
   const [settings, setSettings] = useState<SceneSettings>(() =>
@@ -191,7 +193,7 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
       type="button"
       title="Trocar A e B"
       aria-label="Trocar o veículo A com o veículo B"
-      onClick={() => { pick('A', carB.id); pick('B', carA.id) }}
+      onClick={swapCars}
       className="chip icon pointer-events-auto"
     >
       <ArrowLeftRight size={14} />
@@ -263,7 +265,12 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
           </header>
         )}
 
-        {!cinema && !isSingle && <Destaques a={carA} b={carB} />}
+        {!cinema && !isSingle && (
+          <details className="group px-0 lg:open" open>
+            <summary className="cursor-pointer px-4 pb-1 text-xs text-zinc-400 lg:hidden">Diferenças principais</summary>
+            <Destaques a={carA} b={carB} />
+          </details>
+        )}
 
         <div
           className={`relative w-full min-w-0 touch-none ${cinema ? 'min-h-0 flex-1' : 'h-[44dvh] min-h-[300px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink'}`}
@@ -277,7 +284,7 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
         </div>
 
         {!cinema && (
-          <footer className="flex shrink-0 flex-col items-center gap-1.5 px-3 pt-2 pb-3 sm:gap-2 sm:px-7 sm:pb-4">
+          <footer className="sticky bottom-0 z-20 flex shrink-0 flex-col items-center gap-1.5 bg-[#0B0D10]/90 px-3 pt-2 pb-3 backdrop-blur-md sm:gap-2 sm:px-7 sm:pb-4 lg:static lg:bg-transparent lg:backdrop-blur-none">
             {mode === 'overlay' && !isSingle && (
               <div
                 role="group"
@@ -344,6 +351,7 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
           single={isSingle}
           garageBay={garageBay}
           onChangeGarageBay={changeGarageBay}
+          onPickSibling={(id) => pick('A', id)}
         />
       )}
 
@@ -362,13 +370,14 @@ export default function ComparatorView({ catalog, cars, picks, pick }: Props) {
         <SeletorCarroModal
           carros={cars.map((car) => ({
             id: car.id,
-            marca: car.marca,
+            marca: brandLabel(car.marca),
             modelo: car.modelo,
             segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
             tipo: vehicleType(car),
             carroceria: car.bodyStyle,
             motor: fuel(car) ?? '',
             cv: car.potencia_cv ?? null,
+            energia: `${energyKpi(car).label} ${energyKpi(car).value}`,
           }))}
           slot={catalogSlot}
           onEscolher={(id, slot) => { onChatLoadCar(slot, id); setCatalogSlot(null) }}

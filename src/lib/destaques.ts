@@ -31,3 +31,28 @@ export function resumoDestaque(l: LinhaDestaque): ResumoDestaque {
 
 /** Só entram linhas com pelo menos um valor (0 incluído). */
 export const linhasComDados = (linhas: LinhaDestaque[]) => linhas.filter((l) => temValor(l.a) || temValor(l.b))
+
+/** Destaques: só métricas em que A e B têm valor. */
+export const linhasComparaveis = (linhas: LinhaDestaque[]) => linhas.filter((l) => temValor(l.a) && temValor(l.b))
+
+/** Comprimento só é destaque se a diferença for pelo menos 20 mm ou 1%. */
+export function comprimentoRelevante(a: number, b: number) {
+  const dif = Math.abs(b - a)
+  const base = Math.max(a, b)
+  return dif >= 20 || (base > 0 && dif / base >= 0.01)
+}
+
+/**
+ * Escolhe até `limite` destaques comparáveis.
+ * Se autonomia ou consumo faltarem, entram as métricas seguintes da lista.
+ * Comprimento irrelevante sai da faixa.
+ */
+export function escolherDestaques(candidatos: LinhaDestaque[], limite = 4) {
+  const escolhidos: LinhaDestaque[] = []
+  for (const linha of linhasComparaveis(candidatos)) {
+    if (linha.nome === 'Comprimento' && temValor(linha.a) && temValor(linha.b) && !comprimentoRelevante(linha.a, linha.b)) continue
+    escolhidos.push(linha)
+    if (escolhidos.length >= limite) break
+  }
+  return escolhidos
+}

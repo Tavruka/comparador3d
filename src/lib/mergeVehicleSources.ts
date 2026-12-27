@@ -249,9 +249,10 @@ export function mergeVehicleRecord(
     bootLitres: official.bootLitres ?? null,
     frunkLitres: official.frunkLitres ?? null,
     batteryKwh: official.batteryKwh ?? null,
-    rangeWltpKm: official.rangeWltpKm ?? wltp.rangeWltpKm,
-    consumptionValue: official.consumptionValue ?? wltp.consumptionValue,
-    consumptionUnit: official.consumptionUnit ?? wltp.consumptionUnit,
+    // No catálogo local a página/crawler manda: a base aberta não preenche WLTP em falta.
+    rangeWltpKm: official.rangeWltpKm ?? (mode === 'local' ? null : wltp.rangeWltpKm),
+    consumptionValue: official.consumptionValue ?? (mode === 'local' ? null : wltp.consumptionValue),
+    consumptionUnit: official.consumptionUnit ?? (mode === 'local' ? null : wltp.consumptionUnit),
     chargeAcKw: official.chargeAcKw ?? null,
     chargeDcKw: official.chargeDcKw ?? null,
     charge10to80Min: official.charge10to80Min ?? null,

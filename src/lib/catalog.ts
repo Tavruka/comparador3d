@@ -36,6 +36,8 @@ export type CatalogEntry = VehicleData & {
   features?: string[]
   /** Confiança do cruzamento com a homologação (catálogo aberto publicado). */
   dataConfidence?: DataConfidence | null
+  /** Nota local da versão, incluindo intervalos que não viram escalar. */
+  versionNote?: string | null
 }
 
 const mapVerification = (verification?: CatalogEntry['verification']): Partial<Record<MeasureKey, MeasureVerification>> | undefined => {
@@ -118,6 +120,7 @@ export function toCar(v: CatalogEntry): Car {
     verificacao: mapVerification(v.verification),
     dataConfidence: isDataConfidence(v.dataConfidence) ? v.dataConfidence : undefined,
     fonte: v.sourceUrl ? { url: v.sourceUrl, data: v.updatedAt?.slice(0, 10) } : undefined,
+    notaVersao: typeof v.versionNote === 'string' && v.versionNote.trim() ? v.versionNote.trim() : undefined,
   }
 }
 

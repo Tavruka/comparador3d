@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   applyPick,
+  swapPicks,
   buildQuery,
   dedupeCars,
   foldText,
@@ -95,6 +96,11 @@ test('applyPick preenche slots vazios e limpa com id vazio', () => {
   assert.deepEqual(applyPick({ A: 'x' }, 'B', 'y'), { A: 'x', B: 'y' })
   assert.deepEqual(applyPick({ A: 'x', B: 'y' }, 'A', ''), { B: 'y' })
   assert.deepEqual(applyPick({ A: 'x' }, 'A', ''), {})
+})
+
+test('swapPicks troca A e B numa só passagem', () => {
+  assert.deepEqual(swapPicks({ A: 'x', B: 'y' }), { A: 'y', B: 'x' })
+  assert.deepEqual(swapPicks({ A: 'x' }), { B: 'x' })
 })
 
 test('applyPick troca os carros quando se escolhe num slot o carro que está no outro', () => {

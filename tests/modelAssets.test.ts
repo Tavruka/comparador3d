@@ -142,6 +142,7 @@ test('todos os carros do catálogo aberto têm GLB e sprites em produção', () 
     const opts = { dev: false, bodyStyle: car.bodyStyle }
     assert.ok(resolveModelAsset(models, car.id, vehicleType(car), opts), `${car.id} tem GLB`)
     assert.equal(resolveSprites(models, car.id, vehicleType(car), opts)?.frames.length, 16, `${car.id} tem 16 sprites`)
+    assert.ok(car.dimensoes_mm.comprimento > 0 && car.dimensoes_mm.largura > 0 && car.dimensoes_mm.altura > 0, `${car.id} tem medidas`)
   }
   for (const b of bodies) assert.ok((BODY_STYLES as readonly string[]).includes(b), `${b} é uma carroçaria conhecida`)
 })

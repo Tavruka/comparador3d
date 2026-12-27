@@ -87,6 +87,14 @@ export function applyPick(picks: PicksMap, slot: SlotName, id: string): PicksMap
   return { ...picks, [slot]: id }
 }
 
+/** Troca A e B numa só atualização. */
+export function swapPicks(picks: PicksMap): PicksMap {
+  const next: PicksMap = {}
+  if (picks.B) next.A = picks.B
+  if (picks.A) next.B = picks.A
+  return next
+}
+
 /**
  * Resolve um ID vindo do URL para um carro do catálogo público.
  * Se o ID já não existir mas for um duplicado escondido (ex.: `demo-bmw-i4-edrive40`

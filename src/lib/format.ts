@@ -29,4 +29,4 @@ export const eur = (value: number) => eurFormat.format(value)
 
 /** Texto de motorização para a interface: os códigos internos em inglês saem em português. */
 export const motorizacaoLabel = (value?: string) =>
-  value?.replace(/\bPetrol\b/gi, 'Gasolina')
+  value?.replace(/\bPetrol\b/gi, 'Gasolina').replace(/\bEV\b/gi, 'Elétrico')

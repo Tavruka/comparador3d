@@ -25,10 +25,10 @@ export function useCatalog() {
   useEffect(() => {
     let cancelled = false
 
-    // Por omissão lê o catálogo aberto CC0 (gerado por `npm run dados:publicar`).
-    // Com `LOCAL_CATALOG=1` em dev, o Vite expõe `merged-local.json` em `/__local/catalog`.
+    // Produção lê o catálogo público, sem URL da página oficial.
+    // Em `vite dev` lê o catálogo local, que guarda o URL só para verificação.
     const catalogUrl = `${import.meta.env.BASE_URL}data/veiculos-abertos.json`
-    const useLocal = import.meta.env.DEV && import.meta.env.VITE_LOCAL_CATALOG === true
+    const useLocal = import.meta.env.DEV
     // Lê uma vez ao montar. 'no-cache' revalida no servidor (ETag → 304), sem descarregar
     // de novo um ficheiro igual; em dev local o merged-local muda muito, por isso sem cache.
     let loadedAt = 0

@@ -37,11 +37,24 @@ export interface EstadoDados {
  * Peso e bagageira contam como secundários: quase nenhuma fonte aberta os traz, por isso
  * não impedem o selo "Dados essenciais", mas ficam sempre indicados no detalhe.
  */
+/** Um só selo no cartão: primeiro a completude; se estiver ok, a confiança do cruzamento. */
+export function seloCartao(car: Car): EstadoDados {
+  const estado = estadoDados(car)
+  if (car.demo || estado.tom !== 'ok' || !car.dataConfidence) return estado
+  const confianca = DATA_CONFIDENCE[car.dataConfidence]
+  if (confianca.tom === 'ok') return estado
+  return {
+    label: confianca.label,
+    tom: confianca.tom,
+    detalhe: `${estado.detalhe ?? estado.label}. ${confianca.descricao}`,
+  }
+}
+
 export function estadoDados(car: Car): EstadoDados {
   if (car.demo) return { label: 'Demonstração', tom: 'muted' }
   const essenciais: string[] = []
   if (car.potencia_cv == null) essenciais.push('potência')
-  if (car.autonomia_ou_consumo == null && car.consumo_wltp == null) essenciais.push('energia')
+  if (car.autonomia_ou_consumo == null && car.consumo_wltp == null && !car.notaVersao) essenciais.push('energia')
   const secundarios: string[] = []
   if (car.peso_kg == null) secundarios.push('peso')
   if (car.dimensoes_mm.bagageira_litros == null) secundarios.push('bagageira')

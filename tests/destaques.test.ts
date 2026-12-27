@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { linhasComDados, resumoDestaque, temValor } from '../src/lib/destaques.ts'
+import { comprimentoRelevante, escolherDestaques, linhasComparaveis, linhasComDados, resumoDestaque, temValor } from '../src/lib/destaques.ts'
 
 test('temValor aceita 0 e rejeita null/undefined/NaN', () => {
   assert.equal(temValor(0), true)
@@ -30,4 +30,17 @@ test('0 conta como valor: entra na lista e compara', () => {
   assert.deepEqual(linhasComDados(linhas).map((l) => l.nome), ['Consumo'])
   assert.equal(resumoDestaque(linhas[0]).ganha, 'A')
   assert.equal(resumoDestaque({ nome: 'X', un: '', a: 3 }).dif, null)
+})
+
+test('destaques só comparam métricas com valor nos dois carros', () => {
+  const linhas = [
+    { nome: 'Autonomia WLTP', un: 'km', a: 635 },
+    { nome: 'Potência', un: 'cv', a: 320, b: 340, melhor: 'maior' as const },
+    { nome: 'Consumo', un: 'kWh/100 km', a: 14.6 },
+    { nome: 'Bagageira', un: 'L', a: 520, b: 470, melhor: 'maior' as const },
+    { nome: 'Comprimento', un: 'mm', a: 4782, b: 4783 },
+  ]
+  assert.deepEqual(linhasComparaveis(linhas).map((l) => l.nome), ['Potência', 'Bagageira', 'Comprimento'])
+  assert.equal(comprimentoRelevante(4782, 4783), false)
+  assert.deepEqual(escolherDestaques(linhas).map((l) => l.nome), ['Potência', 'Bagageira'])
 })

@@ -14,6 +14,7 @@ export interface Shared {
   cars: Car[]
   picks: Picks
   pick: (slot: SlotName, id: string) => void
+  swap: () => void
   duel: (a?: string, b?: string) => void
   favs: string[]
   toggleFav: (id: string) => void

@@ -10,6 +10,7 @@ export interface CarroOpcao {
   segmento: string
   motor: string // "Elétrico", "Híbrido", "Híbrido plug-in", "Combustão", "Gasolina"…
   cv?: number | null
+  energia?: string
   /** Tipo de carroçaria: com ele, a lista mostra o sprite do modelo quando existe. */
   tipo?: VehicleType
   /** Carroçaria (Car.bodyStyle), para os modelos genéricos de cabrio/van. */
@@ -125,7 +126,7 @@ export default function SeletorCarroModal({ carros, slot, onEscolher, onFechar }
                 <span className="min-w-0 flex-1">
                   <span className="block text-[10px] text-zinc-500 uppercase">{c.marca}</span>
                   <span className="block truncate text-sm font-semibold">{c.modelo}</span>
-                  <span className="block text-xs text-zinc-400">{c.cv != null ? `${c.cv} cv · ` : ''}{c.motor}</span>
+                  <span className="block text-xs text-zinc-400">{[c.cv != null ? `${c.cv} cv` : null, c.energia, c.motor].filter(Boolean).join(' · ')}</span>
                 </span>
                 <Silhueta tipo={c.segmento} carro={c.tipo ? { id: c.id, tipo: c.tipo, carroceria: c.carroceria } : undefined} className={`w-20 shrink-0 ${TOM[tipoMotor(c.motor)]}`} />
                 <Plus aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />

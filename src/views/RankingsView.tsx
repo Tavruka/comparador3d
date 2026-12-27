@@ -6,6 +6,7 @@ import { VEHICLE_TYPE_LABELS } from '../lib/vehicleType'
 import TypeFilter from '../components/TypeFilter'
 import Silhueta from '../components/Silhueta'
 import type { Car } from '../data/cars'
+import { brandLabel, splitFamilyVersion } from '../lib/catalogPresentation'
 
 interface Ranking {
   id: string
@@ -47,8 +48,15 @@ function comparisonPair(car: Car, picks: Shared['picks']) {
   return picks.B
 }
 
+function defaultRankingTab(cars: Car[]): number {
+  const withRange = cars.filter((car) => range(car) != null).length
+  if (withRange >= Math.max(3, Math.ceil(cars.length * 0.25))) return 0
+  const compact = RANKINGS.findIndex((item) => item.id === 'compactos')
+  return compact >= 0 ? compact : 0
+}
+
 export default function RankingsView({ cars, picks, duel, types, setTypes }: Shared) {
-  const [tab, setTab] = useState(0)
+  const [tab, setTab] = useState(() => defaultRankingTab(cars))
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const m = RANKINGS[tab]
 
@@ -98,7 +106,18 @@ export default function RankingsView({ cars, picks, duel, types, setTypes }: Sha
           <TypeFilter cars={cars} selected={types} onChange={setTypes} className="mb-4" />
 
           <div className="my-4 border-t border-white/10" />
-          <div role="group" aria-label="Critério" className="flex flex-wrap gap-2">
+          <label className="mb-3 block md:hidden">
+            <span className="mb-1 block text-xs text-zinc-400">Critério</span>
+            <select
+              aria-label="Critério do ranking"
+              value={tab}
+              onChange={(e) => setTab(Number(e.target.value))}
+              className="w-full rounded-xl border border-white/10 bg-[#0B0D10] px-3 py-2.5 text-sm text-zinc-200"
+            >
+              {RANKINGS.map((x, n) => <option key={x.id} value={n}>{x.label}</option>)}
+            </select>
+          </label>
+          <div role="group" aria-label="Critério" className="hidden flex-wrap gap-2 md:flex">
             {RANKINGS.map((x, n) => (
               <button
                 key={x.id}
@@ -130,9 +149,10 @@ export default function RankingsView({ cars, picks, duel, types, setTypes }: Sha
               <span className="grid h-12 w-24 shrink-0 place-items-center">
                 <Silhueta tipo={VEHICLE_TYPE_LABELS[vehicleType(car)]} carro={{ id: car.id, tipo: vehicleType(car), carroceria: car.bodyStyle }} className="w-24" />
               </span>
-              <div className="min-w-0 flex-1 sm:w-32 sm:flex-none">
-                <p className="text-[10px] text-zinc-500 uppercase">{car.marca}</p>
-                <p className="truncate font-semibold">{car.modelo}</p>
+              <div className="min-w-[8rem] flex-1 sm:w-40 sm:flex-none">
+                <p className="text-[10px] text-zinc-500 uppercase">{brandLabel(car.marca)}</p>
+                <p className="font-semibold break-words">{splitFamilyVersion(car.modelo).familia}</p>
+                {splitFamilyVersion(car.modelo).versao && <p className="text-xs text-zinc-400">{splitFamilyVersion(car.modelo).versao}</p>}
                 <span className="rounded-full bg-[#38BDF8]/10 px-2 py-0.5 text-[10px] text-[#38BDF8]">{car.segmento}{car.bodyStyle ? ` · ${car.bodyStyle}` : ''}</span>
               </div>
               <div className="order-last w-full sm:order-none sm:w-auto sm:flex-1">

@@ -8,6 +8,7 @@ import TypeFilter from '../components/TypeFilter'
 import { VEHICLE_TYPE_LABELS, vehicleType } from '../lib/vehicleType'
 import BlueprintOverlay from '../components/infographics/BlueprintOverlay'
 import SeletorCarroModal from '../components/SeletorCarroModal'
+import { brandLabel, energyKpi } from '../lib/catalogPresentation'
 
 interface Duel {
   title: string
@@ -30,16 +31,39 @@ function pairSummary(a: Car, b: Car) {
   const ra = range(a)
   const rb = range(b)
   if (ra != null && rb != null && ra !== rb) {
-    items.push({ label: 'WLTP', value: `${signed(rb - ra)} km` })
+    items.push({ label: 'WLTP', value: `${name(b)} ${signed(rb - ra)} km` })
   }
   if (a.potencia_cv != null && b.potencia_cv != null && a.potencia_cv !== b.potencia_cv) {
-    items.push({ label: 'Potência', value: `${signed(b.potencia_cv - a.potencia_cv)} cv` })
+    items.push({ label: 'Potência', value: `${name(b)} ${signed(b.potencia_cv - a.potencia_cv)} cv` })
   }
   const dLen = (b.dimensoes_mm.comprimento - a.dimensoes_mm.comprimento) / 10
-  if (Math.abs(dLen) >= 0.05) {
-    items.push({ label: 'Comp.', value: `${signed(dLen, 1)} cm` })
+  if (Math.abs(dLen) >= 2) {
+    items.push({ label: 'Comp.', value: `${name(b)} ${signed(dLen, 1)} cm` })
   }
   return items.slice(0, 3)
+}
+
+/** Par da mesma família com comprimento próximo (diferença até 15%). */
+function pickClosePair(pool: Car[]): [Car, Car] | null {
+  const sorted = [...pool].sort((x, y) => x.dimensoes_mm.comprimento - y.dimensoes_mm.comprimento || name(x).localeCompare(name(y), 'pt'))
+  let best: [Car, Car] | null = null
+  let bestGap = Infinity
+  for (let i = 0; i < sorted.length; i++) {
+    for (let j = i + 1; j < sorted.length; j++) {
+      const a = sorted[i]
+      const b = sorted[j]
+      if (a.demo || b.demo) continue
+      if (a.marca === b.marca && a.modelo.split(/\s+/)[0] === b.modelo.split(/\s+/)[0]) continue
+      const gap = b.dimensoes_mm.comprimento - a.dimensoes_mm.comprimento
+      const base = Math.max(a.dimensoes_mm.comprimento, b.dimensoes_mm.comprimento)
+      if (base > 0 && gap / base > 0.15) break
+      if (gap < bestGap) {
+        best = [a, b]
+        bestGap = gap
+      }
+    }
+  }
+  return best
 }
 
 export default function HomeView({ cars, picks, pick, duel, types, setTypes }: Shared) {
@@ -50,24 +74,29 @@ export default function HomeView({ cars, picks, pick, duel, types, setTypes }: S
     .filter((car) => vehicleType(car) === 'citadino')
     .sort((a, b) => a.dimensoes_mm.comprimento - b.dimensoes_mm.comprimento)
 
+  const sedanPair = pickClosePair(cars.filter((car) => vehicleType(car) === 'berlina' && fuel(car) === 'Elétrico'))
+    ?? [byName(/CLA 250|i5/), byName(/i4 eDrive40|ES/)] as [Car | undefined, Car | undefined]
+  const suvPair = pickClosePair(electricSuv) ?? [electricSuv[0], electricSuv[1]]
+  const cityPair = pickClosePair(city.filter((car) => car.dimensoes_mm.comprimento >= 3000)) ?? [city[0], city[1]]
+
   const duels = [
     {
       title: 'Berlinas Elétricas',
-      subtitle: 'Mesma família: espaço, WLTP e potência',
-      a: byName(/CLA 250|i5/),
-      b: byName(/i4 eDrive40|ES/),
+      subtitle: 'Espaço, energia e potência, conforme os dados disponíveis',
+      a: sedanPair[0],
+      b: sedanPair[1],
     },
     {
       title: 'SUVs Elétricos',
-      subtitle: 'Mesma família: autonomia, porte e garagem',
-      a: electricSuv[0],
-      b: electricSuv[1],
+      subtitle: 'Porte, energia e garagem, conforme os dados disponíveis',
+      a: suvPair[0],
+      b: suvPair[1],
     },
     {
       title: 'Citadinos',
-      subtitle: 'Mesma família: agilidade, peso e consumo',
-      a: city[0],
-      b: city[1],
+      subtitle: 'Agilidade, peso e energia, conforme os dados disponíveis',
+      a: cityPair[0],
+      b: cityPair[1],
     },
   ].filter((item): item is Duel => Boolean(item.a && item.b && item.a.id !== item.b.id))
 
@@ -139,7 +168,7 @@ export default function HomeView({ cars, picks, pick, duel, types, setTypes }: S
                   >
                     <CarIcon aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />
                     <span className={`min-w-0 flex-1 truncate ${selected ? 'text-white' : 'text-zinc-400'}`}>
-                      {selected ? name(selected) : `Escolher Veículo ${slot}`}
+                      {selected ? `${name(selected)} · ${energyKpi(selected).label} ${energyKpi(selected).value}` : `Escolher Veículo ${slot}`}
                     </span>
                     <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />
                   </button>
@@ -204,7 +233,7 @@ export default function HomeView({ cars, picks, pick, duel, types, setTypes }: S
                         key={m.label}
                         className="num rounded-md bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-zinc-300"
                       >
-                        <span className="text-zinc-500">{m.label}</span> B {m.value}
+                        <span className="text-zinc-500">{m.label}</span> {m.value}
                       </span>
                     ))}
                   </div>
@@ -225,11 +254,12 @@ export default function HomeView({ cars, picks, pick, duel, types, setTypes }: S
         <SeletorCarroModal
           carros={cars.map((car) => ({
             id: car.id,
-            marca: car.marca,
+            marca: brandLabel(car.marca),
             modelo: car.modelo,
             segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
             motor: fuel(car) ?? '',
             cv: car.potencia_cv ?? null,
+            energia: `${energyKpi(car).label} ${energyKpi(car).value}`,
           }))}
           slot={slotOpen}
           onEscolher={(id, slot) => { pick(slot, id); setSlotOpen(null) }}

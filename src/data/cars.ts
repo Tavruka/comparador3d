@@ -77,6 +77,8 @@ export interface Car {
   demo?: boolean
   /** Confiança do cruzamento com a homologação (só carros do catálogo aberto). */
   dataConfidence?: DataConfidence
+  /** Nota local da versão: intervalos WLTP e outros valores sem escalar único. */
+  notaVersao?: string
 }
 
 export const cars: Car[] = [

@@ -4,7 +4,7 @@ import { Search, X } from 'lucide-react'
 import type { Car } from '../../data/cars'
 import { num } from '../../lib/format'
 import type { Slot } from '../../lib/theme'
-import { rangeKm } from '../../utils/chatRouter'
+import { brandLabel, energyKpi, splitFamilyVersion } from '../../lib/catalogPresentation'
 
 type FilterId = 'todos' | 'eletricos' | 'hibridos' | 'combustao'
 
@@ -100,7 +100,8 @@ export default function CatalogDrawer({
 
         <ul className="grid max-h-[48vh] gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
           {visible.map((car) => {
-            const range = rangeKm(car)
+            const family = splitFamilyVersion(car.modelo)
+            const energy = energyKpi(car)
             return (
               <li key={car.id}>
                 <button
@@ -115,11 +116,10 @@ export default function CatalogDrawer({
                       : 'border-white/10 bg-white/5 hover:bg-white/10'
                   }`}
                 >
-                  <span className="text-[10px] tracking-wider uppercase opacity-60">{car.marca}</span>
-                  <span className="text-sm font-medium">{car.modelo}</span>
+                  <span className="text-[10px] tracking-wider uppercase opacity-60">{brandLabel(car.marca)}</span>
+                  <span className="text-sm font-medium">{family.familia}{family.versao ? ` · ${family.versao}` : ''}</span>
                   <span className="tabular-nums opacity-70">
-                    {car.potencia_cv ? `${num(car.potencia_cv)} cv` : '— cv'} ·{' '}
-                    {range != null ? `${num(range)} km` : '— km'}
+                    {car.potencia_cv ? `${num(car.potencia_cv)} cv` : '— cv'} · {energy.label} {energy.value}
                   </span>
                   {car.estimados?.length ? <span className="text-[10px] text-amber-200/75">Inclui dados estimados</span> : null}
                 </button>

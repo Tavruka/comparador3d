@@ -82,10 +82,9 @@ export default function LegalModal({ open, onClose }: LegalModalProps) {
               Fontes de dados e selos de validação
             </h3>
             <p>
-              As especificações técnicas e ligações oficiais são recolhidas a partir de documentação pública de referência
-              e podem variar consoante a versão, o nível de equipamento, o ano-modelo ou atualizações do fabricante. Os
-              valores têm carácter meramente informativo e não dispensam a consulta da ficha oficial da marca (ligação
-              direta disponível na ficha de cada carro).
+              As especificações públicas vêm da recolha do crawler e só ficam confirmadas quando outra fonte independente
+              bate certo. Podem variar consoante a versão, o equipamento ou o ano-modelo. Em ambiente local, a página
+              de origem fica disponível apenas para verificação.
             </p>
             <ul className="list-disc space-y-1 pl-4 text-white/70">
               <li>

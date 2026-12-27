@@ -62,6 +62,21 @@ test('sem dados de potência nem energia: conclusão usa outra métrica compará
   assert.match(plain(swapped.headline), /Toyota Yaris é 110 cm mais curto do que BMW i5 \(-1 100 mm\)\./)
 })
 
+test('intervalo WLTP aparece na ficha sem diferença nem vencedor', () => {
+  const a = car({
+    id: 'a',
+    motorizacao: 'Elétrico',
+    notaVersao: 'WLTP oficial Aceman E: autonomia 301–309 km; consumo 14,6–14,1 kWh/100 km. Sem valor único.',
+  })
+  const b = car({ id: 'b', motorizacao: 'Elétrico', autonomia_ou_consumo: { tipo: 'autonomia', valor: 500, unidade: 'km' } })
+  const row = electricRows(a, b)!.find((item) => item.key === 'ev-autonomia')!
+  assert.equal(plain(row.a.text), '301–309 km')
+  assert.equal(row.a.state, 'to_confirm')
+  assert.equal(row.a.raw, undefined)
+  assert.equal(row.deltaText, undefined)
+  assert.equal(row.better, null)
+})
+
 test('estados: Sem dados, Não aplicável e Estimado são distintos', () => {
   const a = car({ id: 'a', potencia_cv: 150, demo: true })
   const b = car({ id: 'b', motorizacao: 'Elétrico', autonomia_ou_consumo: { tipo: 'autonomia', valor: 500, unidade: 'km' } })

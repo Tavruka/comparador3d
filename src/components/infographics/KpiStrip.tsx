@@ -1,5 +1,6 @@
 import type { Car } from '../../data/cars'
 import { num } from '../../lib/format'
+import { energyKpi } from '../../lib/catalogPresentation'
 import { diffBA, formatSigned, rangeOf } from '../../lib/compare'
 import { SLOT_COLORS } from '../../lib/theme'
 import { silhouetteType } from '../../three/silhouette'
@@ -21,11 +22,11 @@ interface KpiItem {
  */
 export default function KpiStrip({ a, b, single = false }: { a: Car; b?: Car; single?: boolean }) {
   if (single || !b) {
-    const r = rangeOf(a)
+    const energy = energyKpi(a)
     const items: KpiItem[] = [
       { label: 'Comprimento', value: num(a.dimensoes_mm.comprimento / 10, 1), unit: 'cm', accent: SLOT_COLORS.A },
       { label: 'Peso', value: a.peso_kg != null ? num(a.peso_kg) : '—', unit: a.peso_kg != null ? 'kg' : undefined },
-      { label: 'WLTP', value: r != null ? num(r) : '—', unit: r != null ? 'km' : undefined },
+      { label: energy.label, value: energy.value },
       { label: 'Potência', value: a.potencia_cv != null ? num(a.potencia_cv) : '—', unit: a.potencia_cv != null ? 'cv' : undefined },
     ]
     return (
@@ -106,6 +107,14 @@ export default function KpiStrip({ a, b, single = false }: { a: Car; b?: Car; si
     pushPower()
     pushWeight()
     pushLength()
+  }
+
+  if (!diffs.some((item) => item.label.startsWith('WLTP'))) {
+    const energyA = energyKpi(a)
+    const energyB = energyKpi(b)
+    if (energyA.kind !== 'missing' || energyB.kind !== 'missing') {
+      diffs.unshift({ label: 'Energia', value: `${energyA.value} · ${energyB.value}` })
+    }
   }
 
   return (

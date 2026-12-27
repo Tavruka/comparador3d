@@ -1,4 +1,5 @@
 import type { Car, MeasureKey } from '../data/cars'
+import { consumptionIntervalKpi, energyKpi } from './catalogPresentation.ts'
 import { num, signed } from './format.ts'
 import { measureStatus } from './measureStatus.ts'
 
@@ -165,12 +166,38 @@ function buildRow(
 
 const mmAndCm = (diff: number) => `${formatSigned(diff)} mm (${formatSigned(diff / 10, 1)} cm)`
 
+/** Intervalo da nota de versão: mostra-se, mas não entra em diferenças nem em "melhor". */
+function intervalCell(car: Car): SummaryCell | null {
+  const kpi = energyKpi(car)
+  if (kpi.kind !== 'interval' && kpi.kind !== 'note') return null
+  return {
+    state: 'to_confirm',
+    origin: 'catalogue',
+    text: kpi.kind === 'interval' ? kpi.value : 'ver nota',
+  }
+}
+
 /** Consumo ou autonomia quando os carros não têm valores da mesma natureza. */
 function energyCell(car: Car): SummaryCell {
   const range = rangeOf(car)
   if (range != null) return scalarCell(car, range, 'autonomia_ou_consumo', 'km', fmtKm)
   const consumption = consumptionOf(car)
-  return consumption ? consumptionCell(car, consumption) : missingCell()
+  if (consumption) return consumptionCell(car, consumption)
+  return intervalCell(car) ?? missingCell()
+}
+
+function rangeCell(car: Car): SummaryCell {
+  const range = rangeOf(car)
+  if (range != null) return scalarCell(car, range, 'autonomia_ou_consumo', 'km', fmtKm)
+  return intervalCell(car) ?? missingCell()
+}
+
+function electricConsumptionCell(car: Car): SummaryCell {
+  const c = consumptionOf(car)
+  if (c && c.unit === 'kWh/100 km') return consumptionCell(car, c)
+  const interval = consumptionIntervalKpi(car)
+  if (interval) return { state: 'to_confirm', origin: 'catalogue', text: interval.value }
+  return missingCell()
 }
 
 /** Linhas do Resumo, pela ordem pedida: consumo ou autonomia, bagageira, potência, comprimento, largura. */
@@ -308,8 +335,7 @@ export function electricRows(a: Car, b: Car): SummaryRow[] | null {
   const kwhUnit = 'kWh/100 km' as const
   const electricConsumption = (electric: boolean, car: Car): SummaryCell => {
     if (!electric) return naCell()
-    const c = consumptionOf(car)
-    return c && c.unit === kwhUnit ? consumptionCell(car, c) : missingCell()
+    return electricConsumptionCell(car)
   }
 
   const rows: SummaryRow[] = []
@@ -319,8 +345,8 @@ export function electricRows(a: Car, b: Car): SummaryRow[] | null {
         key: 'ev-autonomia',
         label: 'Autonomia elétrica (WLTP)',
         unit: 'km',
-        a: cell(electricA, a, rangeOf(a), 'autonomia_ou_consumo', 'km', fmtKm),
-        b: cell(electricB, b, rangeOf(b), 'autonomia_ou_consumo', 'km', fmtKm),
+        a: electricA ? rangeCell(a) : naCell(),
+        b: electricB ? rangeCell(b) : naCell(),
         direction: 'higher',
       },
       (d) => `${formatSigned(d)} km`,
@@ -542,5 +568,9 @@ export function singleConclusion(car: Car): Conclusion {
   if (r != null) return { kind: 'fallback', headline: `${name}: ${fmtKm(r)} de autonomia WLTP.`, estimated: Boolean(car.demo) }
   const c = consumptionOf(car)
   if (c) return { kind: 'fallback', headline: `${name}: ${formatNum(c.value, 1)} ${c.unit}.`, estimated: Boolean(car.demo) }
+  const kpi = energyKpi(car)
+  if (kpi.kind === 'interval') {
+    return { kind: 'fallback', headline: `${name}: ${kpi.label} ${kpi.value}, intervalo sem valor único.`, estimated: false }
+  }
   return { kind: 'none', headline: `${name}. Sem consumo nesta fonte.`, estimated: false }
 }

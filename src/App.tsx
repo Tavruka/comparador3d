@@ -3,12 +3,13 @@ import { Heart, Search, X } from 'lucide-react'
 import BrandLogo from './components/BrandLogo'
 import SeletorCarroModal from './components/SeletorCarroModal'
 import { fuel } from './lib/axis'
+import { brandLabel, energyKpi } from './lib/catalogPresentation'
 import { VEHICLE_TYPE_LABELS, vehicleType } from './lib/vehicleType'
 import { useCatalog } from './hooks/useCatalog'
 import { useFocusTrap } from './hooks/useFocusTrap'
 import { SHOWCASE_CARS } from './data/showcase'
 import { load, name, realCars, type Picks, type Shared, type View } from './lib/axis'
-import { applyPick, buildQuery, parseQuery, prunePicks, samePicks } from './lib/axisRules'
+import { applyPick, buildQuery, parseQuery, prunePicks, samePicks, swapPicks } from './lib/axisRules'
 import type { Slot } from './lib/theme'
 import type { VehicleType } from './lib/vehicleType'
 import HomeView from './views/HomeView'
@@ -105,6 +106,7 @@ export default function App() {
 
   const go = useCallback((next: View) => setRoute((route) => ({ ...route, view: next })), [])
   const pick = useCallback((slot: Slot, id: string) => setRoute((route) => ({ ...route, picks: applyPick(route.picks, slot, id) })), [])
+  const swap = useCallback(() => setRoute((route) => ({ ...route, picks: swapPicks(route.picks) })), [])
   const duel = useCallback((a?: string, b?: string) => {
     const next: Picks = {}
     if (a) next.A = a
@@ -124,7 +126,7 @@ export default function App() {
     setGarage(true)
   }, [])
 
-  const shared: Shared = { types, setTypes, cars, picks, pick, go, duel, favs, toggleFav }
+  const shared: Shared = { types, setTypes, cars, picks, pick, swap, go, duel, favs, toggleFav }
   const saved = cars.filter((car) => favs.includes(car.id))
 
   return (
@@ -169,7 +171,7 @@ export default function App() {
         {view === 'rankings' && <RankingsView {...shared} />}
         {view === 'compare' && (
           <Suspense fallback={<p className="p-8 text-zinc-400">A abrir o estúdio…</p>}>
-            <ComparatorView catalog={catalog} cars={cars} picks={picks} pick={pick} />
+            <ComparatorView catalog={catalog} cars={cars} picks={picks} pick={pick} swap={swap} />
           </Suspense>
         )}
       </main>
@@ -178,11 +180,12 @@ export default function App() {
         <SeletorCarroModal
           carros={cars.map((car) => ({
             id: car.id,
-            marca: car.marca,
+            marca: brandLabel(car.marca),
             modelo: car.modelo,
             segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
             motor: fuel(car) ?? '',
             cv: car.potencia_cv ?? null,
+            energia: `${energyKpi(car).label} ${energyKpi(car).value}`,
           }))}
           slot={searchSlot}
           onEscolher={(id, slot) => {

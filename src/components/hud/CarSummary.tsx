@@ -5,6 +5,7 @@ import { SLOT_COLORS, type Slot } from '../../lib/theme'
 import type { Car } from '../../data/cars'
 import { Pencil } from 'lucide-react'
 import CoverageMeter from '../infographics/CoverageMeter'
+import { brandLabel, energyKpi, splitFamilyVersion } from '../../lib/catalogPresentation'
 
 interface CarSummaryProps {
   slot: Slot
@@ -18,6 +19,8 @@ interface CarSummaryProps {
 export default function CarSummary({ slot, car, align, onOpenCatalog, onEdit, garage }: CarSummaryProps) {
   const right = align === 'right'
   const color = SLOT_COLORS[slot]
+  const family = splitFamilyVersion(car.modelo)
+  const energy = energyKpi(car)
 
   return (
     <section
@@ -38,7 +41,7 @@ export default function CarSummary({ slot, car, align, onOpenCatalog, onEdit, ga
           className="chip !px-2 !py-0.5 text-[10px] font-semibold tracking-[0.18em] uppercase"
           style={{ color }}
         >
-          {car.marca}
+          {brandLabel(car.marca)}
         </span>
       </span>
 
@@ -50,7 +53,8 @@ export default function CarSummary({ slot, car, align, onOpenCatalog, onEdit, ga
         title={`Abrir catálogo para o veículo ${slot}`}
         className="title max-w-full cursor-pointer text-balance break-words rounded-sm hover:opacity-80"
       >
-        {car.modelo}
+        {family.familia}
+        {family.versao && <span className="mt-0.5 block text-sm font-normal text-white/60">{family.versao}</span>}
       </button>
 
       <dl className={`flex flex-wrap gap-x-4 gap-y-1 text-xs tabular-nums opacity-85 ${right ? 'justify-end' : ''}`}>
@@ -64,11 +68,15 @@ export default function CarSummary({ slot, car, align, onOpenCatalog, onEdit, ga
           <dt className="text-[10px] tracking-[0.1em] text-white/45 uppercase">Potência</dt>
           <dd>{car.potencia_cv != null ? `${num(car.potencia_cv)} cv` : 'sem dados'}</dd>
         </div>
+        <div className="flex items-baseline gap-1.5">
+          <dt className="text-[10px] tracking-[0.1em] text-white/45 uppercase">{energy.label}</dt>
+          <dd title={energy.note}>{energy.value}</dd>
+        </div>
       </dl>
       <div className="hidden sm:block"><CoverageMeter car={car} /></div>
       {car.fonte && (
         <a className="pill !hidden !px-2 !py-1 text-[10px] sm:!inline-flex" href={car.fonte.url} target="_blank" rel="noreferrer">
-          Ver o carro real na página oficial ↗
+          Verificar na página ↗
         </a>
       )}
       {garage && (() => {

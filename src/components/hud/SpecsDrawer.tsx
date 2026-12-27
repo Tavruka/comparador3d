@@ -11,6 +11,8 @@ import { FEATURE_CATEGORY_LABELS, getFeatureDef, type FeatureCategory } from '..
 import { SLOT_COLORS, type Slot } from '../../lib/theme'
 import type { Car, MeasureKey } from '../../data/cars'
 import { DATA_CONFIDENCE, TOM_CLASSE } from '../../lib/dataQuality'
+import { energyKpi, siblingCars, splitFamilyVersion } from '../../lib/catalogPresentation'
+import { MEASURE_KEYS, measureStatus } from '../../lib/measureStatus'
 import {
   DEFAULT_TARIFFS,
   STATE_LABELS,
@@ -251,6 +253,43 @@ function ConclusionBlock({ conclusion, single }: { conclusion: Conclusion; singl
   )
 }
 
+function VersionFacts({ car, cars, onPickSibling }: { car: Car; cars: Car[]; onPickSibling?: (id: string) => void }) {
+  const energy = energyKpi(car)
+  const siblings = siblingCars(car, cars)
+  if (energy.kind !== 'interval' && energy.kind !== 'note' && !siblings.length) return null
+  return (
+    <section className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3">
+      {(energy.kind === 'interval' || energy.kind === 'note') && (
+        <p className="text-[11px] leading-snug text-white/70">
+          {carName(car)}: {energy.label} {energy.value}
+          {energy.note ? ` · ${energy.kind === 'interval' ? energy.note : 'sem valor único'}` : ''}
+        </p>
+      )}
+      {siblings.length > 0 && (
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">Versões neste modelo</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {siblings.map((sibling) => {
+              const family = splitFamilyVersion(sibling.modelo)
+              return (
+                <button
+                  key={sibling.id}
+                  type="button"
+                  onClick={() => onPickSibling?.(sibling.id)}
+                  className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-white/80 hover:border-[#38BDF8]/50"
+                >
+                  {family.versao ?? sibling.modelo}
+                  {sibling.potencia_cv != null ? ` · ${sibling.potencia_cv} cv` : ''}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function CostBlock({
   cost,
   tariffs,
@@ -354,7 +393,36 @@ function CostBlock({
   )
 }
 
-function Resumo({ a, b, single }: { a: Car; b: Car; single: boolean }) {
+function measureCount(car: Car): string {
+  const known = MEASURE_KEYS.filter((key) => measureStatus(car, key) !== 'missing').length
+  return `${known}/4`
+}
+
+function ProvenanceLine({ car }: { car: Car }) {
+  const confidence = car.dataConfidence ? DATA_CONFIDENCE[car.dataConfidence] : null
+  return (
+    <p className="mt-1 text-[11px] text-white/55">
+      {carName(car)}
+      {confidence ? ` · ${confidence.label}` : ''}
+      {` · medidas ${measureCount(car)}`}
+      {car.fonte?.data ? ` · ${car.fonte.data}` : ''}
+    </p>
+  )
+}
+
+function Resumo({
+  a,
+  b,
+  single,
+  cars,
+  onPickSibling,
+}: {
+  a: Car
+  b: Car
+  single: boolean
+  cars: Car[]
+  onPickSibling?: (id: string) => void
+}) {
   // No modo unitário o carro B está oculto: as linhas comparam A consigo próprio.
   const pair = single ? a : b
   const rows = summaryRows(a, pair)
@@ -378,6 +446,8 @@ function Resumo({ a, b, single }: { a: Car; b: Car; single: boolean }) {
   return (
     <div className="space-y-4">
       <ConclusionBlock conclusion={conclusion} single={single} />
+      <VersionFacts car={a} cars={cars} onPickSibling={onPickSibling} />
+      {!single && <VersionFacts car={b} cars={cars} />}
 
       <section className="space-y-2" aria-label={single ? 'Ficha resumida' : 'Resumo da comparação'}>
         <SummaryTable rows={rows} a={a} b={b} single={single} caption={single ? 'Dados principais do veículo A' : 'Resumo da comparação entre A e B'} />
@@ -426,8 +496,8 @@ function Sources({ a, b, single, rows }: { a: Car; b: Car; single: boolean; rows
                 'Dados de demonstração (marca fictícia); não são valores oficiais.'
               ) : car.fonte ? (
                 <>
-                  Origem: <a className="underline hover:text-white/80" href={car.fonte.url} target="_blank" rel="noreferrer">página oficial</a>
-                  {car.fonte.data ? ` (${car.fonte.data})` : ''}. Estado indicado em cada valor.
+                  Verificação local: <a className="underline hover:text-white/80" href={car.fonte.url} target="_blank" rel="noreferrer">abrir a página</a>
+                  {car.fonte.data ? ` (${car.fonte.data})` : ''}. O catálogo público não usa este URL como fonte.
                 </>
               ) : (
                 'Sem fonte indicada para este veículo.'
@@ -471,6 +541,7 @@ interface SpecsDrawerProps {
   single?: boolean
   garageBay?: GarageBay
   onChangeGarageBay?: (next: GarageBay) => void
+  onPickSibling?: (id: string) => void
 }
 
 /** Fichas de demonstração: as marcas fictícias do catálogo não têm a marca `demo`. */
@@ -484,6 +555,7 @@ export default function SpecsDrawer({
   single = false,
   garageBay = BAY,
   onChangeGarageBay,
+  onPickSibling,
 }: SpecsDrawerProps) {
   const close = useRef<HTMLButtonElement>(null)
   const [tab, setTab] = useState<TabId>('resumo')
@@ -521,6 +593,8 @@ export default function SpecsDrawer({
         <div>
           <h3 className="font-serif text-3xl leading-none">{single ? 'Ficha técnica' : 'Frente a frente'}</h3>
           <p className="mt-1 text-[11px] text-white/50">Comparação de proporções e dados técnicos</p>
+          <ProvenanceLine car={a} />
+          {!single && <ProvenanceLine car={b} />}
         </div>
         <button ref={close} type="button" className="icon" title="Fechar (Esc)" onClick={onClose}>
           <X size={18} />
@@ -544,7 +618,7 @@ export default function SpecsDrawer({
       </nav>
 
       <div className="space-y-5 overflow-y-auto px-6 py-4">
-        {tab === 'resumo' && <Resumo a={a} b={b} single={single} />}
+        {tab === 'resumo' && <Resumo a={a} b={b} single={single} cars={cars} onPickSibling={onPickSibling} />}
 
         {tab === 'dimensoes' && (
           <div className="space-y-4">

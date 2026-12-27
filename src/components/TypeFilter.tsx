@@ -6,12 +6,15 @@ interface TypeFilterProps {
   selected: VehicleType[]
   onChange: (types: VehicleType[]) => void
   className?: string
+  /** Contagens do conjunto já filtrado pela pesquisa; por omissão usa `cars`. */
+  countCars?: Car[]
 }
 
 /** Botões de tipo de veículo (seleção múltipla), com a contagem de carros de cada um. */
-export default function TypeFilter({ cars, selected, onChange, className = '' }: TypeFilterProps) {
+export default function TypeFilter({ cars, selected, onChange, className = '', countCars }: TypeFilterProps) {
+  const pool = countCars ?? cars
   const counts = new Map<VehicleType, number>()
-  for (const car of cars) {
+  for (const car of pool) {
     const type = vehicleType(car)
     counts.set(type, (counts.get(type) ?? 0) + 1)
   }
@@ -22,7 +25,7 @@ export default function TypeFilter({ cars, selected, onChange, className = '' }:
   return (
     <div role="group" aria-label="Tipo de veículo" className={`flex flex-wrap gap-2 ${className}`}>
       <button type="button" className={chip(!selected.length)} aria-pressed={!selected.length} onClick={() => onChange([])}>
-        Todos <span className="num opacity-60">{cars.length}</span>
+        Todos <span className="num opacity-60">{pool.length}</span>
       </button>
       {VEHICLE_TYPES.filter((type) => counts.has(type) || selected.includes(type)).map((type) => (
         <button key={type} type="button" className={chip(selected.includes(type))} aria-pressed={selected.includes(type)} onClick={() => toggle(type)}>
