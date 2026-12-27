@@ -11,6 +11,8 @@ interface DirectorProps {
   cinema: boolean
   /** Sobe a câmara 3D para se ver o chão entre os carros (cotas lado a lado). */
   raised: boolean
+  /** Vista 3D a partir da traseira (3/4 traseiro). */
+  rear?: boolean
 }
 
 const { ACTION } = CameraControlsImpl
@@ -71,7 +73,7 @@ function OrthoRig({ view, bounds }: { view: Exclude<CameraView, '3d'>; bounds: S
 }
 
 /** Vista 3D livre: perspetiva e órbita (roda, zoom, arrastar). */
-function PerspectiveRig({ bounds, cinema, raised }: { bounds: SceneBounds; cinema: boolean; raised: boolean }) {
+function PerspectiveRig({ bounds, cinema, raised, rear = false }: { bounds: SceneBounds; cinema: boolean; raised: boolean; rear?: boolean }) {
   const controls = useRef<CameraControlsImpl>(null)
   const size = useThree((s) => s.size)
   const base = useRef({ distance: 14, polar: 1.3, clock: 0 })
@@ -79,7 +81,8 @@ function PerspectiveRig({ bounds, cinema, raised }: { bounds: SceneBounds; cinem
   const { xMin, xMax, yMin, yMax, zMin, zMax } = bounds
   const [cx, cy, cz] = centreOf(bounds)
   const fov = 30
-  const azimuth = 0.72
+  // A frente do carro está em +Z: 3/4 dianteiro por omissão, 3/4 traseiro a pedido.
+  const azimuth = rear && !cinema ? Math.PI - 0.72 : 0.72
 
   useFrame(({ camera }, delta) => {
     const cam = camera as THREE.PerspectiveCamera
@@ -118,7 +121,7 @@ function PerspectiveRig({ bounds, cinema, raised }: { bounds: SceneBounds; cinem
     c.moveTo(cx, cy - drop, cz, smooth)
     c.rotateTo(azimuth, polar, smooth)
     c.dollyTo(distance, smooth)
-  }, [cx, cy, cz, xMin, xMax, yMin, yMax, zMin, zMax, size.width, size.height, cinema, raised])
+  }, [cx, cy, cz, xMin, xMax, yMin, yMax, zMin, zMax, size.width, size.height, cinema, raised, azimuth])
 
   return (
     <>
@@ -131,7 +134,8 @@ function PerspectiveRig({ bounds, cinema, raised }: { bounds: SceneBounds; cinem
         smoothTime={0.45}
         minDistance={3}
         maxDistance={90}
-        maxPolarAngle={Math.PI / 2 - 0.005}
+        minPolarAngle={0}
+        maxPolarAngle={Math.PI}
         mouseButtons={{ left: ACTION.ROTATE, middle: ACTION.DOLLY, right: ACTION.NONE, wheel: ACTION.DOLLY }}
         touches={{ one: ACTION.TOUCH_ROTATE, two: ACTION.TOUCH_DOLLY, three: ACTION.NONE }}
       />
@@ -139,8 +143,8 @@ function PerspectiveRig({ bounds, cinema, raised }: { bounds: SceneBounds; cinem
   )
 }
 
-export default function CameraDirector({ view, bounds, cinema, raised }: DirectorProps) {
+export default function CameraDirector({ view, bounds, cinema, raised, rear }: DirectorProps) {
   const effective: CameraView = cinema ? '3d' : view
-  if (effective === '3d') return <PerspectiveRig bounds={bounds} cinema={cinema} raised={raised} />
+  if (effective === '3d') return <PerspectiveRig bounds={bounds} cinema={cinema} raised={raised} rear={rear} />
   return <OrthoRig view={effective} bounds={bounds} />
 }

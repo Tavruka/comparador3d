@@ -1,9 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo } from 'react'
-import { Edges } from '@react-three/drei'
+﻿import { Component, Suspense, useEffect, useLayoutEffect, useMemo, type ReactNode } from 'react'
+import { Edges, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import type { FitMode } from '../lib/normalize'
 import { createClayMaterial, createHologramMaterial } from '../three/materials'
-import { buildSilhouette } from '../three/silhouette'
+import { buildSilhouette, silhouetteType } from '../three/silhouette'
+import { applyHologram } from '../three/holograma'
+import { GENERIC_ASSETS, MODEL_ASSETS, type ModelAsset } from '../data/modelAssets'
 import type { Car } from '../data/cars'
 
 /** original: maquete mate na cor do carro | clay: argila | hologram: sobreposição de medidas */
@@ -11,8 +13,8 @@ export type Look = 'original' | 'clay' | 'hologram' | 'outline'
 
 export interface ModelReport {
   status: 'loading' | 'ready' | 'missing' | 'error'
-  /** O que está em cena: sempre a silhueta paramétrica (não há réplicas de modelos reais). */
-  origem?: 'silhueta'
+  /** O que está em cena. */
+  origem?: 'silhueta' | 'glb'
 }
 
 interface CarModelProps {
@@ -25,10 +27,12 @@ interface CarModelProps {
   showBox: boolean
   /** Opacidade do holograma na sobreposição (1 = normal). */
   opacity?: number
+  overlay?: boolean
   onReport: (carId: string, report: ModelReport) => void
 }
 
 type LookProps = Pick<CarModelProps, 'color' | 'look' | 'lightBackground' | 'wireframe' | 'opacity'>
+
 
 /** Troca os materiais sem destruir os originais (repostos na limpeza do efeito). */
 function useLook(root: THREE.Object3D, { color, look, lightBackground, wireframe, opacity = 1 }: LookProps) {
@@ -36,7 +40,7 @@ function useLook(root: THREE.Object3D, { color, look, lightBackground, wireframe
     if (look === 'original') return
     if (look === 'outline') {
       const hidden: THREE.Object3D[] = []
-      const contour = root.getObjectByName('contorno') as THREE.LineSegments
+      const contour = root.getObjectByName('contorno') as THREE.LineSegments | null
       const ghost = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: opacity * 0.12, depthWrite: false })
       const originals = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>()
       root.traverse((obj) => {
@@ -50,12 +54,14 @@ function useLook(root: THREE.Object3D, { color, look, lightBackground, wireframe
         originals.set(mesh, mesh.material)
         mesh.material = ghost
       })
-      contour.visible = true
-      ;(contour.material as THREE.LineBasicMaterial).opacity = Math.min(1, opacity + 0.3)
+      if (contour) {
+        contour.visible = true
+        ;(contour.material as THREE.LineBasicMaterial).opacity = Math.min(1, opacity + 0.3)
+      }
       return () => {
         originals.forEach((material, mesh) => (mesh.material = material))
         hidden.forEach((obj) => (obj.visible = true))
-        contour.visible = false
+        if (contour) contour.visible = false
         ghost.dispose()
       }
     }
@@ -88,8 +94,8 @@ function RealBox({ car, color, lightBackground }: { car: Car; color: string; lig
   )
 }
 
-/** Silhueta paramétrica do tipo de carroçaria, nas medidas do catálogo. */
-export default function CarModel(props: CarModelProps) {
+/** `status`: 'ready' quando é a escolha final; 'loading'/'error' quando substitui um GLB. */
+function SilhouetteCar({ status = 'ready', ...props }: CarModelProps & { status?: ModelReport['status'] }) {
   const { car, color, showBox, lightBackground, onReport } = props
   const { comprimento, largura, altura, distancia_eixos } = car.dimensoes_mm
   const root = useMemo(
@@ -99,20 +105,70 @@ export default function CarModel(props: CarModelProps) {
     [car.id, car.bodyStyle, car.segmento, comprimento, largura, altura, distancia_eixos, color],
   )
 
-  useEffect(
-    () => () =>
-      root.traverse((obj) => {
-        const mesh = obj as THREE.Mesh
-        if (!mesh.geometry) return
-        mesh.geometry.dispose()
-        ;[mesh.material].flat().forEach((material) => material.dispose())
-      }),
-    [root],
-  )
+  // não dispose do root aqui: em StrictMode o cleanup corre e invalida a geometria no remount
   useLook(root, props)
 
   useEffect(() => {
-    onReport(car.id, { status: 'ready', origem: 'silhueta' })
+    onReport(car.id, { status, origem: 'silhueta' })
+  }, [car.id, onReport, status])
+
+  return (
+    <group>
+      <primitive object={root} />
+      {showBox && <RealBox car={car} color={color} lightBackground={lightBackground} />}
+    </group>
+  )
+}
+
+/**
+ * GLB com tratamento holograma (fresnel + occluder de profundidade), como no demo.
+ * Escala sempre às medidas reais (comprimento, largura sem espelhos via `larguraCorpo`, altura):
+ * o `fit` não se aplica aqui, tal como na silhueta paramétrica.
+ */
+function GltfCar(props: CarModelProps & ModelAsset) {
+  const { car, color, look, showBox, lightBackground, onReport, url, larguraCorpo, opacity = 1, overlay = false, wireframe } = props
+  // Decoder Draco servido localmente (public/draco) em vez do CDN.
+  const gltf = useGLTF(url, `${import.meta.env.BASE_URL}draco/`)
+  const { comprimento, largura, altura } = car.dimensoes_mm
+
+  const root = useMemo(() => {
+    const scene = gltf.scene.clone(true)
+    const box = new THREE.Box3().setFromObject(scene)
+    const size = new THREE.Vector3()
+    box.getSize(size)
+    if (size.x > 0 && size.y > 0 && size.z > 0) {
+      scene.scale.set((largura / 1000) / (size.x * larguraCorpo), (altura / 1000) / size.y, (comprimento / 1000) / size.z)
+    }
+    const sb = new THREE.Box3().setFromObject(scene)
+    const c = new THREE.Vector3()
+    sb.getCenter(c)
+    scene.position.x -= c.x
+    scene.position.y -= sb.min.y
+    scene.position.z -= c.z
+    return scene
+  }, [gltf.scene, comprimento, largura, altura, larguraCorpo])
+
+  useLayoutEffect(() => {
+    if (look === 'clay') {
+      const clay = createClayMaterial()
+      const originals = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>()
+      root.traverse((obj) => {
+        const mesh = obj as THREE.Mesh
+        if (!mesh.isMesh) return
+        originals.set(mesh, mesh.material)
+        mesh.material = clay
+      })
+      return () => {
+        originals.forEach((material, mesh) => (mesh.material = material))
+        clay.dispose()
+      }
+    }
+    // 'outline' e opacidade < 1 só acontecem na sobreposição: sem máscara de profundidade.
+    return applyHologram(root, color, { opacity, occlude: !overlay, wireframe })
+  }, [root, color, look, opacity, overlay, wireframe])
+
+  useEffect(() => {
+    onReport(car.id, { status: 'ready', origem: 'glb' })
   }, [car.id, onReport])
 
   return (
@@ -122,3 +178,28 @@ export default function CarModel(props: CarModelProps) {
     </group>
   )
 }
+
+/** Repõe-se ao mudar de carro/modelo porque o `key` em CarModel muda (nova instância). */
+class GlbErrorBoundary extends Component<{ fallback: ReactNode; onError?: () => void; children: ReactNode }, { err: boolean }> {
+  state = { err: false }
+  static getDerivedStateFromError() { return { err: true } }
+  componentDidCatch(e: unknown) { console.error('[GLB]', e); this.props.onError?.() }
+  render() { return this.state.err ? this.props.fallback : this.props.children }
+}
+
+/** Silhueta paramétrica ou GLB (quando existe asset mapeado). */
+export default function CarModel(props: CarModelProps) {
+  const asset = MODEL_ASSETS[props.car.id] ?? GENERIC_ASSETS[silhouetteType(props.car)]
+  if (asset) {
+    return (
+      // A silhueta fica em cena enquanto o GLB carrega e se falhar (reporta 'loading'/'error').
+      <GlbErrorBoundary key={`${props.car.id}|${asset.url}`} fallback={<SilhouetteCar {...props} status="error" />}>
+        <Suspense fallback={<SilhouetteCar {...props} status="loading" />}>
+          <GltfCar {...props} {...asset} />
+        </Suspense>
+      </GlbErrorBoundary>
+    )
+  }
+  return <SilhouetteCar {...props} />
+}
+

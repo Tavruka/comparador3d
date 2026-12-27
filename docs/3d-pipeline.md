@@ -1,0 +1,53 @@
+# Pipeline 3D (carros) — estado e mapeamento
+
+## Objetivo
+Gerar modelos 3D (GLB) por veículo para usar no comparador, com fallback para a silhueta paramétrica (`src/three/silhouette.ts`) quando não houver GLB.
+
+## O que existe (validado)
+- GLBs em `public/models/` (todos convertidos para Draco nível 6, só `POSITION`+`NORMAL`, sem materiais/UVs):
+  - `bmw/ix3_real_car.glb` — a partir de foto real (3/4), normalizado, 40,7 KB (2,27 MB antes; só em dev via `MODEL_ASSETS`).
+  - `generic/suv_concept_45.glb` — conceito SUV genérico (fallback de todos os SUVs), 30,8 KB (2,51 MB antes).
+  - As texturas PBR originais não são usadas: o holograma e o clay substituem sempre os materiais.
+- Scripts:
+  - `scripts/car_3d_pipeline.py` - wrapper carro (concept/to3d/combo). Prompt de clay model sem reflexos/sombras, vista 3/4 40°/15°, `--faces` default 18000.
+  - `scripts/car_3d_blender_post.py` - pós-processamento carro (limpeza, orientação, escala mm, deteção automática frente/traseira, `EDGE_SPLIT` 30° + `WEIGHTED_NORMAL`, export GLB Draco sem materiais/UVs).
+  - `scripts/car_3d_blender_merge.py` - merge exterior+interior, mantendo os objetos `Exterior` e `Interior` separados (o Three.js oculta `Interior` no holograma).
+- Base técnica: ComfyUI (`http://127.0.0.1:8188`) + `D:\codex\export\tools\trellis2_pipeline.py` (imagem → TRELLIS.2 → GLB).
+
+## Comandos
+Conceito (3/4 40°/15°, clay model):
+```bash
+python scripts/car_3d_pipeline.py concept --out .cache/<id>_concept.png --body "compact SUV"
+```
+
+Imagem → GLB (com normalização carro; `*_car.glb` em Draco, tipicamente <300 KB):
+```bash
+python scripts/car_3d_pipeline.py to3d --image <img> --name <ID> --length-mm <L> --width-mm <W> --height-mm <H> --out-dir .cache/car3d_<id>
+```
+
+Combo exterior + interior (objetos `Exterior`/`Interior` separados no GLB):
+```bash
+python scripts/car_3d_pipeline.py combo --exterior-image <ext.png> --interior-image <int.png> --name <ID> --out-dir .cache/car3d_<id> --length-mm <L> --width-mm <W> --height-mm <H>
+```
+
+Os GLBs usam `KHR_draco_mesh_compression`. O decoder está servido localmente em `public/draco/` (usado por `CarModel.tsx` e `exportSprites.ts`), sem depender de CDN.
+
+Converter/reprocessar um GLB existente para Draco (sem `--length-mm/--width-mm/--height-mm` mantém a escala atual):
+```bash
+blender -b --factory-startup --python scripts/car_3d_blender_post.py -- --input public/models/generic/suv_concept_45.glb --output <out.glb>
+```
+
+
+## Mapeamento para “todos os carros” (plano)
+1. **Fonte de imagem por veículo**: usar `imageUrls`/foto real do catálogo quando existir; caso contrário gerar conceito 3/4 40° (prompt controlado).
+2. **Normalização**: sempre passar dimensões reais (`length/width/height` mm) ao pós-processamento.
+3. **Saída estável**: guardar GLBs em `public/models/<brand>/<id>.glb` (ou CDN/storage externo) + manifesto `data/models.json` (`id`, `path`, `sourceImage`, `dimsMm`, `generatedAt`, `quality`).
+4. **Fallback**: app usa GLB se existir no manifesto; senão usa silhueta paramétrica.
+5. **Qualidade**: 1 vista = protótipo; para qualidade real usar multi-view (frente/lado/trás/3-4) e validação manual.
+6. **Otimização**: decimação/LOD por carro (target faces), Draco nível 6, sem materiais/UVs, tamanho típico <300 KB por GLB.
+7. **Licenças**: não publicar modelos/fotos sem licença; preferir renders próprios/conceitos gerados.
+
+## Limitações atuais
+- 1 imagem → o lado oculto é inventado (defeitos).
+- Interior gerado é aproximado (não é cockpit real detalhado).
+- Precisa de batch + revisão humana (QA) antes de publicar.

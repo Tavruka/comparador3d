@@ -41,22 +41,18 @@ export function createHologramMaterial(color: string, wireframe: boolean, lightB
       varying vec3 vWorld;
       void main() {
         float facing = abs(dot(normalize(vNormal), normalize(vView)));
-        // max(): "facing" pode passar 1 por arredondamento e pow() de negativo dá NaN,
-        // que o Bloom espalha até o ecrã ficar preto.
-        float fresnel = pow(max(1.0 - facing, 0.0), 2.4);
-        // Poucas linhas internas, espaçadas (~12 cm), para não atravessar a forma.
-        float lines = 1.0 - smoothstep(0.05, 0.24, abs(fract(vWorld.y * 8.5) - 0.5));
-        // Varrimento da frente (+Z) para trás, com rasto curto.
+        float fresnel = pow(max(1.0 - facing, 0.0), 2.2);
+        // Varrimento da frente (+Z) para trǭs, com rasto curto.
         float d = vWorld.z - uScan;
         float band = exp(-d * d * 500.0);
         float trail = step(0.0, d) * exp(-d * 4.5);
 
-        float alpha = 0.035 + 0.16 * fresnel + 0.018 * lines + 0.32 * band + 0.04 * trail;
-        if (uWire > 0.5) alpha = 0.14 + 0.55 * band + 0.1 * trail;
-        // Valores acima de 1 são apanhados pelo Bloom (fraco).
-        vec3 glow = uColor * (0.6 + 0.28 * fresnel + 1.5 * band);
-        vec3 ink = uColor * 0.5;
-        gl_FragColor = vec4(mix(glow, ink, uLight), clamp(mix(alpha, alpha * 1.5 + 0.04, uLight), 0.0, 1.0) * uOpacity);
+        // Contorno (fresnel) dominante para leitura da forma; grelha interna mínima.
+        float alpha = 0.02 + 0.45 * fresnel + 0.22 * band + 0.03 * trail;
+        if (uWire > 0.5) alpha = 0.10 + 0.40 * band + 0.06 * trail;
+        vec3 glow = uColor * (0.35 + 0.75 * fresnel + 1.2 * band);
+        vec3 ink = uColor * 0.45;
+        gl_FragColor = vec4(mix(glow, ink, uLight), clamp(mix(alpha, alpha * 1.4 + 0.03, uLight), 0.0, 1.0) * uOpacity);
       }
     `,
     wireframe,
