@@ -18,6 +18,12 @@ export const HOLO = {
   texWhite: 0,
   /** Intensidade do lado escondido (0 = opaco). */
   hiddenStrength: 0,
+  /** Sobreposição: o carro A fica com um corpo leve; o B só com linhas, para se ver o A por baixo. */
+  overlayBase: 0.08,
+  overlayRim: 0.35,
+  overlayGhostRim: 0.15,
+  overlayLines: 1,
+  overlayGhostLines: 1.8,
 }
 
 export interface HoloOptions {
@@ -29,6 +35,8 @@ export interface HoloOptions {
   cacheKey?: string
   /** Textura de linhas (flipY=false). Só se usa em meshes com UVs; substitui as EdgesGeometry. */
   lineMap?: THREE.Texture | null
+  /** Sobreposição: carro desenhado por cima, só com contornos. */
+  ghost?: boolean
 }
 
 const vertexShader = /* glsl */ `
@@ -83,7 +91,7 @@ const texturedFragment = /* glsl */ `
 
 /** Aplica o holograma a todos os meshes. Devolve a função que repõe o original. */
 export function applyHologram(root: THREE.Object3D, color: string, options: HoloOptions = {}) {
-  const { opacity = 1, occlude = true, wireframe = false, cacheKey, lineMap = null } = options
+  const { opacity = 1, occlude = true, wireframe = false, cacheKey, lineMap = null, ghost = false } = options
   const fill = new THREE.ShaderMaterial({
     uniforms: {
       uColor: { value: new THREE.Color(color) },
@@ -115,9 +123,9 @@ export function applyHologram(root: THREE.Object3D, color: string, options: Holo
       uniforms: {
         uColor: { value: new THREE.Color(color) },
         uPower: { value: HOLO.fresnelPower },
-        uRim: { value: HOLO.texRim },
-        uBase: { value: HOLO.texBase },
-        uLines: { value: HOLO.texLines },
+        uRim: { value: occlude ? HOLO.texRim : ghost ? HOLO.overlayGhostRim : HOLO.overlayRim },
+        uBase: { value: occlude ? HOLO.texBase : ghost ? 0 : HOLO.overlayBase },
+        uLines: { value: occlude ? HOLO.texLines : ghost ? HOLO.overlayGhostLines : HOLO.overlayLines },
         uOpacity: { value: opacity },
         uK: { value: k },
         uWhite: { value: HOLO.texWhite },
@@ -128,14 +136,16 @@ export function applyHologram(root: THREE.Object3D, color: string, options: Holo
       transparent: true,
       depthWrite: false,
       depthFunc,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
+      // Na sobreposição, somar as duas cores dava branco: a de cima passa a tapar.
+      side: occlude ? THREE.DoubleSide : THREE.FrontSide,
+      blending: occlude ? THREE.AdditiveBlending : THREE.NormalBlending,
       wireframe,
     })
   const front = lineMap ? textured(1, THREE.LessEqualDepth) : null
   const behind = lineMap && occlude && HOLO.hiddenStrength > 0 ? textured(HOLO.hiddenStrength, THREE.GreaterDepth) : null
   // "transparent" para ser desenhado depois da grelha do chão, que assim continua visível.
-  const prepass = lineMap && occlude
+  // Também na sobreposição: cada carro esconde o seu próprio lado de trás.
+  const prepass = lineMap
     ? new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
     : null
 
@@ -164,13 +174,17 @@ export function applyHologram(root: THREE.Object3D, color: string, options: Holo
     mesh.geometry = prepared
     if (front && prepared.getAttribute('uv')) {
       const order = mesh.renderOrder
+      // O carro de cima desenha-se depois do outro.
+      const layer = ghost ? 2 : 0
       mesh.material = front
-      mesh.renderOrder = 2
+      mesh.renderOrder = layer + 2
       const extra: THREE.Mesh[] = []
       for (const [material, renderOrder] of [[prepass, 1], [behind, 2]] as const) {
         if (!material) continue
         const copy = new THREE.Mesh(prepared, material)
-        copy.renderOrder = renderOrder
+        copy.renderOrder = layer + renderOrder
+        // Na sobreposição, um carro não pode tapar o outro: limpa a profundidade antes de cada um.
+        if (!occlude && material === prepass) copy.onBeforeRender = (renderer) => renderer.clearDepth()
         mesh.add(copy)
         extra.push(copy)
       }

@@ -171,7 +171,7 @@ function GltfCar(props: CarModelProps & ModelAsset) {
       }
     }
     // 'outline' e opacidade < 1 só acontecem na sobreposição: sem máscara de profundidade.
-    return applyHologram(root, color, { opacity, occlude: !overlay, wireframe, cacheKey: fitKey, lineMap })
+    return applyHologram(root, color, { opacity, occlude: !overlay, ghost: look === 'outline', wireframe, cacheKey: fitKey, lineMap })
   }, [root, color, look, opacity, overlay, wireframe, fitKey, lineMap])
 
   useEffect(() => {
