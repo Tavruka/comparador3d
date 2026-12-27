@@ -141,3 +141,4 @@ Os modelos reais por carro ficam para depois de os genéricos estarem afinados, 
 - **Atual/refinado (o que está na app):** public/models/generic/sedan_concept_45.glb (1 056 952 B, 240k tri, UVs) + sedan_concept_45_linhas.webp (1 632 444 B, 4096×4096). Cópia nomeada: sedan_atual_4096.*.
 O manifesto (data/models.json, entrada generic-sedan-concept-45) aponta para a versão atual.
 
+

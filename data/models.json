@@ -82,7 +82,7 @@
                    },
                    {
                        "id":  "generic-sedan-concept-45",
-                       "path":  "models/generic/sedan_antes_claude_pesado.glb",
+                       "path":  "models/generic/sedan_concept_45.glb",
                        "larguraCorpo":  0.835,
                        "fallbackFor":  [
                                            "berlina"
@@ -105,7 +105,8 @@
                                        "defaultFrame":  2,
                                        "width":  480,
                                        "height":  270
-                                   }
+                                   },
+                       "linhas":  "models/generic/sedan_concept_45_linhas.webp"
                    },
                    {
                        "id":  "generic-coupe-concept-45",
