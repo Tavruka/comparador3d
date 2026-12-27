@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27",
+  "description": "Golden local de proveniência para cruzamento. Não inventa valores: aponta para textos arquivados, fixtures de parseSpecs e lacunas. Os textos integrais ficam em tests/golden/specs (git) e .cache/golden-snapshots (local, gitignored).",
+  "parseSpecsFixtures": [
+    {
+      "slug": "bmw-ix3",
+      "url": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
+      "source": "tests/golden/specs/bmw-ix3.txt",
+      "snapshot": ".cache/golden-snapshots/parse-specs/bmw-ix3.txt",
+      "bytes": 9049,
+      "sha256": "77bb384d2c0951cec83e923f77b1b92a19806c201ec5f195e313bb5b1e0a9582",
+      "archivedAt": "2026-12-23T20:57:28.833Z",
+      "matchesManifest": true
+    },
+    {
+      "slug": "bmw-ix2",
+      "url": "https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-visao-geral.html",
+      "source": "tests/golden/specs/bmw-ix2.txt",
+      "snapshot": ".cache/golden-snapshots/parse-specs/bmw-ix2.txt",
+      "bytes": 8785,
+      "sha256": "c1ce7e6db7f17f322ece45880fe71a13bb5d480b22b865923fc1f5a81b5cfde2",
+      "archivedAt": "2026-12-23T20:57:34.240Z",
+      "matchesManifest": true
+    },
+    {
+      "slug": "bmw-i7",
+      "url": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina.html",
+      "source": "tests/golden/specs/bmw-i7.txt",
+      "snapshot": ".cache/golden-snapshots/parse-specs/bmw-i7.txt",
+      "bytes": 8488,
+      "sha256": "d14f3a0255b02a11806eea36c95030ed687f6a22b5f199c4d22c57f51b47a467",
+      "archivedAt": "2026-12-23T20:57:44.630Z",
+      "matchesManifest": true
+    },
+    {
+      "slug": "smart-hashtag-three",
+      "url": "https://pt.smart.com/pt/models/hashtag-three",
+      "source": "tests/golden/specs/smart-hashtag-three.txt",
+      "snapshot": ".cache/golden-snapshots/parse-specs/smart-hashtag-three.txt",
+      "bytes": 28173,
+      "sha256": "201b566e6cde7de891f879d067cd5ac03812f58d974a29cf6df36a959e7b9d12",
+      "archivedAt": "2026-12-23T20:54:54.039Z",
+      "matchesManifest": true
+    },
+    {
+      "slug": "bmw-i4-gran-coupe",
+      "url": "https://www.bmw.pt/pt/all-models/bmw-i/i4/bmw-i4-gran-coupe.html",
+      "source": "tests/golden/specs/bmw-i4-gran-coupe.txt",
+      "snapshot": ".cache/golden-snapshots/parse-specs/bmw-i4-gran-coupe.txt",
+      "bytes": 8508,
+      "sha256": "e4e88804dbb7824b58908b0f38f24699821277076fa01fdd609f93b1802631bd",
+      "archivedAt": "2026-12-23T20:58:57.410Z",
+      "matchesManifest": true
+    },
+    {
+      "slug": "mercedes-cla-electric",
+      "url": "https://www.mercedes-benz.pt/passengercars/models/saloon/cla-electric/overview.html",
+      "source": "tests/golden/specs/mercedes-cla-electric.txt",
+      "snapshot": ".cache/golden-snapshots/parse-specs/mercedes-cla-electric.txt",
+      "bytes": 7837,
+      "sha256": "fb8085eb99eb6bdcea5fec5fc7e25dabbe7920b5ca3db1ad6009b737452f3134",
+      "archivedAt": "2026-12-23T20:54:52.230Z",
+      "matchesManifest": true
+    },
+    {
+      "slug": "mercedes-cla",
+      "url": "https://www.mercedes-benz.pt/passengercars/models/saloon/cla/overview.html",
+      "source": "tests/golden/specs/mercedes-cla.txt",
+      "snapshot": ".cache/golden-snapshots/parse-specs/mercedes-cla.txt",
+      "bytes": 7305,
+      "sha256": "7ed91d45372ff868c50356b54940ace6492c25c5c099a4e875c1207c65c83e34",
+      "archivedAt": "2026-12-23T20:54:57.238Z",
+      "matchesManifest": true
+    }
+  ],
+  "officialCars": [
+    {
+      "id": "bmw-ix3",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
+      "cacheHit": true,
+      "cacheFile": ".cache/vehicle-text/www-bmw-pt-pt-all-models-x-series-ix3-bmw-ix3-dados-tecnicos-b1e61506bd.txt",
+      "snapshot": ".cache/golden-snapshots/official/bmw-ix3.txt",
+      "bytes": 9049,
+      "sha256": "77bb384d2c0951cec83e923f77b1b92a19806c201ec5f195e313bb5b1e0a9582",
+      "gap": null
+    },
+    {
+      "id": "bmw-ix2",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-visao-geral.html",
+      "cacheHit": true,
+      "cacheFile": ".cache/vehicle-text/www-bmw-pt-pt-all-models-bmw-i-ix2-bmw-ix2-dados-tecnicos-ht-0a3262ce7d.txt",
+      "snapshot": ".cache/golden-snapshots/official/bmw-ix2.txt",
+      "bytes": 8785,
+      "sha256": "c1ce7e6db7f17f322ece45880fe71a13bb5d480b22b865923fc1f5a81b5cfde2",
+      "gap": null
+    },
+    {
+      "id": "bmw-ix1",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/ix1/bmw-ix1.html",
+      "cacheHit": true,
+      "cacheFile": ".cache/vehicle-text/69deef70b5991d71158b1ebfe4d6fe6a7e4b3b40.txt",
+      "snapshot": ".cache/golden-snapshots/official/bmw-ix1.txt",
+      "bytes": 9566,
+      "sha256": "bb7eb0053f93cdbe4bf5d9f7d222c0bd6f9c6d4424e5297b052e3d97c7e5ab7e",
+      "gap": null
+    },
+    {
+      "id": "polestar-3",
+      "sourceUrl": "https://www.polestar.com/pt/polestar-3",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "bmw-i7",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina.html",
+      "cacheHit": true,
+      "cacheFile": ".cache/vehicle-text/7470dad2c3d1b9658228999d0970041b34e43d7e.txt",
+      "snapshot": ".cache/golden-snapshots/official/bmw-i7.txt",
+      "bytes": 8488,
+      "sha256": "d14f3a0255b02a11806eea36c95030ed687f6a22b5f199c4d22c57f51b47a467",
+      "gap": null
+    },
+    {
+      "id": "bmw-i5",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/bmw-i/i5/bmw-i5-visao-geral.html",
+      "cacheHit": true,
+      "cacheFile": ".cache/vehicle-text/30b0c78b316d9989b687daa37594dccc60f28575.txt",
+      "snapshot": ".cache/golden-snapshots/official/bmw-i5.txt",
+      "bytes": 8235,
+      "sha256": "80ffd397cc52198ebe2c1ebe11e1d9e0b08dab06627cabdff630c8936d953723",
+      "gap": null
+    },
+    {
+      "id": "toyota-yaris",
+      "sourceUrl": "https://www.toyota.pt/carros/yaris",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "toyota-c-hr",
+      "sourceUrl": "https://www.toyota.pt/carros/c-hr",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "cupra-raval",
+      "sourceUrl": "https://www.cupraofficial.pt/cupra-raval/cupra-raval",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "cupra-born",
+      "sourceUrl": "https://www.cupraofficial.pt/cupra-born/cupra-born",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "cupra-formentor",
+      "sourceUrl": "https://www.cupraofficial.pt/cupra-formentor/cupra-formentor",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "lexus-es",
+      "sourceUrl": "https://www.lexus.pt/new-cars/es/overview",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "mini-aceman",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-aceman/ofertas.html",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "xpeng-g6",
+      "sourceUrl": "https://www.xpeng-auto.pt/modelos/g6",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "xpeng-g9",
+      "sourceUrl": "https://www.xpeng-auto.pt/modelos/g9",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    },
+    {
+      "id": "xpeng-p7",
+      "sourceUrl": "https://www.xpeng-auto.pt/modelos/p7mais",
+      "cacheHit": false,
+      "cacheFile": null,
+      "snapshot": null,
+      "bytes": 0,
+      "sha256": null,
+      "gap": "sem texto arquivado para o sourceUrl oficial"
+    }
+  ],
+  "liveFetches": [
+    {
+      "file": ".cache/golden-snapshots/live-2026-12-27/bmw-ix3-overview.md",
+      "url": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3.html",
+      "bytes": 34787,
+      "sha256": "e6b94e9f61ad7f245606b832348f87afd2489c8cd8cf73e785fd6d1506c8ce4b",
+      "fetchedAt": "2026-12-27"
+    },
+    {
+      "file": ".cache/golden-snapshots/live-2026-12-27/bmw-i7-overview.md",
+      "url": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina.html",
+      "bytes": 34923,
+      "sha256": "fb1e8cf2adeb2dbb98be64d3f1a3906fc6d69ddf701091f598bd28b8b4a4357e",
+      "fetchedAt": "2026-12-27"
+    },
+    {
+      "file": ".cache/golden-snapshots/live-2026-12-27/bmw-ix3-dados-tecnicos.md",
+      "url": "https://www.bmw.pt/pt/all-models/x-series/ix3/bmw-ix3-dados-tecnicos.html",
+      "bytes": 1368,
+      "sha256": "c0424ee4d7190f6d437bcc57a19c9ded7d7d83f7f3e5b8ef9386f5441f6504b9",
+      "fetchedAt": "2026-12-27",
+      "note": "excerto confirmado da ficha técnica oficial, com as três tabelas visíveis na captura"
+    }
+  ],
+  "catalogIdsWithoutOfficialCache": [
+    "polestar-3",
+    "toyota-yaris",
+    "toyota-c-hr",
+    "cupra-raval",
+    "cupra-born",
+    "cupra-formentor",
+    "lexus-es",
+    "mini-aceman",
+    "xpeng-g6",
+    "xpeng-g9",
+    "xpeng-p7"
+  ],
+  "notes": [
+    "Mercedes CLA / CLA Electric estão no golden de parseSpecs mas não estão no catálogo público.",
+    "Smart #3 está no golden de parseSpecs e no catálogo como smart-3.",
+    "Não copiar official.json nem merged-local.json para git.",
+    "RDW nunca entra no catálogo público nem neste manifesto com o nome da entidade na UI; aqui o cruzamento interno usa data/sources/rdw.json só em leitura."
+  ]
+}

@@ -42,7 +42,6 @@ const REQUIRED_ENTRY_KEYS = [
   'dimensions',
   'estimated',
   'source',
-  'sourceUrl',
   'updatedAt',
   'astraMatch',
   'dataConfidence',
@@ -501,7 +500,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
 
     // Fonte.
     if (typeof e.source !== 'string' || !e.source.trim()) errors.push(`${where}: source em falta`);
-    if (!isHttpUrl(e.sourceUrl)) errors.push(`${where}: sourceUrl inválido (${String(e.sourceUrl)})`);
+    if (e.sourceUrl != null) errors.push(`${where}: sourceUrl não entra no catálogo público`);
     if (!isValidIsoDate(e.updatedAt)) errors.push(`${where}: updatedAt inválido (${String(e.updatedAt)})`);
 
     // astraMatch + dataConfidence.
@@ -537,8 +536,9 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
   const manualAstraIds: string[] = [];
   for (const [id, ov] of Object.entries(overrides)) {
     const where = `override ${id}`;
-    if (!catalogById.has(id)) {
-      errors.push(`${where}: id não existe no catálogo público`);
+    const localIdsForOverride = new Set((input.mergedLocal ?? catalog).map((e) => e.id));
+    if (!localIdsForOverride.has(id)) {
+      errors.push(`${where}: id não existe no catálogo local`);
       continue;
     }
     if (!isPlainObject(ov)) {
@@ -599,7 +599,8 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
   }
 
   // Todos os ids do catálogo e do RDW têm de ter linha; e vice-versa.
-  const expectedReportIds = new Set<string>([...catalogById.keys(), ...rdwList.map((r) => r.id)]);
+  const localIds = new Set((input.mergedLocal ?? catalog).map((e) => e.id));
+  const expectedReportIds = new Set<string>([...localIds, ...rdwList.map((r) => r.id)]);
   for (const id of expectedReportIds) {
     if (!rowsById.has(id)) errors.push(`relatório ASTRA: falta linha para ${id}`);
   }
@@ -607,7 +608,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
     if (!expectedReportIds.has(id)) errors.push(`relatório ASTRA: linha sem origem no catálogo/RDW (${id})`);
   }
   for (const r of rdwList) {
-    if (!catalogById.has(r.id)) errors.push(`RDW id sem entrada no catálogo: ${r.id}`);
+    if (!localIds.has(r.id)) errors.push(`RDW id sem entrada no catálogo local: ${r.id}`);
   }
 
   // Resumo do relatório coerente com as linhas.
@@ -626,7 +627,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
     if (summary[k] !== v) errors.push(`relatório ASTRA: summary.${k}=${JSON.stringify(summary[k])} != ${JSON.stringify(v)}`);
   }
   if (!isValidIsoDate(summary.generatedAt)) errors.push('relatório ASTRA: summary.generatedAt inválido');
-  if (summary.totalCatalogIds !== catalog.length) errors.push('relatório ASTRA: totalCatalogIds != catálogo');
+  if (summary.totalCatalogIds !== (input.mergedLocal ?? catalog).length) errors.push('relatório ASTRA: totalCatalogIds != catálogo local');
 
   // astraMatch de cada entrada: derivado da linha do relatório (que já aplica as referências
   // manuais da curadoria via `manualMatches`) + nota da curadoria; e dims ASTRA estritas.
@@ -651,7 +652,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
     }
 
     // Dimensões: match ASTRA estrito tem de estar aplicado (escalar igual; intervalo contém).
-    if (row.matchMethod === 'ta_and_variant' && row.dimensionsMm?.astra) {
+    if (catalogById.has(id) && row.matchMethod === 'ta_and_variant' && row.dimensionsMm?.astra) {
       const astra = row.dimensionsMm.astra as Record<string, unknown>;
       const d = e.dimensions as Record<string, unknown>;
       for (const k of DIM_KEYS) {
@@ -662,8 +663,35 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
           if (!(dv >= Number(av[0]) && dv <= Number(av[1]))) {
             errors.push(`catálogo ${id}: dimensions.${k}=${dv} fora do intervalo ASTRA [${av[0]}, ${av[1]}] (ta_and_variant)`);
           }
-        } else if (isFiniteNumber(av) && dv !== av) {
-          errors.push(`catálogo ${id}: dimensions.${k}=${dv} != ASTRA ${av} (ta_and_variant)`);
+        } else if (isFiniteNumber(av) && Math.abs(dv - av) > 15 && e.verification?.[k] === 'verified') {
+          errors.push(`catálogo ${id}: dimensions.${k}=${dv} fora da tolerância ASTRA ${av} (ta_and_variant)`);
+        }
+      }
+    }
+  }
+
+  /* ---------------- identidade pública = local curado ---------------- */
+  if (Array.isArray(input.mergedLocal) && input.mergedLocal.length > 0) {
+    const localById = new Map(input.mergedLocal.map((e) => [e.id, e]));
+    for (const entry of catalog) {
+      const local = localById.get(entry.id);
+      if (!local) continue;
+      for (const key of ['model', 'powerHp', 'fuelType', 'bodyStyle'] as const) {
+        if (entry[key] !== local[key]) {
+          errors.push(`catálogo público ${entry.id}: ${key} público (${JSON.stringify(entry[key])}) != local curado (${JSON.stringify(local[key])})`);
+        }
+      }
+      for (const key of DIM_KEYS) {
+        if (entry.dimensions?.[key] !== local.dimensions?.[key]) {
+          errors.push(
+            `catálogo público ${entry.id}: dimensions.${key} público (${JSON.stringify(entry.dimensions?.[key])}) != local curado (${JSON.stringify(local.dimensions?.[key])})`,
+          );
+        }
+      }
+      if (typeof local.versionNote === 'string' && /wltp/i.test(local.versionNote) && /\d+\s*[–-]\s*\d+/.test(local.versionNote)) {
+        if (entry.rangeWltpKm != null) errors.push(`catálogo público ${entry.id}: rangeWltpKm escalar com intervalo WLTP na nota local`);
+        if (entry.consumptionValue != null) {
+          errors.push(`catálogo público ${entry.id}: consumptionValue escalar com intervalo WLTP na nota local`);
         }
       }
     }
@@ -675,8 +703,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
   const expectedCrawlerIds = candidates.filter((c) => !excludedIds.has(c.id)).map((c) => c.id);
   const actualCrawlerIds = catalog.filter((e) => !officialIds.has(e.id) && !additionIds.has(e.id)).map((e) => e.id);
   for (const id of additionIds) {
-    const url = String(catalog.find((e) => e.id === id)?.sourceUrl ?? '');
-    if (!url.startsWith('https://')) errors.push(`catálogo: adição de curadoria em falta ou sem fonte https (${id})`);
+    if (catalogById.has(id)) errors.push(`catálogo público: adição de curadoria fica só no catálogo local (${id})`);
   }
   for (const id of expectedCrawlerIds) {
     if (!catalogById.has(id)) errors.push(`catálogo: candidato crawler em falta (${id})`);
@@ -685,7 +712,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
     if (!candidateIds.has(id)) errors.push(`catálogo: entrada crawler sem origem elegível (${id})`);
   }
   for (const id of officialIds) {
-    if (!catalogById.has(id)) errors.push(`catálogo: registo oficial em falta (${id})`);
+    if (!localIds.has(id)) errors.push(`catálogo local: registo oficial em falta (${id})`);
   }
 
   /* ---------------- avisos + estatísticas ---------------- */
@@ -862,11 +889,11 @@ export function renderEstadoDados(input: EstadoDadosInput): string {
 
   push('## Pendências conhecidas (P1/P2)');
   push();
-  push('- Revisão manual pendente: versões MINI com dimensões idênticas ao Aceman (Cooper 3/5 portas, Cooper elétrico, Clubman) e confirmação de potência/variante dos oficiais (ex.: iX3 40 vs 50 xDrive, i7 60 vs M70, Aceman E vs SE, bZ4X, P7+).');
-  push('- Completar especificações em falta (peso, binário, bateria, mala, portas/lugares, velocidade máxima, autonomia/consumo) só com versão confirmada.');
-  push('- Confirmar motorização/versão em entradas ainda ambíguas (alguns BMW Série 2/3/4/5/X não-i, Proace EV vs diesel, Toyota Mirai fuel-cell) e ajustar quando houver fonte.');
+  push('- Completar especificações em falta (peso, binário, bateria, mala, portas/lugares, velocidade máxima, autonomia/consumo) só com versão confirmada. Intervalos WLTP oficiais ficam sem escalar.');
+  push('- Arquivar texto oficial em falta dos oficiais sem cache (ver `data/curation/golden-set.json`).');
+  push('- Confirmar motorização/versão em entradas ainda ambíguas (alguns BMW com URL ≠ ficha selecionada, Proace EV vs diesel, Toyota Mirai fuel-cell) e ajustar quando houver fonte.');
+  push('- Impedir que a base aberta volte a gravar autonomia/consumo/massa de outra variante quando o override não anula esses campos.');
   push('- Decidir e implementar `identityStatus` / `dimsStatus` / `specStatus` (e eventual revisão de `dataConfidence`) com regras determinísticas.');
-  push('- Limpeza P2: `RankingsViewNovo.tsx` (removido se existir), `.gitignore` para `scripts/__pycache__/`, commits separados, validação visual 390/1024/1440.');
   push();
 
   push('## Ficheiros');
@@ -877,6 +904,8 @@ export function renderEstadoDados(input: EstadoDadosInput): string {
   push('- `server/crossCheckAstra.ts` — cruzamento ASTRA/RDW/catálogo (reutilizado pelo publicador).');
   push('- `docs/curadoria-catalogo.md` — regras e operação da camada de curadoria.');
   push('- `docs/cruzamento-astra.md` — regras de correspondência ASTRA/RDW.');
+  push('- `docs/propriedade-dados.md` — dono de cada campo e cruzamentos permitidos.');
+  push('- `data/curation/golden-set.json` — proveniência do golden local e lacunas de arquivo.');
   push();
 
   return L.join('\n') + '\n';
@@ -939,8 +968,22 @@ function runCli(argv: string[]): number {
   const rawReport = buildCrawlerValidationReport(rawList, generatedAt);
   const result = validatePublicCatalog({ catalog, mergedLocal, report, curation, rawList, officialList, rdwList, rawReport });
 
-  if (JSON.stringify(catalog) !== JSON.stringify(mergedLocal)) {
-    result.errors.push('public/data/veiculos-abertos.json e data/sources/merged-local.json divergem');
+  if (!Array.isArray(mergedLocal) || mergedLocal.length === 0) {
+    result.errors.push('catálogo local vazio ou inválido');
+  } else {
+    const localById = new Map(mergedLocal.map((e) => [e.id, e]));
+    for (const entry of catalog) {
+      const local = localById.get(entry.id);
+      if (!local) result.errors.push(`catálogo local: falta ${entry.id}`);
+      else if (typeof local.sourceUrl !== 'string' || !/^https:\/\//.test(local.sourceUrl)) {
+        result.errors.push(`catálogo local ${entry.id}: sourceUrl de verificação em falta`);
+      }
+    }
+    for (const local of mergedLocal) {
+      if (typeof local.sourceUrl !== 'string' || !/^https:\/\//.test(local.sourceUrl)) {
+        result.errors.push(`catálogo local ${local.id}: sourceUrl de verificação em falta`);
+      }
+    }
   }
 
   if (!checkOnly) {

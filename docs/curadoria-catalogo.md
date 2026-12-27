@@ -7,6 +7,8 @@ Guia da camada de decisões manuais do catálogo público do **AXIS // 3D**.
 - **Gerados (nunca editar à mão):** `public/data/veiculos-abertos.json`, `data/sources/merged-local.json`, `data/sources/astra-cross-report-public.json`, `data/sources/astra-variants-index.json`, `data/sources/validation-report.json` e `docs/estado-dados.md`.
 
 Estado atual resumido: ver [`docs/estado-dados.md`](estado-dados.md) (gerado por `npm run dados:validar`).
+Donos de cada campo e regras de cruzamento: [`docs/propriedade-dados.md`](propriedade-dados.md).
+Golden de proveniência: [`data/curation/golden-set.json`](../data/curation/golden-set.json).
 
 ---
 
@@ -30,7 +32,7 @@ data/curation/catalog-overrides.json ─┤                         data/sources
 Comandos:
 
 ```bash
-npm run dados:publicar          # regenera o catálogo público e os relatórios internos
+npm run dados:publicar          # público: crawler sem URL; local: URL só para verificação
 npm run dados:validar           # valida e regenera validation-report.json + docs/estado-dados.md
 npm run dados:validar -- --check  # só valida (não escreve ficheiros)
 npm test                        # inclui tests/publicCatalog.test.ts (invariantes do catálogo real)
@@ -45,12 +47,13 @@ Os ficheiros em `data/sources/` e `.cache/astra/` são lidos em modo só-leitura
 ## 2. Regras de publicação
 
 1. **Ordem do catálogo:** os 16 registos oficiais (ordem de `official.json`) seguidos dos candidatos do crawler (ordem de `veiculos.json`).
-2. **Oficiais (`official.json`):** passam por `mergeVehicleRecord` com a base aberta RDW (enriquecimento de peso, portas, lugares, velocidade máxima, aprovação, autonomia/consumo WLTP) e recebem dimensões ASTRA eDatenblatt (1 mm) apenas quando o match é `ta_and_variant`:
+2. **Oficiais (`official.json`):** passam por `mergeVehicleRecord` com a base aberta (enriquecimento de peso, portas, lugares, velocidade máxima e aprovação). A autonomia/consumo WLTP **não** é preenchida pela base aberta: se a página não traz um escalar único, o campo fica `null`. Recebem dimensões ASTRA eDatenblatt (1 mm) apenas quando o match é `ta_and_variant`:
    - valor escalar ASTRA → substitui e marca `verification.* = "verified"`;
    - intervalo `[min, max]` ASTRA → mantém o valor atual se estiver dentro do intervalo e marca `verified`; se ficar fora fica `to_confirm` (e o relatório assinala conflito);
    - `ta_only`, `name_fallback` e `unmatched` **não** alteram dimensões;
    - a chave `estimated` perde a dimensão quando passa a verificada.
 3. **Crawler (`veiculos.json`):** só entram candidatos com as quatro medidas reais (comprimento, largura, altura e entre-eixos), que não sejam o placeholder `4050/1800/1450/2430`, não estejam marcados `junkCandidate` e não tenham `lengthMm`/`widthMm`/`heightMm` em `estimated`. Campos internos (`imageUrls`, `dimensionStatus`, `junkCandidate`, `versionConflict`) nunca passam ao público. As dimensões só mudam por override da curadoria.
+3b. **Catálogo público vs local:** o público só inclui candidatos crawler elegíveis, sem `sourceUrl`. A identidade (`model`, `powerHp`, `fuelType`, `bodyStyle`, dimensões) copia a entrada local já curada. Specs extra só saem se a corroboração bater e a página não der só um intervalo WLTP.
 4. **Nomes:** `brand` e `model` ficam em MAIÚSCULAS, com o nome de loja em PT; a nomenclatura ASTRA fica apenas em `astraMatch` (metadados internos).
 5. **Sem preços:** `priceEur` é forçado a `null` em todas as entradas públicas. A recolha em bruto mantém-se intacta em `data/sources/`; `data/sources/precos-referencia.json` não é publicado.
 6. **`dataConfidence`** é sempre derivado de `astraMatch` (nunca escrito à mão):
@@ -172,7 +175,7 @@ Usar quando o matcher automático escolhe a variante errada ou não encontra cor
 
 ### Erros (bloqueiam)
 
-- **Estrutura:** ficheiros presentes; `public/data/veiculos-abertos.json` igual a `data/sources/merged-local.json`; ids únicos e válidos (`[a-z0-9-]`); apenas campos conhecidos (sem chaves de preço extra, `imageUrls`, `vin`); campos obrigatórios presentes.
+- **Estrutura:** ficheiros presentes; o público e o local partilham ids elegíveis, mas o público não leva `sourceUrl` e a identidade pública tem de coincidir com a local curada; ids únicos e válidos (`[a-z0-9-]`); apenas campos conhecidos (sem chaves de preço extra, `imageUrls`, `vin`); campos obrigatórios presentes.
 - **Nomes:** `brand`/`model` em MAIÚSCULAS, sem espaços nas pontas, únicos; sem nomes de páginas institucionais (`MODELOS`, `COMPARAR`, `VERSÕES`, `DESEMPENHO`, `EXPERIÊNCIA`, `HERANÇA`, `BLACKYARD`, `SIMULAR`, `PREÇOS`).
 - **Sem preços:** `priceEur === null` em todas as entradas.
 - **Rastreabilidade:** entradas não oficiais têm de existir em `veiculos.json` como candidatos elegíveis (medidas reais, sem `junkCandidate`, sem placeholder); todos os ids oficiais e todos os candidatos não excluídos têm de estar no catálogo.
@@ -195,24 +198,26 @@ Usar quando o matcher automático escolhe a variante errada ou não encontra cor
 
 ---
 
-## 5. Estado em 2026-12-26
+## 5. Estado em 2026-12-27
 
-- Catálogo público: **94 carros** = 16 oficiais + 78 crawler; **18 exclusões** (15 `non_vehicle_page`, 1 `invalid_name`, 1 `duplicate_entry`, 1 `unverified_dims`); **41 overrides** ativos.
-- Confiança: `high=15`, `medium=9`, `low=7`, `needs_review=0`, `unverified=63`.
-- Relatório ASTRA: `ta_and_variant=15`, `ta_only=1`, `name_fallback=15`, `unmatched=63`, `tasStrictVariantMatched=11`, **0 linhas com conflitos**; referências manuais aplicadas: `cupra-leon`, `toyota-bz4x`.
-- RDW: 16 correspondências por id; único delta > 10 mm é `toyota-yaris.lengthMm` (3940 vs 3960, Δ −20 mm, arredondamento).
-- Crawler em bruto: 814 entradas, 65 `junkCandidate`; validação: `junkName=103`, `defaultDims=606`, `badDims=8`, duplicados 0.
-- P1 aplicado (curadoria): correções de `fuelType`/`bodyStyle` com evidência (Toyota Corolla HEV; BMW M/X2 M35i/X1 M35i/M135/M235i/Z4 gasolina; MINI Cabrio gasolina/cabrio; CUPRA Formentor SUV, Leon Sportstourer Estate; Proace vans = `Van`; Série 4 Cabrio/M4 Cabrio = `Cabrio`; Série 2 Active Tourer PHEV; nota Mirai fuel-cell; notas de variante iX3/i7/Aceman). Schema `BodyStyle` estendido com `Van`/`Cabrio` (validador/tipos).
-- Avisos: medidas repetidas (7× grupo i5/Série 5, 5× grupo MINI, 3× grupo X3), 92 anos estimados, 7 entradas `low`, 63 `unverified`, especificações em falta.
+- Catálogo público: **94 carros** = 16 oficiais + 77 crawler + 1 adição (`bmw-ix3-50-xdrive`); **19 exclusões**; **93 overrides**.
+- Confiança: `high=15`, `medium=10`, `low=11`, `needs_review=0`, `unverified=58`.
+- Relatório ASTRA: `ta_and_variant=15`, `ta_only=1`, `name_fallback=20`, `unmatched=58`, `tasStrictVariantMatched=12`, **0 linhas com conflitos**.
+- Referências manuais: `bmw-i7`, `bmw-ix3`, `cupra-leon`, `mini-aceman`, `mini-cooper-3-portas`, `mini-cooper-5-portas`, `mini-cooper-cabrio`, `mini-cooper-eletrico`, `toyota-bz4x`.
+- MINI Cooper 3/5 portas, Cabrio e Elétrico já têm medidas próprias; o Clubman continua excluído.
+- RDW interno: 16 correspondências por id; único delta > 10 mm é `toyota-yaris.lengthMm` (3940 vs 3960).
+- Crawler em bruto: 814 entradas, 65 `junkCandidate`.
+- WLTP em intervalo oficial (iX3 40, iX3 50, i7 60) fica sem escalar até haver um valor único da variante.
 
 ---
 
 ## 6. P1/P2 (pendente)
 
-- Rever manualmente versões MINI com dims idênticas ao Aceman (Cooper 3/5 portas, Cooper elétrico, Clubman) e confirmar potência/variante dos oficiais (iX3 40 vs 50 xDrive, i7 60 vs M70, Aceman E vs SE, bZ4X, P7+).
-- Confirmar motorização/versão em entradas ambíguas (BMW não-i restantes, Proace EV vs diesel, Mirai FCEV, Série 5 não-i) e completar specs só com fonte.
+- Completar specs em falta só com versão confirmada (peso, binário, bateria, mala, portas/lugares, velocidade, autonomia/consumo).
+- Arquivar texto oficial em falta dos 11 oficiais sem cache (`golden-set.json`).
+- Confirmar motorização/versão ambígua (Proace EV vs diesel, Mirai FCEV, páginas BMW com URL ≠ ficha).
 - Decidir/implementar `identityStatus` / `dimsStatus` / `specStatus` com regras determinísticas.
-- Limpeza P2: `.gitignore` para `scripts/__pycache__/`, commits separados, validação visual 390/1024/1440.
+- Confirmar fichas oficiais ainda sem texto arquivado (Polestar 3) antes de voltar a publicar autonomia/consumo.
 
 ---
 
@@ -227,3 +232,5 @@ Usar quando o matcher automático escolhe a variante errada ou não encontra cor
 | `tests/publicCatalog.test.ts` | testes das funções puras + invariantes do catálogo real |
 | `docs/estado-dados.md` | estado gerado (não editar à mão) |
 | `docs/cruzamento-astra.md` | regras de correspondência ASTRA/RDW |
+| `docs/propriedade-dados.md` | dono de cada campo e cruzamentos permitidos |
+| `data/curation/golden-set.json` | proveniência do golden local e lacunas de arquivo |

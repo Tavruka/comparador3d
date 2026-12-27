@@ -1,12 +1,12 @@
 {
   "summary": {
-    "generatedAt": "2026-12-27T09:12:16.277Z",
-    "totalCatalogIds": 95,
+    "generatedAt": "2026-12-27T14:22:23.589Z",
+    "totalCatalogIds": 96,
     "matchedTaAndVariant": 15,
     "matchedTaOnly": 1,
-    "matchedNameFallback": 16,
-    "unmatched": 63,
-    "tasStrictVariantMatched": 11,
+    "matchedNameFallback": 20,
+    "unmatched": 60,
+    "tasStrictVariantMatched": 12,
     "rowsWithConflicts": 0,
     "totalConflicts": 0
   },
@@ -19,8 +19,8 @@
       "matchMethod": "ta_and_variant",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e1*2018/858*00579",
-      "matchedName": "iX3 50 xDrive",
-      "matchedVariant": "31HR",
+      "matchedName": "iX3 40",
+      "matchedVariant": "11HR",
       "dimensionsMm": {
         "astra": {
           "lengthMm": 4782,
@@ -52,21 +52,22 @@
         "wltpFuelL100": null,
         "wltpCo2Gkm": null,
         "wltpElecWhKm": [
-          152,
-          171
+          148,
+          160
         ],
         "wltpElecRangeKm": [
-          717,
-          804
+          578,
+          625
         ],
         "wltpElecRangeCityKm": [
-          910,
-          1011
+          750,
+          819
         ],
         "euroLevel": "AX",
         "towingBrakedKg": 2000,
         "towingUnbrakedKg": 750
-      }
+      },
+      "manualReference": true
     },
     {
       "id": "polestar-3",
@@ -290,13 +291,13 @@
     {
       "id": "mini-aceman",
       "brand": "MINI",
-      "model": "ACEMAN",
+      "model": "ACEMAN E",
       "powertrain": "EV",
       "matchMethod": "ta_and_variant",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e1*2018/858*00382",
-      "matchedName": "Aceman SE",
-      "matchedVariant": "81GC",
+      "matchedName": "Aceman E",
+      "matchedVariant": "31GC",
       "dimensionsMm": {
         "astra": {
           "lengthMm": 4079,
@@ -328,21 +329,22 @@
         "wltpFuelL100": null,
         "wltpCo2Gkm": null,
         "wltpElecWhKm": [
-          140,
+          141,
           147
         ],
         "wltpElecRangeKm": [
-          383,
-          405
+          299,
+          309
         ],
         "wltpElecRangeCityKm": [
-          482,
-          511
+          386,
+          402
         ],
         "euroLevel": "AX",
         "towingBrakedKg": 750,
         "towingUnbrakedKg": 750
-      }
+      },
+      "manualReference": true
     },
     {
       "id": "xpeng-g6",
@@ -545,13 +547,13 @@
     {
       "id": "bmw-i7",
       "brand": "BMW",
-      "model": "I7",
+      "model": "I7 60 XDRIVE",
       "powertrain": "EV",
       "matchMethod": "ta_and_variant",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e1*2018/858*00154",
-      "matchedName": "i7 M70 xDrive",
-      "matchedVariant": "81HY",
+      "matchedName": "i7 60 xDrive",
+      "matchedVariant": "71HY",
       "dimensionsMm": {
         "astra": {
           "lengthMm": 5395,
@@ -577,27 +579,28 @@
       "conflicts": [],
       "extras": {
         "axleTrack1Mm": 1664,
-        "axleTrack2Mm": 1646,
+        "axleTrack2Mm": 1644,
         "frontalAreaM2": null,
         "torqueNm": null,
         "wltpFuelL100": null,
         "wltpCo2Gkm": null,
         "wltpElecWhKm": [
-          189,
-          199
+          181,
+          197
         ],
         "wltpElecRangeKm": [
-          641,
-          675
+          648,
+          707
         ],
         "wltpElecRangeCityKm": [
-          716,
-          742
+          743,
+          806
         ],
         "euroLevel": "AX",
-        "towingBrakedKg": null,
-        "towingUnbrakedKg": null
-      }
+        "towingBrakedKg": 2000,
+        "towingUnbrakedKg": 750
+      },
+      "manualReference": true
     },
     {
       "id": "bmw-i5",
@@ -1332,7 +1335,7 @@
       "id": "bmw-serie-5-berlina-phev",
       "brand": "BMW",
       "model": "SERIE 5 BERLINA PHEV",
-      "powertrain": "PHEV",
+      "powertrain": "EV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -1368,7 +1371,7 @@
       "id": "bmw-serie-5-berlina",
       "brand": "BMW",
       "model": "SERIE 5 BERLINA",
-      "powertrain": "PHEV",
+      "powertrain": "EV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -1786,7 +1789,7 @@
       "id": "bmw-5-series-touring-phev",
       "brand": "BMW",
       "model": "5 SERIES TOURING PHEV",
-      "powertrain": "PHEV",
+      "powertrain": "EV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -1930,7 +1933,7 @@
       "id": "bmw-serie-2-active-tourer",
       "brand": "BMW",
       "model": "SERIE 2 ACTIVE TOURER",
-      "powertrain": "PHEV",
+      "powertrain": "ICE",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -2290,7 +2293,7 @@
       "id": "bmw-5-series-touring",
       "brand": "BMW",
       "model": "5 SERIES TOURING",
-      "powertrain": "HEV",
+      "powertrain": "ICE",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -2861,7 +2864,7 @@
         "official": {
           "lengthMm": 4324,
           "widthMm": 1864,
-          "heightMm": 1303,
+          "heightMm": 1304,
           "wheelbaseMm": 2470
         }
       },
@@ -3687,50 +3690,71 @@
       "id": "mini-cooper-5-portas",
       "brand": "MINI",
       "model": "COOPER 5 PORTAS",
-      "powertrain": "EV",
-      "matchMethod": "unmatched",
+      "powertrain": "ICE",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
-      "typeApprovalBase": null,
-      "matchedName": null,
-      "matchedVariant": null,
+      "typeApprovalBase": "e1*2018/858*00373",
+      "matchedName": "Cooper C",
+      "matchedVariant": "41GD",
       "dimensionsMm": {
-        "astra": null,
+        "astra": {
+          "lengthMm": 4036,
+          "widthMm": 1744,
+          "heightMm": 1464,
+          "wheelbaseMm": 2567,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
         "rdw": null,
         "official": {
-          "lengthMm": 4079,
-          "widthMm": 1754,
-          "heightMm": 1514,
-          "wheelbaseMm": 2606
+          "lengthMm": 4036,
+          "widthMm": 1744,
+          "heightMm": 1464,
+          "wheelbaseMm": 2567
         }
       },
       "conflicts": [],
       "extras": {
-        "axleTrack1Mm": null,
-        "axleTrack2Mm": null,
+        "axleTrack1Mm": 1499,
+        "axleTrack2Mm": 1500,
         "frontalAreaM2": null,
         "torqueNm": null,
-        "wltpFuelL100": null,
-        "wltpCo2Gkm": null,
+        "wltpFuelL100": [
+          6,
+          6.6
+        ],
+        "wltpCo2Gkm": [
+          136,
+          148
+        ],
         "wltpElecWhKm": null,
         "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
-        "euroLevel": null,
+        "euroLevel": "EURO 6 EC",
         "towingBrakedKg": null,
         "towingUnbrakedKg": null
-      }
+      },
+      "manualReference": true
     },
     {
       "id": "mini-cooper-cabrio",
       "brand": "MINI",
       "model": "COOPER CABRIO",
       "powertrain": "ICE",
-      "matchMethod": "unmatched",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
-      "typeApprovalBase": null,
-      "matchedName": null,
-      "matchedVariant": null,
+      "typeApprovalBase": "e1*2018/858*00373",
+      "matchedName": "Cooper C",
+      "matchedVariant": "11GX",
       "dimensionsMm": {
-        "astra": null,
+        "astra": {
+          "lengthMm": 3879,
+          "widthMm": 1744,
+          "heightMm": 1431,
+          "wheelbaseMm": 2495,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
         "rdw": null,
         "official": {
           "lengthMm": 3879,
@@ -3741,24 +3765,149 @@
       },
       "conflicts": [],
       "extras": {
-        "axleTrack1Mm": null,
-        "axleTrack2Mm": null,
+        "axleTrack1Mm": 1499,
+        "axleTrack2Mm": [
+          1499,
+          1500
+        ],
         "frontalAreaM2": null,
         "torqueNm": null,
-        "wltpFuelL100": null,
-        "wltpCo2Gkm": null,
+        "wltpFuelL100": [
+          6.5,
+          6.6
+        ],
+        "wltpCo2Gkm": [
+          147,
+          150
+        ],
         "wltpElecWhKm": null,
         "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
-        "euroLevel": null,
+        "euroLevel": "EURO 6 EC",
         "towingBrakedKg": null,
         "towingUnbrakedKg": null
-      }
+      },
+      "manualReference": true
     },
     {
       "id": "mini-cooper-3-portas",
       "brand": "MINI",
       "model": "COOPER 3 PORTAS",
+      "powertrain": "ICE",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e1*2018/858*00373",
+      "matchedName": "Cooper C",
+      "matchedVariant": "11GD",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 3876,
+          "widthMm": 1744,
+          "heightMm": [
+            1432,
+            1452
+          ],
+          "wheelbaseMm": 2495,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 3876,
+          "widthMm": 1744,
+          "heightMm": 1452,
+          "wheelbaseMm": 2495
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1499,
+        "axleTrack2Mm": [
+          1499,
+          1500
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": [
+          5.9,
+          6.2
+        ],
+        "wltpCo2Gkm": [
+          133,
+          140
+        ],
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EC",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      },
+      "manualReference": true
+    },
+    {
+      "id": "mini-cooper-eletrico",
+      "brand": "MINI",
+      "model": "COOPER E",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e1*2018/858*00347",
+      "matchedName": "Cooper E",
+      "matchedVariant": "11GC",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 3858,
+          "widthMm": 1756,
+          "heightMm": 1460,
+          "wheelbaseMm": 2526,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 586
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 3858,
+          "widthMm": 1756,
+          "heightMm": 1460,
+          "wheelbaseMm": 2526
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1524,
+          1538
+        ],
+        "axleTrack2Mm": [
+          1521,
+          1535
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          138,
+          143
+        ],
+        "wltpElecRangeKm": [
+          289,
+          304
+        ],
+        "wltpElecRangeCityKm": [
+          382,
+          400
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      },
+      "manualReference": true
+    },
+    {
+      "id": "mini-countryman-eletrico",
+      "brand": "MINI",
+      "model": "COUNTRYMAN ELETRICO",
       "powertrain": "EV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
@@ -3769,10 +3918,10 @@
         "astra": null,
         "rdw": null,
         "official": {
-          "lengthMm": 4079,
-          "widthMm": 1754,
-          "heightMm": 1514,
-          "wheelbaseMm": 2606
+          "lengthMm": 4445,
+          "widthMm": 1843,
+          "heightMm": 1635,
+          "wheelbaseMm": 2692
         }
       },
       "conflicts": [],
@@ -3792,10 +3941,10 @@
       }
     },
     {
-      "id": "mini-cooper-eletrico",
+      "id": "mini-countryman",
       "brand": "MINI",
-      "model": "COOPER ELETRICO",
-      "powertrain": "EV",
+      "model": "COUNTRYMAN",
+      "powertrain": "HEV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -3805,10 +3954,10 @@
         "astra": null,
         "rdw": null,
         "official": {
-          "lengthMm": 4079,
-          "widthMm": 1754,
-          "heightMm": 1514,
-          "wheelbaseMm": 2606
+          "lengthMm": 4444,
+          "widthMm": 1843,
+          "heightMm": 1661,
+          "wheelbaseMm": 2692
         }
       },
       "conflicts": [],
@@ -3912,42 +4061,6 @@
         "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
         "euroLevel": "EURO 6 EA",
-        "towingBrakedKg": null,
-        "towingUnbrakedKg": null
-      }
-    },
-    {
-      "id": "mini-clubman",
-      "brand": "MINI",
-      "model": "CLUBMAN",
-      "powertrain": "EV",
-      "matchMethod": "unmatched",
-      "tasStrictVariantMatched": false,
-      "typeApprovalBase": null,
-      "matchedName": null,
-      "matchedVariant": null,
-      "dimensionsMm": {
-        "astra": null,
-        "rdw": null,
-        "official": {
-          "lengthMm": 4079,
-          "widthMm": 1754,
-          "heightMm": 1514,
-          "wheelbaseMm": 2606
-        }
-      },
-      "conflicts": [],
-      "extras": {
-        "axleTrack1Mm": null,
-        "axleTrack2Mm": null,
-        "frontalAreaM2": null,
-        "torqueNm": null,
-        "wltpFuelL100": null,
-        "wltpCo2Gkm": null,
-        "wltpElecWhKm": null,
-        "wltpElecRangeKm": null,
-        "wltpElecRangeCityKm": null,
-        "euroLevel": null,
         "towingBrakedKg": null,
         "towingUnbrakedKg": null
       }

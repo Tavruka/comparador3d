@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "description": "Camada de curadoria do catálogo público (exclusões e overrides por id). É a única fonte de decisões manuais: data/sources/veiculos.json e data/sources/official.json são lidos em modo só-leitura por server/publishCatalog.ts.",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "notes": [
     "Nomes de marca/modelo são os nomes de loja em PT (MAIÚSCULAS), não a nomenclatura ASTRA; as referências ASTRA ficam em astraMatch (metadados internos).",
     "priceEur é forçado a null na publicação: sem preços enquanto as modalidades (compra, leasing, empresa) não forem comparáveis.",
@@ -135,51 +135,95 @@
       "reason": "XPeng P7+ é um modelo real, mas as medidas 5071/1937/1512/3000 duplicam exatamente o XPeng P7 oficial (o P7+ tem ~5056 mm). Excluir até confirmar ficha do P7+.",
       "sourceUrl": "https://www.xpeng-auto.pt/modelos/p7mais",
       "evidence": "Medidas iguais a `xpeng-p7` (oficial 5071/1937/1512/3000)."
+    },
+    {
+      "id": "mini-clubman",
+      "category": "unverified_dims",
+      "reason": "O Clubman já não faz parte da gama MINI PT; a URL redireciona para a família de modelos e as medidas 4079/1754/1514/2606 são as do Aceman.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-clubman.html",
+      "evidence": "Página mini-clubman.html devolve a listagem da família MINI (sem Clubman). Medidas iguais a mini-aceman. ASTRA Clubman (última geração) é 4266/1800/1441/2670, incompatível com o catálogo."
+    },
+    {
+      "id": "bmw-modelos-serie-7-m-berlina",
+      "category": "non_vehicle_page",
+      "reason": "Página de listagem 'Modelos M' da Série 7, não é um modelo. O crawl de 27/12 gravou o slug sem 'bmw' no meio.",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/berlina/modelos-bmw-serie-7-m-berlina.html",
+      "evidence": "Nome extraído 'BMW MODELOS SERIE 7 M BERLINA'; URL modelos-bmw-serie-7-m-berlina-dados-tecnicos.html/m760e-xdrive.bmw."
+    },
+    {
+      "id": "bmw-vision-general-i5-m60xdrive",
+      "category": "duplicate_entry",
+      "reason": "Página 'visão geral' do i5 M60 xDrive; as medidas 5060/1900/1515/2995 e o URL da ficha são os do i5 eDrive40, não uma ficha própria.",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/m-series/bmw-i5-m60/datos-tecnicos-bmw-i5-m60i-xdrive.html/bmw-i5-edrive40-berlina.bmw",
+      "evidence": "sourceUrl termina em bmw-i5-edrive40-berlina.bmw; medidas iguais a bmw-i5."
+    },
+    {
+      "id": "mini-john-cooper-works",
+      "category": "unverified_dims",
+      "reason": "A visita JCW não leu medidas próprias; a ficha ficou com as medidas e o URL de dados técnicos do Aceman.",
+      "sourceUrl": "https://www.mini.pt/pt_PT/home/gama/mini-aceman/dados-tecnicos.html",
+      "evidence": "Crawl MINI 27/12 14:05: 'sem medidas completas'. sourceUrl aponta para mini-aceman/dados-tecnicos.html; medidas 4079/1754/1514/2606 iguais a mini-aceman."
     }
   ],
   "overrides": {
     "smart-1": {
-      "source": "ASTRA eDatenblatt (e1*2018/858*00227, variante 0010) + ficha da loja SMART",
-      "reason": "Potência de 30 cv estava errada e foi removida; versão/potência por confirmar na gama ASTRA #1.",
-      "confidence": "medium",
+      "source": "Página oficial SMART PT (#1 especificações) + ASTRA eDatenblatt (e1*2018/858*00227)",
+      "reason": "Comprimento 4270 mm exclui BRABUS (4300 mm). Pure/Pro/Pro+/Premium: 272 cv, binário 343 Nm, CO₂ 0. Bagageira 323 vs 313 l e tara 1780–1800 kg variam — não preenchidas.",
+      "confidence": "high",
       "fields": {
-        "powerHp": null,
-        "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW."
+        "powerHp": 272,
+        "torqueNm": 343,
+        "co2Gkm": 0,
+        "powerNote": "272 cv nas versões com 4270 mm; BRABUS 428 cv / 4300 mm fora desta ficha."
       },
       "astraNote": "Dims batem com ASTRA #1 (e1*2018/858*00227). Variantes de potência 110-200kW."
     },
     "smart-3": {
-      "source": "ASTRA eDatenblatt (e1*2018/858*00349, variante 0010) + ficha da loja SMART",
-      "reason": "Potência de 30 cv estava errada e foi removida; versão/potência por confirmar na gama ASTRA #3.",
-      "confidence": "medium",
+      "source": "Página oficial SMART PT (#3 especificações) + ASTRA eDatenblatt (e1*2018/858*00349)",
+      "reason": "Bagageira 370 l e CO₂ 0 em todas as versões. Potência 272 vs 428 cv e binário 343 vs 543 Nm variam — não preenchidos. Tara em intervalo.",
+      "confidence": "high",
       "fields": {
         "powerHp": null,
+        "bootLitres": 370,
+        "co2Gkm": 0,
         "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW."
       },
       "astraNote": "Dims batem com ASTRA #3 (e1*2018/858*00349)."
     },
     "smart-5": {
-      "source": "ASTRA eDatenblatt (e1*2018/858*00532, variante 0010) + ficha da loja SMART",
-      "reason": "Potência de 30 cv estava errada e foi removida; versão/potência por confirmar na gama ASTRA #5.",
-      "confidence": "medium",
+      "source": "Página oficial SMART PT (#5 especificações) + ASTRA eDatenblatt (e1*2018/858*00532)",
+      "reason": "Bagageira 630 l e CO₂ 0 em todas as versões. Potência e binário variam (RWD/AWD/BRABUS) — não preenchidos. Tara em intervalo.",
+      "confidence": "high",
       "fields": {
         "powerHp": null,
+        "bootLitres": 630,
+        "co2Gkm": 0,
         "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW."
       },
       "astraNote": "Dims batem com ASTRA #5 (e1*2018/858*00532)."
     },
     "bmw-xm": {
-      "source": "ASTRA eDatenblatt (e1*2007/46*2066, variante 31CS)",
-      "reason": "Referência ASTRA por nome; dimensões iguais em XM/XM 50e/XM Label — versão por confirmar.",
-      "confidence": "low",
-      "astraNote": "Dims iguais para XM/XM 50e/XM Label; versão (Label/50e) por confirmar."
-    },
-    "toyota-bz4x": {
-      "source": "ASTRA eDatenblatt (e6*2018/858*00144, variante XEAM10(W)) + ficha Toyota PT",
-      "reason": "O matcher automático por nome escolhe bZ4X Touring (mais recente) porque o nome de loja é o tronco 'BZ4X'; as medidas 4690 mm confirmam o bZ4X (não Touring). Referência manual fixada.",
+      "source": "Página oficial BMW PT (XM Label) + ASTRA eDatenblatt (e1*2007/46*2066, variante 31CS)",
+      "reason": "A ficha selecionada é o XM Label 748 cv. Dimensões ASTRA iguais em XM/XM 50e/XM Label. Specs da variante Label: mala 527 l, binário 1000 Nm, CO₂ máximo 53 g/km, massa 2795 kg.",
       "confidence": "high",
       "fields": {
-        "versionNote": "catalog matches bZ4X (4690mm), not bZ4X Touring (4830mm)"
+        "version": "XM Label",
+        "weightKg": 2795,
+        "maxPermissibleKg": 3300,
+        "bootLitres": 527,
+        "torqueNm": 1000,
+        "co2Gkm": 53
+      },
+      "astraNote": "Dims iguais para XM/XM 50e/XM Label; a ficha oficial selecionada é o Label 748 cv."
+    },
+    "toyota-bz4x": {
+      "source": "ASTRA eDatenblatt (e6*2018/858*00144, variante XEAM10(W)) + ficha Toyota PT (bZ4X Exclusive especificações)",
+      "reason": "O matcher automático por nome escolhe bZ4X Touring (mais recente) porque o nome de loja é o tronco 'BZ4X'; as medidas 4690 mm confirmam o bZ4X (não Touring). Exclusive 167 cv: binário 268,6 Nm e CO₂ 0. Tara 1845-1910 kg — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "versionNote": "catalog matches bZ4X (4690mm), not bZ4X Touring (4830mm)",
+        "torqueNm": 268.6,
+        "co2Gkm": 0
       },
       "astraMatch": {
         "method": "name_fallback",
@@ -192,9 +236,13 @@
       }
     },
     "toyota-gr-yaris": {
-      "source": "ASTRA eDatenblatt (e6*2007/46*0454, variante GXPA16(G)) + ficha Toyota PT",
-      "reason": "Dimensões 3995/1805/1455/2560 batem com o GR Yaris da ASTRA.",
+      "source": "ASTRA eDatenblatt (e6*2007/46*0454, variante GXPA16(G)) + ficha Toyota PT (GR Yaris especificações)",
+      "reason": "Dimensões 3995/1805/1455/2560 batem com o GR Yaris da ASTRA. 280 cv: binário 345 Nm e CO₂ WLTP 197 g/km. Tara em intervalo — peso não preenchido.",
       "confidence": "medium",
+      "fields": {
+        "torqueNm": 345,
+        "co2Gkm": 197
+      },
       "astraNote": "Dims batem com ASTRA GR YARIS (e6*2007/46*0454)."
     },
     "toyota-proace-city": {
@@ -225,8 +273,8 @@
       }
     },
     "cupra-leon": {
-      "source": "Ficha CUPRA PT (Leon Sportstourer) + ASTRA eDatenblatt (e9*2007/46*3167)",
-      "reason": "Versão Sportstourer é carrinha (Estate); \"Hatchback\" estava incorreto. PHEV 272 cv compatível com E-HYBRID 200 (130+85 kW).",
+      "source": "Ficha CUPRA PT (Leon Sportstourer dados técnicos) + ASTRA eDatenblatt (e9*2007/46*3167)",
+      "reason": "Versão Sportstourer é carrinha (Estate); \"Hatchback\" estava incorreto. PHEV 272 cv: binário 400 Nm e bagageira 470 l.",
       "confidence": "high",
       "fields": {
         "model": "LEON SPORTSTOURER",
@@ -237,7 +285,9 @@
           "heightMm": 1437,
           "wheelbaseMm": 2679
         },
-        "bodyStyle": "Estate"
+        "bodyStyle": "Estate",
+        "torqueNm": 400,
+        "bootLitres": 470
       },
       "astraMatch": {
         "method": "name_fallback",
@@ -250,8 +300,8 @@
       }
     },
     "cupra-terramar": {
-      "source": "ASTRA eDatenblatt (e9*2018/858*04014, variante XDXDBX0)",
-      "reason": "Medidas alinhadas à variante ASTRA TERRAMAR (a ficha da loja não batia no entre-eixos).",
+      "source": "ASTRA eDatenblatt (e9*2018/858*04014, variante XDXDBX0) + ficha CUPRA PT (Terramar dados técnicos)",
+      "reason": "Medidas alinhadas à variante ASTRA TERRAMAR. 1.5 e-HYBRID 204 cv: binário 350 Nm e mala 400 l.",
       "confidence": "high",
       "fields": {
         "dimensions": {
@@ -259,7 +309,9 @@
           "widthMm": 1869,
           "heightMm": 1586,
           "wheelbaseMm": 2676
-        }
+        },
+        "torqueNm": 350,
+        "bootLitres": 400
       },
       "astraNote": "Dims alinhadas à variante ASTRA TERRAMAR (XDXDBX0)."
     },
@@ -287,117 +339,201 @@
       }
     },
     "xpeng-g9": {
-      "source": "ASTRA eDatenblatt (e4*2018/858*00277, correspondência ta_only)",
-      "reason": "Correspondência ta_only (variante não exata): a altura oficial 1680 mm difere 10 mm da ASTRA (1670 mm, dentro da tolerância de 15 mm). Mantém-se o valor oficial e revê-se manualmente.",
+      "source": "ASTRA eDatenblatt (e4*2018/858*00277, correspondência ta_only) + página oficial XPENG PT (G9)",
+      "reason": "Correspondência ta_only (variante não exata): a altura oficial 1680 mm difere 10 mm da ASTRA (1670 mm, dentro da tolerância de 15 mm). Mantém-se o valor oficial. 575 cv Performance: binário 695 N·m. Tabela de peso/mala da página é RWD — não copiada. A página dá 540 km combinados na AWD Performance; 585 km / 18,6 kWh/100 km não são o valor dessa versão.",
       "confidence": "medium",
+      "fields": {
+        "torqueNm": 695,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "version": "AWD Performance",
+        "versionNote": "Página XPENG G9: AWD Performance 540 km WLTP combinado. Consumo citado 18,4/18,6 kWh/100 km sem ficha única da versão. Sem valor escalar único confirmado."
+      },
       "astraNote": "ta_only: altura oficial 1680 mm vs ASTRA 1670 mm (Δ10 mm, dentro da tolerância); mantido o valor oficial."
     },
     "toyota-corolla": {
-      "source": "Página oficial Toyota PT (Corolla Hatchback) + cache local",
-      "reason": "Página oficial indica motorização híbrida (1.8 Hybrid 140); \"EV\" estava incorreto.",
+      "source": "Página oficial Toyota PT (Corolla Hatchback especificações) + cache local",
+      "reason": "Página oficial indica motorização híbrida (1.8 Hybrid 140); \"EV\" estava incorreto. CO₂ WLTP 97 g/km. Tara em intervalo — peso não preenchido.",
       "confidence": "high",
       "fields": {
-        "fuelType": "HEV"
+        "fuelType": "HEV",
+        "co2Gkm": 97
       }
     },
     "bmw-m3-berlina": {
       "source": "Página oficial BMW PT (M3 Competition M xDrive Berlina) + cache local",
-      "reason": "Motor M TwinPower Turbo a gasolina; \"EV\" estava incorreto.",
+      "reason": "Motor M TwinPower Turbo a gasolina; \"EV\" estava incorreto. Ficha selecionada 530 cv: mala 480 l, binário 650 Nm, CO₂ máximo 235 g/km, massa 1865 kg.",
       "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "M3 Competition M xDrive Berlina",
+        "weightKg": 1865,
+        "maxPermissibleKg": 2260,
+        "bootLitres": 480,
+        "torqueNm": 650,
+        "co2Gkm": 235
       }
     },
     "bmw-m4-coupe": {
-      "source": "Página oficial BMW PT (M4 Coupé) + cache local",
-      "reason": "Modelo M a gasolina; \"EV\" estava incorreto.",
+      "source": "Página oficial BMW PT (M4 CS) + cache local",
+      "reason": "Modelo M a gasolina; \"EV\" estava incorreto. A ficha selecionada é o M4 CS 551 cv: mala 440 l, binário 650 Nm, CO₂ 232 g/km, massa 1835 kg.",
       "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "M4 CS",
+        "weightKg": 1835,
+        "bootLitres": 440,
+        "torqueNm": 650,
+        "co2Gkm": 232
       }
     },
     "bmw-m4-convertible": {
-      "source": "Página oficial BMW PT (M4 Cabrio) + cache local",
-      "reason": "Conversível/cabrio; \"Coupe\" estava incorreto.",
+      "source": "Página oficial BMW PT (M4 Competition M xDrive Cabrio) + cache local",
+      "reason": "Conversível/cabrio; \"Coupe\" estava incorreto. 530 cv: mala 300 l, binário 650 Nm, CO₂ máximo 233 g/km, massa 2000 kg.",
       "confidence": "high",
       "fields": {
         "fuelType": "Petrol",
-        "bodyStyle": "Cabrio"
+        "bodyStyle": "Cabrio",
+        "version": "M4 Competition M xDrive Cabrio",
+        "weightKg": 2000,
+        "maxPermissibleKg": 2345,
+        "bootLitres": 300,
+        "torqueNm": 650,
+        "co2Gkm": 233
       }
     },
     "bmw-m3-touring": {
-      "source": "Página oficial BMW PT (M3 Touring) + cache local",
-      "reason": "Modelo M a gasolina; \"EV\" estava incorreto.",
-      "confidence": "high",
-      "fields": {
-        "fuelType": "Petrol"
-      }
-    },
-    "bmw-m2-coupe": {
-      "source": "Página oficial BMW PT (M2 Coupé) + cache local",
-      "reason": "Modelo M a gasolina; \"EV\" estava incorreto.",
-      "confidence": "high",
-      "fields": {
-        "fuelType": "Petrol"
-      }
-    },
-    "bmw-z4-roadster": {
-      "source": "Página oficial BMW PT (Z4 M40i Roadster) + cache local",
-      "reason": "Roadster a gasolina; \"EV\" e \"Coupe\" estavam incorretos.",
+      "source": "Página oficial BMW PT (M3 Competition xDrive Touring) + cache local",
+      "reason": "Modelo M a gasolina; \"EV\" estava incorreto. 530 cv: mala 500 l, binário 650 Nm, CO₂ máximo 235 g/km, massa 1940 kg.",
       "confidence": "high",
       "fields": {
         "fuelType": "Petrol",
-        "bodyStyle": "Cabrio"
+        "version": "M3 Competition xDrive Touring",
+        "weightKg": 1940,
+        "maxPermissibleKg": 2370,
+        "bootLitres": 500,
+        "torqueNm": 650,
+        "co2Gkm": 235
+      }
+    },
+    "bmw-m2-coupe": {
+      "source": "Página oficial BMW PT (M2 M xDrive) + cache local",
+      "reason": "Modelo M a gasolina; \"EV\" estava incorreto. 480 cv: mala 390 l, binário 600 Nm, CO₂ máximo 235 g/km, massa 1865 kg.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "version": "M2 M xDrive",
+        "weightKg": 1865,
+        "maxPermissibleKg": 2205,
+        "bootLitres": 390,
+        "torqueNm": 600,
+        "co2Gkm": 235
+      }
+    },
+    "bmw-z4-roadster": {
+      "source": "Página oficial BMW PT (Z4 M40i) + cache local",
+      "reason": "Roadster a gasolina; \"EV\" e \"Coupe\" estavam incorretos. 340 cv: mala 281 l, binário 500 Nm, CO₂ máximo 181 g/km, massa 1640 kg.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "bodyStyle": "Cabrio",
+        "version": "Z4 M40i",
+        "weightKg": 1640,
+        "maxPermissibleKg": 1860,
+        "bootLitres": 281,
+        "torqueNm": 500,
+        "co2Gkm": 181
       }
     },
     "bmw-x2-m35ixdrive": {
       "source": "Página oficial BMW PT (X2 M35i xDrive) + cache local",
-      "reason": "Página oficial indica gasolina (M35i xDrive); \"EV\" e \"Sedan\" estavam incorretos.",
+      "reason": "Página oficial indica gasolina (M35i xDrive); \"EV\" e \"Sedan\" estavam incorretos. 300 cv: mala 560 l, binário 400 Nm, CO₂ máximo 182 g/km, massa 1770 kg.",
       "confidence": "high",
       "fields": {
         "fuelType": "Petrol",
-        "bodyStyle": "SUV"
+        "bodyStyle": "SUV",
+        "version": "X2 M35i xDrive",
+        "weightKg": 1770,
+        "bootLitres": 560,
+        "torqueNm": 400,
+        "co2Gkm": 182
       }
     },
     "bmw-x1-m35i-xdrive-suv": {
-      "source": "Página oficial BMW PT (X1 M35i xDrive) + cache local",
-      "reason": "M35i a gasolina; \"EV\" estava incorreto.",
+      "source": "Página oficial BMW PT (X1 M35i URL, modelo selecionado sDrive18i) + cache local",
+      "reason": "A URL é M35i, mas a ficha selecionada é o X1 sDrive18i 136 cv a gasolina. Specs alinhadas a essa variante: mala 540 l, binário 230 Nm, CO₂ máximo 153 g/km, massa 1575 kg.",
       "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "X1 sDrive18i",
+        "weightKg": 1575,
+        "maxPermissibleKg": 2075,
+        "bootLitres": 540,
+        "torqueNm": 230,
+        "co2Gkm": 153
       }
     },
     "bmw-m135": {
-      "source": "Página oficial BMW PT (M135) + cache local",
-      "reason": "Modelo M Performance a gasolina; \"EV\" estava incorreto.",
+      "source": "Página oficial BMW PT (M135 xDrive) + cache local",
+      "reason": "Modelo M Performance a gasolina; \"EV\" estava incorreto. 300 cv: mala 380 l, binário 400 Nm, CO₂ máximo 185 g/km, massa 1625 kg.",
       "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "M135 xDrive",
+        "weightKg": 1625,
+        "maxPermissibleKg": 2100,
+        "bootLitres": 380,
+        "torqueNm": 400,
+        "co2Gkm": 185
       }
     },
     "bmw-m235-xdrive-gran-coupe": {
       "source": "Página oficial BMW PT (M235 xDrive Gran Coupé) + cache local",
-      "reason": "Modelo M Performance a gasolina; \"EV\" estava incorreto.",
-      "confidence": "high",
-      "fields": {
-        "fuelType": "Petrol"
-      }
-    },
-    "mini-cooper-cabrio": {
-      "source": "Página oficial MINI PT (Cooper Cabrio dados técnicos) + cache local",
-      "reason": "Ficha técnica indica motor gasolina TwinPower Turbo (C/S); \"EV\" e \"Coupe\" estavam incorretos.",
+      "reason": "Modelo M Performance a gasolina; \"EV\" estava incorreto. 300 cv: mala 430 l, binário 400 Nm, CO₂ máximo 182 g/km, massa 1650 kg.",
       "confidence": "high",
       "fields": {
         "fuelType": "Petrol",
-        "bodyStyle": "Cabrio"
+        "version": "M235 xDrive Gran Coupé",
+        "weightKg": 1650,
+        "maxPermissibleKg": 2130,
+        "bootLitres": 430,
+        "torqueNm": 400,
+        "co2Gkm": 182
+      }
+    },
+    "mini-cooper-cabrio": {
+      "source": "Página oficial MINI PT (Cooper Cabrio dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00373, variante 11GX)",
+      "reason": "Ficha técnica indica motor gasolina TwinPower Turbo; versão Cabrio C 120 kW / 163 cv. Completar mala, binário, CO₂ e peso a partir da ficha oficial.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "bodyStyle": "Cabrio",
+        "version": "Cooper C",
+        "weightKg": 1450,
+        "maxPermissibleKg": 1805,
+        "bootLitres": 215,
+        "torqueNm": 250,
+        "co2Gkm": 154,
+        "topSpeedKmh": 220
+      },
+      "astraMatch": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00373",
+        "matchedName": "Cooper C",
+        "matchedVariant": "11GX",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "Cooper Cabrio C (11GX)."
       }
     },
     "cupra-formentor": {
-      "source": "ASTRA eDatenblatt (e9*2007/46*4008) + ficha CUPRA PT",
-      "reason": "Formentor é SUV/crossover; \"Sedan\" estava incorreto. Motorização PHEV mantida (E-HYBRID 204 cv compatível).",
+      "source": "ASTRA eDatenblatt (e9*2007/46*4008) + ficha CUPRA PT (Formentor dados técnicos)",
+      "reason": "Formentor é SUV/crossover; \"Sedan\" estava incorreto. Motorização PHEV mantida (E-HYBRID 204 cv). Binário máximo 350 Nm. Bagageira 420-450 l varia com a versão — não preenchida.",
       "confidence": "high",
       "fields": {
-        "bodyStyle": "SUV"
+        "bodyStyle": "SUV",
+        "torqueNm": 350
       }
     },
     "toyota-proace-max": {
@@ -409,119 +545,931 @@
       }
     },
     "bmw-4-series-convertible": {
-      "source": "Página oficial BMW PT (Série 4 Cabrio) + cache local",
-      "reason": "Conversível/cabrio; \"Coupe\" estava incorreto.",
+      "source": "Página oficial BMW PT (M440i xDrive Cabrio) + cache local",
+      "reason": "Conversível/cabrio; \"Coupe\" estava incorreto. A ficha selecionada é o M440i xDrive Cabrio 392 cv: mala 385 l, binário 540 Nm, CO₂ máximo 176 g/km, massa 2000 kg.",
       "confidence": "high",
       "fields": {
-        "bodyStyle": "Cabrio"
+        "bodyStyle": "Cabrio",
+        "version": "M440i xDrive Cabrio",
+        "weightKg": 2000,
+        "maxPermissibleKg": 2410,
+        "bootLitres": 385,
+        "torqueNm": 540,
+        "co2Gkm": 176
       }
     },
     "toyota-mirai": {
-      "source": "Página oficial Toyota PT (Mirai)",
-      "reason": "Mirai é elétrico a hidrogénio (fuel cell). Sem tipo FCEV no esquema, classificado como EV com nota; rever quando o esquema suportar hidrogénio.",
+      "source": "Página oficial Toyota PT (Mirai especificações)",
+      "reason": "Mirai é elétrico a hidrogénio (fuel cell). Sem tipo FCEV no esquema, classificado como EV com nota. 182 cv: binário 300 Nm e CO₂ 0. Tara 1900-1905 kg — peso não preenchido.",
       "confidence": "low",
       "astraNote": "Fuel cell (hidrogénio); tipo FCEV não existe no esquema atual.",
       "fields": {
-        "fuelType": "EV"
+        "fuelType": "EV",
+        "torqueNm": 300,
+        "co2Gkm": 0
       }
     },
     "bmw-serie-5-berlina": {
-      "source": "Revisão de coerência catálogo BMW (entrada separada do i5)",
-      "reason": "Entrada \"Série 5 Berlina\" (não i5) com 340 cv marcada EV é inconsistente; provável PHEV/combustão. Definido como PHEV por precaução; requer confirmação de versão exata.",
-      "confidence": "low",
-      "powerNote": "Versão exata por confirmar (entrada genérica Série 5, separada do i5).",
+      "source": "Página oficial BMW PT (Série 5 Berlina, modelo selecionado i5 eDrive40)",
+      "reason": "A ficha selecionada é o BMW i5 eDrive40 Berlina (elétrico, 340 cv, CO₂ 0), não um PHEV. Specs da variante: mala 490 l, binário 400 Nm, massa 2195 kg.",
+      "confidence": "high",
       "fields": {
-        "fuelType": "PHEV"
+        "fuelType": "EV",
+        "version": "i5 eDrive40 Berlina",
+        "weightKg": 2195,
+        "maxPermissibleKg": 2740,
+        "bootLitres": 490,
+        "torqueNm": 400,
+        "co2Gkm": 0
       }
     },
     "bmw-serie-2-active-tourer": {
-      "source": "Revisão de coerência catálogo BMW (Active Tourer)",
-      "reason": "Active Tourer 225e/230e é PHEV; \"EV\" estava incorreto. Versão exata por confirmar.",
-      "confidence": "medium",
+      "source": "Página oficial BMW PT (216i Active Tourer)",
+      "reason": "A ficha selecionada é o 216i Active Tourer 122 cv a gasolina, não PHEV. Specs: mala 470 l, binário 230 Nm, CO₂ máximo 147 g/km, massa 1545 kg.",
+      "confidence": "high",
       "fields": {
-        "fuelType": "PHEV"
+        "fuelType": "Petrol",
+        "version": "216i Active Tourer",
+        "weightKg": 1545,
+        "maxPermissibleKg": 2015,
+        "bootLitres": 470,
+        "torqueNm": 230,
+        "co2Gkm": 147
       }
     },
     "mini-aceman": {
-      "source": "ASTRA eDatenblatt (e1*2018/858*00382) + catálogo MINI PT",
-      "reason": "Potência no catálogo (184 cv) não coincide com Aceman SE 160 kW (218 cv) nem Aceman E 135 kW (184 cv) do ASTRA; manter valor mas versão por confirmar.",
-      "confidence": "low",
-      "astraNote": "Catálogo 184 cv: coincide com Aceman E 135 kW (184 cv), não com SE 160 kW (218 cv) da referência ASTRA atual (SE/81GC). Rever referência de variante.",
-      "fields": {}
+      "source": "Página oficial MINI PT (Aceman dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00382, variante 31GC)",
+      "reason": "184 cv é o Aceman E (135 kW). A base aberta e a referência 81GC eram do Aceman SE (218 cv, 1785 kg, 170 km/h). Ficha alinhada ao Aceman E.",
+      "confidence": "high",
+      "fields": {
+        "model": "ACEMAN E",
+        "powerHp": 184,
+        "weightKg": 1720,
+        "emptyKg": null,
+        "maxPermissibleKg": 2170,
+        "topSpeedKmh": 160,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "WLTP oficial Aceman E: autonomia 301–309 km; consumo 14,6–14,1 kWh/100 km. Sem valor escalar único confirmado.",
+        "batteryKwh": 38.5,
+        "bootLitres": 300,
+        "torqueNm": 290,
+        "co2Gkm": 0,
+        "chargeAcKw": 11,
+        "chargeDcKw": 75
+      },
+      "astraMatch": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00382",
+        "matchedName": "Aceman E",
+        "matchedVariant": "31GC",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "Aceman E 135 kW / 184 cv (31GC); a 81GC é o SE."
+      }
     },
     "bmw-ix3": {
-      "source": "BMW Group Portugal, comunicado do iX3 40",
-      "reason": "A entrada herdava autonomia, consumo, peso e velocidade do iX3 50 xDrive (base aberta, variante 31HR).",
-      "confidence": "medium",
-      "semReferencia": true,
-      "astraNote": "Sem referência para o iX3 40; a 31HR é do 50 xDrive.",
+      "source": "Página oficial BMW PT (iX3 40 dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00579, variante 11HR)",
+      "reason": "A ficha publicada é o iX3 40 (235 kW/320 cv). A referência 31HR é o 50 xDrive. ASTRA 11HR confirma medidas, massa 2160 kg e peso bruto 2625 kg. A ficha oficial dá intervalos WLTP 532–645 km e 18,9–15,7 kWh/100 km; 635 km / 14,6 kWh/100 km não estão na ficha e ficam a null.",
+      "confidence": "high",
       "fields": {
         "model": "IX3 40",
         "powerHp": 320,
-        "rangeWltpKm": 635,
-        "consumptionValue": 14.6,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "WLTP oficial iX3 40: autonomia 532–645 km; consumo 18,9–15,7 kWh/100 km. Sem valor escalar único confirmado.",
         "topSpeedKmh": 200,
         "batteryKwh": 82.6,
         "chargeDcKw": 300,
-        "weightKg": null,
+        "weightKg": 2160,
         "emptyKg": null,
-        "maxPermissibleKg": null,
-        "typeApproval": null
+        "maxPermissibleKg": 2625,
+        "typeApproval": null,
+        "bootLitres": 520,
+        "torqueNm": 500,
+        "co2Gkm": 0
+      },
+      "astraMatch": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00579",
+        "matchedName": "iX3 40",
+        "matchedVariant": "11HR",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "iX3 40 (11HR); a 31HR é o 50 xDrive."
       }
     },
     "bmw-i7": {
-      "source": "Página oficial BMW PT (i7 60 xDrive) + ASTRA eDatenblatt",
-      "reason": "Catálogo 544 cv corresponde a i7 60 xDrive (400 kW). Referência ASTRA atual (81HY i7 M70 xDrive 500 kW) é variante errada; dims coincidem.",
-      "confidence": "medium",
-      "astraNote": "Catálogo = i7 60 xDrive (400 kW/544 cv). Match ASTRA 81HY = i7 M70 xDrive (500 kW) — variante errada; dims coincidem.",
-      "fields": {}
+      "source": "Página oficial BMW PT (i7 60 xDrive dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00154, variante 71HY)",
+      "reason": "544 cv / 400 kW corresponde ao i7 60 xDrive. A referência 81HY e a massa 2845 kg são do M70. A ficha oficial e a ASTRA 71HY dão 2770 kg e peso bruto 3290 kg. WLTP oficial em intervalo 608–726 km e 20,8–17,6 kWh/100 km; 634 km / 20,1 kWh/100 km são do M70 e ficam a null.",
+      "confidence": "high",
+      "fields": {
+        "model": "I7 60 XDRIVE",
+        "weightKg": 2770,
+        "emptyKg": null,
+        "maxPermissibleKg": 3290,
+        "bootLitres": 500,
+        "torqueNm": 745,
+        "co2Gkm": 0,
+        "topSpeedKmh": 240,
+        "batteryKwh": 112.5,
+        "chargeDcKw": 250,
+        "chargeAcKw": 22,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "WLTP oficial i7 60 xDrive: autonomia 608–726 km; consumo 20,8–17,6 kWh/100 km. Sem valor escalar único confirmado."
+      },
+      "astraMatch": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00154",
+        "matchedName": "i7 60 xDrive",
+        "matchedVariant": "71HY",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "i7 60 xDrive (71HY); a 81HY é o M70."
+      }
     },
     "bmw-4-series-coupe": {
-      "source": "Página oficial BMW PT (gama não-i, cache local)",
-      "reason": "Coupé Série 4 (não i4) com versões gasolina/diesel; \"EV\" incorreto.",
-      "confidence": "medium",
+      "source": "Página oficial BMW PT (420i Coupé) + cache local",
+      "reason": "Coupé Série 4 (não i4) a gasolina. Ficha selecionada 420i 184 cv: mala 440 l, binário 300 Nm, CO₂ máximo 149 g/km, massa 1600 kg.",
+      "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "420i Coupé",
+        "weightKg": 1600,
+        "maxPermissibleKg": 2015,
+        "bootLitres": 440,
+        "torqueNm": 300,
+        "co2Gkm": 149
       }
     },
     "bmw-4-series-gran-coupe": {
-      "source": "Página oficial BMW PT (gama não-i, cache local)",
-      "reason": "Gran Coupé Série 4 (não i4) com versões gasolina/diesel; \"EV\" incorreto.",
-      "confidence": "medium",
+      "source": "Página oficial BMW PT (430i xDrive Gran Coupé) + cache local",
+      "reason": "Gran Coupé Série 4 (não i4) a gasolina. 245 cv: mala 470 l, binário 400 Nm, CO₂ máximo 171 g/km, massa 1775 kg.",
+      "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "430i xDrive Gran Coupé",
+        "weightKg": 1775,
+        "maxPermissibleKg": 2255,
+        "bootLitres": 470,
+        "torqueNm": 400,
+        "co2Gkm": 171
       }
     },
     "bmw-m440i-xdrive-gran-coupe": {
-      "source": "Página oficial BMW PT (gama não-i, cache local)",
-      "reason": "M440i é gasolina mild-hybrid (não BEV); \"EV\" incorreto.",
-      "confidence": "medium",
+      "source": "Página oficial BMW PT (M440i URL, modelo selecionado 420i Gran Coupé) + cache local",
+      "reason": "A URL é M440i, mas a ficha selecionada é o 420i Gran Coupé 184 cv a gasolina. Specs alinhadas a essa variante: mala 470 l, binário 300 Nm, CO₂ máximo 159 g/km, massa 1695 kg.",
+      "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "420i Gran Coupé",
+        "weightKg": 1695,
+        "maxPermissibleKg": 2175,
+        "bootLitres": 470,
+        "torqueNm": 300,
+        "co2Gkm": 159
       }
     },
     "bmw-3-series-touring": {
-      "source": "Página oficial BMW PT (gama não-i, cache local)",
-      "reason": "Série 3 Touring (não i3) com versões gasolina/diesel/plug-in; \"EV\" incorreto. Versão exata por confirmar.",
-      "confidence": "medium",
+      "source": "Página oficial BMW PT (330i xDrive Touring) + cache local",
+      "reason": "Série 3 Touring (não i3) a gasolina. 245 cv: mala 500 l, binário 400 Nm, CO₂ máximo 181 g/km, massa 1735 kg.",
+      "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "330i xDrive Touring",
+        "weightKg": 1735,
+        "maxPermissibleKg": 2255,
+        "bootLitres": 500,
+        "torqueNm": 400,
+        "co2Gkm": 181
       }
     },
     "bmw-serie-2-coupe": {
-      "source": "Página oficial BMW PT (gama não-i, cache local)",
-      "reason": "Série 2 Coupé (não elétrico) com versões gasolina; \"EV\" incorreto.",
-      "confidence": "medium",
+      "source": "Página oficial BMW PT (218i Coupé) + cache local",
+      "reason": "Série 2 Coupé a gasolina. 156 cv: mala 390 l, binário 250 Nm, CO₂ máximo 158 g/km, massa 1560 kg.",
+      "confidence": "high",
       "fields": {
-        "fuelType": "Petrol"
+        "fuelType": "Petrol",
+        "version": "218i Coupé",
+        "weightKg": 1560,
+        "maxPermissibleKg": 1960,
+        "bootLitres": 390,
+        "torqueNm": 250,
+        "co2Gkm": 158
       }
     },
     "bmw-serie-3-berlina": {
-      "source": "Página oficial BMW PT (gama não-i, cache local)",
-      "reason": "Série 3 Berlina 320i/330i etc. (não i3) é gasolina/diesel mild-hybrid; marcado HEV mas versão exata por confirmar.",
+      "source": "Página oficial BMW PT (320 Berlina) + cache local",
+      "reason": "Série 3 Berlina mild-hybrid a gasolina. 211 cv: mala 450 l, binário 330 Nm, CO₂ máximo 169 g/km, massa 1755 kg.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Petrol",
+        "version": "320 Berlina",
+        "weightKg": 1755,
+        "maxPermissibleKg": 2230,
+        "bootLitres": 450,
+        "torqueNm": 330,
+        "co2Gkm": 169
+      }
+    },
+    "cupra-born": {
+      "source": "Ficha CUPRA PT (Born) + ASTRA/RDW variante BEEJAD8SX2 (170 kW)",
+      "reason": "326 cv é o valor máximo de marketing (240 kW). A ficha Born 79 kWh 231 cv dá autonomia 627 km e consumo 14,39 kWh/100 km. 625 km / 14,5 kWh/100 km não estão na ficha.",
+      "confidence": "high",
+      "fields": {
+        "powerHp": 231,
+        "bootLitres": 385,
+        "co2Gkm": 0,
+        "rangeWltpKm": 627,
+        "consumptionValue": 14.39,
+        "consumptionUnit": "kWh/100 km",
+        "version": "Born 79 kWh 231 cv",
+        "versionNote": "Ficha CUPRA Born Endurance 79 kWh 231 cv: autonomia 627 km; consumo combinado 14,39 kWh/100 km."
+      }
+    },
+    "cupra-raval": {
+      "source": "Ficha CUPRA PT (Raval) + ASTRA/RDW variante ACEEEFMA1X0 (99 kW)",
+      "reason": "226 cv é o Raval VZ. A ficha Raval Plus 38,5 kWh 135 cv dá autonomia 329 km e consumo 13,77 kWh/100 km. 328 km / 13,8 kWh/100 km não estão na ficha.",
+      "confidence": "high",
+      "fields": {
+        "powerHp": 135,
+        "bootLitres": 441,
+        "co2Gkm": 0,
+        "rangeWltpKm": 329,
+        "consumptionValue": 13.77,
+        "consumptionUnit": "kWh/100 km",
+        "version": "Raval Plus 38,5 kWh 135 cv",
+        "versionNote": "Ficha CUPRA Raval Plus 38,5 kWh 135 cv: autonomia 329 km; consumo combinado 13,77 kWh/100 km."
+      }
+    },
+    "xpeng-p7": {
+      "source": "Página oficial XPENG PT (P7+) + ASTRA/RDW variante A0A0 (230 kW)",
+      "reason": "606 cv não corresponde a nenhuma versão publicada. 313 cv é o P7+ RWD Long Range. A página diz autonomia até/cerca de 530 km e consumo de 15,2 kWh/100 km; 530 km / 16,4 kWh/100 km da base aberta não são o valor da ficha.",
+      "confidence": "high",
+      "fields": {
+        "powerHp": 313,
+        "co2Gkm": 0,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "version": "P7+ RWD Long Range",
+        "versionNote": "Página XPENG P7+: autonomia até 530 km WLTP combinado (cerca de 530 km na Long Range); consumo indicado 15,2 kWh/100 km. Sem escalar único de ficha para publicar."
+      }
+    },
+    "mini-cooper-3-portas": {
+      "source": "Página oficial MINI PT (Cooper 3 portas dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00373, variante 11GD)",
+      "reason": "A entrada herdava medidas, potência e motorização do Aceman. A ficha oficial é o Cooper 3 portas a gasolina; versão Cooper C 115 kW / 156 cv.",
+      "confidence": "high",
+      "fields": {
+        "version": "Cooper C",
+        "fuelType": "Petrol",
+        "bodyStyle": "Hatchback",
+        "powerHp": 156,
+        "dimensions": { "lengthMm": 3876, "widthMm": 1744, "heightMm": 1452, "wheelbaseMm": 2495 },
+        "weightKg": 1335,
+        "maxPermissibleKg": 1715,
+        "bootLitres": 210,
+        "torqueNm": 230,
+        "co2Gkm": 137,
+        "topSpeedKmh": 225
+      },
+      "astraMatch": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00373",
+        "matchedName": "Cooper C",
+        "matchedVariant": "11GD",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "Cooper C 3 portas (11GD); medidas oficiais 3876/1744/1452/2495."
+      }
+    },
+    "mini-cooper-5-portas": {
+      "source": "Página oficial MINI PT (Cooper 5 portas dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00373, variante 41GD)",
+      "reason": "A entrada herdava medidas, potência e motorização do Aceman. A ficha oficial é o Cooper 5 portas a gasolina; versão Cooper C 115 kW / 156 cv.",
+      "confidence": "high",
+      "fields": {
+        "version": "Cooper C",
+        "fuelType": "Petrol",
+        "bodyStyle": "Hatchback",
+        "powerHp": 156,
+        "dimensions": { "lengthMm": 4036, "widthMm": 1744, "heightMm": 1464, "wheelbaseMm": 2567 },
+        "weightKg": 1395,
+        "maxPermissibleKg": 1840,
+        "bootLitres": 275,
+        "torqueNm": 230,
+        "co2Gkm": 137,
+        "topSpeedKmh": 225
+      },
+      "astraMatch": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00373",
+        "matchedName": "Cooper C",
+        "matchedVariant": "41GD",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "Cooper C 5 portas (41GD); medidas oficiais 4036/1744/1464/2567."
+      }
+    },
+    "mini-cooper-eletrico": {
+      "source": "Página oficial MINI PT (Cooper Elétrico dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00347, variante 11GC)",
+      "reason": "A entrada herdava as medidas do Aceman. 184 cv corresponde ao Cooper E (135 kW); medidas oficiais 3858/1756/1460/2526.",
+      "confidence": "high",
+      "fields": {
+        "model": "COOPER E",
+        "version": "Cooper E",
+        "fuelType": "EV",
+        "bodyStyle": "Hatchback",
+        "powerHp": 184,
+        "dimensions": { "lengthMm": 3858, "widthMm": 1756, "heightMm": 1460, "wheelbaseMm": 2526 },
+        "weightKg": 1615,
+        "maxPermissibleKg": 1990,
+        "bootLitres": 210,
+        "torqueNm": 290,
+        "co2Gkm": 0,
+        "topSpeedKmh": 160,
+        "batteryKwh": 36.6,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "WLTP oficial Cooper E: autonomia 290–300 km; consumo 14,3–13,8 kWh/100 km. Sem valor escalar único confirmado.",
+        "chargeAcKw": 11,
+        "chargeDcKw": 75
+      },
+      "astraMatch": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00347",
+        "matchedName": "Cooper E",
+        "matchedVariant": "11GC",
+        "strictVariant": true,
+        "conflicts": 0,
+        "note": "Cooper E 135 kW / 184 cv (11GC)."
+      }
+    },
+    "bmw-ix2": {
+      "source": "Página oficial BMW PT (iX2 eDrive20 dados técnicos)",
+      "reason": "204 cv / 4554 mm. Mala 525 l, binário 250 Nm, CO₂ 0. Massa 1960 kg mantida (igual à tara UE da ficha). Bateria 65,2 kWh e DC 130 kW na ficha eDrive20. CA 11/22 kW em intervalo — não preenchido. WLTP eDrive20 em intervalo 477–516 km e 15,6–14,3 kWh/100 km; 512 km / 14,4 kWh/100 km não são o valor da ficha.",
+      "confidence": "high",
+      "fields": {
+        "version": "iX2 eDrive20",
+        "bootLitres": 525,
+        "torqueNm": 250,
+        "co2Gkm": 0,
+        "batteryKwh": 65.2,
+        "chargeDcKw": 130,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "WLTP oficial iX2 eDrive20: autonomia 477–516 km; consumo 15,6–14,3 kWh/100 km. Sem valor escalar único confirmado."
+      }
+    },
+    "bmw-ix1": {
+      "source": "Página oficial BMW PT (iX1 eDrive20)",
+      "reason": "204 cv / 4500 mm. Mala 490 l, binário 250 Nm, CO₂ 0. Massa 1940 kg mantida. Bateria 65,2 kWh e DC 130 kW na ficha eDrive20. CA 11/22 kW em intervalo — não preenchido. WLTP eDrive20 em intervalo 460–516 km e 16–14,2 kWh/100 km; 486 km / 15,1 kWh/100 km não são o valor da ficha.",
+      "confidence": "high",
+      "fields": {
+        "version": "iX1 eDrive20",
+        "bootLitres": 490,
+        "torqueNm": 250,
+        "co2Gkm": 0,
+        "batteryKwh": 65.2,
+        "chargeDcKw": 130,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "WLTP oficial iX1 eDrive20: autonomia 460–516 km; consumo 16–14,2 kWh/100 km. Sem valor escalar único confirmado."
+      }
+    },
+    "bmw-i5": {
+      "source": "Página oficial BMW PT (i5 eDrive40 Berlina)",
+      "reason": "340 cv / 5060 mm. Mala 490 l, binário 400 Nm, CO₂ 0. Ficha eDrive40: tara UE 2195 kg e peso bruto 2740 kg. Bateria 81,2 kWh e DC 205 kW. CA 11/22 kW em intervalo — não preenchido. WLTP em intervalo 518–626 km e 14,7–18 kWh/100 km; 519 km / 17,9 kWh/100 km não são o valor da ficha.",
+      "confidence": "high",
+      "fields": {
+        "version": "i5 eDrive40 Berlina",
+        "weightKg": 2195,
+        "maxPermissibleKg": 2740,
+        "bootLitres": 490,
+        "torqueNm": 400,
+        "co2Gkm": 0,
+        "batteryKwh": 81.2,
+        "chargeDcKw": 205,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "WLTP oficial i5 eDrive40 Berlina: autonomia 518–626 km; consumo 14,7–18 kWh/100 km. Sem valor escalar único confirmado."
+      }
+    },
+    "bmw-ix5": {
+      "source": "Página oficial BMW PT (iX5 dados técnicos)",
+      "reason": "578 cv / 4994 mm. Mala 655 l, binário 805 Nm, CO₂ 0, massa 2900 kg, peso bruto 3495 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "iX5 60 xDrive",
+        "weightKg": 2900,
+        "maxPermissibleKg": 3495,
+        "bootLitres": 655,
+        "torqueNm": 805,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-ix4": {
+      "source": "Página oficial BMW PT (iX4 50 xDrive)",
+      "reason": "469 cv / 4782 mm. Mala 490 l, binário 645 Nm, CO₂ 0, massa 2380 kg, peso bruto 2825 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "iX4 50 xDrive",
+        "weightKg": 2380,
+        "maxPermissibleKg": 2825,
+        "bootLitres": 490,
+        "torqueNm": 645,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-x5": {
+      "source": "Página oficial BMW PT (X5 40 xDrive)",
+      "reason": "400 cv mild-hybrid / 4994 mm. Mala 655 l, binário 580 Nm, CO₂ máximo 205 g/km, massa 2365 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X5 40 xDrive",
+        "weightKg": 2365,
+        "maxPermissibleKg": 3000,
+        "bootLitres": 655,
+        "torqueNm": 580,
+        "co2Gkm": 205
+      }
+    },
+    "bmw-serie-5-berlina-phev": {
+      "source": "Página oficial BMW PT (Série 5 PHEV URL, modelo selecionado i5 eDrive40 Berlina)",
+      "reason": "O URL diz PHEV, mas a ficha selecionada é o i5 eDrive40 Berlina elétrico 340 cv. Specs: mala 490 l, binário 400 Nm, CO₂ 0, massa 2195 kg.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "EV",
+        "version": "i5 eDrive40 Berlina",
+        "weightKg": 2195,
+        "maxPermissibleKg": 2740,
+        "bootLitres": 490,
+        "torqueNm": 400,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-i5-touring": {
+      "source": "Página oficial BMW PT (i5 eDrive40 Touring)",
+      "reason": "340 cv / 5060 mm. Mala 570 l, binário 400 Nm, CO₂ 0, massa 2255 kg, peso bruto 2790 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "i5 eDrive40 Touring",
+        "weightKg": 2255,
+        "maxPermissibleKg": 2790,
+        "bootLitres": 570,
+        "torqueNm": 400,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-i3-berlina": {
+      "source": "Página oficial BMW PT (i3 50 xDrive Berlina)",
+      "reason": "469 cv / 4760 mm. Mala 420 l, binário 645 Nm, CO₂ 0, massa 2280 kg, peso bruto 2710 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "i3 50 xDrive Berlina",
+        "weightKg": 2280,
+        "maxPermissibleKg": 2710,
+        "bootLitres": 420,
+        "torqueNm": 645,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-i5-touring-m60-xdrive": {
+      "source": "Página oficial BMW PT (i5 M60 Touring URL, modelo selecionado i5 eDrive40 Touring)",
+      "reason": "A URL é M60, mas a ficha selecionada é o i5 eDrive40 Touring 340 cv. Specs alinhadas a essa variante: mala 570 l, binário 400 Nm, CO₂ 0, massa 2255 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "i5 eDrive40 Touring",
+        "weightKg": 2255,
+        "maxPermissibleKg": 2790,
+        "bootLitres": 570,
+        "torqueNm": 400,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-i4-gran-coupe": {
+      "source": "Página oficial BMW PT (i4 eDrive40)",
+      "reason": "340 cv / 4783 mm. Mala 470 l, binário 430 Nm, CO₂ 0, massa 2125 kg, peso bruto 2605 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "i4 eDrive40",
+        "weightKg": 2125,
+        "maxPermissibleKg": 2605,
+        "bootLitres": 470,
+        "torqueNm": 430,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-i4-m60-xdrive-gran-coupe": {
+      "source": "Página oficial BMW PT (i4 M60 xDrive)",
+      "reason": "601 cv / 4783 mm. Mala 470 l, binário 795 Nm, CO₂ 0, massa 2285 kg, peso bruto 2730 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "i4 M60 xDrive",
+        "weightKg": 2285,
+        "maxPermissibleKg": 2730,
+        "bootLitres": 470,
+        "torqueNm": 795,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-x3-phev": {
+      "source": "Página oficial BMW PT (X3 30e xDrive)",
+      "reason": "272 cv / 4755 mm. Mala 460 l, binário 450 Nm, CO₂ máximo 26 g/km, massa 2140 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X3 30e xDrive",
+        "weightKg": 2140,
+        "maxPermissibleKg": 2710,
+        "bootLitres": 460,
+        "torqueNm": 450,
+        "co2Gkm": 26
+      }
+    },
+    "bmw-serie-7-berlina": {
+      "source": "Página oficial BMW PT (750e xDrive)",
+      "reason": "489 cv / 5395 mm. Mala 525 l, binário 700 Nm, CO₂ máximo 124 g/km, massa 2495 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "750e xDrive",
+        "weightKg": 2495,
+        "maxPermissibleKg": 3135,
+        "bootLitres": 525,
+        "torqueNm": 700,
+        "co2Gkm": 124
+      }
+    },
+    "bmw-m5-berlina": {
+      "source": "Página oficial BMW PT (M5 Berlina)",
+      "reason": "727 cv / 5096 mm. Mala 466 l, binário 1000 Nm, CO₂ máximo 39 g/km. Massa/peso bruto da ficha estão invertidos (3000/2155) — não preenchidos.",
+      "confidence": "high",
+      "fields": {
+        "version": "M5 Berlina",
+        "bootLitres": 466,
+        "torqueNm": 1000,
+        "co2Gkm": 39
+      }
+    },
+    "bmw-5-series-touring-phev": {
+      "source": "Página oficial BMW PT (Série 5 Touring PHEV URL, modelo selecionado i5 eDrive40 Touring)",
+      "reason": "O URL diz PHEV, mas a ficha selecionada é o i5 eDrive40 Touring elétrico 340 cv. Specs: mala 570 l, binário 400 Nm, CO₂ 0, massa 2255 kg.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "EV",
+        "version": "i5 eDrive40 Touring",
+        "weightKg": 2255,
+        "maxPermissibleKg": 2790,
+        "bootLitres": 570,
+        "torqueNm": 400,
+        "co2Gkm": 0
+      }
+    },
+    "bmw-m5-touring": {
+      "source": "Página oficial BMW PT (M5 Touring)",
+      "reason": "727 cv / 5096 mm. Mala 500 l, binário 1000 Nm, CO₂ máximo 124 g/km, massa 2555 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "M5 Touring",
+        "weightKg": 2555,
+        "maxPermissibleKg": 3050,
+        "bootLitres": 500,
+        "torqueNm": 1000,
+        "co2Gkm": 124
+      }
+    },
+    "bmw-serie-3-berlina-hibrido-plug-in": {
+      "source": "Página oficial BMW PT (330e Berlina)",
+      "reason": "292 cv / 4713 mm. Mala 375 l, binário 420 Nm, CO₂ máximo 25 g/km, massa 1910 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "330e Berlina",
+        "weightKg": 1910,
+        "maxPermissibleKg": 2360,
+        "bootLitres": 375,
+        "torqueNm": 420,
+        "co2Gkm": 25
+      }
+    },
+    "bmw-serie-3-touring-hibrido-plug-in": {
+      "source": "Página oficial BMW PT (330e Touring)",
+      "reason": "292 cv / 4713 mm. Mala 410 l, binário 420 Nm, CO₂ máximo 63 g/km, massa 1970 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "330e Touring",
+        "weightKg": 1970,
+        "maxPermissibleKg": 2420,
+        "bootLitres": 410,
+        "torqueNm": 420,
+        "co2Gkm": 63
+      }
+    },
+    "bmw-x7": {
+      "source": "Página oficial BMW PT (X7 xDrive40i)",
+      "reason": "381 cv mild-hybrid / 5181 mm. Mala 750 l, binário 540 Nm, CO₂ máximo 237 g/km, massa 2490 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X7 xDrive40i",
+        "weightKg": 2490,
+        "maxPermissibleKg": 3215,
+        "bootLitres": 750,
+        "torqueNm": 540,
+        "co2Gkm": 237
+      }
+    },
+    "bmw-x7-m60i": {
+      "source": "Página oficial BMW PT (X7 M60i xDrive)",
+      "reason": "530 cv mild-hybrid / 5181 mm. Mala 750 l, binário 750 Nm, CO₂ máximo 293 g/km, massa 2675 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X7 M60i xDrive",
+        "weightKg": 2675,
+        "maxPermissibleKg": 3355,
+        "bootLitres": 750,
+        "torqueNm": 750,
+        "co2Gkm": 293
+      }
+    },
+    "bmw-x6": {
+      "source": "Página oficial BMW PT (X6 M60i xDrive)",
+      "reason": "A ficha selecionada é o X6 M60i xDrive 530 cv. Mala 580 l, binário 750 Nm, CO₂ máximo 282 g/km, massa 2390 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X6 M60i xDrive",
+        "weightKg": 2390,
+        "maxPermissibleKg": 3085,
+        "bootLitres": 580,
+        "torqueNm": 750,
+        "co2Gkm": 282
+      }
+    },
+    "bmw-x6-m-models": {
+      "source": "Página oficial BMW PT (X6 M Competition)",
+      "reason": "625 cv / 4948 mm. Mala 580 l, binário 750 Nm, CO₂ máximo 289 g/km, massa 2445 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X6 M Competition",
+        "weightKg": 2445,
+        "maxPermissibleKg": 3040,
+        "bootLitres": 580,
+        "torqueNm": 750,
+        "co2Gkm": 289
+      }
+    },
+    "bmw-x3": {
+      "source": "Página oficial BMW PT (X3 URL, modelo selecionado X3 M50 xDrive)",
+      "reason": "A ficha selecionada é o X3 M50 xDrive 443 cv. Mala 570 l, binário 580 Nm, CO₂ máximo 199 g/km, massa 2040 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X3 M50 xDrive",
+        "weightKg": 2040,
+        "maxPermissibleKg": 2625,
+        "bootLitres": 570,
+        "torqueNm": 580,
+        "co2Gkm": 199
+      }
+    },
+    "bmw-x3-m50": {
+      "source": "Página oficial BMW PT (X3 M50 xDrive)",
+      "reason": "443 cv / 4755 mm. Mala 570 l, binário 580 Nm, CO₂ máximo 199 g/km, massa 2040 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X3 M50 xDrive",
+        "weightKg": 2040,
+        "maxPermissibleKg": 2625,
+        "bootLitres": 570,
+        "torqueNm": 580,
+        "co2Gkm": 199
+      }
+    },
+    "bmw-x2": {
+      "source": "Página oficial BMW PT (X2 sDrive20i)",
+      "reason": "170 cv mild-hybrid / 4554 mm. Mala 515 l, binário 280 Nm, CO₂ máximo 139 g/km, massa 1645 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "X2 sDrive20i",
+        "weightKg": 1645,
+        "maxPermissibleKg": 2150,
+        "bootLitres": 515,
+        "torqueNm": 280,
+        "co2Gkm": 139
+      }
+    },
+    "bmw-5-series-touring": {
+      "source": "Página oficial BMW PT (520d Touring)",
+      "reason": "A ficha selecionada é o 520d Touring 197 cv a gasóleo. Specs: mala 570 l, binário 400 Nm, CO₂ máximo 156 g/km, massa 1910 kg.",
+      "confidence": "high",
+      "fields": {
+        "fuelType": "Diesel",
+        "version": "520d Touring",
+        "weightKg": 1910,
+        "maxPermissibleKg": 2495,
+        "bootLitres": 570,
+        "torqueNm": 400,
+        "co2Gkm": 156
+      }
+    },
+    "bmw-2-series-gran-coupe": {
+      "source": "Página oficial BMW PT (220 Gran Coupé)",
+      "reason": "170 cv mild-hybrid / 4546 mm. Mala 360 l, binário 280 Nm, CO₂ máximo 123 g/km, massa 1525 kg.",
+      "confidence": "high",
+      "fields": {
+        "version": "220 Gran Coupé",
+        "weightKg": 1525,
+        "maxPermissibleKg": 1985,
+        "bootLitres": 360,
+        "torqueNm": 280,
+        "co2Gkm": 123
+      }
+    },
+    "bmw-ix3-50-xdrive": {
+      "source": "Página oficial BMW PT (iX3 dados técnicos, aviso iX3 50 xDrive)",
+      "reason": "CO₂ WLTP 0 g/km do iX3 50 xDrive, confirmado na ficha oficial (segunda tabela: 469 cv, 645 Nm, mala 520–1750 l).",
       "confidence": "medium",
       "fields": {
-        "fuelType": "Petrol"
+        "co2Gkm": 0
+      }
+    },
+    "toyota-yaris": {
+      "source": "Página oficial Toyota PT (Yaris especificações)",
+      "reason": "116 cv / 3940 mm; CO₂ WLTP 87 g/km. Tara da ficha 1090–1175 kg (intervalo) e peso bruto 1615 kg. 1190 kg não é o valor da página.",
+      "confidence": "high",
+      "fields": {
+        "co2Gkm": 87,
+        "weightKg": null,
+        "maxPermissibleKg": 1615,
+        "versionNote": "Ficha Toyota Yaris: tara 1090–1175 kg; peso bruto 1615 kg. Sem tara escalar única."
+      }
+    },
+    "toyota-yaris-cross": {
+      "source": "Página oficial Toyota PT (Yaris Cross especificações)",
+      "reason": "116 cv / 4172 mm; bagageira até à chapeleira 350 l; CO₂ WLTP 101 g/km. Tara em intervalo — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "bootLitres": 350,
+        "co2Gkm": 101
+      }
+    },
+    "toyota-c-hr": {
+      "source": "Página oficial Toyota PT (C-HR especificações)",
+      "reason": "140 cv / 4362 mm; bagageira até à chapeleira 388 l; CO₂ WLTP 105 g/km. Tara da ficha 1430–1455 kg (intervalo) e peso bruto 1930 kg. 1520 kg não é o valor da página.",
+      "confidence": "high",
+      "fields": {
+        "bootLitres": 388,
+        "co2Gkm": 105,
+        "weightKg": null,
+        "maxPermissibleKg": 1930,
+        "versionNote": "Ficha Toyota C-HR: tara 1430–1455 kg; peso bruto 1930 kg. Sem tara escalar única."
+      }
+    },
+    "toyota-corolla-sedan": {
+      "source": "Página oficial Toyota PT (Corolla Sedan especificações)",
+      "reason": "140 cv / 4630 mm; CO₂ WLTP 98 g/km. Tara em intervalo — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "co2Gkm": 98
+      }
+    },
+    "toyota-corolla-cross": {
+      "source": "Página oficial Toyota PT (Corolla Cross especificações)",
+      "reason": "140 cv / 4460 mm; bagageira até à chapeleira 473 l; CO₂ WLTP 112 g/km. Tara em intervalo — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "bootLitres": 473,
+        "co2Gkm": 112
+      }
+    },
+    "toyota-prius-plug-in": {
+      "source": "Página oficial Toyota PT (Prius Plug-in especificações)",
+      "reason": "223 cv / 4599 mm; CO₂ WLTP 36 g/km. Tara em intervalo — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "co2Gkm": 36
+      }
+    },
+    "toyota-rav4": {
+      "source": "Página oficial Toyota PT (RAV4 especificações)",
+      "reason": "272 cv / 4600 mm; CO₂ WLTP 53 g/km. Tara em intervalo — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "co2Gkm": 53
+      }
+    },
+    "toyota-bz4x-touring": {
+      "source": "Página oficial Toyota PT (bZ4X Touring especificações)",
+      "reason": "224 cv / 4830 mm; binário 268,6 Nm; CO₂ 0. Tara em intervalo — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "torqueNm": 268.6,
+        "co2Gkm": 0
+      }
+    },
+    "toyota-land-cruiser-250": {
+      "source": "Página oficial Toyota PT (Land Cruiser especificações)",
+      "reason": "205 cv / 4925 mm; mala 511 l; binário 500 Nm; CO₂ WLTP 283 g/km. Tara em intervalo — peso não preenchido.",
+      "confidence": "high",
+      "fields": {
+        "bootLitres": 511,
+        "torqueNm": 500,
+        "co2Gkm": 283
+      }
+    },
+    "lexus-es": {
+      "source": "Página oficial Lexus PT (ES specifications)",
+      "reason": "ES350e 224 cv / 167 kW; binário 268,6 Nm; CO₂ 0. Tara da ficha 2270 kg e peso bruto 2695 kg. Consumo da página «até 16,2 kWh/100 km»; 530 km / 16 kWh/100 km não estão na ficha como escalar único.",
+      "confidence": "high",
+      "fields": {
+        "torqueNm": 268.6,
+        "co2Gkm": 0,
+        "weightKg": 2270,
+        "maxPermissibleKg": 2695,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "version": "ES350e",
+        "versionNote": "Ficha Lexus ES350e: tara 2270 kg. Consumo WLTP até 16,2 kWh/100 km. Sem autonomia/consumo escalar único confirmado."
+      }
+    },
+    "polestar-4-coupe": {
+      "source": "Página oficial Polestar PT (Polestar 4 coupe specifications)",
+      "reason": "272 cv / tara 2230 kg = Rear motor; binário 343 Nm. Emissões diretas de CO₂ 0 g/km. O valor parseado 30/2 g/km era cradle-to-gate, não WLTP.",
+      "confidence": "high",
+      "fields": {
+        "torqueNm": 343,
+        "co2Gkm": 0,
+        "bootLitres": 526
+      }
+    },
+    "polestar-4-suv": {
+      "source": "Página oficial Polestar PT (Polestar 4 SUV specifications)",
+      "reason": "272 cv / 2265 kg = Rear motor; binário 343 Nm. Bagageira 530 l com bancos levantados. Emissões de utilização direta 0 g/km.",
+      "confidence": "high",
+      "fields": {
+        "torqueNm": 343,
+        "bootLitres": 530,
+        "co2Gkm": 0
+      }
+    },
+    "polestar-3": {
+      "source": "Página oficial Polestar PT (Polestar 3 specifications)",
+      "reason": "333 cv / tara mínima 2315 kg = Rear motor; binário 480 Nm. Bagageira 484 l até aos encostos. CO₂ direto 0 g/km. Altura publicada 1614 mm corresponde a Performance/suspensão ativa; Rear motor indica 1622 mm — altura não alterada. Sem texto arquivado da página: 595 km / 17,9 kWh/100 km ficam a null.",
+      "confidence": "high",
+      "fields": {
+        "torqueNm": 480,
+        "bootLitres": 484,
+        "co2Gkm": 0,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "versionNote": "Sem texto arquivado da página oficial Polestar 3. Autonomia e consumo WLTP ficam a null até haver ficha."
+      }
+    },
+    "xpeng-g6": {
+      "source": "Página oficial XPENG PT (G6)",
+      "reason": "487 cv AWD Performance; binário 660 N·m. Tabela de medidas/peso da página é RWD — não copiada. A página dá até 510 km combinados na AWD Performance; 550 km / 17,9 kWh/100 km não são o valor da ficha.",
+      "confidence": "high",
+      "fields": {
+        "torqueNm": 660,
+        "rangeWltpKm": null,
+        "consumptionValue": null,
+        "consumptionUnit": null,
+        "version": "AWD Performance",
+        "versionNote": "Página XPENG G6: AWD Performance até 510 km WLTP combinado. Sem consumo escalar único da versão. Sem valor escalar único confirmado."
+      }
+    },
+    "renault-4-roland-garros": {
+      "source": "Página oficial Renault PT (R4 E-Tech especificações, 150 cv autonomia conforto)",
+      "reason": "150 cv / 4144 mm; binário 245 Nm; CO₂ WLTP 0; bagageira mínima 375 dm³; MVODM 1462 kg; MMAC 1980 kg.",
+      "confidence": "high",
+      "fields": {
+        "weightKg": 1462,
+        "maxPermissibleKg": 1980,
+        "bootLitres": 375,
+        "torqueNm": 245,
+        "co2Gkm": 0
+      }
+    },
+    "fiat-topolino": {
+      "source": "Página oficial Fiat PT (Topolino características técnicas)",
+      "reason": "Emissões combinadas de CO₂ 0 g/km. Potência 8,2 cv fica abaixo do mínimo de validação (20 cv) — não preenchida. Arrumação dianteira 63 l não é bagageira.",
+      "confidence": "high",
+      "fields": {
+        "co2Gkm": 0
+      }
+    },
+    "alfa-romeo-tonale-ibrida-plug-in": {
+      "source": "Página oficial Alfa Romeo PT (Tonale Ibrida Plug-in características)",
+      "reason": "270 CV Q4; bagageira 385 l; CO₂ WLTP máximo 83 g/km (intervalo 77–83). Binário e tara não publicados na página.",
+      "confidence": "high",
+      "fields": {
+        "bootLitres": 385,
+        "co2Gkm": 83
       }
     }
   },
@@ -542,15 +1490,15 @@
       "seats": 5,
       "topSpeedKmh": 210,
       "accel0to100S": null,
-      "torqueNm": null,
+      "torqueNm": 645,
       "typeApproval": "e1*2018/858*00579*04",
       "widthWithMirrorsMm": null,
-      "bootLitres": null,
-      "frunkLitres": null,
+      "bootLitres": 520,
+      "frunkLitres": 58,
       "batteryKwh": 108.7,
-      "rangeWltpKm": 805,
-      "consumptionValue": 15.1,
-      "consumptionUnit": "kWh/100 km",
+      "rangeWltpKm": null,
+      "consumptionValue": null,
+      "consumptionUnit": null,
       "chargeAcKw": null,
       "chargeDcKw": 400,
       "charge10to80Min": null,
@@ -572,7 +1520,9 @@
       },
       "source": "stagehand",
       "sourceUrl": "https://newsroom.bmwgroup.com/emea/pt-pt/nova-motorizacao-de-entrada-adicionada-ao-modelo-bmw-ix3/",
-      "updatedAt": "2026-12-24T11:26:48.060Z"
+      "updatedAt": "2026-12-24T11:26:48.060Z",
+      "version": "iX3 50 xDrive",
+      "versionNote": "WLTP oficial iX3 50 xDrive: autonomia 668–806 km; consumo 19,3–16,1 kWh/100 km. Sem valor escalar único confirmado."
     }
   ]
 }
