@@ -1,214 +1,213 @@
 {
-  "$comment": "Modelos 3D (GLB) servidos a partir de public/. Ver docs/3d-pipeline.md. path é relativo a public/ (a app junta o BASE_URL).",
-  "version": 1,
-  "models": [
-    {
-      "id": "bmw-ix3-real",
-      "path": "models/bmw/ix3_real_car.glb",
-      "larguraCorpo": 0.9,
-      "carIds": [
-        "cat-bmw-ix3",
-        "cat-bmw-ix3-50-xdrive"
-      ],
-      "devOnly": true,
-      "sourceImage": "foto real do iX3 (3/4); sem licença para publicar",
-      "dimsMm": {
-        "length": 4782.0,
-        "width": 1895.0,
-        "height": 1635.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/bmw/bmw-ix3-real",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    },
-    {
-      "id": "generic-suv-concept-45",
-      "path": "models/generic/suv_concept_45.glb",
-      "larguraCorpo": 0.854,
-      "fallbackFor": [
-        "suv"
-      ],
-      "sourceImage": "conceito SUV genérico gerado (3/4 40°)",
-      "dimsMm": {
-        "length": 4500.0,
-        "width": 1850.0,
-        "height": 1650.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/generic/generic-suv-concept-45",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    },
-    {
-      "id": "generic-hatchback-concept-45",
-      "path": "models/generic/hatchback_concept_45.glb",
-      "larguraCorpo": 0.855,
-      "fallbackFor": [
-        "citadino",
-        "compacto"
-      ],
-      "bodyStyles": [
-        "Hatchback"
-      ],
-      "sourceImage": "conceito hatchback 5 portas genérico gerado (3/4 40°)",
-      "dimsMm": {
-        "length": 4300.0,
-        "width": 1800.0,
-        "height": 1460.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/generic/generic-hatchback-concept-45",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    },
-    {
-      "id": "generic-sedan-concept-45",
-      "path": "models/generic/sedan_concept_45.glb",
-      "linhas": "models/generic/sedan_concept_45_linhas.webp",
-      "larguraCorpo": 0.835,
-      "fallbackFor": [
-        "berlina"
-      ],
-      "bodyStyles": [
-        "Sedan"
-      ],
-      "sourceImage": "berlina generica Direct3D-V3 1024 + WTiVo 768",
-      "dimsMm": {
-        "length": 4720.0,
-        "width": 1850.0,
-        "height": 1440.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/generic/generic-sedan-concept-45",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    },
-    {
-      "id": "generic-coupe-concept-45",
-      "path": "models/generic/coupe_concept_45.glb",
-      "larguraCorpo": 0.855,
-      "fallbackFor": [
-        "coupe"
-      ],
-      "bodyStyles": [
-        "Coupe"
-      ],
-      "sourceImage": "conceito coupé 2 portas genérico gerado (3/4 40°)",
-      "dimsMm": {
-        "length": 4650.0,
-        "width": 1860.0,
-        "height": 1370.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/generic/generic-coupe-concept-45",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    },
-    {
-      "id": "generic-estate-concept-45",
-      "path": "models/generic/estate_concept_45.glb",
-      "larguraCorpo": 0.846,
-      "fallbackFor": [
-        "carrinha"
-      ],
-      "bodyStyles": [
-        "Estate"
-      ],
-      "sourceImage": "conceito carrinha (estate) genérica gerada (3/4 40°)",
-      "dimsMm": {
-        "length": 4750.0,
-        "width": 1850.0,
-        "height": 1470.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/generic/generic-estate-concept-45",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    },
-    {
-      "id": "generic-cabrio-concept-45",
-      "path": "models/generic/cabrio_concept_45.glb",
-      "larguraCorpo": 0.884,
-      "bodyStyles": [
-        "Cabrio"
-      ],
-      "sourceImage": "conceito cabrio (capota aberta) genérico gerado (3/4 40°)",
-      "dimsMm": {
-        "length": 4650.0,
-        "width": 1850.0,
-        "height": 1380.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/generic/generic-cabrio-concept-45",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    },
-    {
-      "id": "generic-van-concept-45",
-      "path": "models/generic/van_concept_45.glb",
-      "larguraCorpo": 0.795,
-      "bodyStyles": [
-        "Van"
-      ],
-      "sourceImage": "conceito monovolume/van genérico gerado (3/4 40°)",
-      "dimsMm": {
-        "length": 4850.0,
-        "width": 1920.0,
-        "height": 1880.0
-      },
-      "generatedAt": "2026-12-27",
-      "quality": "prototype",
-      "sprites": {
-        "dir": "sprites/generic/generic-van-concept-45",
-        "count": 16,
-        "ext": "webp",
-        "defaultFrame": 2,
-        "width": 480,
-        "height": 270
-      }
-    }
-  ]
+    "$comment":  "Modelos 3D (GLB) servidos a partir de public/. Ver docs/3d-pipeline.md. path é relativo a public/ (a app junta o BASE_URL).",
+    "version":  1,
+    "models":  [
+                   {
+                       "id":  "bmw-ix3-real",
+                       "path":  "models/bmw/ix3_real_car.glb",
+                       "larguraCorpo":  0.9,
+                       "carIds":  [
+                                      "cat-bmw-ix3",
+                                      "cat-bmw-ix3-50-xdrive"
+                                  ],
+                       "devOnly":  true,
+                       "sourceImage":  "foto real do iX3 (3/4); sem licença para publicar",
+                       "dimsMm":  {
+                                      "length":  4782.0,
+                                      "width":  1895.0,
+                                      "height":  1635.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/bmw/bmw-ix3-real",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   },
+                   {
+                       "id":  "generic-suv-concept-45",
+                       "path":  "models/generic/suv_concept_45.glb",
+                       "larguraCorpo":  0.854,
+                       "fallbackFor":  [
+                                           "suv"
+                                       ],
+                       "sourceImage":  "conceito SUV genérico gerado (3/4 40°)",
+                       "dimsMm":  {
+                                      "length":  4500.0,
+                                      "width":  1850.0,
+                                      "height":  1650.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/generic/generic-suv-concept-45",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   },
+                   {
+                       "id":  "generic-hatchback-concept-45",
+                       "path":  "models/generic/hatchback_concept_45.glb",
+                       "larguraCorpo":  0.855,
+                       "fallbackFor":  [
+                                           "citadino",
+                                           "compacto"
+                                       ],
+                       "bodyStyles":  [
+                                          "Hatchback"
+                                      ],
+                       "sourceImage":  "conceito hatchback 5 portas genérico gerado (3/4 40°)",
+                       "dimsMm":  {
+                                      "length":  4300.0,
+                                      "width":  1800.0,
+                                      "height":  1460.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/generic/generic-hatchback-concept-45",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   },
+                   {
+                       "id":  "generic-sedan-concept-45",
+                       "path":  "models/generic/sedan_antes_claude_pesado.glb",
+                       "larguraCorpo":  0.835,
+                       "fallbackFor":  [
+                                           "berlina"
+                                       ],
+                       "bodyStyles":  [
+                                          "Sedan"
+                                      ],
+                       "sourceImage":  "berlina generica Direct3D-V3 1024 + WTiVo 768",
+                       "dimsMm":  {
+                                      "length":  4720.0,
+                                      "width":  1850.0,
+                                      "height":  1440.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/generic/generic-sedan-concept-45",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   },
+                   {
+                       "id":  "generic-coupe-concept-45",
+                       "path":  "models/generic/coupe_concept_45.glb",
+                       "larguraCorpo":  0.855,
+                       "fallbackFor":  [
+                                           "coupe"
+                                       ],
+                       "bodyStyles":  [
+                                          "Coupe"
+                                      ],
+                       "sourceImage":  "conceito coupé 2 portas genérico gerado (3/4 40°)",
+                       "dimsMm":  {
+                                      "length":  4650.0,
+                                      "width":  1860.0,
+                                      "height":  1370.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/generic/generic-coupe-concept-45",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   },
+                   {
+                       "id":  "generic-estate-concept-45",
+                       "path":  "models/generic/estate_concept_45.glb",
+                       "larguraCorpo":  0.846,
+                       "fallbackFor":  [
+                                           "carrinha"
+                                       ],
+                       "bodyStyles":  [
+                                          "Estate"
+                                      ],
+                       "sourceImage":  "conceito carrinha (estate) genérica gerada (3/4 40°)",
+                       "dimsMm":  {
+                                      "length":  4750.0,
+                                      "width":  1850.0,
+                                      "height":  1470.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/generic/generic-estate-concept-45",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   },
+                   {
+                       "id":  "generic-cabrio-concept-45",
+                       "path":  "models/generic/cabrio_concept_45.glb",
+                       "larguraCorpo":  0.884,
+                       "bodyStyles":  [
+                                          "Cabrio"
+                                      ],
+                       "sourceImage":  "conceito cabrio (capota aberta) genérico gerado (3/4 40°)",
+                       "dimsMm":  {
+                                      "length":  4650.0,
+                                      "width":  1850.0,
+                                      "height":  1380.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/generic/generic-cabrio-concept-45",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   },
+                   {
+                       "id":  "generic-van-concept-45",
+                       "path":  "models/generic/van_concept_45.glb",
+                       "larguraCorpo":  0.795,
+                       "bodyStyles":  [
+                                          "Van"
+                                      ],
+                       "sourceImage":  "conceito monovolume/van genérico gerado (3/4 40°)",
+                       "dimsMm":  {
+                                      "length":  4850.0,
+                                      "width":  1920.0,
+                                      "height":  1880.0
+                                  },
+                       "generatedAt":  "2026-12-27",
+                       "quality":  "prototype",
+                       "sprites":  {
+                                       "dir":  "sprites/generic/generic-van-concept-45",
+                                       "count":  16,
+                                       "ext":  "webp",
+                                       "defaultFrame":  2,
+                                       "width":  480,
+                                       "height":  270
+                                   }
+                   }
+               ]
 }
