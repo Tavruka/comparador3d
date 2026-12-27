@@ -162,7 +162,7 @@ export default function CatalogView({ cars, picks, pick, duel, favs, toggleFav, 
                   ))}
                 </dl>
                 <div className="flex items-end justify-between rounded-lg border border-white/[0.06] px-3 py-2">
-                  <Silhueta tipo={VEHICLE_TYPE_LABELS[vehicleType(car)]} />
+                  <Silhueta tipo={VEHICLE_TYPE_LABELS[vehicleType(car)]} carro={{ id: car.id, tipo: vehicleType(car) }} vista="tres-quartos" rodar />
                   <p className="text-right text-xs text-zinc-500"><b className="block text-sm text-zinc-100 tabular-nums">{mm(car.dimensoes_mm.comprimento)} mm</b>{VEHICLE_TYPE_LABELS[vehicleType(car)]}</p>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-zinc-400">

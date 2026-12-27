@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Plus, Search, X } from 'lucide-react'
 import Silhueta from './Silhueta'
+import type { VehicleType } from '../lib/vehicleType'
 
 export interface CarroOpcao {
   id: string
@@ -9,6 +10,8 @@ export interface CarroOpcao {
   segmento: string
   motor: string // "Elétrico", "Híbrido", "Híbrido plug-in", "Combustão", "Gasolina"…
   cv?: number | null
+  /** Tipo de carroçaria: com ele, a lista mostra o sprite do modelo quando existe. */
+  tipo?: VehicleType
 }
 
 interface Props {
@@ -122,7 +125,7 @@ export default function SeletorCarroModal({ carros, slot, onEscolher, onFechar }
                   <span className="block truncate text-sm font-semibold">{c.modelo}</span>
                   <span className="block text-xs text-zinc-400">{c.cv != null ? `${c.cv} cv · ` : ''}{c.motor}</span>
                 </span>
-                <Silhueta tipo={c.segmento} className={`w-20 shrink-0 ${TOM[tipoMotor(c.motor)]}`} />
+                <Silhueta tipo={c.segmento} carro={c.tipo ? { id: c.id, tipo: c.tipo } : undefined} className={`w-20 shrink-0 ${TOM[tipoMotor(c.motor)]}`} />
                 <Plus aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />
               </button>
             </li>

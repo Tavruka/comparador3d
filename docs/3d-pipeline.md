@@ -63,6 +63,24 @@ python scripts/car_3d_register.py --id kia-ev3 --glb .cache/car3d_ev3/EV3_car.gl
 ```
 Usar `--fallback-for <tipo>` para um modelo genérico, `--dev-only` para modelos sem licença de publicação e `--dry-run` para ver a entrada sem escrever. Depois: `npm test` (valida o manifesto).
 
+## Sprites (vistas pré-renderizadas)
+Uma entrada do manifesto pode declarar `sprites`: `{ "dir": "sprites/<brand>/<id>", "count": 16, "ext": "webp", "defaultFrame": 2, "width": 480, "height": 270 }` (só `dir` é obrigatório; os outros têm estes valores por omissão, `defaultFrame` = count/8). Ficheiros: `public/<dir>/00.webp … 15.webp`.
+
+Convenção (igual em `exportSprites.ts` e `car_3d_sprites_blender.py`): 00 = frente, cada passo roda 360/count graus no sentido anti-horário visto de cima; com 16 vistas, 02 = 3/4 dianteiro (cartões), 04 = lateral com a frente à direita (listas, como as silhuetas), 08 = traseira.
+
+Na app, `Silhueta` (com a prop `carro`) mostra o sprite do próprio carro ou do genérico do tipo; nos cartões do catálogo passar o rato roda o carro (360°). Sem sprites, ou se uma imagem falhar, volta a `public/silhuetas/<tipo>.webp`. Sprites inválidos no manifesto são ignorados (o modelo 3D continua a ser usado).
+
+Gerar sem browser (Blender, Workbench, fundo transparente, escala fixa em metros):
+```bash
+blender -b --factory-startup --python scripts/car_3d_sprites_blender.py -- --input public/models/generic/suv_concept_45.glb --out-dir .cache/sprites/suv --length-mm 4500
+```
+`exportSprites.ts` faz o mesmo no browser (estilo holograma, `npm run dev` + consola) e descarrega `nome_00.png…`.
+
+Registar modelo + sprites num só comando: `--render-sprites` (gera em Blender) ou `--sprites-dir <pasta>` (aceita `00.webp` ou `nome_00.png`), com `--sprites-count` (16) e `--sprites-default-frame`:
+```bash
+python scripts/car_3d_register.py --id generic-suv-concept-45 --glb public/models/generic/suv_concept_45.glb --brand generic --fallback-for suv --largura-corpo 0.81 --length-mm 4500 --render-sprites
+```
+
 ## Limitações atuais
 - 1 imagem → o lado oculto é inventado (defeitos).
 - Interior gerado é aproximado (não é cockpit real detalhado).

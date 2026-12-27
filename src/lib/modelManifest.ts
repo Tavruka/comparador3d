@@ -5,6 +5,32 @@
 import { VEHICLE_TYPES, type VehicleType } from './vehicleType.ts'
 
 export type ModelQuality = 'prototype' | 'reviewed' | 'final'
+export type SpriteExt = 'webp' | 'png'
+
+/**
+ * Vistas pré-renderizadas (sprites) do modelo: <dir>/00.<ext> … <dir>/<count-1>.<ext>.
+ * Convenção de exportSprites.ts e car_3d_sprites_blender.py: 00 = frente, roda 360/count
+ * graus no sentido anti-horário visto de cima (com 16: 02 = 3/4 dianteiro, 04 = lateral, 08 = traseira).
+ */
+export interface SpriteConfig {
+  /** Pasta relativa a public/ (ex.: "sprites/generic/suv_concept_45"). */
+  dir: string
+  count: number
+  ext: SpriteExt
+  /** Vista por omissão nos cartões (3/4 dianteiro). */
+  defaultFrame: number
+  width: number
+  height: number
+}
+
+export interface SpriteSet {
+  frames: string[]
+  defaultFrame: number
+  /** Perfil lateral com a frente à direita (count/4), como as silhuetas. */
+  sideFrame: number
+  width: number
+  height: number
+}
 
 export interface ModelManifestEntry {
   id: string
@@ -22,6 +48,8 @@ export interface ModelManifestEntry {
   dimsMm?: { length: number; width: number; height: number }
   generatedAt?: string
   quality?: ModelQuality
+  /** Opcional: vistas pré-renderizadas para cartões e listas (ver SpriteConfig). */
+  sprites?: SpriteConfig
 }
 
 export interface ModelAsset {
@@ -37,6 +65,22 @@ export interface ParsedManifest {
 }
 
 const QUALITIES: readonly ModelQuality[] = ['prototype', 'reviewed', 'final']
+const SPRITE_EXTS: readonly SpriteExt[] = ['webp', 'png']
+const isInt = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max
+const isPublicPath = (p: unknown): p is string => typeof p === 'string' && p.trim() !== '' && !/^[a-z]+:\/\//i.test(p) && !p.includes('..')
+
+/** Valida `sprites` e preenche os valores por omissão (16 vistas webp 480×270, 3/4 = count/8). */
+export function parseSprites(raw: unknown): { sprites?: SpriteConfig; error?: string } {
+  if (!isRecord(raw)) return { error: 'sprites tem de ser um objeto' }
+  const { dir, count = 16, ext = 'webp', defaultFrame, width = 480, height = 270 } = raw
+  if (!isPublicPath(dir)) return { error: 'sprites.dir tem de ser uma pasta relativa a public/' }
+  if (!isInt(count, 1, 72)) return { error: 'sprites.count tem de ser um inteiro entre 1 e 72' }
+  if (!SPRITE_EXTS.includes(ext as SpriteExt)) return { error: `sprites.ext só aceita ${SPRITE_EXTS.join(', ')}` }
+  const frame = defaultFrame ?? Math.round(count / 8) % count
+  if (!isInt(frame, 0, count - 1)) return { error: 'sprites.defaultFrame fora do intervalo' }
+  if (!isInt(width, 16, 4096) || !isInt(height, 16, 4096)) return { error: 'sprites.width/height inválidos' }
+  return { sprites: { dir: dir.replace(/^\/+|\/+$/g, ''), count, ext: ext as SpriteExt, defaultFrame: frame, width, height } }
+}
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isStringList = (v: unknown): v is string[] => Array.isArray(v) && v.every((s) => typeof s === 'string' && s.trim() !== '')
 const positive = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0
@@ -66,7 +110,17 @@ export function parseModelManifest(raw: unknown): ParsedManifest {
     if (quality !== undefined && !QUALITIES.includes(quality as ModelQuality)) return fail(`quality só aceita ${QUALITIES.join(', ')}`)
     if (dimsMm !== undefined && !(isRecord(dimsMm) && positive(dimsMm.length) && positive(dimsMm.width) && positive(dimsMm.height))) return fail('dimsMm inválido')
     ids.add(id)
-    models.push(item as unknown as ModelManifestEntry)
+    const entry = { ...item } as unknown as ModelManifestEntry
+    // Sprites inválidos não invalidam o modelo: fica sem sprites (a app usa a silhueta) e regista-se o motivo.
+    if (item.sprites !== undefined) {
+      const parsed = parseSprites(item.sprites)
+      if (parsed.sprites) entry.sprites = parsed.sprites
+      else {
+        delete entry.sprites
+        errors.push(`modelo "${id}": ${parsed.error}`)
+      }
+    }
+    models.push(entry)
   })
   return { models, errors }
 }
@@ -83,6 +137,30 @@ export interface ResolveOptions {
  * Modelo para um carro: primeiro o próprio (carIds), depois o genérico do tipo (fallbackFor).
  * Os `devOnly` só contam em desenvolvimento. Sem resultado, a app usa a silhueta paramétrica.
  */
+/** URLs das vistas de um SpriteConfig (00…count-1), com o BASE_URL. */
+export function spriteFrames(sprites: SpriteConfig, baseUrl = '/'): string[] {
+  return Array.from({ length: sprites.count }, (_, i) => modelUrl(`${sprites.dir}/${String(i).padStart(2, '0')}.${sprites.ext}`, baseUrl))
+}
+
+/**
+ * Sprites para um carro: os do próprio modelo (carIds) ou, se este não os tiver, os do genérico do tipo.
+ * Sem sprites devolve undefined e a app usa a silhueta de public/silhuetas.
+ */
+export function resolveSprites(models: readonly ModelManifestEntry[], carId: string, type: VehicleType, { dev, baseUrl = '/' }: ResolveOptions): SpriteSet | undefined {
+  const usable = models.filter((m) => dev || !m.devOnly)
+  const own = usable.find((m) => m.carIds?.includes(carId))
+  const entry = own?.sprites ? own : usable.find((m) => m.sprites && m.fallbackFor?.includes(type))
+  const sprites = entry?.sprites
+  if (!sprites) return undefined
+  return {
+    frames: spriteFrames(sprites, baseUrl),
+    defaultFrame: sprites.defaultFrame,
+    sideFrame: Math.round(sprites.count / 4) % sprites.count,
+    width: sprites.width,
+    height: sprites.height,
+  }
+}
+
 export function resolveModelAsset(models: readonly ModelManifestEntry[], carId: string, type: VehicleType, { dev, baseUrl = '/' }: ResolveOptions): ModelAsset | undefined {
   const usable = models.filter((m) => dev || !m.devOnly)
   const entry = usable.find((m) => m.carIds?.includes(carId)) ?? usable.find((m) => m.fallbackFor?.includes(type))

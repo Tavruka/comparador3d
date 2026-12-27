@@ -12,8 +12,21 @@
       ],
       "devOnly": true,
       "sourceImage": "foto real do iX3 (3/4); sem licença para publicar",
+      "dimsMm": {
+        "length": 4782.0,
+        "width": 1895.0,
+        "height": 1635.0
+      },
       "generatedAt": "2026-12-27",
-      "quality": "prototype"
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/bmw/bmw-ix3-real",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
     },
     {
       "id": "generic-suv-concept-45",
@@ -24,7 +37,15 @@
       ],
       "sourceImage": "conceito SUV genérico gerado (3/4 40°)",
       "generatedAt": "2026-12-27",
-      "quality": "prototype"
+      "quality": "prototype",
+      "sprites": {
+        "dir": "sprites/generic/generic-suv-concept-45",
+        "count": 16,
+        "ext": "webp",
+        "defaultFrame": 2,
+        "width": 480,
+        "height": 270
+      }
     }
   ]
 }

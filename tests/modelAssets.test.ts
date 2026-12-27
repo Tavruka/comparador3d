@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { modelUrl, parseModelManifest, resolveModelAsset, type ModelManifestEntry } from '../src/lib/modelManifest.ts'
+import { modelUrl, parseModelManifest, parseSprites, resolveModelAsset, resolveSprites, spriteFrames, type ModelManifestEntry } from '../src/lib/modelManifest.ts'
 import { VEHICLE_TYPES } from '../src/lib/vehicleType.ts'
 
 const MODELS: ModelManifestEntry[] = [
@@ -62,4 +62,52 @@ test('data/models.json é válido e todos os GLBs existem em public/', () => {
   assert.equal(resolveModelAsset(models, 'cat-bmw-ix3-50-xdrive', 'suv', { dev: true })?.url, '/models/bmw/ix3_real_car.glb')
   assert.equal(resolveModelAsset(models, 'cat-bmw-ix3-50-xdrive', 'suv', { dev: false })?.url, '/models/generic/suv_concept_45.glb')
   for (const m of models) for (const t of m.fallbackFor ?? []) assert.ok(VEHICLE_TYPES.includes(t))
+  // Todas as vistas registadas existem em public/.
+  for (const m of models) {
+    if (!m.sprites) continue
+    for (const url of spriteFrames(m.sprites)) assert.ok(existsSync(new URL(`../public${url}`, import.meta.url)), `${url} existe`)
+  }
+})
+
+const SPRITE_MODELS: ModelManifestEntry[] = [
+  { id: 'ix3', path: 'models/bmw/ix3.glb', larguraCorpo: 0.9, carIds: ['cat-bmw-ix3'], devOnly: true,
+    sprites: { dir: 'sprites/bmw/ix3', count: 16, ext: 'webp', defaultFrame: 2, width: 480, height: 270 } },
+  { id: 'golf', path: 'models/vw/golf.glb', larguraCorpo: 0.9, carIds: ['cat-vw-golf'] },
+  { id: 'suv', path: 'models/generic/suv.glb', larguraCorpo: 0.8, fallbackFor: ['suv', 'compacto'],
+    sprites: { dir: 'sprites/generic/suv', count: 8, ext: 'png', defaultFrame: 1, width: 320, height: 180 } },
+]
+
+test('sprites: valores por omissão e validação', () => {
+  assert.deepEqual(parseSprites({ dir: '/sprites/a/' }).sprites, { dir: 'sprites/a', count: 16, ext: 'webp', defaultFrame: 2, width: 480, height: 270 })
+  assert.equal(parseSprites({ dir: 'sprites/a', count: 24 }).sprites?.defaultFrame, 3)
+  for (const bad of [null, 'x', {}, { dir: '../x' }, { dir: 'https://cdn/x' }, { dir: 'x', count: 0 }, { dir: 'x', count: 2.5 },
+    { dir: 'x', ext: 'gif' }, { dir: 'x', count: 8, defaultFrame: 8 }, { dir: 'x', width: 0 }]) {
+    assert.ok(parseSprites(bad).error, JSON.stringify(bad))
+  }
+})
+
+test('sprites inválidos não invalidam o modelo (fica sem sprites, com motivo)', () => {
+  const { models, errors } = parseModelManifest({ models: [{ id: 'a', path: 'models/a.glb', larguraCorpo: 0.9, carIds: ['a'], sprites: { dir: 'x', ext: 'gif' } }] })
+  assert.equal(models.length, 1)
+  assert.equal(models[0].sprites, undefined)
+  assert.match(errors[0], /sprites\.ext/)
+})
+
+test('sprites: próprio do carro, genérico do tipo, devOnly e BASE_URL', () => {
+  const own = resolveSprites(SPRITE_MODELS, 'cat-bmw-ix3', 'suv', { dev: true })
+  assert.equal(own?.frames.length, 16)
+  assert.equal(own?.frames[0], '/sprites/bmw/ix3/00.webp')
+  assert.equal(own?.frames[15], '/sprites/bmw/ix3/15.webp')
+  assert.equal(own?.defaultFrame, 2)
+  assert.equal(own?.sideFrame, 4)
+  // Em produção o iX3 (devOnly) cai nos sprites do genérico SUV.
+  const prod = resolveSprites(SPRITE_MODELS, 'cat-bmw-ix3', 'suv', { dev: false, baseUrl: '/comparador/' })
+  assert.equal(prod?.frames[0], '/comparador/sprites/generic/suv/00.png')
+  assert.equal(prod?.sideFrame, 2)
+  assert.equal(prod?.width, 320)
+  // Modelo próprio sem sprites → sprites do genérico do tipo; sem nada → undefined (silhueta).
+  assert.equal(resolveSprites(SPRITE_MODELS, 'cat-vw-golf', 'compacto', { dev: false })?.frames[0], '/sprites/generic/suv/00.png')
+  assert.equal(resolveSprites(SPRITE_MODELS, 'cat-fiat-500', 'citadino', { dev: true }), undefined)
+  // Manifesto antigo (sem sprites) continua válido.
+  assert.equal(resolveSprites(MODELS, 'cat-bmw-ix3', 'suv', { dev: true }), undefined)
 })

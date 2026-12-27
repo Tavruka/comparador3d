@@ -1,8 +1,8 @@
 import rawManifest from '../../data/models.json'
-import { parseModelManifest, resolveModelAsset, type ModelAsset } from '../lib/modelManifest'
+import { parseModelManifest, resolveModelAsset, resolveSprites, type ModelAsset, type SpriteSet } from '../lib/modelManifest'
 import type { VehicleType } from '../lib/vehicleType'
 
-export type { ModelAsset } from '../lib/modelManifest'
+export type { ModelAsset, SpriteSet } from '../lib/modelManifest'
 
 /**
  * Modelos 3D registados em data/models.json (ver docs/3d-pipeline.md).
@@ -13,7 +13,14 @@ if (errors.length) console.warn('[models.json]', errors.join('; '))
 
 export const MODEL_MANIFEST = models
 
+const env = () => ({ dev: Boolean(import.meta.env?.DEV), baseUrl: import.meta.env?.BASE_URL ?? '/' })
+
 /** GLB do próprio carro ou o genérico do tipo; `devOnly` só em `npm run dev`. */
 export function modelAssetFor(carId: string, type: VehicleType): ModelAsset | undefined {
-  return resolveModelAsset(models, carId, type, { dev: Boolean(import.meta.env?.DEV), baseUrl: import.meta.env?.BASE_URL ?? '/' })
+  return resolveModelAsset(models, carId, type, env())
+}
+
+/** Vistas pré-renderizadas do carro (ou do genérico do tipo), quando registadas no manifesto. */
+export function spritesFor(carId: string, type: VehicleType): SpriteSet | undefined {
+  return resolveSprites(models, carId, type, env())
 }
