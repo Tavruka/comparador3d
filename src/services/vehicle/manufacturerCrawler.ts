@@ -17,12 +17,24 @@ import {
   diffCatalogLinks,
   dropListingPages,
   isAllModelsEntry,
+  isListingUrl,
   isModelDetailLink,
   isSpecificationsEntry,
+  isVersionUrl,
   normalizeLinkUrl,
   rankModelLinks,
   type DiscoveredLink,
 } from './linkDiscovery'
+import {
+  detectVersionsFromHints,
+  detectVersionsFromText,
+  inferSpecificationsUrl,
+  pageRoleFromLink,
+  pickSpecificationsLink,
+  type HtmlVersionHint,
+  type SiteTreePage,
+  type SiteTreeVersion,
+} from './siteTree'
 import { imageCandidates } from './imageCandidates'
 import { readPageImages } from './readPageImages'
 import { extractJsonWithLlm, type LlmOptions } from './llmClient'
@@ -99,10 +111,24 @@ interface CachedVehicle {
   rawTextFile?: string
   /** URLs absolutos das imagens da página (para reconstrução multiview). */
   imageUrls?: string[]
+  /** Página que forneceu as medidas (ficha técnica, quando foi lida). */
+  sourceUrl?: string
+  /** Visão geral do modelo, pai da ficha técnica. */
+  parentUrl?: string
+  specificationsUrl?: string
+  specsVisited?: boolean
+  versions?: SiteTreeVersion[]
+  pages?: SiteTreePage[]
 }
 
 /** Resultado público do crawler, incluindo as imagens descobertas na página. */
-export type CrawledVehicleData = VehicleData & { imageUrls?: string[] }
+export type CrawledVehicleData = VehicleData & {
+  imageUrls?: string[]
+  sourceUrl?: string
+  parentUrl?: string
+  specificationsUrl?: string
+  versions?: SiteTreeVersion[]
+}
 
 const DEFAULT_MAX_TEXT_CHARS = 500_000
 
@@ -222,6 +248,54 @@ async function collectLinks(page: Page): Promise<DiscoveredLink[]> {
     })),
   )
   return dedupeLinks(raw, pageUrl)
+}
+
+/** Selectores, separadores e links de versão visíveis na ficha técnica. */
+async function collectVersionHints(page: Page): Promise<HtmlVersionHint[]> {
+  return page.evaluate(() => {
+    const hints: Array<{ name: string; url?: string; value?: string }> = []
+    for (const select of document.querySelectorAll('select')) {
+      for (const option of select.options) {
+        const name = (option.textContent ?? '').replace(/\s+/g, ' ').trim()
+        if (!name) continue
+        const value = option.value || undefined
+        const url = value && /^https?:/i.test(value) ? value : undefined
+        hints.push({ name, value, url })
+      }
+    }
+    for (const node of document.querySelectorAll('[role="tab"], [role="option"], [data-model], [data-version]')) {
+      const name = (node.textContent ?? '').replace(/\s+/g, ' ').trim()
+      if (!name) continue
+      const href = (node as HTMLAnchorElement).href
+      hints.push({ name, url: href || undefined })
+    }
+    for (const anchor of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+      const href = anchor.href
+      const name = (anchor.textContent ?? '').replace(/\s+/g, ' ').trim()
+      if (/\.bmw($|\?)/i.test(href) || /(?:edrive|xdrive|sdrive)\s*\d/i.test(name)) {
+        hints.push({ name: name || href, url: href })
+      }
+    }
+    return hints
+  })
+}
+
+function pagesFromLinks(links: DiscoveredLink[], parent: string): SiteTreePage[] {
+  return links
+    .filter((link) => {
+      const role = pageRoleFromLink(link)
+      return role !== 'overview' || isVersionUrl(link.url) || isSpecificationsEntry(link)
+    })
+    .map((link) => ({
+      role: pageRoleFromLink(link),
+      url: link.url,
+      text: link.text,
+      parent,
+    }))
+}
+
+function findSpecificationsLink(links: DiscoveredLink[], currentUrl: string): DiscoveredLink | undefined {
+  return pickSpecificationsLink(links, currentUrl) as DiscoveredLink | undefined
 }
 
 /** Lê a página atual com o modo de extração pedido. */
@@ -560,12 +634,13 @@ export async function discoverCatalogLinks(
 
     const startOrigin = new URL(start).origin
     const startNormalized = normalizeLinkUrl(start, start)
-    const entry = pageLinks.find(
+    const entries = pageLinks.filter(
       (link) =>
         isAllModelsEntry(link) &&
         new URL(link.url).origin === startOrigin &&
         link.url !== startNormalized, // ignora entradas que são a própria página (#models)
     )
+    const entry = entries.find((link) => isListingUrl(link.url)) ?? entries[0]
     const basePath = entry ? catalogBasePath(entry.url) : undefined
     const visited = new Set([start])
     let currentUrl = start
@@ -736,13 +811,22 @@ async function readCachedVehicle(url: string, options: VisitOptions): Promise<Cr
   const hasImages = options.collectImages === false || Boolean(cached.imageUrls?.length)
   if (!hasText || !hasImages) return undefined
   if (options.refreshIncomplete && !cachedHasRealSize(cached)) return undefined
+  if (!cached.specsVisited) return undefined
   options.onProgress?.(`A usar cache para ${url}`)
-  return { ...cached.vehicle, imageUrls: cached.imageUrls }
+  return {
+    ...cached.vehicle,
+    imageUrls: cached.imageUrls,
+    sourceUrl: cached.sourceUrl,
+    parentUrl: cached.parentUrl,
+    specificationsUrl: cached.specificationsUrl,
+    versions: cached.versions,
+  }
 }
 
 /**
- * Visita uma página de modelo, entra na subpágina de dados técnicos se a
- * visão geral não tiver medidas e guarda o resultado em cache.
+ * Visita a visão geral e entra sempre na ficha técnica, mesmo quando a
+ * visão geral já tem comprimento/largura/altura. As versões do selector
+ * ficam registadas; o URL da ficha lida é o `sourceUrl`.
  */
 async function visitModel(
   session: CrawlerSession,
@@ -758,11 +842,11 @@ async function visitModel(
     const wantsImages = options.collectImages !== false
     const hasImages = !wantsImages || Boolean(cached.imageUrls?.length)
     const usable = !options.refreshIncomplete || cachedHasRealSize(cached)
-    if (hasText && hasImages && usable) {
+    if (hasText && hasImages && usable && cached.specsVisited) {
       options.onProgress?.(`A usar cache para ${url}`)
       return cached
     }
-    // Entrada antiga sem texto/imagens, ou incompleta quando se pediu refreshIncomplete: volta a abrir.
+    // Entrada antiga sem texto/imagens, sem visita à ficha técnica, ou incompleta: volta a abrir.
   }
 
   const page = session.page
@@ -770,45 +854,95 @@ async function visitModel(
   const capture = await captureNetwork(page)
   let result: CachedVehicle
   let detailLinks: DiscoveredLink[]
+  let overviewText = ''
   try {
     await session.navigate(url, { timeoutMs: options.timeoutMs, onProgress: options.onProgress })
     const hidden = await hiddenContext(capture.snapshot(), options.timeoutMs)
 
     // Recolher antes de reduzir a página (o trim remove os links).
     detailLinks = await collectLinks(page)
+    overviewText = await page.evaluate(() => document.body?.innerText ?? '').catch(() => '')
     result = await readVehicle(page, term, options, hidden)
+    result.parentUrl = url
+    result.sourceUrl = url
+    result.pages = pagesFromLinks(detailLinks, url)
   } finally {
     await capture.stop()
   }
 
-  // Visão geral incompleta: entrar na subpágina de dados técnicos.
-  if (!result.complete) {
-    const specsEntry = detailLinks.find(
-      (candidate) => isSpecificationsEntry(candidate) && candidate.url !== url,
-    )
-    if (specsEntry) {
-      options.onProgress?.(`A completar com a ficha técnica: ${specsEntry.url}`)
-      const specsCapture = await captureNetwork(page)
-      try {
-        await session.navigate(specsEntry.url, { timeoutMs: options.timeoutMs, onProgress: options.onProgress })
-        const hidden = await hiddenContext(specsCapture.snapshot(), options.timeoutMs)
-        const detailed = await readVehicle(page, term, options, hidden)
-        if (detailed.complete || !result.complete) {
-          result = {
-            ...detailed,
-            imageUrls: [...new Set([...(result.imageUrls ?? []), ...(detailed.imageUrls ?? [])])],
-          }
-        }
-      } catch (error) {
-        // A visão geral já foi lida: não se perde por a ficha técnica estar bloqueada.
-        options.onProgress?.(
-          `Não foi possível abrir a ficha técnica (${(error as Error).message}); mantenho a visão geral.`,
-        )
-      } finally {
-        await specsCapture.stop()
+  const specsEntry = findSpecificationsLink(detailLinks, url)
+  const inferredSpecs = !specsEntry && !isSpecificationsEntry({ url, text: '' }) ? inferSpecificationsUrl(url) : null
+  const specsUrl = specsEntry?.url ?? inferredSpecs
+  let versions: SiteTreeVersion[] = detectVersionsFromText(overviewText, {
+    pageUrl: url,
+    specificationsUrl: specsUrl,
+  })
+
+  // A ficha técnica é visitada mesmo quando a visão geral já tem medidas.
+  if (specsUrl && specsUrl !== url) {
+    options.onProgress?.(`A abrir a ficha técnica: ${specsUrl}`)
+    const specsCapture = await captureNetwork(page)
+    try {
+      await session.navigate(specsUrl, { timeoutMs: options.timeoutMs, onProgress: options.onProgress })
+      const hidden = await hiddenContext(specsCapture.snapshot(), options.timeoutMs)
+      const specsLinks = await collectLinks(page)
+      const hints = await collectVersionHints(page)
+      const specsText = await page.evaluate(() => document.body?.innerText ?? '').catch(() => '')
+      const detailed = await readVehicle(page, term, options, hidden)
+      const actualSpecsUrl = (await page.url().catch(() => specsUrl)) || specsUrl
+      versions = [
+        ...versions,
+        ...detectVersionsFromHints(hints, actualSpecsUrl),
+        ...detectVersionsFromText(specsText, {
+          pageUrl: actualSpecsUrl,
+          specificationsUrl: specsUrl,
+        }),
+      ]
+      result.pages = [...(result.pages ?? []), ...pagesFromLinks(specsLinks, url)]
+      result = {
+        ...detailed,
+        imageUrls: [...new Set([...(result.imageUrls ?? []), ...(detailed.imageUrls ?? [])])],
+        sourceUrl: actualSpecsUrl,
+        parentUrl: url,
+        specificationsUrl: specsUrl,
+        specsVisited: true,
+        pages: result.pages,
       }
+    } catch (error) {
+      // A visão geral já foi lida: não se perde por a ficha técnica estar bloqueada.
+      options.onProgress?.(
+        `Não foi possível abrir a ficha técnica (${(error as Error).message}); mantenho a visão geral.`,
+      )
+      result.specificationsUrl = specsUrl
+      result.specsVisited = false
+    } finally {
+      await specsCapture.stop()
     }
+  } else if (isSpecificationsEntry({ url, text: '' })) {
+    const hints = await collectVersionHints(page).catch(() => [])
+    const actual = (await page.url().catch(() => url)) || url
+    versions = [
+      ...versions,
+      ...detectVersionsFromHints(hints, actual),
+      ...detectVersionsFromText(overviewText, { pageUrl: actual, specificationsUrl: url }),
+    ]
+    result.sourceUrl = actual
+    result.parentUrl = url
+    result.specificationsUrl = url
+    result.specsVisited = true
+  } else {
+    result.specsVisited = Boolean(!specsUrl)
+    result.specificationsUrl = specsUrl ?? undefined
   }
+
+  const seenVersions = new Map<string, SiteTreeVersion>()
+  for (const version of versions) {
+    const versionKey = version.name.replace(/\s+/g, ' ').trim().toLowerCase()
+    if (!versionKey) continue
+    const previous = seenVersions.get(versionKey)
+    if (!previous || (!previous.url && version.url)) seenVersions.set(versionKey, version)
+  }
+  result.versions = [...seenVersions.values()]
 
   if (options.cacheTtlMs > 0) await cacheSet(key, result)
   return result
@@ -867,7 +1001,8 @@ export async function crawlVehicleDetails(
     let links = await collectLinks(page)
 
     // Entra uma única vez na listagem de todos os modelos, se existir.
-    const entry = links.find(isAllModelsEntry)
+    const entries = links.filter(isAllModelsEntry)
+    const entry = entries.find((link) => isListingUrl(link.url)) ?? entries[0]
     if (entry && entry.url !== start) {
       onProgress?.(`A abrir a entrada de gama: ${entry.url}`)
       await session.navigate(entry.url, { timeoutMs })
@@ -954,7 +1089,14 @@ export async function scrapeModelDetails(
 
   try {
     const result = await visitModel(session, url, term, visitOptions)
-    return { ...result.vehicle, imageUrls: result.imageUrls }
+    return {
+      ...result.vehicle,
+      imageUrls: result.imageUrls,
+      sourceUrl: result.sourceUrl,
+      parentUrl: result.parentUrl,
+      specificationsUrl: result.specificationsUrl,
+      versions: result.versions,
+    }
   } finally {
     await ownedSession?.close().catch(() => undefined)
   }

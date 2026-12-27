@@ -3,7 +3,8 @@
  *
  *   npx tsx server/buildCatalog.example.ts
  *
- * Resultado: .cache/catalog-all.json (além da cache por marca).
+ * Resultado: .cache/catalog-all.json (além da cache por marca) e a árvore
+ * local `.cache/site-tree.json` (marca → modelo → páginas).
  * Com BRANDS/HOSTS, o resultado parcial é integrado no catálogo completo
  * (e guardado à parte em .cache/catalog-refresh.json).
  * Uma página de listagem por marca para ser rápido e educado com os sites;
@@ -66,14 +67,15 @@ const partial = Boolean(brands?.length || hosts?.length)
 if (partial) {
   // Recolha parcial: guarda o resultado em catalog-refresh.json e integra-o
   // no catálogo completo sem perder as outras marcas.
-  await writeFile('.cache/catalog-refresh.json', JSON.stringify(results, null, 2), 'utf8')
+  const catalogResults = results.map(({ tree: _tree, ...entry }) => entry)
+  await writeFile('.cache/catalog-refresh.json', JSON.stringify(catalogResults, null, 2), 'utf8')
   const previous = await readFile(output, 'utf8')
-    .then((raw) => JSON.parse(raw) as typeof results)
+    .then((raw) => JSON.parse(raw) as typeof catalogResults)
     .catch(() => [])
   const merged = new Map(previous.map((entry) => [entry.brand, entry]))
-  for (const result of results) merged.set(result.brand, result)
+  for (const result of catalogResults) merged.set(result.brand, result)
   const order = previous.map((entry) => entry.brand)
-  for (const result of results) if (!order.includes(result.brand)) order.push(result.brand)
+  for (const result of catalogResults) if (!order.includes(result.brand)) order.push(result.brand)
   await writeFile(
     output,
     JSON.stringify(
@@ -85,7 +87,15 @@ if (partial) {
   )
   console.log(`\nParcial: ${results.length} marcas; ${output} atualizado.`)
 } else {
-  await writeFile(output, JSON.stringify(results, null, 2), 'utf8')
+  await writeFile(
+    output,
+    JSON.stringify(
+      results.map(({ tree: _tree, ...entry }) => entry),
+      null,
+      2,
+    ),
+    'utf8',
+  )
 }
 
 await writeBrandStructure()

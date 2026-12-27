@@ -14,6 +14,7 @@ import {
   MANUFACTURER_SOURCES,
   type ManufacturerGroup,
 } from './manufacturerSources'
+import { groupCatalogIntoTree, type SiteTreeBrand } from './siteTree'
 
 export interface BrandCatalogResult {
   brand: string
@@ -24,6 +25,8 @@ export interface BrandCatalogResult {
   error: string | null
   /** Novos/removidos desde a recolha anterior (null se veio da cache). */
   diff: CatalogDiff | null
+  /** Modelos agrupados a partir dos links desta marca. */
+  tree?: SiteTreeBrand
 }
 
 export interface BatchCatalogOptions extends Omit<CatalogOptions, 'onProgress'> {
@@ -73,6 +76,9 @@ export async function discoverAllCatalogLinks(
     let result: BrandCatalogResult
     try {
       const catalog = await discoverCatalogLinks(source.url, { ...catalogOptions, onProgress })
+      const grouped = groupCatalogIntoTree([
+        { brand: source.brand, startUrl: source.url, links: catalog.links },
+      ]).brands[0]
       result = {
         brand: source.brand,
         group: source.group,
@@ -81,6 +87,7 @@ export async function discoverAllCatalogLinks(
         fromCache: catalog.fromCache,
         error: null,
         diff: catalog.diff,
+        tree: grouped,
       }
     } catch (error) {
       result = {
@@ -91,6 +98,7 @@ export async function discoverAllCatalogLinks(
         fromCache: false,
         error: error instanceof Error ? error.message : String(error),
         diff: null,
+        tree: groupCatalogIntoTree([{ brand: source.brand, startUrl: source.url, links: [] }]).brands[0],
       }
     }
 

@@ -6,6 +6,7 @@ import {
   diffCatalogLinks,
   dropListingPages,
   isAllModelsEntry,
+  isListingUrl,
   isModelDetailLink,
   isSpecificationsEntry,
   modelNameFromLink,
@@ -21,6 +22,13 @@ test('normalizeLinkUrl: absoluto, sem fragmento nem tracking', () => {
   assert.equal(
     normalizeLinkUrl('https://www.bmw.pt/pt/x?utm_source=a&modelo=i4', base),
     'https://www.bmw.pt/pt/x?modelo=i4',
+  )
+  assert.equal(
+    normalizeLinkUrl(
+      'https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-dados-tecnicos.html/bmw-ix2-edrive20.bmw',
+      base,
+    ),
+    'https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-dados-tecnicos.html/bmw-ix2-edrive20.bmw',
   )
   assert.equal(normalizeLinkUrl('mailto:a@b.pt', base), null)
   assert.equal(normalizeLinkUrl('javascript:void(0)', base), null)
@@ -47,6 +55,26 @@ test('isAllModelsEntry distingue a gama de páginas de apoio', () => {
   assert.equal(isAllModelsEntry({ url: 'https://x.pt/servicos/pos-venda', text: 'Modelos e serviços' }), false)
   assert.equal(isAllModelsEntry({ url: 'https://x.pt/preowned-cars/p2', text: 'Modelos' }), false)
   assert.equal(isAllModelsEntry({ url: 'https://x.pt/profissional/viaturas', text: 'Modelos' }), false)
+  assert.equal(isListingUrl('https://www.mini.pt/pt_PT/home/gama.html'), true)
+  assert.equal(isAllModelsEntry({ url: 'https://www.mini.pt/pt_PT/home/gama.html', text: 'Explorar modelos MINI' }), true)
+  assert.equal(
+    isAllModelsEntry({ url: 'https://www.mini.pt/pt_PT/home/gama/mini-aceman.html', text: 'MINI Aceman' }),
+    false,
+  )
+  assert.equal(
+    isAllModelsEntry({
+      url: 'https://www.mini.pt/pt_PT/home/gama/mini-aceman/modelos.html',
+      text: 'Modelos & Preços',
+    }),
+    false,
+  )
+  assert.equal(
+    isAllModelsEntry({
+      url: 'https://www.mini.pt/pt_PT/home/mini-mobilidade-eletrica/familia-mini-eletrica.html',
+      text: 'Gama Elétrica MINI',
+    }),
+    false,
+  )
 })
 
 test('catálogo: prefixo e links de modelo válidos', () => {
@@ -105,6 +133,13 @@ test('modelNameFromLink: texto, CTA e páginas auxiliares', () => {
   )
   // Sem modelo pai identificável, descarta.
   assert.equal(modelNameFromLink('MINI', { url: 'https://x.pt/mini/ofertas', text: 'Ofertas' }), '')
+  assert.equal(
+    modelNameFromLink('MINI', {
+      url: 'https://www.mini.pt/pt_PT/home/gama/mini-aceman/modelos.html',
+      text: 'Modelos & Preços',
+    }),
+    'aceman',
+  )
 })
 
 test('diffCatalogLinks deteta links novos e removidos', () => {
@@ -134,10 +169,48 @@ test('dropListingPages remove navegação intermédia', () => {
   )
 })
 
+test('dropListingPages mantém o hub MINI e o JCW', () => {
+  const links = [
+    { url: 'https://www.mini.pt/pt_PT/home/gama/mini-aceman.html', text: 'MINI Aceman' },
+    { url: 'https://www.mini.pt/pt_PT/home/gama/mini-aceman/modelos.html', text: 'Modelos & Preços' },
+    { url: 'https://www.mini.pt/pt_PT/home/gama/mini-aceman/dados-tecnicos.html', text: 'Dados Técnicos' },
+    { url: 'https://www.mini.pt/pt_PT/home/gama/john-cooper-works.html', text: 'Destaques' },
+    { url: 'https://www.mini.pt/pt_PT/home/gama/john-cooper-works/opcoes-precos.html', text: 'Versões' },
+  ]
+  assert.deepEqual(
+    dropListingPages(links).map((link) => link.url),
+    links.map((link) => link.url),
+  )
+})
+
 test('isSpecificationsEntry encontra a ficha técnica', () => {
   assert.equal(isSpecificationsEntry({ url: 'https://x.pt/i4/dados-tecnicos', text: 'Dados técnicos' }), true)
   assert.equal(isSpecificationsEntry({ url: 'https://x.pt/i4/specs', text: 'Technical specifications' }), true)
   assert.equal(isSpecificationsEntry({ url: 'https://x.pt/contactos', text: 'Contactos' }), false)
+})
+
+test('isSpecificationsEntry deteta o caminho dados-tecnicos mesmo sem texto útil', () => {
+  assert.equal(
+    isSpecificationsEntry({
+      url: 'https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-dados-tecnicos.html',
+      text: 'Saber mais',
+    }),
+    true,
+  )
+  assert.equal(
+    isSpecificationsEntry({
+      url: 'https://www.mini.pt/pt_PT/home/gama/mini-aceman/dados-tecnicos.html',
+      text: '',
+    }),
+    true,
+  )
+  assert.equal(
+    isSpecificationsEntry({
+      url: 'https://www.bmw.pt/pt/all-models/bmw-i/ix2/bmw-ix2-visao-geral.html',
+      text: 'Saber mais',
+    }),
+    false,
+  )
 })
 
 test('scoreModelLink: descarta páginas de apoio e prefere detalhes', () => {

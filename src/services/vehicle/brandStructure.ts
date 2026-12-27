@@ -19,6 +19,7 @@ import {
   type ManufacturerGroup,
   type ManufacturerSource,
 } from './manufacturerSources.ts'
+import { groupCatalogIntoTree, type SiteTreeModel } from './siteTree.ts'
 
 export interface BrandCatalogEntry {
   brand: string
@@ -45,6 +46,8 @@ export interface BrandStructure {
   vehicles: CatalogEntry[]
   /** Links de modelos descobertos no site da marca. */
   catalog: BrandCatalogLink[]
+  /** Árvore marca → modelo → páginas (visão geral, ficha técnica, versões). */
+  models: SiteTreeModel[]
 }
 
 export interface BrandStructureFile {
@@ -96,6 +99,7 @@ export function buildBrandStructure(input: BrandStructureInput = {}): BrandStruc
         updatedAt: null,
         vehicles: [],
         catalog: [],
+        models: [],
       }
       byBrand.set(brand, entry)
       order.push(brand)
@@ -130,6 +134,12 @@ export function buildBrandStructure(input: BrandStructureInput = {}): BrandStruc
 
   for (const vehicle of input.vehicles ?? []) {
     ensure(vehicle.brand).vehicles.push(vehicle)
+  }
+
+  const tree = groupCatalogIntoTree(input.catalog ?? [], { generatedAt: input.generatedAt })
+  for (const brandTree of tree.brands) {
+    const entry = byBrand.get(brandTree.brand)
+    if (entry) entry.models = brandTree.models
   }
 
   for (const entry of byBrand.values()) {

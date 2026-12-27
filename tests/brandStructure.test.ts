@@ -75,6 +75,8 @@ test('buildBrandStructure: agrupa por marca e mantém sourceUrl de cada veículo
   assert.equal(bmw.catalog.length, 2, 'links duplicados ficam só uma vez')
   assert.equal(bmw.catalog[0].model, 'iX3')
   assert.equal(bmw.catalog[1].model, 'ix2')
+  assert.equal(bmw.models.length, 2)
+  assert.equal(bmw.models.some((model) => model.overviewUrl?.includes('ix2')), true)
 
   const kia = file.brands[1]
   assert.equal(kia.sourceUrl, 'https://kia.pt/')

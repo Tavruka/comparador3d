@@ -4,15 +4,18 @@
  *
  *   npm run catalogo                                  # 1. descobre os links
  *   BRANDS=BMW LIMIT=10 npm run dados                  # 2. extrai as fichas
- *   LIMIT=2000 CONCURRENCY=3 npm run dados             # tudo, 3 marcas em paralelo
+ *   LIMIT=0 CONCURRENCY=3 npm run dados                # todos os modelos da árvore
+ *   ALL_MODELS=1 npm run dados                         # o mesmo que LIMIT=0
  *
  * Opcionais: REFRESH=1 (ignora a cache das fichas), CACHE_TTL_DAYS=7 (validade
  * da cache), COLLECT_IMAGES=1 (liga imagens), ARCHIVE_ONLY=1 (só arquiva texto).
  *
  * O paralelismo é só ENTRE marcas: dentro da mesma marca as páginas são
  * visitadas uma a uma, com pausa, para não sobrecarregar o site.
- * O `scrapeModelDetails` segue a subpágina de dados técnicos quando a visão
- * geral não tem medidas, e o texto completo fica arquivado em `.cache/vehicle-text/`.
+ * Cada modelo da árvore abre a visão geral e sempre a ficha técnica; o
+ * `sourceUrl` gravado é o da página que forneceu as medidas, e o URL pai
+ * fica na árvore local (`.cache/site-tree.json`). O texto completo fica
+ * arquivado em `.cache/vehicle-text/`.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { hasRealSize, type CatalogEntry } from '../src/lib/catalog'
@@ -29,7 +32,13 @@ import {
   DEFAULT_SETTLE_MS,
 } from '../src/services/vehicle/crawlPacing'
 import { slugify } from '../src/services/vehicle/normalizer'
-import { writeBrandStructure } from './brandStructure'
+import {
+  groupCatalogIntoTree,
+  mergeModelVisit,
+  modelVisitTargets,
+  type SiteTreeFile,
+} from '../src/services/vehicle/siteTree'
+import { writeBrandStructure, writeSiteTree } from './brandStructure'
 
 const envNumber = (name: string, fallback: number): number => {
   const raw = process.env[name]
@@ -40,7 +49,8 @@ const envNumber = (name: string, fallback: number): number => {
 
 const OUT = 'data/sources/veiculos.json'
 const INPUT = process.env.INPUT ?? '.cache/catalog-all.json'
-const LIMIT = Number(process.env.LIMIT ?? 5) // modelos por marca
+const LIMIT = Number(process.env.LIMIT ?? 5) // modelos por marca; 0 = todos
+const ALL_MODELS = process.env.ALL_MODELS === '1' || LIMIT === 0
 const DELAY_MS = envNumber('DELAY_MS', DEFAULT_PAGE_DELAY_MS) // pausa base entre páginas da mesma marca
 const SETTLE_MS = envNumber('SETTLE_MS', DEFAULT_SETTLE_MS) // espera depois de carregar
 const RETRIES = envNumber('RETRIES', DEFAULT_RETRIES) // repetições após bloqueio anti-bot
@@ -66,6 +76,10 @@ const previous: CatalogEntry[] = await readFile(OUT, 'utf8')
   .catch(() => [])
 const found = new Map(previous.map((vehicle) => [vehicle.id, vehicle]))
 await mkdir('public/data', { recursive: true })
+
+const tree: SiteTreeFile = await readFile('.cache/site-tree.json', 'utf8')
+  .then((raw) => JSON.parse(raw) as SiteTreeFile)
+  .catch(() => groupCatalogIntoTree(catalog))
 
 // URLs já seguidas por marca: são visitadas primeiro para atualizar os dados
 // existentes; as restantes (novas) ocupam as vagas que sobrarem até LIMIT.
@@ -110,22 +124,43 @@ function modelCandidateScore(brand: string, link: CatalogBrand['links'][number])
 
 function linksToVisit(brand: string, links: CatalogBrand['links']): CatalogBrand['links'] {
   const tracked = trackedByBrand.get(brand) ?? new Set<string>()
+  const fromTree = modelVisitTargets(tree, brand)
+  const pool = fromTree.length
+    ? fromTree.map((target) => ({ url: target.url, text: target.text }))
+    : links
   const seen = new Set<string>()
-  const unique = links.filter((link) => {
+  const unique = pool.filter((link) => {
     if (!link?.url || seen.has(link.url)) return false
     seen.add(link.url)
     return true
   })
 
-  const known = unique.filter((link) => tracked.has(link.url))
+  const trackedHit = (url: string): boolean => {
+    if (tracked.has(url)) return true
+    const model = tree.brands
+      .find((entry) => entry.brand === brand)
+      ?.models.find(
+        (item) =>
+          item.overviewUrl === url ||
+          item.specificationsUrl === url ||
+          item.pages.some((page) => page.url === url),
+      )
+    if (!model) return false
+    return [model.overviewUrl, model.specificationsUrl, ...model.pages.map((page) => page.url)]
+      .filter((value): value is string => Boolean(value))
+      .some((value) => tracked.has(value) || [...tracked].some((seen) => seen.startsWith(value) || value.startsWith(seen)))
+  }
+
+  const known = unique.filter((link) => trackedHit(link.url))
   const fresh = unique
-    .filter((link) => !tracked.has(link.url))
+    .filter((link) => !trackedHit(link.url))
     .map((link) => ({ link, score: modelCandidateScore(brand, link) }))
     .filter((entry) => entry.score > -2)
     .sort((a, b) => b.score - a.score)
     .map((entry) => entry.link)
 
-  return [...known, ...fresh].slice(0, LIMIT)
+  const ordered = [...known, ...fresh]
+  return ALL_MODELS ? ordered : ordered.slice(0, LIMIT)
 }
 
 // Escritas do ficheiro final em fila: vários workers não se pisam.
@@ -176,7 +211,12 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
           cacheTtlMs: CACHE_TTL_MS,
           createSession: getSession,
         })
-        const { imageUrls, ...vehicle } = scraped
+        const { imageUrls, sourceUrl, parentUrl, specificationsUrl, versions, ...vehicle } = scraped
+        mergeModelVisit(tree, brand, {
+          overviewUrl: parentUrl ?? link.url,
+          specificationsUrl: specificationsUrl ?? sourceUrl,
+          versions,
+        })
 
         if (ARCHIVE_ONLY) {
           console.log(`· ${brand} ${model}`)
@@ -206,7 +246,7 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
             modelUrl: existing?.modelUrl,
             images: existing?.images,
             imageUrls: imageUrls?.length ? imageUrls : existing?.imageUrls,
-            sourceUrl: link.url,
+            sourceUrl: sourceUrl ?? specificationsUrl ?? link.url,
             updatedAt: new Date().toISOString(),
           })
           await save()
@@ -239,7 +279,9 @@ await Promise.all(
 )
 
 await save()
+await writeFile('.cache/site-tree.json', JSON.stringify(tree, null, 2) + '\n', 'utf8').catch(() => undefined)
 await writeBrandStructure()
+await writeSiteTree().catch(() => undefined)
 console.log(
   ARCHIVE_ONLY
     ? `${visited} páginas visitadas, texto arquivado (${workers} marcas em paralelo)`

@@ -4,6 +4,7 @@
  *   npm run recolher
  *   npm run recolher -- --dry-run            # só mostra o plano, não altera nada
  *   npm run recolher -- --brands=BMW --limit=2
+ *   npm run recolher -- --all-models         # todos os modelos da árvore (LIMIT=0)
  *   npm run recolher -- --refresh-data       # volta a abrir todas as fichas
  *
  * Garantias: trava de instância única em `.cache/locks/collect.lock`, log em
@@ -31,6 +32,7 @@ interface Options {
   analyze: boolean
   brands?: string[]
   limit: number
+  allModels: boolean
   concurrency: number
   delayMs: number
   settleMs: number
@@ -51,7 +53,8 @@ Passos (todos por omissão):
 
 Alcance / ritmo:
   --brands=BMW,Kia       só estas marcas (nomes de manufacturerSources.ts)
-  --limit=N              modelos por marca no passo dados (5)
+  --limit=N              modelos por marca no passo dados (5); 0 = todos
+  --all-models           visita todos os modelos da árvore (equivale a --limit=0)
   --concurrency=N        marcas em paralelo no passo dados (2)
   --delay-ms=N           pausa base entre páginas da mesma marca (3500, com jitter)
   --settle-ms=N          espera após carregar cada página (2000)
@@ -75,6 +78,7 @@ function parseArgs(argv: string[]): Options {
     refreshData: false,
     analyze: true,
     limit: 5,
+    allModels: false,
     concurrency: 2,
     delayMs: 3500,
     settleMs: 2000,
@@ -96,8 +100,13 @@ function parseArgs(argv: string[]): Options {
     else if (arg === '--no-collect-images') opts.collectImages = false
     else if (arg.startsWith('--brands=')) {
       opts.brands = arg.slice('--brands='.length).split(',').map((b) => b.trim()).filter(Boolean)
-    } else if (arg.startsWith('--limit=')) opts.limit = numberArg(arg, 1)
-    else if (arg.startsWith('--concurrency=')) opts.concurrency = numberArg(arg, 1)
+    } else if (arg === '--all-models') {
+      opts.allModels = true
+      opts.limit = 0
+    } else if (arg.startsWith('--limit=')) {
+      opts.limit = numberArg(arg, 0)
+      if (opts.limit === 0) opts.allModels = true
+    } else if (arg.startsWith('--concurrency=')) opts.concurrency = numberArg(arg, 1)
     else if (arg.startsWith('--delay-ms=')) opts.delayMs = numberArg(arg, 0)
     else if (arg.startsWith('--settle-ms=')) opts.settleMs = numberArg(arg, 0)
     else if (arg.startsWith('--retries=')) opts.retries = numberArg(arg, 0)
@@ -305,7 +314,8 @@ function envForCatalog(opts: Options): Record<string, string | undefined> {
 function envForData(opts: Options): Record<string, string | undefined> {
   return {
     INPUT: '.cache/catalog-all.json',
-    LIMIT: String(opts.limit),
+    LIMIT: String(opts.allModels ? 0 : opts.limit),
+    ...(opts.allModels ? { ALL_MODELS: '1' } : {}),
     CONCURRENCY: String(opts.concurrency),
     DELAY_MS: String(opts.delayMs),
     SETTLE_MS: String(opts.settleMs),
@@ -323,7 +333,7 @@ function planLines(opts: Options, catalogBrands: number): string[] {
   const brandScope = opts.brands?.length ? opts.brands.join(', ') : `${catalogBrands ? `${catalogBrands} marcas` : 'todas as marcas'}`
   const pacing = `DELAY_MS=${opts.delayMs} SETTLE_MS=${opts.settleMs} RETRIES=${opts.retries} BACKOFF_MS=${opts.backoffMs}`
   if (opts.catalog) lines.push(`catálogo: ${brandScope}${opts.refreshCatalog ? ' (refresh)' : ' (cache)'} · ${pacing}`)
-  if (opts.data) lines.push(`dados: LIMIT=${opts.limit} CONCURRENCY=${opts.concurrency} · ${pacing}${opts.refreshData ? ' REFRESH=1' : ''} CACHE_TTL_DAYS=${opts.cacheTtlDays}`)
+  if (opts.data) lines.push(`dados: LIMIT=${opts.allModels ? 0 : opts.limit}${opts.allModels ? ' (todos os modelos da árvore)' : ''} CONCURRENCY=${opts.concurrency} · ${pacing}${opts.refreshData ? ' REFRESH=1' : ''} CACHE_TTL_DAYS=${opts.cacheTtlDays}`)
   if (opts.analyze) lines.push('análise: texto arquivado → .cache/text-analysis.json')
   return lines
 }

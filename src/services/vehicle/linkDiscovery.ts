@@ -45,12 +45,25 @@ const LISTING_SEGMENT = /^(modelos|models|gama|range|all-models|veiculos|vehicle
 const SPECIFICATIONS =
   /\b(dados tecnicos|technical data|especificacoes(?: tecnicas)?|specifications|ficha tecnica|technical specifications|caracteristicas(?: tecnicas)?|dimensoes|medidas|dimensiones|features and specs)\b/
 
-/** Resolve um href para URL absoluto, sem fragmento nem parâmetros de tracking. */
+/** Caminho da ficha técnica, mesmo quando o texto do link é genérico. */
+const SPECIFICATIONS_URL =
+  /(?:dados-tecnicos|technical-data|technical-specifications|ficha-tecnica|especificacoes(?:-tecnicas)?|caracteristicas-tecnicas)(?:\.html?)?(?:\/|$)/i
+
+/** Hash de secção da página (não identifica uma versão). */
+const SECTION_HASH =
+  /^(top|specs?|dados-tecnicos|technical-data|overview|visao-geral|design|financiamento(?:-e-leasing)?|consultoria(?:-e-servicos)?|footer|content|main|cookie)/i
+
+/**
+ * Resolve um href para URL absoluto, sem parâmetros de tracking.
+ * Hashes de secção são removidos; hashes de versão e caminhos BMW
+ * (`….html/bmw-ix2-edrive20.bmw`) mantêm-se.
+ */
 export function normalizeLinkUrl(raw: string, base: string): string | null {
   try {
     const url = new URL(raw, base)
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
-    url.hash = ''
+    const hash = url.hash.replace(/^#/, '')
+    if (!hash || SECTION_HASH.test(hash) || hash.length < 2) url.hash = ''
     for (const key of [...url.searchParams.keys()]) {
       if (/^(utm_|fbclid$|gclid$|mc_|ref$)/i.test(key)) url.searchParams.delete(key)
     }
@@ -78,17 +91,56 @@ export function dedupeLinks(links: DiscoveredLink[], base: string): DiscoveredLi
   return [...seen.values()]
 }
 
+function pathStemsForListing(url: string): string[] {
+  try {
+    return new URL(url)
+      .pathname.split('/')
+      .filter(Boolean)
+      .map((segment) => segment.replace(/\.(html?|php|aspx?)$/i, ''))
+  } catch {
+    return []
+  }
+}
+
+/**
+ * Listagem da marca: o último segmento é `gama`, `modelos` ou `all-models`.
+ * Um URL como `/gama/mini-aceman.html` contém `gama`, mas é a página de um modelo.
+ * `.../mini-aceman/modelos.html` também não é a listagem da marca.
+ */
+export function isListingUrl(url: string): boolean {
+  const stems = pathStemsForListing(url)
+  const last = stems[stems.length - 1] ?? ''
+  if (!LISTING_SEGMENT.test(last)) return false
+  const parent = stems[stems.length - 2] ?? ''
+  if (!parent) return true
+  return /^(home|pt|pt-pt|pt_pt|portugal|en|es|fr|de|index)$/i.test(parent)
+}
+
 /** Link de entrada para a listagem de todos os modelos, se existir. */
 export function isAllModelsEntry(link: DiscoveredLink): boolean {
   const text = fold(`${link.text} ${link.ariaLabel ?? ''}`)
   if (REJECT_TEXT.test(text) || ENTRY_REJECT_URL.test(link.url)) return false
-  return ALL_MODELS.test(text) || /\/(modelos|models|gama|range|all-models)(\/|$|\.)/i.test(link.url)
+  if (isListingUrl(link.url)) return true
+  return /\b(todos os modelos|all models|explorar modelos)\b/.test(text)
 }
 
 /** Link para a subpágina de dados técnicos de um modelo. */
 export function isSpecificationsEntry(link: DiscoveredLink): boolean {
   const text = fold(`${link.text} ${link.ariaLabel ?? ''}`)
-  return SPECIFICATIONS.test(text) && !REJECT_TEXT.test(text)
+  if (REJECT_TEXT.test(text)) return false
+  return SPECIFICATIONS.test(text) || SPECIFICATIONS_URL.test(link.url)
+}
+
+/** URL de versão BMW (`….html/bmw-ix2-edrive20.bmw`) ou hash de versão. */
+export function isVersionUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    if (/\.html\/[^/]+\.bmw$/i.test(parsed.pathname)) return true
+    const hash = parsed.hash.replace(/^#/, '')
+    return Boolean(hash) && !SECTION_HASH.test(hash) && /[a-z]*\d/i.test(hash)
+  } catch {
+    return /\.html\/[^/]+\.bmw$/i.test(url)
+  }
 }
 
 /**
@@ -146,12 +198,12 @@ export function isModelDetailLink(link: DiscoveredLink, basePath?: string): bool
 }
 
 const NAME_GENERIC =
-  /^(saber mais|conhecer|descobrir|ver mais|ver modelo|mais informacoes|modelo|modelos|configurar|configurador|explorar|detalhes|learn more|dados tecnicos|ofertas?|produto|visao geral|precos?|comprar|promocoes|campanhas|stock|usados|servicos|gama|index)$/i
+  /^(saber mais|conhecer|descobrir|ver mais|ver modelo|mais informacoes|modelo|modelos|modelos e precos|configurar|configurador|explorar|detalhes|learn more|dados tecnicos|ofertas?|offers?|produto|visao geral|precos?|comprar|promocoes|campanhas|stock|usados|servicos|gama|index|design|desempenho|performance|comparar(?: modelos)?|comparador(?: de viaturas)?|versoes(?: versao e preco)?|experiencia digital|heranca|historia)$/i
 const NAME_CTA = /^(descobrir|conhecer|explorar|explore|ver|configurar|comprar|reservar)\s+(o\s+|a\s+|os\s+|as\s+)?/i
 const NAME_SLUG_NOISE = /\s+(visao geral|overview|configurador|modelos?|gama|range)$/i
 /** Segmentos que são páginas do modelo, não o modelo em si. */
-const NAME_AUXILIARY =
-  /^(dados-tecnicos|visao-geral|produto|configurar|configurador|ofertas?|modelos-precos|precos?|especificacoes|technical-data|specs?|overview|descobrir|descubrir|discover|explore|detalhes|details|index)$/i
+export const NAME_AUXILIARY =
+  /^(dados-tecnicos|visao-geral|produto|configurar|configurador|ofertas?|offers?|modelos-precos|modelos|opcoes-precos|precos?|especificacoes|technical-data|specs?|overview|descobrir|descubrir|discover|explore|detalhes|details|index|design|desempenho|performance|compare-models|comparar|historia|heranca|experiencia-digital)$/i
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -162,6 +214,9 @@ function foldName(value: string): string {
   return value
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
+    .replace(/&/g, ' e ')
+    .replace(/[()]/g, ' ')
+    .replace(/\s+/g, ' ')
     .toLowerCase()
     .trim()
 }
@@ -227,21 +282,27 @@ function pathStems(url: string): string[] {
   }
 }
 
+function isAuxiliaryStem(stem: string): boolean {
+  return NAME_AUXILIARY.test(stem) || /^(dados-tecnicos|ofertas?|offers?|design|desempenho|model-hub(?:\..+)?)$/i.test(stem)
+}
+
 /**
- * Remove páginas de listagem intermédias: se o caminho de um link é prefixo
- * do caminho de outro link mais específico, é navegação e não um modelo.
+ * Remove páginas de listagem intermédias (série BMW, etc.).
+ * Mantém o hub do modelo (`john-cooper-works.html`, `mini-aceman.html`)
+ * quando os filhos são só páginas auxiliares desse modelo.
  */
 export function dropListingPages(links: DiscoveredLink[]): DiscoveredLink[] {
   const paths = links.map((link) => pathStems(link.url))
 
   return links.filter((_, index) => {
     const segments = paths[index]
-    return !paths.some(
-      (other, otherIndex) =>
-        otherIndex !== index &&
-        other.length > segments.length &&
-        segments.every((segment, position) => other[position] === segment),
-    )
+    const hasForeignDescendant = paths.some((other, otherIndex) => {
+      if (otherIndex === index || other.length <= segments.length) return false
+      if (!segments.every((segment, position) => other[position] === segment)) return false
+      const extra = other[segments.length] ?? ''
+      return Boolean(extra) && !isAuxiliaryStem(extra)
+    })
+    return !hasForeignDescendant
   })
 }
 

@@ -7,7 +7,8 @@
  * Os URLs são filtrados pelos mesmos critérios do catálogo e ficam em cache.
  */
 
-import { dedupeLinks, isModelDetailLink, type DiscoveredLink } from './linkDiscovery'
+import { dedupeLinks, isModelDetailLink, isSpecificationsEntry, type DiscoveredLink } from './linkDiscovery'
+import { pageRoleFromLink } from './siteTree'
 import { cacheGet, cacheSet } from './persistentCache'
 import { VehicleServiceError } from './types'
 
@@ -131,7 +132,7 @@ export async function discoverSitemapLinks(
   } = options
 
   const origin = start.origin
-  const cacheKey = `sitemap-links|${origin}|m${maxSitemaps}`
+  const cacheKey = `sitemap-links|${origin}|m${maxSitemaps}|tree1`
   if (!refresh && cacheTtlMs > 0) {
     const cached = await cacheGet<DiscoveredLink[]>(cacheKey, cacheTtlMs)
     if (cached) {
@@ -175,7 +176,11 @@ export async function discoverSitemapLinks(
   const links = dedupeLinks(
     pageUrls.slice(0, MAX_PAGE_URLS).map((url) => ({ url, text: '' })),
     origin,
-  ).filter((link) => isModelDetailLink(link))
+  ).filter((link) => {
+    if (isModelDetailLink(link) || isSpecificationsEntry(link)) return true
+    const role = pageRoleFromLink(link)
+    return role === 'offers' || role === 'design' || role === 'performance' || role === 'versions'
+  })
 
   if (cacheTtlMs > 0) await cacheSet(cacheKey, links)
   onProgress?.(`Sitemaps: ${links.length} links de modelos.`)
