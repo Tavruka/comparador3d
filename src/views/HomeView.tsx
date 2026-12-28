@@ -5,7 +5,7 @@ import { BRAND_CONFIG } from '../config/brand'
 import { ACCENT, fuel, name, range, type Shared } from '../lib/axis'
 import { num, signed } from '../lib/format'
 import TypeFilter from '../components/TypeFilter'
-import { VEHICLE_TYPE_LABELS, vehicleType } from '../lib/vehicleType'
+import { VEHICLE_TYPE_LABELS, filterByType, vehicleType } from '../lib/vehicleType'
 import BlueprintOverlay from '../components/infographics/BlueprintOverlay'
 import SeletorCarroModal from '../components/SeletorCarroModal'
 import { brandLabel, energyKpi } from '../lib/catalogPresentation'
@@ -252,7 +252,7 @@ export default function HomeView({ cars, picks, pick, duel, types, setTypes }: S
 
       {slotOpen && (
         <SeletorCarroModal
-          carros={cars.map((car) => ({
+          carros={filterByType(cars, types).map((car) => ({
             id: car.id,
             marca: brandLabel(car.marca),
             modelo: car.modelo,
