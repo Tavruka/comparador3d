@@ -67,13 +67,11 @@ export default function LegalModal({ open, onClose }: LegalModalProps) {
 
           <section className="space-y-1.5">
             <h3 className="text-[11px] font-semibold tracking-[0.14em] text-white uppercase">
-              Silhuetas 3D ilustrativas
+              Modelos 3D ilustrativos
             </h3>
             <p>
-              Os volumes 3D apresentados são maquetes paramétricas genéricas por tipo de carroçaria (citadino, berlina,
-              SUV e carrinha), geradas exclusivamente a partir do comprimento, largura, altura e distância entre eixos.
-              Não reproduzem o desenho, grelhas, faróis, jantes ou logótipos de nenhum modelo real. Parâmetros não
-              presentes nos dados (diâmetro de roda, altura ao solo e balanços) usam proporções típicas ilustrativas.
+              Os modelos 3D são genéricos por tipo de carroçaria, ajustados às medidas de cada carro. Não reproduzem o
+              desenho, grelhas, faróis, jantes ou logótipos de nenhum modelo real.
             </p>
           </section>
 
@@ -83,8 +81,7 @@ export default function LegalModal({ open, onClose }: LegalModalProps) {
             </h3>
             <p>
               As especificações públicas vêm da recolha do crawler e só ficam confirmadas quando outra fonte independente
-              bate certo. Podem variar consoante a versão, o equipamento ou o ano-modelo. Em ambiente local, a página
-              de origem fica disponível apenas para verificação.
+              bate certo. Podem variar consoante a versão, o equipamento ou o ano-modelo.
             </p>
             <ul className="list-disc space-y-1 pl-4 text-white/70">
               <li>
@@ -102,7 +99,7 @@ export default function LegalModal({ open, onClose }: LegalModalProps) {
             </ul>
             <p className="text-white/65">
               Quando aplicável, o cruzamento de dimensões baseia-se em registos públicos europeus de homologação
-              automóvel em domínio público (CC0). Caso sejam incorporados dados do registo finlandês{' '}
+              automóvel em domínio público (CC0) e na base suíça de homologação ASTRA. Caso sejam incorporados dados do registo finlandês{' '}
               <em>Ajoneuvojen avoin data</em> da Traficom, estes são tratados e filtrados sob licença{' '}
               <a
                 href="https://creativecommons.org/licenses/by/4.0/"

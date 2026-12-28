@@ -160,7 +160,11 @@ async function main() {
     await ensurePanel(panel)
     await sleep(900)
   }
-  const asideText = async () => norm(await evaluate(`document.querySelector('aside[aria-label="Especificações"]')?.innerText ?? ''`))
+  // As secções fechadas não entram no innerText: abrem-se todas antes de ler.
+  const asideText = async () => {
+    await evaluate(`document.querySelectorAll('aside[aria-label="Especificações"] details').forEach((d) => { d.open = true })`)
+    return norm(await evaluate(`document.querySelector('aside[aria-label="Especificações"]')?.innerText ?? ''`))
+  }
 
   const press = async (key: string, code: string, vk: number) => {
     // Enter precisa de keyDown com texto para o Chrome acionar o botão focado.
@@ -191,10 +195,10 @@ async function main() {
   await ui('side', 'lateral', true)
   const text1 = await asideText()
   check('preço: conclusão principal +38 900 €', /Mercedes-Benz CLA 250\+ EQ custa mais 38 900 € do que Dacia Sandero Stepway\./.test(text1))
-  check('comprimento: +621 mm (+62,1 cm)', /\+621 mm \(\+62,1 cm\)/.test(text1) && /4 102 mm/.test(text1) && /4 723 mm/.test(text1))
+  check('comprimento: +621 mm', /\+621 mm/.test(text1) && /4 102 mm/.test(text1) && /4 723 mm/.test(text1))
   check('preço: linha +38 900 €', /\+38 900 €/.test(text1))
   check('potência: +162 cv', /\+162 cv/.test(text1))
-  check('sem barras: secção do elétrico com "Não aplicável" no Sandero', /Secção do elétrico/i.test(text1) && /Não aplicável/.test(text1), `secção=${/Secção do elétrico/i.test(text1)}, na=${/Não aplicável/.test(text1)}`)
+  check('sem barras: linhas elétricas sem dados escondidas', !/Autonomia elétrica/.test(text1), `linha elétrica sem dados escondida`)
 
   // Indicadores da cena (painel fechado) com os mesmos cálculos.
   await ui('side', 'lateral', false)
@@ -207,7 +211,7 @@ async function main() {
   await sleep(900)
   const text2 = await asideText()
   check('inversão: conclusão "custa menos 38 900 €"', /Dacia Sandero Stepway custa menos 38 900 € do que Mercedes-Benz CLA 250\+ EQ\./.test(text2))
-  check('inversão: -621 mm (-62,1 cm)', /-621 mm \(-62,1 cm\)/.test(text2))
+  check('inversão: -621 mm', /-621 mm/.test(text2))
   check('inversão: -38 900 € e -162 cv', /-38 900 €/.test(text2) && /-162 cv/.test(text2))
 
   // Identificação A/B independente da cor: letras no cabeçalho e na tabela.
@@ -257,14 +261,14 @@ async function main() {
       const info = await focusInfo()
       if (info.body) continue
       visited.push(info)
-      if (info.label === 'Dimensões') { tabFocus = info; break }
+      if (info.tag === 'SUMMARY' && info.label.startsWith('Dimensões')) { tabFocus = info; break }
     }
-    check('foco visível numa aba do painel', Boolean(tabFocus?.focusVisible) && tabFocus?.outlineStyle !== 'none' && parseFloat(tabFocus?.outlineWidth || '0') >= 1, tabFocus ? `${tabFocus.label}: ${tabFocus.outlineStyle} ${tabFocus.outlineWidth}` : 'aba não alcançada')
+    check('foco visível numa secção do painel', Boolean(tabFocus?.focusVisible) && tabFocus?.outlineStyle !== 'none' && parseFloat(tabFocus?.outlineWidth || '0') >= 1, tabFocus ? `${tabFocus.label}: ${tabFocus.outlineStyle} ${tabFocus.outlineWidth}` : 'secção não alcançada')
     if (tabFocus) {
       await press('Enter', 'Enter', 13)
       await sleep(400)
-      const pressed = await evaluate(`[...document.querySelectorAll('aside nav button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent.trim())`)
-      check('teclado: Enter muda para a aba Dimensões', Array.isArray(pressed) && pressed.length === 1 && pressed[0] === 'Dimensões', JSON.stringify(pressed))
+      const open = await evaluate(`document.activeElement.parentElement.open`)
+      check('teclado: Enter fecha a secção Dimensões', open === false, `open=${open}`)
     }
     await press('Escape', 'Escape', 27)
     await sleep(500)
@@ -349,13 +353,13 @@ async function main() {
   await goto(url('cat-bmw-i5', 'cat-bmw-ix3'))
   await ui('side', 'lateral', true)
   const evText = await asideText()
-  check('dois elétricos: valores, secção do elétrico e custo por 100 km', /519 km/.test(evText) && /745 km/.test(evText) && /Secção do elétrico/i.test(evText) && /Eletricidade/.test(evText) && /Custo por 100 km/i.test(evText) && /BMW ix3 tem mais 129 cv de potência do que BMW i5\./.test(evText), `519=${/519 km/.test(evText)} 745=${/745 km/.test(evText)} sec=${/Secção do elétrico/i.test(evText)} elec=${/Eletricidade/.test(evText)} custo=${/Custo por 100 km/i.test(evText)} concl=${/BMW ix3 tem mais 129 cv de potência do que BMW i5\./.test(evText)}`)
+  check('dois elétricos: valores, secção do elétrico e custo por 100 km', /519 km/.test(evText) && /745 km/.test(evText) && /Energia e carregamento/i.test(evText) && /Eletricidade/.test(evText) && /Custo por 100 km/i.test(evText) && /BMW ix3 tem mais 129 cv de potência do que BMW i5\./.test(evText), `519=${/519 km/.test(evText)} 745=${/745 km/.test(evText)} sec=${/Energia e carregamento/i.test(evText)} elec=${/Eletricidade/.test(evText)} custo=${/Custo por 100 km/i.test(evText)} concl=${/BMW ix3 tem mais 129 cv de potência do que BMW i5\./.test(evText)}`)
   check('dois elétricos: vantagens só onde há direção (sem "melhor" em comprimento)', !/Comprimento 5 060 mm 4 780 mm[^]*?melhor/.test(evText))
 
   await goto(url('custom-gas-a', 'custom-gas-b'))
   await ui('side', 'lateral', true)
   const gasText = await asideText()
-  check('dois gasolina: sem secção do elétrico', !/Secção do elétrico/i.test(gasText))
+  check('dois gasolina: sem linhas do elétrico', !/Autonomia elétrica|Bateria|Carregamento DC/.test(gasText))
   check('dois gasolina: custo por 100 km com tarifa explícita', /Custo por 100 km/i.test(gasText) && /Gasolina/.test(gasText) && /9,10 €/.test(gasText) && /11,20 €/.test(gasText) && /\+2,10 €\/100 km/.test(gasText))
   check('dois gasolina: conclusão de preço', /Motor Gasolina B custa mais 4 500 € do que Motor Gasolina A\./.test(gasText))
 
@@ -363,8 +367,8 @@ async function main() {
   await ui('side', 'lateral', true)
   const incText = await asideText()
   check('dados incompletos: conclusão alternativa (comprimento)', /Marca Parcial Modelo B é 15 cm mais comprido do que Marca Parcial Modelo A \(\+150 mm\)\./.test(incText))
-  check('dados incompletos: "Sem dados" e custo explicado', /Sem dados/.test(incText) && /Sem consumos WLTP nos dois carros\./.test(incText), `semDados=${/Sem dados/.test(incText)} motivo=${/Sem consumos WLTP nos dois carros\./.test(incText)}`)
-  check('dados incompletos: sem secção do elétrico', !/Secção do elétrico/i.test(incText))
+  check('dados incompletos: valor em falta com traço e sem custo por 100 km', /—/.test(incText) && !/Custo por 100 km/i.test(incText))
+  check('dados incompletos: sem linhas do elétrico', !/Autonomia elétrica|Bateria|Carregamento DC/.test(incText))
 
   await goto(url('custom-longo', 'custom-sem-modelo'))
   await ui('side', 'lateral', true)
