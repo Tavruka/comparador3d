@@ -102,7 +102,7 @@ src/
 ├── views/                   HomeView, CatalogView, RankingsView, ComparatorView (lazy)
 ├── components/
 │   ├── BrandLogo.tsx        logótipo AXIS // 3D
-│   ├── CarModel.tsx         silhueta paramétrica do carro (buildSilhouette)
+│   ├── CarModel.tsx         modelo GLB do carro (caixa de medidas enquanto carrega)
 │   ├── Picker.tsx           Spotlight (Ctrl/⌘+K)
 │   └── hud/                 Dock, ChatAssistant, SpecsDrawer, SearchModal, …
 ├── data/                    cars.ts (fictícios de origem), showcase.ts (demos da montra)

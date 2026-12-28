@@ -24,13 +24,13 @@ export function nextSceneSettings(prev: SceneSettings, patch: Partial<SceneSetti
 
 type SlotReport = readonly [slot: 'A' | 'B', report: ModelReport | undefined]
 
-/** Legenda da cena: diz se cada carro está como modelo 3D gerado ou como silhueta ilustrativa. */
+/** Legenda da cena: diz se cada carro está como modelo 3D gerado ou só com a caixa das medidas. */
 export function sceneCaption(slots: readonly SlotReport[]): string {
-  if (slots.some(([, report]) => report?.status === 'loading')) return 'A carregar modelo 3D · silhueta provisória à escala'
+  if (slots.some(([, report]) => report?.status === 'loading')) return 'A carregar modelo 3D · caixa provisória à escala'
   const glb = slots.map(([, report]) => report?.origem === 'glb')
   if (glb.every(Boolean)) return 'Modelo 3D gerado (protótipo) · ajustado às medidas reais'
   if (glb.some(Boolean)) {
-    return slots.map(([slot], i) => `${slot}: ${glb[i] ? 'modelo 3D gerado' : 'silhueta ilustrativa'}`).join(' · ') + ' · à escala real'
+    return slots.map(([slot], i) => `${slot}: ${glb[i] ? 'modelo 3D gerado' : 'caixa das medidas'}`).join(' · ') + ' · à escala real'
   }
-  return 'Silhueta ilustrativa · aproximação pelas medidas'
+  return 'Sem modelo 3D · caixa com as medidas reais'
 }

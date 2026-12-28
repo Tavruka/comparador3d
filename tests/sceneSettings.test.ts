@@ -43,9 +43,9 @@ test('entrar na sobreposição liga as cotas (comportamento anterior mantido)', 
 })
 
 test('legenda da cena reflete GLB vs silhueta', () => {
-  assert.equal(sceneCaption([['A', { status: 'ready', origem: 'silhueta' }], ['B', undefined]]), 'Silhueta ilustrativa · aproximação pelas medidas')
+  assert.equal(sceneCaption([['A', { status: 'ready', origem: 'caixa' }], ['B', undefined]]), 'Sem modelo 3D · caixa com as medidas reais')
   assert.equal(sceneCaption([['A', { status: 'ready', origem: 'glb' }]]), 'Modelo 3D gerado (protótipo) · ajustado às medidas reais')
-  assert.match(sceneCaption([['A', { status: 'ready', origem: 'glb' }], ['B', { status: 'ready', origem: 'silhueta' }]]), /A: modelo 3D gerado · B: silhueta ilustrativa/)
-  assert.match(sceneCaption([['A', { status: 'loading', origem: 'silhueta' }]]), /A carregar/)
-  assert.equal(sceneCaption([['A', { status: 'error', origem: 'silhueta' }]]), 'Silhueta ilustrativa · aproximação pelas medidas')
+  assert.match(sceneCaption([['A', { status: 'ready', origem: 'glb' }], ['B', { status: 'ready', origem: 'caixa' }]]), /A: modelo 3D gerado · B: caixa das medidas/)
+  assert.match(sceneCaption([['A', { status: 'loading', origem: 'caixa' }]]), /A carregar/)
+  assert.equal(sceneCaption([['A', { status: 'error', origem: 'caixa' }]]), 'Sem modelo 3D · caixa com as medidas reais')
 })
