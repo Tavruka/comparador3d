@@ -110,7 +110,7 @@ Uma entrada do manifesto pode declarar `sprites`: `{ "dir": "sprites/<brand>/<id
 
 Convenção (igual em `exportSprites.ts` e `car_3d_sprites_blender.py`): 00 = frente, cada passo roda 360/count graus no sentido anti-horário visto de cima; com 16 vistas, 02 = 3/4 dianteiro (cartões), 04 = lateral com a frente à direita (listas, como as silhuetas), 08 = traseira.
 
-Na app, `Silhueta` (com a prop `carro`) mostra o sprite do próprio carro ou do genérico do tipo; nos cartões do catálogo passar o rato roda o carro (360°). Sem sprites, ou se uma imagem falhar, volta a `public/silhuetas/<tipo>.webp`. Sprites inválidos no manifesto são ignorados (o modelo 3D continua a ser usado).
+Na app, `Silhueta` (com a prop `carro`) mostra o sprite do próprio carro ou do genérico do tipo; nos cartões do catálogo passar o rato roda o carro (360°). Sem sprites, ou se uma imagem falhar, o espaço fica vazio. Sprites inválidos no manifesto são ignorados (o modelo 3D continua a ser usado).
 
 Gerar sem browser (Blender, Workbench, fundo transparente, escala fixa em metros):
 ```bash

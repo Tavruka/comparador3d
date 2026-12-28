@@ -2,53 +2,25 @@ import { useState, type PointerEvent } from 'react'
 import { spritesFor, type SpriteSet } from '../data/modelAssets'
 import type { VehicleType } from '../lib/vehicleType'
 
-// Imagens em public/silhuetas (300×156, mesma escala, fundo preto).
-// O desportivo usa a imagem do coupé.
-const FICHEIROS: Record<string, string> = {
-  citadino: 'citadino',
-  compacto: 'compacto',
-  berlina: 'berlina',
-  suv: 'suv',
-  carrinha: 'carrinha',
-  coupe: 'coupe',
-  desportivo: 'coupe',
-  comercial: 'comercial',
-}
-
-// Aceita o nome tal como aparece na app: "SUV / Crossover", "Coupé", etc.
-function chave(tipo: string) {
-  return tipo.split('/')[0].trim().normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-}
-
 interface Props {
-  /** Nome do tipo tal como aparece na app; escolhe a silhueta de recurso. */
-  tipo: string
   className?: string
   /** Com o carro, usa as vistas pré-renderizadas do manifesto (data/models.json) quando existem. */
   carro?: { id: string; tipo: VehicleType; carroceria?: string }
-  /** Vista inicial do sprite: perfil (como as silhuetas) ou 3/4 dianteiro. */
+  /** Vista inicial do sprite: perfil ou 3/4 dianteiro. */
   vista?: 'lateral' | 'tres-quartos'
   /** Arrastar/passar o rato roda o carro (360°). */
   rodar?: boolean
 }
 
-function SilhuetaTipo({ tipo, className }: { tipo: string; className: string }) {
-  return (
-    <img
-      src={`${import.meta.env.BASE_URL}silhuetas/${FICHEIROS[chave(tipo)] ?? 'berlina'}.webp`}
-      alt=""
-      width={300}
-      height={156}
-      loading="lazy"
-      className={`h-auto mix-blend-screen ${className}`}
-    />
-  )
+/** Sem vista do modelo (ou se falhar a carregar): reserva o espaço, sem desenho. */
+function SemImagem({ className }: { className: string }) {
+  return <span aria-hidden="true" className={`block aspect-[16/9] ${className}`} />
 }
 
-function Sprite({ sprites, tipo, className, vista, rodar }: { sprites: SpriteSet; tipo: string; className: string; vista: Props['vista']; rodar: boolean }) {
+function Sprite({ sprites, className, vista, rodar }: { sprites: SpriteSet; className: string; vista: Props['vista']; rodar: boolean }) {
   const [falhou, setFalhou] = useState(false)
   const [frame, setFrame] = useState<number | null>(null)
-  if (falhou) return <SilhuetaTipo tipo={tipo} className={className} />
+  if (falhou) return <SemImagem className={className} />
   const count = sprites.frames.length
   const inicial = vista === 'tres-quartos' ? sprites.defaultFrame : sprites.sideFrame
   const atual = frame ?? inicial
@@ -78,10 +50,10 @@ function Sprite({ sprites, tipo, className, vista, rodar }: { sprites: SpriteSet
   )
 }
 
-/** Sprite do modelo 3D quando registado; senão (ou se falhar a carregar) a silhueta do tipo. */
-export default function Silhueta({ tipo, className = 'w-36', carro, vista = 'lateral', rodar = false }: Props) {
+/** Vista pré-renderizada do modelo 3D do carro (ou do genérico do tipo). */
+export default function Silhueta({ className = 'w-36', carro, vista = 'lateral', rodar = false }: Props) {
   const sprites = carro ? spritesFor(carro.id, carro.tipo, carro.carroceria) : undefined
-  if (!sprites) return <SilhuetaTipo tipo={tipo} className={className} />
+  if (!sprites) return <SemImagem className={className} />
   // key: novo carro/modelo repõe o estado (erro e vista).
-  return <Sprite key={sprites.frames[0]} sprites={sprites} tipo={tipo} className={className} vista={vista} rodar={rodar} />
+  return <Sprite key={sprites.frames[0]} sprites={sprites} className={className} vista={vista} rodar={rodar} />
 }

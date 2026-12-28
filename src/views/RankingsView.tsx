@@ -2,7 +2,6 @@ import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Award, Box, SearchX } from 'lucide-react'
 import { fmt, name, range, type Shared } from '../lib/axis'
 import { filterByType, vehicleType } from '../lib/vehicleType'
-import { VEHICLE_TYPE_LABELS } from '../lib/vehicleType'
 import TypeFilter from '../components/TypeFilter'
 import Silhueta from '../components/Silhueta'
 import type { Car } from '../data/cars'
@@ -147,7 +146,7 @@ export default function RankingsView({ cars, picks, duel, types, setTypes }: Sha
                 <span className={`tabular-nums ${n < 3 ? 'text-[10px] font-bold' : 'text-sm text-zinc-500'}`}>#{n + 1}</span>
               </span>
               <span className="grid h-12 w-24 shrink-0 place-items-center">
-                <Silhueta tipo={VEHICLE_TYPE_LABELS[vehicleType(car)]} carro={{ id: car.id, tipo: vehicleType(car), carroceria: car.bodyStyle }} className="w-24" />
+                <Silhueta carro={{ id: car.id, tipo: vehicleType(car), carroceria: car.bodyStyle }} className="w-24" />
               </span>
               <div className="min-w-[8rem] flex-1 sm:w-40 sm:flex-none">
                 <p className="text-[10px] text-zinc-500 uppercase">{brandLabel(car.marca)}</p>

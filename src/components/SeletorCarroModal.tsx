@@ -128,7 +128,7 @@ export default function SeletorCarroModal({ carros, slot, onEscolher, onFechar }
                   <span className="block truncate text-sm font-semibold">{c.modelo}</span>
                   <span className="block text-xs text-zinc-400">{[c.cv != null ? `${c.cv} cv` : null, c.energia, c.motor].filter(Boolean).join(' · ')}</span>
                 </span>
-                <Silhueta tipo={c.segmento} carro={c.tipo ? { id: c.id, tipo: c.tipo, carroceria: c.carroceria } : undefined} className={`w-20 shrink-0 ${TOM[tipoMotor(c.motor)]}`} />
+                <Silhueta carro={c.tipo ? { id: c.id, tipo: c.tipo, carroceria: c.carroceria } : undefined} className={`w-20 shrink-0 ${TOM[tipoMotor(c.motor)]}`} />
                 <Plus aria-hidden="true" className="size-4 shrink-0 text-zinc-400" />
               </button>
             </li>
