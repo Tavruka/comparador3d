@@ -182,7 +182,7 @@ export function computeDataConfidence(
   if ((m?.conflicts ?? 0) > 0) return 'needs_review';
   if (method === 'ta_and_variant') return 'high';
   if (method === 'ta_only') return 'medium';
-  if (method === 'name_fallback') return m?.strictVariant ? 'medium' : 'low';
+  if (method === 'name_fallback') return 'low'; // nunca promover fallback por nome
   return 'unverified';
 }
 
@@ -595,6 +595,22 @@ function readJson<T>(p: string): T {
   return JSON.parse(fs.readFileSync(p, 'utf8')) as T;
 }
 
+
+function loadRdwConfirmed(pathFile: string): Record<string, RdwConfirmedMatch> | undefined {
+  if (!fs.existsSync(pathFile)) return undefined;
+  const raw = readJson<{ cars?: Array<{ id: string; state: string; confirmedFields?: Record<string, any>; compatibleCandidates?: Array<{ typeApproval?: string|null; variant?: string|null }> }> }>(pathFile);
+  const out: Record<string, RdwConfirmedMatch> = {};
+  for (const car of raw.cars ?? []) {
+    const rep = car.compatibleCandidates?.[0];
+    out[car.id] = {
+      state: car.state,
+      typeApprovalBase: rep?.typeApproval ? rep.typeApproval.replace(/\*\d+$/, '').toLowerCase() : null,
+      variant: rep?.variant ?? null,
+      confirmedFields: car.confirmedFields ?? {},
+    };
+  }
+  return out;
+}
 export function resolvePaths(opts: CatalogPaths = {}) {
   const root = opts.root ?? process.cwd();
   return {
@@ -637,12 +653,14 @@ export function buildCatalogData(opts: CatalogPaths = {}): CatalogData {
 
   // 1) Primeiro cruzamento: obtém o match ASTRA de cada registo oficial.
   const manualMatches = buildManualMatches(curation);
+  const rdwConfirmed = loadRdwConfirmed(p.rdwDiagnosis);
   const first = runCrossCheck({
     edList,
     tasList,
     rdwList,
     catalogList: entries as unknown as OfficialRecord[],
     manualMatches,
+    rdwConfirmed,
   });
   const firstById = new Map(first.rows.map((r) => [r.id, r]));
 
@@ -663,6 +681,7 @@ export function buildCatalogData(opts: CatalogPaths = {}): CatalogData {
     rdwList,
     catalogList: entries as unknown as OfficialRecord[],
     manualMatches,
+    rdwConfirmed,
     generatedAt,
   });
   const secondById = new Map(second.rows.map((r) => [r.id, r]));

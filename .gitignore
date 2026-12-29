@@ -12,3 +12,7 @@ data/sources/merged-local.json
 *.zip
 *.patch
 scripts/__pycache__/
+
+data/sources/rdw-variant-diagnosis-v2.json
+.cache/rdw-variants-v2/
+.cache/rdw-variants/

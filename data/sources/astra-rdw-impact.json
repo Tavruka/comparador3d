@@ -1,0 +1,317 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-29T19:04:42.918Z",
+    "total": 153,
+    "changed": 11,
+    "unchanged": 142,
+    "byBeforeMethod": {
+      "ta_and_variant": 11
+    },
+    "byAfterMethod": {
+      "name_fallback": 8,
+      "unmatched": 3
+    },
+    "confidenceChanges": 10,
+    "variantChanges": 6,
+    "note": "Comparação antes/depois da Fase 2. 'Antes' = crossCheckAstra sem gate RDW confirmado. 'Depois' = só TA/variante RDW de ids confirmados no diagnóstico v2; fallback nome sempre low; híbrido confirmado não propaga potência/consumos."
+  },
+  "changes": [
+    {
+      "id": "bmw-ix2",
+      "brand": "BMW",
+      "model": "IX2",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e1*2018/858*00371",
+        "variant": "71GN",
+        "name": "iX2 eDrive20",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e1*2018/858*00371",
+        "variant": "81GN",
+        "name": "iX2 xDrive30",
+        "conflicts": 0,
+        "confidence": "low"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": true,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "bmw-ix1",
+      "brand": "BMW",
+      "model": "IX1",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e1*2018/858*00153",
+        "variant": "11HM",
+        "name": "iX1 eDrive20",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e1*2018/858*00153",
+        "variant": "11HM",
+        "name": "iX1 eDrive20",
+        "conflicts": 0,
+        "confidence": "low"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": false,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "bmw-i5",
+      "brand": "BMW",
+      "model": "I5",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e1*2018/858*00317",
+        "variant": "71HH",
+        "name": "i5 eDrive40",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e1*2018/858*00317",
+        "variant": "71HH",
+        "name": "i5 eDrive40",
+        "conflicts": 0,
+        "confidence": "low"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": false,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "toyota-yaris",
+      "brand": "TOYOTA",
+      "model": "YARIS",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e6*2007/46*0437",
+        "variant": "MXPH11(H)",
+        "name": "YARIS",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "unmatched",
+        "ta": null,
+        "variant": null,
+        "name": null,
+        "conflicts": 0,
+        "confidence": "unverified"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": true,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "toyota-c-hr",
+      "brand": "TOYOTA",
+      "model": "C-HR",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e6*2018/858*00294",
+        "variant": "ZYX20(H)",
+        "name": "C-HR",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "unmatched",
+        "ta": null,
+        "variant": null,
+        "name": null,
+        "conflicts": 0,
+        "confidence": "unverified"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": true,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "cupra-raval",
+      "brand": "CUPRA",
+      "model": "RAVAL",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e9*2018/858*11812",
+        "variant": "ACEEEFMA1X0",
+        "name": "RAVAL 99kW",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e9*2018/858*11812",
+        "variant": "ACEEEFMA1X0",
+        "name": "RAVAL 99kW",
+        "conflicts": 0,
+        "confidence": "low"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": false,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "cupra-born",
+      "brand": "CUPRA",
+      "model": "BORN",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e9*2018/858*04001",
+        "variant": "BEEJAD8SX2",
+        "name": "BORN 170 KW 79/84 KWH",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e9*2018/858*04001",
+        "variant": "BEEJEM2AX2",
+        "name": "BORN 140 KW 58/61 KWH",
+        "conflicts": 0,
+        "confidence": "low"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": true,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "cupra-formentor",
+      "brand": "CUPRA",
+      "model": "FORMENTOR",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e9*2007/46*4008",
+        "variant": "CXDUCAX0",
+        "name": "FORMENTOR E-HYBRID",
+        "conflicts": 1,
+        "confidence": "needs_review"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e9*2007/46*4008",
+        "variant": "CXDXDBX0",
+        "name": "FORMENTOR",
+        "conflicts": 1,
+        "confidence": "needs_review"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": true,
+        "confidenceChanged": false,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "lexus-es",
+      "brand": "LEXUS",
+      "model": "ES",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e5*2018/858*00527",
+        "variant": "XXZM21(E)",
+        "name": "ES350E",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "unmatched",
+        "ta": null,
+        "variant": null,
+        "name": null,
+        "conflicts": 0,
+        "confidence": "unverified"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": true,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "xpeng-g6",
+      "brand": "XPENG",
+      "model": "G6",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e4*2018/858*00205",
+        "variant": "A0B0",
+        "name": "G6",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e4*2018/858*00205",
+        "variant": "A0B0",
+        "name": "G6",
+        "conflicts": 0,
+        "confidence": "low"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": false,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    },
+    {
+      "id": "xpeng-p7",
+      "brand": "XPENG",
+      "model": "P7+",
+      "before": {
+        "method": "ta_and_variant",
+        "ta": "e5*2018/858*00541",
+        "variant": "A0A0",
+        "name": "P7+",
+        "conflicts": 0,
+        "confidence": "high"
+      },
+      "after": {
+        "method": "name_fallback",
+        "ta": "e5*2018/858*00541",
+        "variant": "A0A0",
+        "name": "P7+",
+        "conflicts": 0,
+        "confidence": "low"
+      },
+      "impact": {
+        "methodChanged": true,
+        "variantChanged": false,
+        "confidenceChanged": true,
+        "conflictsChanged": false
+      }
+    }
+  ]
+}

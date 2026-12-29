@@ -333,6 +333,13 @@ export interface CrossCheckManualMatch {
   matchedVariant: string | null;
 }
 
+export interface RdwConfirmedMatch {
+  typeApprovalBase: string | null;
+  variant: string | null;
+  confirmedFields?: Record<string, { value: any; evidence?: string }>;
+  state: string;
+}
+
 export interface CrossCheckInput {
   edList: AstraEdRecord[];
   tasList: AstraTasRecord[];
@@ -343,6 +350,11 @@ export interface CrossCheckInput {
    * existem no eDatenblatt, substituem o matcher automático nessa linha do relatório.
    */
   manualMatches?: Record<string, CrossCheckManualMatch>;
+  /**
+   * Diagnóstico RDW v2: quando fornecido, só usa homologação/variante RDW de ids confirmados.
+   * Ambíguos não herdam TA/variante (evita match errado).
+   */
+  rdwConfirmed?: Record<string, RdwConfirmedMatch>;
   generatedAt?: string;
 }
 
@@ -400,7 +412,11 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
     const off = offById.get(id);
     const brand = off?.brand || rdw?.brand || '';
     const model = off?.model || rdw?.model || '';
-    const taBase = normalizeTypeApprovalBase(rdw?.typeApproval);
+    const rdwDiag = input.rdwConfirmed?.[id];
+    // Diagnóstico RDW v2: só usar TA/variante quando confirmado. Ambíguos/outros não herdam.
+    const rdwTrusted = !input.rdwConfirmed || rdwDiag?.state === 'confirmado';
+    const taBase = rdwTrusted ? normalizeTypeApprovalBase(rdw?.typeApproval) : '';
+    const rdwVariantTrusted = rdwTrusted ? (rdw?.variant || null) : null;
     const targetPt = classifyOfficialPowertrain(off) !== 'UNKNOWN'
       ? classifyOfficialPowertrain(off)
       : classifyRdwPowertrain(rdw);
@@ -425,7 +441,7 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
     if (!manualReference) {
       if (taBase) {
         const cands = edByTa.get(taBase) || [];
-        const exactVar = rdw?.variant ? cands.find((c) => c.variant === rdw.variant) : undefined;
+        const exactVar = rdwVariantTrusted ? cands.find((c) => c.variant === rdwVariantTrusted) : undefined;
         if (exactVar) {
           edMatch = exactVar;
           edMethod = 'ta_and_variant';
@@ -445,7 +461,7 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
 
     // 2) Match TAS estrito: SO funde dados TAS (binario, consumos, balancos) quando variant
     //    E motorizacao coincidem (evita leak gasolina -> PHEV/EV).
-    const chosenVariant = edMatch?.variant || rdw?.variant || null;
+    const chosenVariant = edMatch?.variant || rdwVariantTrusted || null;
     const chosenTaBase = taBase || edMatch?.typeApprovalBase || '';
     const chosenPt = edMatch ? classifyEdPowertrain(edMatch) : targetPt;
 
@@ -494,18 +510,20 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
 
     // 4) Selecao WLTP sem misturar PHEV com ICE
     const isPhev = chosenPt === 'PHEV';
-    const wltpFuelL100 = isPhev
+    const isHybridPt = chosenPt === 'PHEV' || chosenPt === 'HEV';
+    const rdwDiagConfirmedHybrid = isHybridPt && !manualReference && rdwDiag?.state === 'confirmado';
+    const wltpFuelL100 = rdwDiagConfirmedHybrid ? null : (isPhev
       ? (edMatch?.wltpWeightedFuelL100 ?? null)
-      : (edMatch?.wltpFuelL100 ?? tasStrictMatch?.wltpFuelL100 ?? null);
-    const wltpCo2Gkm = isPhev
+      : (edMatch?.wltpFuelL100 ?? tasStrictMatch?.wltpFuelL100 ?? null));
+    const wltpCo2Gkm = rdwDiagConfirmedHybrid ? null : (isPhev
       ? (edMatch?.wltpWeightedCo2Gkm ?? null)
-      : (edMatch?.wltpCo2Gkm ?? tasStrictMatch?.wltpCo2Gkm ?? null);
-    const wltpElecRangeKm = isPhev
+      : (edMatch?.wltpCo2Gkm ?? tasStrictMatch?.wltpCo2Gkm ?? null));
+    const wltpElecRangeKm = rdwDiagConfirmedHybrid ? null : (isPhev
       ? (edMatch?.wltpPhevRangeKm ?? null)
-      : (edMatch?.wltpElecRangeKm ?? tasStrictMatch?.wltpElecRangeKm ?? null);
-    const wltpElecWhKm = isPhev
+      : (edMatch?.wltpElecRangeKm ?? tasStrictMatch?.wltpElecRangeKm ?? null));
+    const wltpElecWhKm = rdwDiagConfirmedHybrid ? null : (isPhev
       ? (edMatch?.wltpPhevElecWhKm ?? null)
-      : (edMatch?.wltpElecWhKm ?? tasStrictMatch?.wltpElecWhKm ?? null);
+      : (edMatch?.wltpElecWhKm ?? tasStrictMatch?.wltpElecWhKm ?? null));
 
     reportRows.push({
       id,
@@ -534,7 +552,7 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
         axleTrack1Mm: edMatch?.axleTrack1Mm ?? tasStrictMatch?.axleTrack1Mm ?? null,
         axleTrack2Mm: edMatch?.axleTrack2Mm ?? tasStrictMatch?.axleTrack2Mm ?? null,
         frontalAreaM2: edMatch?.frontalAreaM2 ?? null,
-        torqueNm: tasStrictMatch?.torqueNm ?? null,
+        torqueNm: rdwDiagConfirmedHybrid ? null : (tasStrictMatch?.torqueNm ?? null),
         wltpFuelL100,
         wltpCo2Gkm,
         wltpElecWhKm,
@@ -577,19 +595,19 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
         doors: edMatch.doors,
         seats: edMatch.seats,
         topSpeedKmh: edMatch.topSpeedKmh,
-        powerKw: {
+        powerKw: rdwDiagConfirmedHybrid ? { iceKw: null, evKw: null, continuousKw: null } : {
           iceKw: edMatch.powerIceKw,
           evKw: edMatch.powerEvKw,
           continuousKw: edMatch.continuousPowerKw,
         },
-        torqueNm: tasStrictMatch?.torqueNm ?? null,
+        torqueNm: rdwDiagConfirmedHybrid ? null : (tasStrictMatch?.torqueNm ?? null),
         frontalAreaM2: edMatch.frontalAreaM2,
         wltp: {
           fuelL100: wltpFuelL100,
           co2Gkm: wltpCo2Gkm,
           elecWhKm: wltpElecWhKm,
           elecRangeKm: wltpElecRangeKm,
-          elecRangeCityKm: edMatch.wltpElecRangeCityKm,
+          elecRangeCityKm: rdwDiagConfirmedHybrid ? null : edMatch.wltpElecRangeCityKm,
         },
         towingKg: {
           braked: edMatch.towingBrakedKg ?? tasStrictMatch?.towingBrakedKg ?? null,
