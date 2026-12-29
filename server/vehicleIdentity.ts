@@ -93,6 +93,40 @@ const VERSION_TOKENS = new Set([
   'M60', 'M70', 'M50',
 ]);
 
+// Equipamento/trim: não deve rejeitar candidatas RDW (RDW normalmente não traz trim).
+export const EQUIPMENT_TOKENS = new Set([
+  'URBAN', 'PLUS', 'ACTIVE', 'ADVANCE', 'GR', 'SPORT', 'LUXURY', 'EXECUTIVE', 'BUSINESS',
+  'BASE', 'CORE', 'COMFORT', 'STYLE', 'PREMIUM', 'PRO', 'LITE', 'MAX',
+  'TECH', 'DRIVE', 'GT', 'LINE', 'GTLINE', 'DYNAMIC', 'LIMITED', 'LAUNCH', 'EDITION',
+  'FIRST', 'ONE', 'COOPER', 'JCW', 'FAVOURED', 'TWIN', 'MOTOR', 'INSPIRATION', 'MOTION',
+  'ELITE', 'EXPERIENCE', 'CONCEPT', 'ESSENTIAL', 'EXTREME', 'ELEVATE', 'INVITE', 'FEEL',
+  'SHINE', 'LIVE', 'INTENSE', 'ICONIC', 'RS', 'VRS', 'FR', 'CUPRA', 'VZ',
+  'MT', 'DCT', 'AT', 'CVT', 'AUTO', 'MANUAL',
+  'PASSENGER', 'CARGO', 'SWB', 'LWB',
+]);
+
+export function isEquipmentToken(token: string): boolean {
+  const t = token.toUpperCase();
+  if (EQUIPMENT_TOKENS.has(t)) return true;
+  // "7L"/"5L" passenger config, not in RDW
+  if (/^\d+L$/.test(t)) return true;
+  return false;
+}
+
+export function isMotorVersionToken(token: string): boolean {
+  const t = token.toUpperCase();
+  if (/^\d+$/.test(t)) return true; // 40, 60
+  if (parseDesignation(t).num) return true; // M50, XDRIVE20I, EDRIVE40
+  // E/SE as versão de gama (Aceman E/SE) - bloqueante
+  if (t === 'E' || t === 'SE') return true;
+  // tração/propulsão explícita
+  if (['AWD','RWD','FWD','XDRIVE','SDRIVE','EDRIVE','4MATIC','4MOTION','QUATTRO'].includes(t)) return true;
+  // BEV/PHEV/HEV/MHEV são tipo de combustível - já filtrado por fuel, não bloquear
+  if (['HEV','PHEV','BEV','EV','MHEV','ICE'].includes(t)) return false;
+  if (isEquipmentToken(t)) return false;
+  return false;
+}
+
 function isVersionToken(token: string, index: number, tokens: string[]): boolean {
   if (!token) return false;
   if (/^\d{1,3}$/.test(token)) return true; // 40, 50, 60, 220, 320 etc.
@@ -196,28 +230,74 @@ export function sameBaseModel(a: IdentityTokens, b: IdentityTokens): boolean {
  * Versão compatível: se ambos especificam versão, os tokens numéricos principais têm de bater.
  * Se um não especifica versão, não rejeita (fica ambíguo a jusante, não falso negativo aqui).
  */
+interface VersionDesignation {
+  raw: string;
+  prefix: string; // M, XDRIVE, SDRIVE, EDRIVE, I, D, "" etc
+  num: string | null;
+  suffix: string;
+}
+
+function parseDesignation(token: string): VersionDesignation {
+  const t = token.toUpperCase();
+  const m = t.match(/^([A-Z]*?)(\d{1,3})([A-Z]*)$/);
+  if (m) return { raw: t, prefix: m[1], num: m[2], suffix: m[3] };
+  return { raw: t, prefix: t, num: null, suffix: '' };
+}
+
 function versionNums(tokens: string[]): string[] {
   const out: string[] = [];
   for (const t of tokens) {
-    if (/^\d+$/.test(t)) out.push(t);
-    const m = t.match(/^(\d{2,3})[A-Z]*$/); // 60I
-    if (m) { out.push(m[1]); continue; }
-    const m2 = t.match(/^[A-Z]+(\d{2,3})$/); // M70, IX40
-    if (m2) out.push(m2[1]);
+    const d = parseDesignation(t);
+    if (d.num) out.push(d.num);
   }
   return [...new Set(out)];
 }
 
+function isMotorDesignation(token: string): boolean {
+  const d = parseDesignation(token);
+  if (!d.num) return false;
+  // designações tipo M50, M40I, XDRIVE20D, SDRIVE18I, EDRIVE40, 320I...
+  // exclui puros números curtos que podem ser série (série 3/5) - mas aqui já são version tokens
+  return true;
+}
+
+function designationFamily(prefix: string): string {
+  const p = prefix.toUpperCase();
+  if (p === 'M') return 'M';
+  if (p === 'XDRIVE' || p === 'X') return 'XDRIVE';
+  if (p === 'SDRIVE' || p === 'S') return 'SDRIVE';
+  if (p === 'EDRIVE' || p === 'E') return 'EDRIVE';
+  if (p === 'IDRIVE' || p === 'I') return 'IDRIVE';
+  if (p === '') return '';
+  return p;
+}
+
 export function versionCompatible(a: IdentityTokens, b: IdentityTokens): boolean {
   if (a.versionTokens.length === 0 || b.versionTokens.length === 0) return true;
-  const aNums = versionNums(a.versionTokens);
-  const bNums = versionNums(b.versionTokens);
+
+  const aDes = a.versionTokens.map(parseDesignation);
+  const bDes = b.versionTokens.map(parseDesignation);
+  const aNums = aDes.map(d => d.num).filter(Boolean) as string[];
+  const bNums = bDes.map(d => d.num).filter(Boolean) as string[];
+
+  // Números principais têm de ser iguais (40 != 50, 60 != 70).
   if (aNums.length > 0 && bNums.length > 0) {
-    // Números principais têm de ser iguais (40 != 50, 60 != 70).
     if (aNums[0] !== bNums[0]) return false;
   }
-  // Tokens de distinção fortes (E/SE, XDRIVE/SDRIVE) - se ambos têm, comparar.
-  const strong = (tokens: string[]) => tokens.filter((t) => ['E', 'SE', 'XDRIVE', 'SDRIVE', 'EDRIVE', 'RWD', 'AWD', 'FWD', 'PERFORMANCE', 'PLUS'].includes(t));
+
+  // Designação motorização completa: se catálogo tem token tipo M50/XDRIVE20I/EDRIVE40,
+  // o registo tem de conter designação compatível (mesmo prefixo de família + mesmo número).
+  // Evita aceitar XDRIVE50E quando catálogo pede M50.
+  const aMotor = aDes.filter(d => isMotorDesignation(d.raw));
+  const bMotor = bDes.filter(d => isMotorDesignation(d.raw));
+  if (aMotor.length > 0 && bMotor.length > 0) {
+    const aHasMatch = aMotor.some(ad => bMotor.some(bd => ad.num === bd.num && (designationFamily(ad.prefix) === designationFamily(bd.prefix) || !ad.prefix || !bd.prefix)));
+    const bHasMatch = bMotor.some(bd => aMotor.some(ad => ad.num === bd.num && (designationFamily(ad.prefix) === designationFamily(bd.prefix) || !ad.prefix || !bd.prefix)));
+    if (!aHasMatch || !bHasMatch) return false;
+  }
+
+  // Tokens de distinção fortes (E/SE, AWD/RWD...) - se ambos têm, comparar.
+  const strong = (tokens: string[]) => tokens.filter((t) => ['E', 'SE', 'XDRIVE', 'SDRIVE', 'EDRIVE', 'RWD', 'AWD', 'FWD', 'PERFORMANCE', 'PLUS', 'LONG RANGE', 'STANDARD RANGE'].includes(t));
   const as = strong(a.versionTokens);
   const bs = strong(b.versionTokens);
   if (as.length > 0 && bs.length > 0) {

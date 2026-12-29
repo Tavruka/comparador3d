@@ -1,7 +1,7 @@
 ﻿import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { vehicleIdentity, sameBaseModel, versionCompatible, normBrand, normText } from "./vehicleIdentity.ts";
+import { vehicleIdentity, sameBaseModel, versionCompatible, normBrand, normText, isMotorVersionToken } from "./vehicleIdentity.ts";
 
 export type DiagnosisState =
   | "confirmado"
@@ -10,6 +10,7 @@ export type DiagnosisState =
   | "nome_nao_reconhecido"
   | "potencia_incompativel"
   | "versao_incompativel"
+  | "so_geracao_antiga"
   | "conflito";
 
 const API = "https://opendata.rdw.nl/resource";
@@ -28,8 +29,14 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
+function hashUrl(url: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < url.length; i++) { h ^= url.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
 async function cached<T>(name: string, url: string): Promise<T> {
-  const file = path.join(CACHE_DIR, name);
+  const file = path.join(CACHE_DIR, `${name}-${hashUrl(url)}.json`);
   if (fs.existsSync(file)) return readJson<T>(file);
   const data = await fetchJson<T>(url);
   writeJson(file, data);
@@ -39,6 +46,30 @@ async function cached<T>(name: string, url: string): Promise<T> {
 
 function toInt(v: unknown): number | null { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.round(n) : null; }
 function toNum(v: unknown): number | null { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; }
+
+export function parseRdwDate(v: unknown): string | null {
+  const s = String(v ?? "").trim();
+  if (!/^\d{8}$/.test(s)) return null;
+  const y = Number(s.slice(0, 4)); const m = Number(s.slice(4, 6)); const d = Number(s.slice(6, 8));
+  if (y < 1980 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  return s; // YYYYMMDD
+}
+
+export function rdwDateToIso(yyyymmdd: string | null): string | null {
+  const s = parseRdwDate(yyyymmdd);
+  if (!s) return null;
+  return `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
+}
+
+export function isRecentRegistration(maxDateYyyymmdd: string | null, now = new Date(), months = 24): boolean | "unknown" {
+  const s = parseRdwDate(maxDateYyyymmdd);
+  if (!s) return "unknown";
+  const dt = new Date(Date.UTC(Number(s.slice(0,4)), Number(s.slice(4,6)) - 1, Number(s.slice(6,8))));
+  if (Number.isNaN(dt.getTime())) return "unknown";
+  const cutoff = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - months);
+  return dt >= cutoff;
+}
 
 export interface CatalogCar {
   id: string; brand: string; model: string; year?: number; powerHp?: number | null;
@@ -52,6 +83,8 @@ export interface RdwGroupRow {
   lengte?: string; breedte?: string; hoogte_voertuig?: string; wielbasis?: string;
   count?: string | number;
   sample_kenteken?: string;
+  first_reg_min?: string;
+  first_reg_max?: string;
 }
 
 export interface RdwFuelRow {
@@ -74,7 +107,16 @@ export interface CandidateGroup {
   dimensionsMm: { lengthMm: number | null; widthMm: number | null; heightMm: number | null; wheelbaseMm: number | null };
   count: number;
   sampleKenteken: string | null;
+  firstRegMin: string | null; // YYYYMMDD
+  firstRegMax: string | null; // YYYYMMDD
   fuelSample: RdwFuelRow[] | null;
+}
+
+export interface DimensionDiff {
+  field: "lengthMm" | "widthMm" | "heightMm" | "wheelbaseMm";
+  catalog: number | null;
+  rdw: number | null;
+  deltaMm: number | null;
 }
 
 export interface GroupEval {
@@ -98,9 +140,13 @@ export interface GroupEval {
     fuel: boolean | "unknown";
     power: boolean | "skip" | "unknown";
     dimensions: "match" | "close" | "conflict" | "unknown";
+    recentRegistration: boolean | "unknown";
   };
   compatible: boolean;
-  rejectReason: "nome_nao_reconhecido" | "versao_incompativel" | "potencia_incompativel" | "conflito" | null;
+  rejectReason: "nome_nao_reconhecido" | "versao_incompativel" | "potencia_incompativel" | "so_geracao_antiga" | "conflito" | null;
+  firstRegMin: string | null;
+  firstRegMax: string | null;
+  dimensionDiffs: DimensionDiff[];
   reasons: string[];
 }
 
@@ -134,6 +180,10 @@ export function catalogVersionTokens(car: Pick<CatalogCar, "model" | "version" |
   return tokens;
 }
 
+export function catalogMotorVersionTokens(car: Pick<CatalogCar, "model" | "version" | "brand">): string[] {
+  return catalogVersionTokens(car).filter(isMotorVersionToken);
+}
+
 export function catalogModelForQuery(car: Pick<CatalogCar, "brand" | "model" | "version">): { where: string; baseKey: string; versionTokens: string[] } {
   const id = vehicleIdentity(car.brand, car.model);
   const versionTokens = catalogVersionTokens(car);
@@ -156,14 +206,24 @@ export function groupRows(rows: RdwGroupRow[]): CandidateGroup[] {
     };
     const key = [normBrand(r.merk), normText(r.handelsbenaming), taBase(r.typegoedkeuringsnummer) ?? "", (r.variant ?? "").toUpperCase(), (r.uitvoering ?? "").toUpperCase(), dims.lengthMm, dims.widthMm, dims.heightMm, dims.wheelbaseMm].join("|");
     const cnt = typeof r.count === "number" ? r.count : Number(r.count ?? 1);
+    const regMin = parseRdwDate(r.first_reg_min);
+    const regMax = parseRdwDate(r.first_reg_max);
     const g = map.get(key);
-    if (g) { g.count += Number.isFinite(cnt) ? cnt : 1; }
-    else map.set(key, {
-      key, merk: r.merk, handelsbenaming: r.handelsbenaming,
-      typeApproval: r.typegoedkeuringsnummer ?? null, variant: r.variant ?? null, uitvoering: r.uitvoering ?? null,
-      dimensionsMm: dims, count: Number.isFinite(cnt) ? cnt : 1,
-      sampleKenteken: r.sample_kenteken ?? null, fuelSample: null,
-    });
+    if (g) {
+      g.count += Number.isFinite(cnt) ? cnt : 1;
+      if (regMin && (!g.firstRegMin || regMin < g.firstRegMin)) g.firstRegMin = regMin;
+      if (regMax && (!g.firstRegMax || regMax > g.firstRegMax)) g.firstRegMax = regMax;
+    } else {
+      map.set(key, {
+        key, merk: r.merk, handelsbenaming: r.handelsbenaming,
+        typeApproval: r.typegoedkeuringsnummer ?? null, variant: r.variant ?? null, uitvoering: r.uitvoering ?? null,
+        dimensionsMm: dims, count: Number.isFinite(cnt) ? cnt : 1,
+        sampleKenteken: r.sample_kenteken ?? null,
+        firstRegMin: regMin,
+        firstRegMax: regMax,
+        fuelSample: null,
+      });
+    }
   }
   return [...map.values()].sort((a, b) => b.count - a.count || (a.variant || "").localeCompare(b.variant || "") || (a.uitvoering || "").localeCompare(b.uitvoering || ""));
 }
@@ -214,44 +274,55 @@ export function fuelCompatibleLocal(catalogFuel: string | null | undefined, fuel
 }
 
 export function dimCheck(catalog: CatalogCar["dimensions"], dims: CandidateGroup["dimensionsMm"]): "match" | "close" | "conflict" | "unknown" {
-  const pairs: Array<[number | undefined, number | null]> = [
-    [catalog?.lengthMm, dims.lengthMm], [catalog?.widthMm, dims.widthMm], [catalog?.heightMm, dims.heightMm], [catalog?.wheelbaseMm, dims.wheelbaseMm ?? null],
-  ];
-  let compared = 0; let conflicts = 0; let matches = 0;
-  for (const [a, b] of pairs) {
-    if (typeof a !== "number" || !Number.isFinite(a)) continue; // catálogo sem valor: não compara
-    compared++;
-    if (typeof b !== "number" || !Number.isFinite(b)) { conflicts++; continue; } // falta no RDW = desacordo
-    const d = Math.abs(a - b);
-    if (d <= 10) matches++; else conflicts++;
-  }
-  if (compared === 0) return "unknown";
-  if (conflicts === 0) return "match";
-  if (matches > 0) return "close";
+  const diffs = dimensionDiffs(catalog, dims);
+  const compared = diffs.filter((d) => d.catalog != null);
+  if (compared.length === 0) return "unknown";
+  const mismatches = compared.filter((d) => d.rdw == null || d.deltaMm == null || Math.abs(d.deltaMm) > 10);
+  if (mismatches.length === 0) return "match";
+  if (mismatches.length < compared.length) return "close";
   return "conflict";
 }
 
-export function evalGroup(car: CatalogCar, g: CandidateGroup): GroupEval {
+export function dimensionDiffs(catalog: CatalogCar["dimensions"], dims: CandidateGroup["dimensionsMm"]): DimensionDiff[] {
+  const fields: Array<"lengthMm" | "widthMm" | "heightMm" | "wheelbaseMm"> = ["lengthMm", "widthMm", "heightMm", "wheelbaseMm"];
+  const out: DimensionDiff[] = [];
+  for (const field of fields) {
+    const a = (catalog as any)?.[field];
+    const b = (dims as any)?.[field];
+    const catalogVal = typeof a === "number" && Number.isFinite(a) ? a : null;
+    const rdwVal = typeof b === "number" && Number.isFinite(b) ? b : null;
+    const deltaMm = catalogVal != null && rdwVal != null ? Math.round((rdwVal - catalogVal) * 10) / 10 : null;
+    if (catalogVal != null || rdwVal != null) out.push({ field, catalog: catalogVal, rdw: rdwVal, deltaMm });
+  }
+  return out;
+}
+
+export function evalGroup(car: CatalogCar, g: CandidateGroup, now = new Date()): GroupEval {
   const carIdent = vehicleIdentity(car.brand, car.model);
   const carVersionTokens = catalogVersionTokens(car);
+  const carMotorTokens = catalogMotorVersionTokens(car);
   const carIdentFull = { ...carIdent, versionTokens: carVersionTokens, fullKey: carVersionTokens.length ? carIdent.baseKey + "__" + carVersionTokens.join(" ") : carIdent.baseKey };
 
   const rdwIdent = vehicleIdentity(g.merk, g.handelsbenaming);
   const rdwIdent2 = vehicleIdentity(g.merk, `${g.merk} ${g.handelsbenaming}`);
+  const rdwVer = rdwIdent.versionTokens.length > 0 ? rdwIdent : rdwIdent2;
+  const rdwMotorTokens = rdwVer.versionTokens.filter(isMotorVersionToken);
 
   const baseOk = sameBaseModel(carIdentFull, rdwIdent) || sameBaseModel(carIdentFull, rdwIdent2);
 
+  // versão/motorização: só tokens de motorização bloqueiam. Equipamento (TECH/DRIVE/GT-LINE/URBAN) é ignorado.
   let versionOk: boolean | "unknown" = "unknown";
   if (!baseOk) {
     versionOk = false;
-  } else if (carVersionTokens.length === 0) {
-    versionOk = "unknown";
+  } else if (carMotorTokens.length === 0) {
+    versionOk = "unknown"; // só equipamento ou sem versão => não bloquear
   } else {
-    const rdwVer = rdwIdent.versionTokens.length > 0 ? rdwIdent : rdwIdent2;
-    if (rdwVer.versionTokens.length === 0) {
-      versionOk = false; // catálogo tem versão mas registo não a explicita
+    if (rdwMotorTokens.length === 0) {
+      versionOk = false; // catálogo tem motorização mas registo não a explicita
     } else {
-      versionOk = versionCompatible(carIdentFull, rdwVer);
+      const carMotorIdent = { ...carIdentFull, versionTokens: carMotorTokens };
+      const rdwMotorIdent = { ...rdwVer, versionTokens: rdwMotorTokens };
+      versionOk = versionCompatible(carMotorIdent, rdwMotorIdent);
     }
   }
 
@@ -259,8 +330,7 @@ export function evalGroup(car: CatalogCar, g: CandidateGroup): GroupEval {
   let rejectReason: GroupEval["rejectReason"] = null;
   if (!baseOk) { reasons.push(`modelo base diferente: catálogo="${carIdentFull.baseKey}" rdw="${rdwIdent.baseKey}"`); rejectReason = "nome_nao_reconhecido"; }
   if (baseOk && versionOk === false) {
-    const rdwVer = rdwIdent.versionTokens.length > 0 ? rdwIdent : rdwIdent2;
-    reasons.push(`versão incompatível/não confirmada: catálogo="${carVersionTokens.join(" ")}" rdw="${rdwVer.versionTokens.join(" ")}"`);
+    reasons.push(`motorização/versão incompatível ou não confirmada: catálogo="${carMotorTokens.join(" ") || carVersionTokens.join(" ")}" rdw="${rdwMotorTokens.join(" ") || rdwVer.versionTokens.join(" ")}"`);
     rejectReason = "versao_incompativel";
   }
 
@@ -284,17 +354,29 @@ export function evalGroup(car: CatalogCar, g: CandidateGroup): GroupEval {
   }
 
   const dims = dimCheck(car.dimensions, g.dimensionsMm);
-  if (dims === "conflict") { reasons.push("dimensões em conflito (>10mm ou valor em falta)"); if (!rejectReason) rejectReason = "conflito"; }
+  const diffs = dimensionDiffs(car.dimensions, g.dimensionsMm);
+  const significantDiffs = diffs.filter((d) => d.catalog != null && (d.rdw == null || d.deltaMm == null || Math.abs(d.deltaMm) > 10));
+  if (significantDiffs.length > 0) {
+    const detail = significantDiffs.map((d) => `${d.field}: catálogo=${d.catalog ?? "?"} rdw=${d.rdw ?? "?"} delta=${d.deltaMm ?? "?"}mm`).join("; ");
+    reasons.push(`medidas_divergentes: ${detail}`);
+  }
 
-  // dims "close" = existe desacordo (delta>10mm ou valor em falta) => não compatível
-  const compatible = baseOk && versionOk !== false && fuelOk !== false && powerOk !== false && (dims === "match" || dims === "unknown");
+  const recent = isRecentRegistration(g.firstRegMax, now, 24);
+  if (recent === false) { reasons.push(`geração antiga: última matrícula ${rdwDateToIso(g.firstRegMax) ?? g.firstRegMax} (>24 meses)`); if (!rejectReason) rejectReason = "so_geracao_antiga"; }
+  if (recent === "unknown") { reasons.push("data de primeira matrícula em falta (não pode confirmar)"); }
+
+  // Medidas não excluem quando identidade/motorização/combustível/potência coincidem.
+  // Grupos sem matrícula recente (ou sem data) não são candidatos elegíveis.
+  const compatible = baseOk && versionOk !== false && fuelOk !== false && powerOk !== false && recent === true;
 
   return {
     groupKey: g.key, merk: g.merk, handelsbenaming: g.handelsbenaming, typeApproval: g.typeApproval, variant: g.variant, uitvoering: g.uitvoering,
     dimensionsMm: g.dimensionsMm, count: g.count, sampleKenteken: g.sampleKenteken,
     fuelTypes, hybridClass, maxPowerKw: maxKw, maxPowerHp: maxHp, continuousPowerKw: continuousKw,
-    checks: { baseModel: baseOk, version: versionOk, fuel: fuelOk, power: powerOk, dimensions: dims },
-    compatible, rejectReason, reasons,
+    checks: { baseModel: baseOk, version: versionOk, fuel: fuelOk, power: powerOk, dimensions: dims, recentRegistration: recent },
+    compatible, rejectReason, dimensionDiffs: diffs, reasons,
+    firstRegMin: g.firstRegMin ?? null,
+    firstRegMax: g.firstRegMax ?? null,
   };
 }
 
@@ -326,21 +408,41 @@ export function decideState(car: CatalogCar, evals: GroupEval[], opts: { truncat
   if (fetchError) return { state: "sem_registo", reason: `erro ao consultar RDW: ${fetchError}` };
   if (totalRows === 0) return { state: "sem_registo", reason: "nenhum registo RDW encontrado para o modelo base" };
 
-  const compatible = evals.filter((e) => e.compatible);
+  // Estado calculado só a partir de grupos cujo modelo base coincide.
+  const baseGroups = evals.filter((e) => e.checks.baseModel);
+  const pool = baseGroups.length > 0 ? baseGroups : evals;
+  const compatible = pool.filter((e) => e.compatible);
   const families = new Map<string, GroupEval[]>();
   for (const c of compatible) { const k = familyKey(c); const arr = families.get(k) ?? []; arr.push(c); families.set(k, arr); }
 
   if (compatible.length === 0) {
-    const reasons = evals.map((e) => e.rejectReason).filter(Boolean) as NonNullable<GroupEval["rejectReason"]>[];
-    const counts = { nome_nao_reconhecido: 0, versao_incompativel: 0, potencia_incompativel: 0, conflito: 0 };
-    for (const r of reasons) counts[r]++;
-    const parts = Object.entries(counts).filter(([, v]) => v > 0).map(([k, v]) => `${k}=${v}`);
+    if (baseGroups.length === 0) {
+      return { state: "nome_nao_reconhecido", reason: `nenhuma candidata corresponde ao modelo base (${evals.length} grupo(s))` };
+    }
+    const reasons = baseGroups.map((e) => e.rejectReason).filter(Boolean) as NonNullable<GroupEval["rejectReason"]>[];
+    const counts = { nome_nao_reconhecido: 0, versao_incompativel: 0, potencia_incompativel: 0, so_geracao_antiga: 0, conflito: 0 };
+    for (const r of reasons) counts[r as keyof typeof counts] = (counts[r as keyof typeof counts] ?? 0) + 1;
+    const parts = Object.entries(counts).filter(([, v]) => v > 0).map(([k, v]) => k + "=" + v);
+    // Se só há geração antiga (ou antiga + sem data) entre grupos do modelo base
+    const nonOld = baseGroups.filter((g) => g.checks.recentRegistration !== false);
+    const oldOnly = baseGroups.length > 0 && nonOld.length === 0;
+    if (oldOnly) {
+      return { state: "so_geracao_antiga", reason: `modelo encontrado mas só com matrículas antigas (>24 meses) (${baseGroups.length} grupo(s)): ${parts.join(", ")}` };
+    }
     const dominant = (Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "conflito") as DiagnosisState;
-    const state: DiagnosisState = (dominant === "nome_nao_reconhecido" || dominant === "versao_incompativel" || dominant === "potencia_incompativel") ? dominant : "conflito";
-    return { state, reason: `sem candidata compatível (${evals.length} grupo(s)): ${parts.join(", ") || "sem motivo"}` };
+    const state: DiagnosisState = (dominant === "versao_incompativel" || dominant === "potencia_incompativel" || dominant === "so_geracao_antiga") ? dominant : "conflito";
+    return { state, reason: `sem candidata compatível entre grupos do mesmo modelo (${baseGroups.length} grupo(s)): ${parts.join(", ") || "sem motivo"}` };
   }
 
   if (families.size !== 1) {
+    const fuel = (car.fuelType ?? "").toUpperCase();
+    const isHybrid = fuel === "HEV" || fuel === "PHEV" || fuel === "MHEV";
+    if (isHybrid) {
+      const withoutDims = new Set(compatible.map((c) => [taBase(c.typeApproval) ?? "", (c.variant ?? "").toUpperCase(), normText(c.handelsbenaming), String(c.checks.fuel), String(c.checks.power)].join("|")));
+      if (withoutDims.size === 1) {
+        return { state: "ambiguo", reason: `${families.size} famílias compatíveis mas distinguíveis apenas por medidas (${compatible.length} grupos); híbrido fica ambíguo` };
+      }
+    }
     return { state: "ambiguo", reason: `${families.size} famílias compatíveis (${compatible.length} grupos); falta evidência para escolher variante única` };
   }
 
@@ -352,11 +454,20 @@ export function decideState(car: CatalogCar, evals: GroupEval[], opts: { truncat
 
   const fuel = (car.fuelType ?? "").toUpperCase();
   const isHybrid = fuel === "HEV" || fuel === "PHEV" || fuel === "MHEV";
+  const compatGroups = [...families.values()][0];
+
+  const dimDivGroups = compatGroups.filter((g) => g.checks.dimensions !== "match" && g.checks.dimensions !== "unknown");
+  if (dimDivGroups.length > 0) {
+    const sample = dimDivGroups[0].dimensionDiffs.filter((d) => d.catalog != null && (d.rdw == null || d.deltaMm == null || Math.abs(d.deltaMm) > 10))
+      .map((d) => d.field + ":cat=" + d.catalog + "/rdw=" + d.rdw + "(Δ" + d.deltaMm + "mm)").join(", ");
+    return { state: "ambiguo", reason: "medidas_divergentes (" + dimDivGroups.length + " grupo(s)); não confirmar automaticamente. " + sample };
+  }
+
   if (!isHybrid) {
-    const powerVerified = [...families.values()][0].every((g) => g.checks.power === true);
+    const powerVerified = compatGroups.every((g) => g.checks.power === true);
     if (!powerVerified) return { state: "ambiguo", reason: "família única mas potência não verificada para todas as uitvoeringen" };
   } else {
-    const dimsOk = [...families.values()][0].every((g) => g.checks.dimensions === "match");
+    const dimsOk = compatGroups.every((g) => g.checks.dimensions === "match");
     if (!dimsOk) return { state: "ambiguo", reason: "híbrido: família única mas medidas não coincidem totalmente (tolerância 10 mm)" };
   }
 
@@ -364,7 +475,8 @@ export function decideState(car: CatalogCar, evals: GroupEval[], opts: { truncat
 }
 
 async function fetchAllGroups(where: string, carId: string): Promise<{ rows: RdwGroupRow[]; truncated: boolean; pages: number }> {
-  const base = `${API}/m9d7-ebf2.json?$select=${encodeURIComponent("merk,handelsbenaming,typegoedkeuringsnummer,variant,uitvoering,lengte,breedte,hoogte_voertuig,wielbasis,count(*) as count,min(kenteken) as sample_kenteken")}&$group=${encodeURIComponent("merk,handelsbenaming,typegoedkeuringsnummer,variant,uitvoering,lengte,breedte,hoogte_voertuig,wielbasis")}&$where=${encodeURIComponent(where)}&$order=${encodeURIComponent("handelsbenaming,variant,uitvoering,lengte,breedte,hoogte_voertuig,wielbasis")}&$limit=500`;
+  // datum_eerste_toelating (YYYYMMDD) = primeira matrícula. min/max por grupo para detetar geração ativa.
+  const base = `${API}/m9d7-ebf2.json?$select=${encodeURIComponent("merk,handelsbenaming,typegoedkeuringsnummer,variant,uitvoering,lengte,breedte,hoogte_voertuig,wielbasis,count(*) as count,min(kenteken) as sample_kenteken,min(datum_eerste_toelating) as first_reg_min,max(datum_eerste_toelating) as first_reg_max")}&$group=${encodeURIComponent("merk,handelsbenaming,typegoedkeuringsnummer,variant,uitvoering,lengte,breedte,hoogte_voertuig,wielbasis")}&$where=${encodeURIComponent(where)}&$order=${encodeURIComponent("handelsbenaming,variant,uitvoering,lengte,breedte,hoogte_voertuig,wielbasis")}&$limit=500`;
   const rows: RdwGroupRow[] = [];
   let offset = 0;
   let pages = 0;
@@ -409,7 +521,7 @@ export async function diagnoseCar(car: CatalogCar): Promise<CarDiagnosis> {
     catch { g.fuelSample = []; }
   }
 
-  const evals = groups.map((g) => evalGroup(car, g));
+  const evals = groups.map((g) => evalGroup(car, g, new Date()));
   const { state, reason } = decideState(car, evals, { truncated, fetchError, totalRows: rows.length });
   const confirmed = confirmedFieldsFrom(evals);
 
