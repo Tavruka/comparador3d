@@ -158,9 +158,9 @@ export default function App() {
           <Search size={15} />
           <kbd className="num hidden text-xs text-zinc-400 lg:inline">{SHORTCUT}</kbd>
         </button>
-        <button type="button" className="btn shrink-0" onClick={openGarage} aria-label={`Minha Garagem (${saved.length} guardados)`}>
+        <button type="button" className="btn shrink-0" onClick={openGarage} aria-label={`Favoritos (${saved.length} guardados)`}>
           <Heart size={15} />
-          <span className="hidden lg:inline">Minha Garagem</span>
+          <span className="hidden lg:inline">Favoritos</span>
           <span className="num" aria-hidden="true">{saved.length}</span>
         </button>
       </nav>
@@ -209,9 +209,9 @@ export default function App() {
           >
             <div className="mb-3 flex items-center justify-between">
               <h2 id="garage-title" className="font-title text-xl">
-                Minha Garagem
+                Favoritos
               </h2>
-              <button type="button" className="icon" onClick={() => setGarage(false)} aria-label="Fechar Minha Garagem">
+              <button type="button" className="icon" onClick={() => setGarage(false)} aria-label="Fechar Favoritos">
                 <X size={18} />
               </button>
             </div>
@@ -255,7 +255,7 @@ export default function App() {
                     type="button"
                     className="icon text-zinc-400 hover:text-white"
                     onClick={() => toggleFav(car.id)}
-                    aria-label={`Remover ${name(car)} da garagem`}
+                    aria-label={`Remover ${name(car)} dos favoritos`}
                   >
                     <X size={14} />
                   </button>
