@@ -8,7 +8,7 @@ import CarModel, { type ModelReport } from './CarModel'
 import Atmosphere from '../three/Atmospheres'
 import CameraDirector from '../three/CameraDirector'
 import WindStreams from '../three/WindStreams'
-import { BayLines, Clearance } from '../three/ParkingBay'
+import { BayLines, Clearance, GarageRoom, GarageRulers } from '../three/ParkingBay'
 import { BAY, assessGarage, type GarageBay } from '../lib/garage'
 import { scanUniform } from '../three/materials'
 import { ATMOSPHERES, SLOT_COLORS, type AtmosphereId, type CameraView, type Slot, type ViewMode } from '../lib/theme'
@@ -42,6 +42,10 @@ export interface SceneSettings {
   /** Teste de garagem: lugar configurável em mm. */
   garage: boolean
   garageBay?: GarageBay
+  /** Na garagem vê-se um carro de cada vez. */
+  garageSlot?: 'A' | 'B'
+  /** Ecrã estreito: na vista de topo da garagem o carro fica ao alto. */
+  portrait?: boolean
 }
 
 interface Scene3DProps extends SceneSettings {
@@ -162,8 +166,8 @@ function Scanner({
 
 function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Scene3DProps & { animate: boolean; lowQuality: boolean }) {
   const { mode, view, atmosphere, cinema, garage } = settings
-  const singleCar = mode === 'single'
-  const overlay = mode === 'overlay'
+  const singleCar = mode === 'single' || garage
+  const overlay = mode === 'overlay' && !garage
   const light = ATMOSPHERES[atmosphere].light
   const view3d: CameraView = cinema ? '3d' : view
   const sizeA = metres(a.car)
@@ -171,10 +175,11 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
 
   const activeBay = settings.garageBay ?? BAY
   const bay = { length: activeBay.comprimento / 1000, width: activeBay.largura / 1000 }
+  const soloSlot: Slot = garage && mode !== 'single' ? (settings.garageSlot ?? 'A') : 'A'
   const layout = computeLayout({
-    mode,
+    mode: singleCar ? 'single' : mode,
     view: view3d,
-    a: sizeA,
+    a: soloSlot === 'B' ? sizeB : sizeA,
     b: sizeB,
     align: settings.overlayAlign,
     garage,
@@ -184,16 +189,21 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
   const cotas = settings.showDimensions && !cinema
   const tagged = Boolean(tags) && view3d === '3d' && !overlay && !cinema && !garage
   // Espaço livre por cima dos carros para as etiquetas não ficarem cortadas.
-  const bounds = tagged ? { ...layout.bounds, yMax: layout.bounds.yMax + 1.1 } : layout.bounds
+  const room = {
+    xMin: -bay.width / 2 - 0.5,
+    xMax: bay.width / 2 + 0.5,
+    yMin: -0.25,
+    yMax: activeBay.altura / 1000 + 0.3,
+    zMin: -bay.length / 2 - 0.5,
+    zMax: bay.length / 2 + 0.5,
+  }
+  const bounds = garage ? room : tagged ? { ...layout.bounds, yMax: layout.bounds.yMax + 1.1 } : layout.bounds
   const dimensionKeys = (settings.dimensions ?? DEFAULT_DIMENSIONS[view3d]).filter((key) => VIEW_DIMENSIONS[view3d].includes(key))
 
+  const solo = soloSlot === 'B' ? ([['B', b, sizeB, layout.a]] as const) : ([['A', a, sizeA, layout.a]] as const)
   const activeSlots = singleCar
-    ? ([['A', a, sizeA, layout.a]] as const)
+    ? solo
     : ([['A', a, sizeA, layout.a], ['B', b, sizeB, layout.b]] as const)
-
-  const worst = [a.car, b.car]
-    .map((c) => assessGarage(c, activeBay).status)
-    .sort((x, y) => ['critico', 'justo', 'ok'].indexOf(x) - ['critico', 'justo', 'ok'].indexOf(y))[0]
 
   const car = (slot: Slot, config: SlotConfig) => (
     <CarModel
@@ -212,7 +222,7 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
 
   return (
     <>
-      <CameraDirector view={view3d} bounds={bounds} cinema={cinema} raised={cotas && !overlay} rear={Boolean(settings.rear)} />
+      <CameraDirector view={view3d} bounds={bounds} cinema={cinema} raised={cotas && !overlay} rear={Boolean(settings.rear)} vertical={garage && Boolean(settings.portrait)} inset={garage && !settings.portrait && !cinema ? 300 : 0} />
       <Atmosphere id={atmosphere} animate={animate} lowQuality={lowQuality} />
 
       {/* Lateral separada: guia vertical que alinha as extremidades dianteiras. */}
@@ -237,20 +247,14 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
             </Html>
           )}
           {atmosphere === 'tunnel' && !overlay && <WindStreams length={size.length} width={size.width} height={size.height} animate={animate} />}
-          {garage && !overlay && <BayLines status={assessGarage(config.car, activeBay).status} light={light} bay={activeBay} />}
-          {garage && (
-            <Clearance
-              car={config.car}
-              light={light}
-              bay={activeBay}
-              labelZ={size.length / 2 - (slot === 'A' ? 0.15 : 1.1)}
-              showLabels={!cinema && view3d === 'topo'}
-            />
-          )}
+          {garage && <BayLines status={assessGarage(config.car, activeBay).status} light={light} bay={activeBay} />}
+          {garage && <Clearance car={config.car} light={light} bay={activeBay} />}
+          {garage && cotas && <GarageRulers car={config.car} view={view3d} bay={activeBay} />}
         </Stage>
       ))}
 
-      {cotas &&
+      {/* Na garagem as medidas do carro dão lugar às réguas dos vãos. */}
+      {cotas && !garage &&
         activeSlots.map(([slot, config, , placement]) => (
           <Dimensions
             key={`dim-${slot}`}
@@ -264,10 +268,10 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
             light={light}
           />
         ))}
-      {cotas && <LabelGuard active />}
+      {cotas && !garage && <LabelGuard active />}
 
       {atmosphere === 'tunnel' && overlay && <WindStreams {...sizeA} animate={animate} />}
-      {garage && overlay && <BayLines status={worst} light={light} bay={activeBay} />}
+      {garage && <GarageRoom bay={activeBay} light={light} ceiling={view3d !== 'topo'} />}
       <Scanner length={Math.max(sizeA.length, sizeB.length)} width={Math.max(sizeA.width, sizeB.width) * 0.72} animate={animate} light={light} showLine={overlay} />
     </>
   )

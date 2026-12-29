@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
-import { GarageControls } from '../infographics/GarageSchematic'
+import { GarageControls, GarageVerdict } from '../infographics/GarageSchematic'
 import LegalModal from './LegalModal'
 import { num } from '../../lib/format'
-import { BAY, GARAGE_COLORS, assessGarage, type GarageBay } from '../../lib/garage'
+import { BAY, type GarageBay } from '../../lib/garage'
 import { FEATURE_CATEGORY_LABELS, getFeatureDef, type FeatureCategory } from '../../lib/extractFeatures'
 import { SLOT_COLORS, type Slot } from '../../lib/theme'
 import type { Car, MeasureKey } from '../../data/cars'
@@ -447,23 +447,9 @@ export default function SpecsDrawer({
         <Section title="Garagem">
           <div className="space-y-2">
             {onChangeGarageBay && <GarageControls bay={garageBay} onChange={onChangeGarageBay} />}
-            {shown.map(([slot, car]) => {
-              const result = assessGarage(car, garageBay)
-              const width = car.dimensoes_mm.largura_com_espelhos ?? car.dimensoes_mm.largura
-              const side = Math.floor((garageBay.largura - width) / 20)
-              return (
-                <p key={slot} className="flex items-start gap-2 text-[11px] leading-snug">
-                  <SlotLetter slot={slot} />
-                  <span>
-                    <b style={{ color: GARAGE_COLORS[result.status] }}>{result.message}</b>
-                    <span className="block text-white/60">
-                      {side} cm de cada lado · {result.length} cm no comprimento
-                      {car.dimensoes_mm.largura_com_espelhos == null ? ' · sem contar espelhos' : ''}
-                    </span>
-                  </span>
-                </p>
-              )
-            })}
+            {shown.map(([slot, car]) => (
+              <GarageVerdict key={slot} car={car} slot={slot} bay={garageBay} />
+            ))}
           </div>
         </Section>
 

@@ -13,6 +13,10 @@ interface DirectorProps {
   raised: boolean
   /** Vista 3D a partir da traseira (3/4 traseiro). */
   rear?: boolean
+  /** Vista de topo com o comprimento na vertical (frente para cima). */
+  vertical?: boolean
+  /** Píxeis tapados à direita por um painel: o conjunto é centrado no espaço que sobra. */
+  inset?: number
 }
 
 const { ACTION } = CameraControlsImpl
@@ -20,7 +24,7 @@ const { ACTION } = CameraControlsImpl
 const centreOf = (b: SceneBounds): [number, number, number] => [(b.xMin + b.xMax) / 2, (b.yMin + b.yMax) / 2, (b.zMin + b.zMax) / 2]
 
 /** Vistas técnicas: projeção ortográfica, sem perspetiva, com uma escala única para o conjunto. */
-function OrthoRig({ view, bounds }: { view: Exclude<CameraView, '3d'>; bounds: SceneBounds }) {
+function OrthoRig({ view, bounds, vertical = false, inset = 0 }: { view: Exclude<CameraView, '3d'>; bounds: SceneBounds; vertical?: boolean; inset?: number }) {
   const cam = useRef<THREE.OrthographicCamera>(null)
   const size = useThree((s) => s.size)
   const { xMin, xMax, yMin, yMax, zMin, zMax } = bounds
@@ -31,8 +35,10 @@ function OrthoRig({ view, bounds }: { view: Exclude<CameraView, '3d'>; bounds: S
     if (!camera) return
     // Margem em píxeis para as etiquetas das cotas não ficarem cortadas.
     const padX = Math.min(96, Math.max(34, size.width * 0.085))
+    // Só há painel por cima da cena quando ela é larga.
+    const covered = size.width >= 900 ? inset : 0
     const padY = Math.min(84, Math.max(34, size.height * 0.09))
-    const availableW = Math.max(120, size.width - padX * 2)
+    const availableW = Math.max(120, size.width - covered - padX * 2)
     const availableH = Math.max(120, size.height - padY * 2)
     const distance = 40
 
@@ -49,6 +55,11 @@ function OrthoRig({ view, bounds }: { view: Exclude<CameraView, '3d'>; bounds: S
       worldH = yMax - yMin
       camera.up.set(0, 1, 0)
       camera.position.set(cx, cy, cz + distance)
+    } else if (vertical) {
+      worldW = xMax - xMin
+      worldH = zMax - zMin
+      camera.up.set(0, 0, 1)
+      camera.position.set(cx, cy + distance, cz)
     } else {
       // Topo: comprimento na horizontal (frente à direita) e largura na vertical.
       worldW = zMax - zMin
@@ -66,8 +77,10 @@ function OrthoRig({ view, bounds }: { view: Exclude<CameraView, '3d'>; bounds: S
     // Zoom = píxeis por metro, calculado para o conjunto (nunca por carro).
     camera.zoom = Math.min(availableW / worldW, availableH / worldH)
     camera.lookAt(cx, cy, cz)
+    // Desloca a câmara, sem descentrar a projeção (os efeitos de imagem ficam pretos com ela descentrada).
+    camera.translateX(covered / 2 / camera.zoom)
     camera.updateProjectionMatrix()
-  }, [view, xMin, xMax, yMin, yMax, zMin, zMax, cx, cy, cz, size.width, size.height])
+  }, [view, xMin, xMax, yMin, yMax, zMin, zMax, cx, cy, cz, size.width, size.height, vertical, inset])
 
   return <OrthographicCamera ref={cam} makeDefault />
 }
@@ -143,8 +156,8 @@ function PerspectiveRig({ bounds, cinema, raised, rear = false }: { bounds: Scen
   )
 }
 
-export default function CameraDirector({ view, bounds, cinema, raised, rear }: DirectorProps) {
+export default function CameraDirector({ view, bounds, cinema, raised, rear, vertical, inset }: DirectorProps) {
   const effective: CameraView = cinema ? '3d' : view
   if (effective === '3d') return <PerspectiveRig bounds={bounds} cinema={cinema} raised={raised} rear={rear} />
-  return <OrthoRig view={effective} bounds={bounds} />
+  return <OrthoRig view={effective} bounds={bounds} vertical={vertical} inset={inset} />
 }

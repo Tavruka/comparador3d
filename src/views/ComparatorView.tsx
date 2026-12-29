@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
-import { ArrowLeftRight } from 'lucide-react'
+import { ArrowLeftRight, ChevronDown } from 'lucide-react'
 import Scene3D, { type SceneSettings } from '../components/Scene3D'
 import CarTag from '../components/hud/CarTag'
 import { resumoTroca } from '../lib/resumoTroca'
@@ -9,8 +9,8 @@ import DeltaPill from '../components/hud/DeltaPill'
 import Disclaimer from '../components/hud/Disclaimer'
 import SizeDelta from '../components/hud/SizeDelta'
 import KpiStrip from '../components/infographics/KpiStrip'
-import GarageSchematic, { GarageControls } from '../components/infographics/GarageSchematic'
-import { loadGarageBay, saveGarageBay, type GarageBay } from '../lib/garage'
+import { GarageControls, GarageVerdict } from '../components/infographics/GarageSchematic'
+import { GARAGE_COLORS, assessGarage, loadGarageBay, saveGarageBay, type GarageBay } from '../lib/garage'
 import Dock from '../components/hud/Dock'
 import ImportModal from '../components/hud/ImportModal'
 import SearchModal from '../components/hud/SearchModal'
@@ -62,6 +62,8 @@ function loadPrefs(): Partial<SavedPrefs> | null {
 const NARROW = '(max-width: 639px)'
 /** Abaixo disto, as etiquetas presas aos carros colidem: ficam nos cantos. */
 const ROOMY = '(min-width: 1280px)'
+/** Telemóvel: a garagem vista de cima fica com o carro ao alto. */
+const PORTRAIT = '(max-width: 767px)'
 function useMedia(media: string) {
   return useSyncExternalStore(
     (notify) => {
@@ -100,6 +102,7 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
   const [specsOpen, setSpecsOpen] = useState(() => Boolean(savedPrefs?.specsOpen))
   const [showDetailedDiff, setShowDetailedDiff] = useState(false)
   const [garageBay, setGarageBay] = useState<GarageBay>(loadGarageBay)
+  const [garageSlot, setGarageSlot] = useState<'A' | 'B'>('A')
 
   const changeGarageBay = useCallback((next: GarageBay) => {
     setGarageBay(next)
@@ -204,6 +207,7 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
   const isSingle = mode === 'single'
   const narrow = useMedia(NARROW)
   const roomy = useMedia(ROOMY)
+  const portrait = useMedia(PORTRAIT)
   const caption = sceneCaption(isSingle ? [['A', reports[carA.id]]] : [['A', reports[carA.id]], ['B', reports[carB.id]]])
   const swap = (
     <button
@@ -216,7 +220,7 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
       <ArrowLeftRight size={14} />
     </button>
   )
-  const diffControls = !specsOpen && !isSingle && (
+  const diffControls = !specsOpen && !isSingle && !settings.garage && (
     <>
       <button
         type="button"
@@ -240,7 +244,6 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
       slot={slot}
       car={slot === 'A' ? carA : carB}
       other={isSingle ? undefined : slot === 'A' ? carB : carA}
-      garage={settings.garage}
       leader={leader}
       compact={narrow}
       onOpenCatalog={() => setCatalogSlot(slot)}
@@ -249,7 +252,49 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
   )
   // Na vista 3D lado a lado as etiquetas seguem os carros; nas outras ficam nos cantos.
   const follow = roomy && !specsOpen && !cinema && !settings.garage && mode !== 'overlay' && settings.view === '3d'
-  const summary = isSingle ? null : resumoTroca(carA, carB)
+  const summary = isSingle || settings.garage ? null : resumoTroca(carA, carB)
+  const shownSlot = isSingle ? 'A' : garageSlot
+  const garageSwitcher = !isSingle && (
+        <div role="group" aria-label="Carro na garagem" className="flex rounded-lg border border-white/15 bg-black/40 p-0.5">
+          {(['A', 'B'] as const).map((slot) => {
+            const on = shownSlot === slot
+            return (
+              <button
+                key={slot}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setGarageSlot(slot)}
+                className="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 text-[11px] font-semibold"
+                style={on ? { background: SLOT_COLORS[slot], color: '#05070a' } : { color: SLOT_COLORS[slot] }}
+              >
+                <span className="num">[{slot}]</span>
+                <span className="truncate">{(slot === 'A' ? carA : carB).modelo}</span>
+              </button>
+            )
+          })}
+        </div>
+  )
+  const garageDetails = (
+    <>
+      <GarageVerdict car={shownSlot === 'A' ? carA : carB} slot={shownSlot} bay={garageBay} />
+      {/* No telemóvel as medidas começam fechadas, para a cena não ficar escondida. */}
+      <details key={narrow ? 'narrow' : 'wide'} open={!narrow} className="group">
+        <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between rounded-lg border border-white/15 px-3 text-[11px] text-white/80 group-open:mb-2 [&::-webkit-details-marker]:hidden">
+          Medidas da minha garagem
+          <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
+        </summary>
+        <GarageControls bay={garageBay} onChange={changeGarageBay} />
+      </details>
+    </>
+  )
+  const garageBox = 'pointer-events-auto w-72 max-w-full space-y-2 rounded-xl border border-white/10 bg-[#0a0c12]/85 p-2 backdrop-blur'
+  const garagePanel = (
+    <div className={garageBox}>
+      {garageSwitcher}
+      {garageDetails}
+    </div>
+  )
+  const garageStatus = assessGarage(shownSlot === 'A' ? carA : carB, garageBay)
 
   return (
     <div
@@ -260,43 +305,39 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
 
       {/* Coluna esquerda: cena a toda a altura e comandos. */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        {!cinema && narrow && (
+        {!cinema && narrow && !settings.garage && (
           <div className={`grid shrink-0 items-stretch gap-2 px-2 pt-2 ${isSingle ? '' : 'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'}`}>
             {tag('A')}
             {!isSingle && <div className="self-center">{swap}</div>}
             {!isSingle && tag('B')}
           </div>
         )}
+        {/* No telemóvel só a escolha e o veredito ficam por cima, para o carro caber no ecrã. */}
+        {!cinema && portrait && settings.garage && !specsOpen && (
+          <div className="flex shrink-0 flex-col items-center gap-1 px-2 pt-2">
+            <div className="w-72 max-w-full">{garageSwitcher}</div>
+            <b className="text-xs" style={{ color: GARAGE_COLORS[garageStatus.status] }}>{garageStatus.message}</b>
+          </div>
+        )}
         {!cinema && narrow && !specsOpen && (
           <div className="flex shrink-0 flex-col items-center gap-1.5 px-2 pt-1.5">
             {diffControls}
             {isSingle && <KpiStrip a={carA} single />}
-            {isSingle && settings.garage && (
-              <div className="w-full max-w-72 space-y-2">
-                <GarageControls bay={garageBay} onChange={changeGarageBay} />
-                <GarageSchematic car={carA} slot="A" bay={garageBay} />
-              </div>
-            )}
           </div>
         )}
 
         <div
-          className={`relative w-full min-w-0 touch-none ${cinema ? 'min-h-0 flex-1' : 'h-[50dvh] min-h-[320px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink'} ${!cinema && !narrow ? 'sm:h-[64dvh]' : ''}`}
+          className={`relative w-full min-w-0 touch-none ${cinema ? 'min-h-0 flex-1' : settings.garage && portrait ? 'h-[calc(100dvh-21rem)] min-h-[380px] shrink-0' : 'h-[50dvh] min-h-[320px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink'} ${!cinema && !narrow && !(settings.garage && portrait) ? 'sm:h-[64dvh]' : ''}`}
         >
-          <Scene3D a={config(carA)} b={config(carB)} {...settings} garageBay={garageBay} reports={reports} onReport={onReport} tags={follow ? { A: tag('A', true), B: tag('B', true) } : undefined} />
+          <Scene3D a={config(carA)} b={config(carB)} {...settings} garageBay={garageBay} garageSlot={garageSlot} portrait={portrait} reports={reports} onReport={onReport} tags={follow ? { A: tag('A', true), B: tag('B', true) } : undefined} />
 
           {!cinema && !narrow && (
             <>
-              {!follow && <div className="pointer-events-none absolute top-3 left-3 z-10">{tag('A')}</div>}
+              {!follow && !settings.garage && <div className="pointer-events-none absolute top-3 left-3 z-10">{tag('A')}</div>}
               <div className="pointer-events-none absolute top-3 right-3 z-10 flex flex-col items-end gap-2">
-                {!follow && !isSingle && tag('B')}
-                {isSingle && !specsOpen && <KpiStrip a={carA} single />}
-                {isSingle && settings.garage && (
-                  <div className="pointer-events-auto w-72 max-w-full space-y-2">
-                    <GarageControls bay={garageBay} onChange={changeGarageBay} />
-                    <GarageSchematic car={carA} slot="A" bay={garageBay} />
-                  </div>
-                )}
+                {!follow && !isSingle && !settings.garage && tag('B')}
+                {isSingle && !specsOpen && !settings.garage && <KpiStrip a={carA} single />}
+                {settings.garage && !portrait && garagePanel}
               </div>
               {!isSingle && (
                 <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex flex-col items-center gap-1.5">
@@ -318,6 +359,12 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
             </span>
           )}
         </div>
+
+        {!cinema && portrait && settings.garage && !specsOpen && (
+          <div className="flex shrink-0 justify-center px-2 py-2">
+            <div className={garageBox}>{garageDetails}</div>
+          </div>
+        )}
 
         {!cinema && (
           <footer className="sticky bottom-0 z-20 flex shrink-0 flex-col items-center gap-1.5 bg-[#0B0D10]/90 px-3 pt-2 pb-3 backdrop-blur-md sm:gap-2 sm:px-7 sm:pb-4 lg:static lg:bg-transparent lg:backdrop-blur-none">

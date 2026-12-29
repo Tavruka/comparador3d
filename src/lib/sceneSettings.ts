@@ -9,7 +9,9 @@ import type { ModelReport } from '../components/CarModel'
  * - Rodar carros desliga-se ao mudar de vista; a traseira só vale enquanto não se escolhe outra vista.
  */
 export function nextSceneSettings(prev: SceneSettings, patch: Partial<SceneSettings>): SceneSettings {
-  const view = patch.view ?? prev.view
+  // Ao entrar na garagem abre-se a vista de topo, salvo se for pedida outra.
+  const asked = patch.view ?? (patch.garage && !prev.garage ? 'topo' : undefined)
+  const view = asked ?? prev.view
   const viewChanged = patch.view !== undefined && patch.view !== prev.view
   const rear = patch.rear ?? (patch.view !== undefined ? false : (prev.rear ?? false))
   return {

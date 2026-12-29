@@ -1,7 +1,6 @@
 /** Etiqueta compacta de um carro sobre a cena: letra, nome e três valores. */
 import { Pencil } from 'lucide-react'
 import { num } from '../../lib/format'
-import { assessGarage, GARAGE_COLORS } from '../../lib/garage'
 import { brandLabel, energyKpi, splitFamilyVersion } from '../../lib/catalogPresentation'
 import { SLOT_COLORS, type Slot } from '../../lib/theme'
 import type { Car } from '../../data/cars'
@@ -13,14 +12,13 @@ interface Props {
   other?: Car
   onOpenCatalog: () => void
   onEdit: () => void
-  garage: boolean
   /** Desenha a linha guia até ao carro. */
   leader?: boolean
   /** Versão estreita, para a faixa do telemóvel. */
   compact?: boolean
 }
 
-export default function CarTag({ slot, car, other, onOpenCatalog, onEdit, garage, leader, compact }: Props) {
+export default function CarTag({ slot, car, other, onOpenCatalog, onEdit, leader, compact }: Props) {
   const color = SLOT_COLORS[slot]
   const family = splitFamilyVersion(car.modelo)
   const energy = energyKpi(car)
@@ -30,7 +28,6 @@ export default function CarTag({ slot, car, other, onOpenCatalog, onEdit, garage
     { id: 'energia', text: energy.kind === 'missing' ? 'Autonomia sem dados' : energy.kind === 'range' ? `${energy.value} ${energy.label}` : `${energy.label} ${energy.value}`, better: 0, unit: '', note: energy.note },
     { id: 'mala', text: car.dimensoes_mm.bagageira_litros != null ? `${num(car.dimensoes_mm.bagageira_litros)} L` : 'Bagageira sem dados', better: extra(car.dimensoes_mm.bagageira_litros, other?.dimensoes_mm.bagageira_litros), unit: 'L' },
   ]
-  const clearance = garage ? assessGarage(car) : null
 
   return (
     <div className="pointer-events-auto flex flex-col items-center">
@@ -68,11 +65,6 @@ export default function CarTag({ slot, car, other, onOpenCatalog, onEdit, garage
             </li>
           ))}
         </ul>
-        {clearance && (
-          <p className="mt-1 text-[10px] tabular-nums" style={{ color: GARAGE_COLORS[clearance.status] }}>
-            {clearance.side < 0 ? `${-clearance.side} cm a mais por lado` : `${clearance.side} cm de folga por lado`} · {clearance.message}
-          </p>
-        )}
         {car.fonte && !compact && (
           <a className="mt-1 block text-[10px] text-white/50 underline hover:text-white" href={car.fonte.url} target="_blank" rel="noreferrer">
             Verificar na página ↗

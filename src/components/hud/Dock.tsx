@@ -34,6 +34,12 @@ function Button({ active, onClick, title, children, ...rest }: {
 export default function Dock({ settings: s, update, onOpenSpecs, specsOpen, onToggleChat, chatOpen, onOpenSearch }: DockProps) {
   const [moreOpen, setMoreOpen] = useState(false)
   const moreRef = useRef<HTMLDivElement>(null)
+  // Na garagem vê-se um carro: o Dock mostra Unitário sem apagar o modo escolhido antes.
+  const shownMode = s.garage ? 'single' : s.mode
+  const chooseMode = (mode: SceneSettings['mode']) => {
+    if (s.garage && mode === 'single') return
+    update(s.garage ? { mode, garage: false } : { mode })
+  }
   const dimView: CameraView = s.cinema ? '3d' : s.view
   const visibleKeys = VIEW_DIMENSIONS[dimView]
   const currentDims = (s.dimensions ?? DEFAULT_DIMENSIONS[dimView]).filter((key) => visibleKeys.includes(key))
@@ -100,13 +106,13 @@ export default function Dock({ settings: s, update, onOpenSpecs, specsOpen, onTo
 
       <div className="flex max-w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         <div role="group" aria-label="Disposição" className="chip flex">
-          <Button title="Modo unitário (1 carro)" active={s.mode === 'single'} onClick={() => update({ mode: 'single' })}>
+          <Button title="Modo unitário (1 carro)" active={shownMode === 'single'} onClick={() => chooseMode('single')}>
             <Square size={15} /> Unitário
           </Button>
-          <Button title="Lado a lado" active={s.mode === 'side'} onClick={() => update({ mode: 'side' })}>
+          <Button title="Lado a lado" active={shownMode === 'side'} onClick={() => chooseMode('side')}>
             <Columns2 size={15} /> Lado a lado
           </Button>
-          <Button title="Sobreposição holográfica" active={s.mode === 'overlay'} onClick={() => update({ mode: 'overlay' })}>
+          <Button title="Sobreposição holográfica" active={shownMode === 'overlay'} onClick={() => chooseMode('overlay')}>
             <Layers size={15} /> Sobreposição
           </Button>
         </div>
