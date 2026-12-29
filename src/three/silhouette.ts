@@ -7,15 +7,6 @@ import { vehicleType } from '../lib/vehicleType'
  */
 export type SilhouetteType = 'citadino' | 'compacto' | 'berlina' | 'carrinha' | 'suv' | 'coupe'
 
-export const SILHOUETTE_LABELS: Record<SilhouetteType, string> = {
-  citadino: 'Citadino',
-  compacto: 'Compacto',
-  coupe: 'Coupé',
-  berlina: 'Berlina',
-  suv: 'SUV',
-  carrinha: 'Carrinha',
-}
-
 /** A silhueta segue o mesmo tipo usado nos filtros. */
 export function silhouetteType(car: Pick<Car, 'bodyStyle' | 'segmento'> & { dimensoes_mm: Pick<Car['dimensoes_mm'], 'comprimento'> }): SilhouetteType {
   return vehicleType(car)
@@ -36,5 +27,3 @@ export const SIDE_PROFILES: Record<SilhouetteType, [number, number][]> = {
 
 /** Entre eixos assumido (fração do comprimento) quando o catálogo não o tem. */
 export const DEFAULT_WHEELBASE_RATIO = 0.6
-
-/** Altura do perfil (v) num dado u, por interpolação linear entre os pontos. */

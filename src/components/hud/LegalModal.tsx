@@ -82,7 +82,7 @@ export default function LegalModal({ open, onClose }: LegalModalProps) {
             <p>
               As especificações públicas são compiladas a partir de informação publicada pelos fabricantes nas suas
               páginas e fichas técnicas oficiais, complementada por recolha própria e registos públicos de homologação.
-              Podem variar consoante a versão, o equipamento ou o ano-modelo. Os dados são apresentados sem preços e
+              Podem variar consoante a versão, o equipamento ou o ano-modelo. Os dados do catálogo público são apresentados sem preços e
               sem indicação individual da página de origem.
             </p>
             <ul className="list-disc space-y-1 pl-4 text-white/70">

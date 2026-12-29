@@ -27,16 +27,44 @@ const PORT = Number(process.env.PORT ?? 3001)
 
 /**
  * Chat do consultor automóvel.
- * Body: { prompt: string, model?: string }
+ * Body: { prompt: string, model?: string (aceite apenas se constar em GROQ_ALLOWED_MODELS) }
  * Usa Groq se GROQ_API_KEY existir; senão cai no OpenCode Zen/Ollama do llmClient.
  */
 const chatHits = new Map<string, { day: string; dayCount: number; recent: number[] }>()
 const CHAT_LIMIT_PER_MIN = Number(process.env.CHAT_LIMIT_PER_MIN ?? 5)
-const CHAT_LIMIT_PER_DAY = Number(process.env.CHAT_LIMIT_PER_DAY ?? 30)
+const CHAT_LIMIT_PER_DAY = Number(process.env.CHAT_LIMIT_PER_DAY ?? 20)
+const MAX_PROMPT_CHARS = 12_000
+const DEFAULT_GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b'
+const ALLOWED_GROQ_MODELS = new Set(
+  (process.env.GROQ_ALLOWED_MODELS ?? '')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean),
+)
 
-function allowChatRequest(ip: string): { ok: true } | { ok: false; error: string } {
+function resolveGroqModel(requested: unknown): string {
+  if (
+    typeof requested === 'string' &&
+    ALLOWED_GROQ_MODELS.size > 0 &&
+    ALLOWED_GROQ_MODELS.has(requested.trim())
+  ) {
+    return requested.trim()
+  }
+  return DEFAULT_GROQ_MODEL
+}
+
+function pruneChatHits(day: string, now: number): void {
+  for (const [key, entry] of chatHits) {
+    if (entry.day !== day && entry.recent.every((t) => now - t >= 60_000)) {
+      chatHits.delete(key)
+    }
+  }
+}
+
+function checkChatLimit(ip: string): { ok: true } | { ok: false; error: string } {
   const now = Date.now()
-  const day = new Date().toISOString().slice(0, 10)
+  const day = new Date(now).toISOString().slice(0, 10)
+  pruneChatHits(day, now)
   const prev = chatHits.get(ip)
   const recent = (prev?.recent ?? []).filter((t) => now - t < 60_000)
   const dayCount = prev?.day === day ? prev.dayCount : 0
@@ -47,8 +75,16 @@ function allowChatRequest(ip: string): { ok: true } | { ok: false; error: string
   if (dayCount >= CHAT_LIMIT_PER_DAY) {
     return { ok: false, error: `Limite diário de ${CHAT_LIMIT_PER_DAY} perguntas de IA atingido.` }
   }
-  chatHits.set(ip, { day, dayCount: dayCount + 1, recent: [...recent, now] })
   return { ok: true }
+}
+
+function recordChatHit(ip: string): void {
+  const now = Date.now()
+  const day = new Date(now).toISOString().slice(0, 10)
+  const prev = chatHits.get(ip)
+  const recent = (prev?.recent ?? []).filter((t) => now - t < 60_000)
+  const dayCount = prev?.day === day ? prev.dayCount : 0
+  chatHits.set(ip, { day, dayCount: dayCount + 1, recent: [...recent, now] })
 }
 
 app.post('/api/chat', async (req, res) => {
@@ -57,8 +93,13 @@ app.post('/api/chat', async (req, res) => {
     res.status(400).json({ error: 'Falta o campo prompt.' })
     return
   }
+  if (prompt.length > MAX_PROMPT_CHARS) {
+    res.status(400).json({ error: 'Prompt demasiado longo.' })
+    return
+  }
 
-  const limit = allowChatRequest(req.ip || 'local')
+  const ip = req.ip || 'local'
+  const limit = checkChatLimit(ip)
   if (!limit.ok) {
     res.status(429).json({ error: limit.error })
     return
@@ -69,7 +110,7 @@ app.post('/api/chat', async (req, res) => {
     ? {
         baseUrl: 'https://api.groq.com/openai/v1',
         apiKey: groqKey,
-        model: (typeof req.body?.model === 'string' && req.body.model) || process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
+        model: resolveGroqModel(req.body?.model),
       }
     : undefined
 
@@ -85,6 +126,7 @@ app.post('/api/chat', async (req, res) => {
       ],
       llm,
     )
+    recordChatHit(ip)
     res.json({ text })
   } catch (error) {
     res.status(502).json({ error: error instanceof Error ? error.message : 'Falha na IA.' })

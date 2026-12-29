@@ -1,6 +1,5 @@
 import type { Car } from '../data/cars'
 import type { VehicleType } from './vehicleType'
-import { cars as fictional } from '../data/cars'
 import { BRAND_CONFIG } from '../config/brand'
 import { dedupeCars, displayName, foldText, fuelOf, rangeOf, type AxisView, type PicksMap, type SlotName } from './axisRules'
 
@@ -30,7 +29,7 @@ export const fold = foldText
 
 export const fmt = (n: number | undefined, unit: string) => (n === undefined ? '—' : `${n.toLocaleString('pt-PT')} ${unit}`)
 
-const FICTIONAL_IDS = fictional.map((car) => car.id)
+const FICTIONAL_IDS = ['aurora-terra', 'vela-s', 'lumo-go'] as const
 
 /** Tira os carros fictícios e junta repetidos, dando prioridade a fichas reais sobre demonstrações. */
 export function realCars(all: Car[]): Car[] {

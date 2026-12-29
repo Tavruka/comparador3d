@@ -227,12 +227,27 @@ function Section({ title, open = false, children }: { title: string; open?: bool
   )
 }
 
-function VersionFacts({ car, cars, onPickSibling }: { car: Car; cars: Car[]; onPickSibling?: (id: string) => void }) {
+function VersionFacts({
+  slot,
+  car,
+  cars,
+  showSlotLabel = false,
+  onPickSibling,
+}: {
+  slot: Slot
+  car: Car
+  cars: Car[]
+  showSlotLabel?: boolean
+  onPickSibling?: (slot: Slot, id: string) => void
+}) {
   const siblings = siblingCars(car, cars)
   if (!siblings.length) return null
   return (
     <div>
-      <p className="text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">Outras versões</p>
+      <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.14em] text-white/50 uppercase">
+        {showSlotLabel && <SlotLetter slot={slot} />}
+        <span>{showSlotLabel ? `Outras versões · ${carName(car)}` : 'Outras versões'}</span>
+      </p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">
         {siblings.map((sibling) => {
           const family = splitFamilyVersion(sibling.modelo)
@@ -240,7 +255,7 @@ function VersionFacts({ car, cars, onPickSibling }: { car: Car; cars: Car[]; onP
             <button
               key={sibling.id}
               type="button"
-              onClick={() => onPickSibling?.(sibling.id)}
+              onClick={() => onPickSibling?.(slot, sibling.id)}
               className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-white/80 hover:border-[#38BDF8]/50"
             >
               {family.versao ?? sibling.modelo}
@@ -357,11 +372,8 @@ interface SpecsDrawerProps {
   single?: boolean
   garageBay?: GarageBay
   onChangeGarageBay?: (next: GarageBay) => void
-  onPickSibling?: (id: string) => void
+  onPickSibling?: (slot: Slot, id: string) => void
 }
-
-/** Fichas de demonstração: as marcas fictícias do catálogo não têm a marca `demo`. */
-const DEMO_IDS = new Set(['aurora-terra', 'vela-s', 'lumo-go'])
 
 export default function SpecsDrawer({
   cars,
@@ -409,7 +421,7 @@ export default function SpecsDrawer({
     .filter((group) => group.rows.length > 0)
 
   const hasUncertain = groups.some((g) => g.rows.some((r) => uncertain(r.a) || (!single && uncertain(r.b))))
-  const hasDemo = shown.some(([, car]) => car.demo || DEMO_IDS.has(car.id))
+  const hasDemo = shown.some(([, car]) => Boolean(car.demo))
   const features = [...new Set(shown.flatMap(([, car]) => car.features ?? []))]
 
   return (
@@ -493,13 +505,9 @@ export default function SpecsDrawer({
           </Section>
         )}
 
-        {single && <VersionFacts car={a} cars={cars} onPickSibling={onPickSibling} />}
-        {!single && (
-          <>
-            <VersionFacts car={a} cars={cars} onPickSibling={onPickSibling} />
-            <VersionFacts car={b} cars={cars} />
-          </>
-        )}
+        {shown.map(([slot, car]) => (
+          <VersionFacts key={slot} slot={slot} car={car} cars={cars} showSlotLabel={!single} onPickSibling={onPickSibling} />
+        ))}
 
         <footer className="space-y-1 pt-1 text-[11px] text-white/45">
           {hasUncertain && <p>* Valor estimado ou por confirmar.</p>}

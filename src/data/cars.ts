@@ -81,44 +81,4 @@ export interface Car {
   notaVersao?: string
 }
 
-export const cars: Car[] = [
-  {
-    id: 'aurora-terra',
-    marca: 'Aurora',
-    modelo: 'Terra',
-    segmento: 'SUV',
-    ano: 2026,
-    motorizacao: 'Híbrido 1.6 turbo',
-    potencia_cv: 215,
-    peso_kg: 1780,
-    autonomia_ou_consumo: { tipo: 'consumo', valor: 5.8, unidade: 'l/100 km' },
-    dimensoes_mm: { comprimento: 4620, largura: 1880, distancia_eixos: 2750, altura: 1680, bagageira_litros: 560 },
-    modelPath: '/models/carro1.glb',
-  },
-  {
-    id: 'vela-s',
-    marca: 'Vela',
-    modelo: 'S',
-    segmento: 'Sedan',
-    ano: 2026,
-    motorizacao: 'Elétrico, tração traseira',
-    potencia_cv: 283,
-    peso_kg: 1850,
-    autonomia_ou_consumo: { tipo: 'autonomia', valor: 560, unidade: 'km' },
-    dimensoes_mm: { comprimento: 4780, largura: 1850, distancia_eixos: 2880, altura: 1440, bagageira_litros: 480 },
-    modelPath: '/models/carro2.glb',
-  },
-  {
-    id: 'lumo-go',
-    marca: 'Lumo',
-    modelo: 'Go',
-    segmento: 'Citadino',
-    ano: 2025,
-    motorizacao: 'Gasolina 1.0',
-    potencia_cv: 92,
-    peso_kg: 1050,
-    autonomia_ou_consumo: { tipo: 'consumo', valor: 4.9, unidade: 'l/100 km' },
-    dimensoes_mm: { comprimento: 3690, largura: 1740, distancia_eixos: 2520, altura: 1520, bagageira_litros: 300 },
-    modelPath: '/models/carro3.glb',
-  },
-]
+export const cars: Car[] = []

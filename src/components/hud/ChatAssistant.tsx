@@ -29,6 +29,7 @@ interface ChatAssistantProps {
 
 const AI_LIMIT_PER_MIN = 5
 const AI_LIMIT_PER_DAY = 20
+const MAX_QUERY_CHARS = 400
 const QUOTA_KEY = 'axis:ai-quota'
 
 interface AiQuotaState {
@@ -113,6 +114,13 @@ export default function ChatAssistant({
     async (raw: string) => {
       const query = raw.trim()
       if (!query || busy) return
+      if (query.length > MAX_QUERY_CHARS) {
+        push({
+          role: 'assistant',
+          text: `A pergunta é demasiado longa (máximo ${MAX_QUERY_CHARS} caracteres). Resume-a e tenta novamente.`,
+        })
+        return
+      }
 
       setInput('')
       push({ role: 'user', text: query })
@@ -144,20 +152,22 @@ export default function ChatAssistant({
         return
       }
 
-      const nextQuota: AiQuotaState = {
-        day: current.day,
-        dayCount: current.dayCount + 1,
-        recentTs: [...current.recentTs, Date.now()],
-      }
-      saveQuota(nextQuota)
-      setQuota(nextQuota)
-
       setBusy(true)
       try {
         const ai = await askConsultant(query, carA, carB, cars)
+        const fresh = readQuota()
+        const nextQuota: AiQuotaState = {
+          day: fresh.day,
+          dayCount: fresh.dayCount + 1,
+          recentTs: [...fresh.recentTs, Date.now()],
+        }
+        saveQuota(nextQuota)
+        setQuota(nextQuota)
         push({ role: 'assistant', text: ai.text || 'O modelo não devolveu texto.' })
         if (ai.action) onAction(ai.action)
-        if (ai.loadCarId) onLoadCar('B', ai.loadCarId)
+        if (ai.loadCarId && cars.some((c) => c.id === ai.loadCarId)) {
+          onLoadCar('B', ai.loadCarId)
+        }
       } catch (error) {
         const msg = (error as Error).message
         const friendly = /502|503|504|Failed to fetch|NetworkError/i.test(msg)
@@ -275,6 +285,7 @@ export default function ChatAssistant({
           className="field flex-1 !rounded-full !border-white/10 !bg-black/20 !px-3"
           aria-label="Pergunta ao consultor"
           placeholder="Pergunta sobre os carros…"
+          maxLength={MAX_QUERY_CHARS}
           value={input}
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={(event) => {

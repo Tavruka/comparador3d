@@ -12,6 +12,7 @@
     "dados": "tsx server/buildVehicleData.ts",
     "dados:estrutura": "tsx server/buildBrandStructure.ts",
     "dados:inventario": "tsx server/inventarioCrawler.ts",
+    "dados:secoes": "tsx server/archiveMap.ts",
     "dados:checklist": "tsx server/guardarChecklistMercado.ts",
     "dados:versoes": "tsx server/estruturarVersoes.ts",
     "dados:abertos": "tsx server/buildRdwDb.ts",
@@ -19,9 +20,14 @@
     "dados:publicar": "tsx server/publishCatalog.ts",
     "dados:validar": "tsx server/validateCatalog.ts",
     "analisar": "tsx server/analyzeTextArchive.ts",
+    "dados:reprocessar": "tsx server/reprocessVehicleText.ts",
     "api": "tsx server/stagehandEndpoint.example.ts",
     "catalogo": "tsx server/buildCatalog.example.ts",
-    "test": "node --experimental-strip-types --test tests/garage.test.ts tests/parseSpecs.test.ts tests/vehicleNormalizer.test.ts tests/presetVehicles.test.ts tests/linkDiscovery.test.ts tests/siteTree.test.ts tests/crawlerInventory.test.ts tests/marketChecklist.test.ts tests/catalogPresentation.test.ts tests/persistentCache.test.ts tests/chatRouter.test.ts tests/imageCandidates.test.ts tests/axisRules.test.ts tests/goldenSpecs.test.ts tests/measureStatus.test.ts tests/compare.test.ts tests/mergeVehicleSources.test.ts tests/extractFeatures.test.ts tests/partnerFeedSchema.test.ts tests/vehicleType.test.ts tests/crawlPacing.test.ts tests/brandStructure.test.ts tests/publicCatalog.test.ts tests/holograma.test.ts tests/destaques.test.ts tests/dataQuality.test.ts tests/sceneSettings.test.ts tests/modelAssets.test.ts tests/fitGltf.test.ts tests/versionSpecs.test.ts tests/resumoTroca.test.ts tests/rdwVariantMatching.test.ts tests/rdwDiagnosisV2.test.ts"
+    "test": "node --experimental-strip-types --test tests/garage.test.ts tests/parseSpecs.test.ts tests/vehicleNormalizer.test.ts tests/presetVehicles.test.ts tests/linkDiscovery.test.ts tests/siteTree.test.ts tests/crawlerInventory.test.ts tests/marketChecklist.test.ts tests/catalogPresentation.test.ts tests/persistentCache.test.ts tests/chatRouter.test.ts tests/imageCandidates.test.ts tests/axisRules.test.ts tests/goldenSpecs.test.ts tests/measureStatus.test.ts tests/compare.test.ts tests/mergeVehicleSources.test.ts tests/extractFeatures.test.ts tests/partnerFeedSchema.test.ts tests/vehicleType.test.ts tests/crawlPacing.test.ts tests/brandStructure.test.ts tests/publicCatalog.test.ts tests/holograma.test.ts tests/destaques.test.ts tests/dataQuality.test.ts tests/sceneSettings.test.ts tests/modelAssets.test.ts tests/fitGltf.test.ts tests/versionSpecs.test.ts tests/resumoTroca.test.ts tests/supportPages.test.ts tests/mergeVehicleData.test.ts tests/vehicleFromText.test.ts tests/reprocessText.test.ts tests/archiveMap.test.ts tests/brandProfileApply.test.ts tests/kiaParser.test.ts tests/kiaPdfParser.test.ts tests/kiaPdfPilot.test.ts tests/rdwVariantMatching.test.ts tests/rdwDiagnosisV2.test.ts tests/brandParsers.test.ts",
+    "typecheck:server": "tsc -p tsconfig.server.json --noEmit",
+    "dados:auditar-marcas": "tsx server/auditBrandParsers.ts",
+    "dados:arquivar": "tsx server/archiveCatalog.ts",
+    "dados:kia-pdf": "tsx server/kiaPdfSpecs.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

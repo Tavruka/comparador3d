@@ -87,11 +87,12 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
   const { addCar, updateCar, exportJson, importJson } = catalog
   const [savedPrefs] = useState(loadPrefs)
   const [settings, setSettings] = useState<SceneSettings>(() =>
-    // Sem preferência guardada: dois carros abrem em Lateral, em filas, com o resumo aberto.
+    // Sem preferência guardada: dois carros abrem em Lateral, em filas, com o resumo fechado.
     savedPrefs
       ? {
           ...INITIAL,
           mode: savedPrefs.mode ?? INITIAL.mode,
+          view: savedPrefs.view ?? INITIAL.view,
           showDimensions: savedPrefs.showDimensions ?? INITIAL.showDimensions,
           dimensions: savedPrefs.dimensions ?? null,
           overlayAlign: savedPrefs.overlayAlign ?? INITIAL.overlayAlign,
@@ -434,7 +435,7 @@ export default function ComparatorView({ catalog, cars, picks, pick, swap: swapC
           single={isSingle}
           garageBay={garageBay}
           onChangeGarageBay={changeGarageBay}
-          onPickSibling={(id) => pick('A', id)}
+          onPickSibling={pick}
         />
       )}
 

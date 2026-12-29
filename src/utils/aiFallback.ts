@@ -9,7 +9,7 @@
  */
 
 import type { Car } from '../data/cars'
-import { rangeKm, type UIAction } from './chatRouter'
+import { rangeKm, type UIAction } from './chatRouter.ts'
 
 export interface AiConsultantResult {
   text: string
@@ -64,11 +64,14 @@ export function parseConsultantReply(reply: string): AiConsultantResult {
 
   const text = reply
     .replace(/\[ACTION:([A-Z_]+)\]/g, (_match, tag: string) => {
-      action = ACTION_TAGS[tag]
+      if (Object.hasOwn(ACTION_TAGS, tag)) {
+        action = ACTION_TAGS[tag]
+      }
       return ''
     })
     .replace(/\[LOAD_B:([^\]]+)\]/g, (_match, id: string) => {
-      loadCarId = id.trim()
+      const candidate = id.trim()
+      if (candidate) loadCarId = candidate
       return ''
     })
     .replace(/[ \t]{2,}/g, ' ')

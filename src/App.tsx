@@ -60,10 +60,7 @@ export default function App() {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setGarage(false)
-        setSearch((open) => {
-          if (!open) setSearchSlot((s) => s) // slot decidido no openSearch/estado
-          return !open
-        })
+        setSearch((open) => !open)
       }
       if (event.key === 'Escape') {
         setSearch(false)
@@ -117,8 +114,9 @@ export default function App() {
     (id: string) => setFavs((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id])),
     [],
   )
-  const openSearch = useCallback(() => {
+  const openSearch = useCallback((slot: Slot = 'A') => {
     setGarage(false)
+    setSearchSlot(slot)
     setSearch(true)
   }, [])
   const openGarage = useCallback(() => {
@@ -154,7 +152,7 @@ export default function App() {
             </button>
           ))}
         </div>
-        <button type="button" className="btn shrink-0" onClick={openSearch} aria-label={`Pesquisa rápida (${SHORTCUT})`} aria-keyshortcuts="Control+K Meta+K">
+        <button type="button" className="btn shrink-0" onClick={() => openSearch()} aria-label={`Pesquisa rápida (${SHORTCUT})`} aria-keyshortcuts="Control+K Meta+K">
           <Search size={15} />
           <kbd className="num hidden text-xs text-zinc-400 lg:inline">{SHORTCUT}</kbd>
         </button>
@@ -183,6 +181,8 @@ export default function App() {
             marca: brandLabel(car.marca),
             modelo: car.modelo,
             segmento: VEHICLE_TYPE_LABELS[vehicleType(car)],
+            tipo: vehicleType(car),
+            carroceria: car.bodyStyle,
             motor: fuel(car) ?? '',
             cv: car.potencia_cv ?? null,
             energia: `${energyKpi(car).label} ${energyKpi(car).value}`,
