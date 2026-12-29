@@ -7,7 +7,7 @@
 import { parseNumber, parseSpecs } from '../../lib/parseSpecs.ts'
 import { isTrueInterval, type WltpInterval } from '../../lib/pageWltp.ts'
 
-export type VersionOrigin = 'compareModels' | 'mini-columns' | 'bmw-selected'
+export type VersionOrigin = 'compareModels' | 'mini-columns' | 'bmw-selected' | 'kia-pdf'
 
 export interface VersionMeasure {
   raw: string
@@ -41,6 +41,7 @@ export interface ArchivedVersionSpecs {
   consumption?: VersionMeasure
   chargeAcKw?: number
   chargeDcKw?: number
+  seats?: number
 }
 
 const JUNK_VERSION =

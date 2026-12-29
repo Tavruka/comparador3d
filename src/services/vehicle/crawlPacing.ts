@@ -190,3 +190,84 @@ export function detectBlock(signals: BlockSignals): BlockVerdict {
 
   return { blocked: false, retryable: false }
 }
+
+export interface NavigationSignals {
+  status?: number | null
+  text?: string
+  headers?: Record<string, string>
+  /** Erro devolvido pela navegação (timeout, queda de rede, browser fechado…). */
+  error?: unknown
+}
+
+export type NavigationKind = 'ok' | 'blocked' | 'http' | 'navigation'
+
+export interface NavigationVerdict {
+  ok: boolean
+  kind: NavigationKind
+  retryable: boolean
+  reason?: string
+}
+
+const HTTP_STATUS_TEXT: Record<number, string> = {
+  400: 'pedido inválido',
+  401: 'autenticação necessária',
+  403: 'acesso negado',
+  404: 'página não encontrada',
+  407: 'proxy',
+  408: 'tempo esgotado',
+  410: 'página removida',
+  429: 'demasiados pedidos',
+  451: 'indisponível por motivos legais',
+  500: 'erro interno do servidor',
+  502: 'gateway inválido',
+  503: 'serviço indisponível',
+  504: 'tempo esgotado no gateway',
+}
+
+function navigationErrorReason(error: unknown): string {
+  const message =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'string'
+        ? error
+        : String((error as { message?: unknown } | null)?.message ?? error ?? '')
+  const clean = message.replace(/\s+/g, ' ').trim()
+  if (!clean) return 'erro de navegação'
+  if (/timeout|timed out|tempo esgotado/i.test(clean)) return `tempo esgotado (${clean})`
+  return clean
+}
+
+/**
+ * Classifica o resultado de uma navegação:
+ *  1. bloqueios anti-bot (403/429/503/401/451, Akamai, Cloudflare, captcha…);
+ *  2. erros de navegação/timeout (repetíveis com recuo);
+ *  3. estados HTTP de erro (4xx não se repete; 5xx e 408 repetem-se);
+ *  4. tudo o resto é página boa.
+ */
+export function classifyNavigation(signals: NavigationSignals): NavigationVerdict {
+  const block = detectBlock({
+    status: signals.status,
+    text: signals.text,
+    headers: signals.headers,
+  })
+  if (block.blocked) {
+    return { ok: false, kind: 'blocked', retryable: block.retryable, reason: block.reason }
+  }
+
+  if (signals.error != null) {
+    return { ok: false, kind: 'navigation', retryable: true, reason: navigationErrorReason(signals.error) }
+  }
+
+  const status = signals.status ?? null
+  if (status != null && status >= 400) {
+    const detail = HTTP_STATUS_TEXT[status] ?? (status >= 500 ? 'erro do servidor' : 'erro do cliente')
+    return {
+      ok: false,
+      kind: 'http',
+      retryable: status >= 500 || status === 408,
+      reason: `HTTP ${status} (${detail})`,
+    }
+  }
+
+  return { ok: true, kind: 'ok', retryable: false }
+}

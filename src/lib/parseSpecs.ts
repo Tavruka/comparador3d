@@ -43,6 +43,14 @@ export interface ParseResult {
   warnings: string[]
 }
 
+export interface ParseSpecsContext {
+  /**
+   * Nome/versão do modelo: numa página com várias versões, dá prioridade ao
+   * preço que aparece junto ao nome do modelo procurado.
+   */
+  model?: string
+}
+
 /** Intervalos plausíveis: descartam números apanhados por engano. */
 export const LIMITS = {
   comprimento: [2000, 7000],
@@ -88,6 +96,7 @@ export function parseNumber(raw: string): number {
 
 export function normalizeText(text: string) {
   return text
+    .replace(/\u00ad/g, '')
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .replace(/[\u00a0\u2007\u2009\u202f]/g, ' ')
@@ -121,6 +130,23 @@ const FIELDS: Record<'comprimento' | 'largura' | 'altura' | 'distancia_eixos', F
 
 const ANY_DIMENSION_LABEL = /comprimento|largura|altura|length|width|height|eixos|wheelbase/
 
+const DIMENSION_LABEL_STOP =
+  /\b(?:comprimento|largura|altura|length|width|height|longitud|anchura|longueur|largeur|hauteur)\b|distancia entre[- ]?(?:os )?eixos|entre[- ]?eixos|wheel ?base|batalla|empattement/
+
+/** "2,5 metros de comprimento": o número está antes da etiqueta, não depois. */
+const VALUE_BEFORE_LABEL =
+  /\d(?:[\d.,]*\d)?\s*(?:mm|cm|m|metros?|centimetros?|millimeters?|millimetres?)\s+(?:de\s+)?$/
+
+/** Corta a pesquisa no fim da frase ou na etiqueta seguinte (ex.: raio de viragem). */
+function trimClause(rest: string): string {
+  let end = rest.length
+  const sentence = /\.\s/.exec(rest)
+  if (sentence?.index !== undefined) end = Math.min(end, sentence.index)
+  const nextLabel = DIMENSION_LABEL_STOP.exec(rest)
+  if (nextLabel?.index !== undefined) end = Math.min(end, nextLabel.index)
+  return rest.slice(0, end)
+}
+
 const CSS_OR_JSON_LINE = /!important|backoffice_bg|font-size:|border-color:|border-width:|rgba?\(|\b(?:min|max|border|outline|stroke|device)-width\b|imwidth=|\b\d+(?:\.\d+)?px\b/i
 const YEAR_CUE = /\b(?:em|de|in|from|since|ano|remodelad[oa]\s+em|lancad[oa]\s+em|model\s+year)\s*$/i
 
@@ -147,22 +173,61 @@ function lengthAfter(key: keyof typeof FIELDS | 'largura_com_espelhos', segment:
   }
 }
 
+/** Distingue linhas de tabela/bloco estruturado de frases em prosa. */
+function isStructuredMatch(
+  line: string,
+  matchIndex: number,
+  matchLength: number,
+  fromNextLine: boolean,
+): boolean {
+  if (fromNextLine) return true
+  const before = line.slice(0, matchIndex)
+  const after = line.slice(matchIndex + matchLength)
+  // Etiqueta seguida de delimitador tabular ou de lista (":", "=", "|", com opcional qualificador/unidade).
+  if (
+    /^\s*(?:(?:total|exterior|exteriores|geral|maxima|maximo|aprox\.?)\s+)*(?:\([^)]{1,30}\)\s*)?[:=|]/i.test(
+      after,
+    )
+  ) {
+    return true
+  }
+  // Prefixo curto (vazio, "(B) ", "B: ", após ":"/"|"/",") e sem preposição de prosa logo após a etiqueta.
+  const shortPrefix =
+    before.trim() === '' ||
+    /^\s*(?:\([a-z0-9]+\)|[a-z0-9]+[.:])\s*$/i.test(before) ||
+    /[:,|]\s*$/.test(before)
+  const proseAfter =
+    /^\s+(?:de|da|do|dos|das|e|em|com|no|na|nos|nas|of|at|in|is|are|and)\b/i.test(after)
+  return shortPrefix && !proseAfter
+}
+
 function parseDimension(lines: string[], key: keyof typeof FIELDS, specs: ParsedSpecs) {
   const { label, exclude } = FIELDS[key]
+  let foundStructured = specs[key] !== undefined
+  let proseFallback: number | undefined
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
     if (CSS_OR_JSON_LINE.test(line)) continue
     const match = label.exec(line)
     if (!match || exclude?.test(line)) continue
-    const beforeMatch = line.slice(Math.max(0, match.index - 1), match.index)
-    if (/[-_]/.test(beforeMatch)) continue
+    const charBefore = line.slice(Math.max(0, match.index - 1), match.index)
+    if (/[-_]/.test(charBefore)) continue
+    // "2,50 m de comprimento": o valor pertence à frase anterior/antes da etiqueta.
+    if (VALUE_BEFORE_LABEL.test(line.slice(0, match.index))) continue
 
-    let rest = line.slice(match.index + match[0].length)
-    // Tabelas copiadas de sites põem muitas vezes o valor na linha seguinte.
+    let rest = trimClause(line.slice(match.index + match[0].length))
+    let fromNextLine = false
+    // Tabelas copiadas de sites põem muitas vezes o valor na linha seguinte
+    // (ou em blocos verticais de 3 linhas: etiqueta / valor / unidade).
     if (!/\d/.test(rest.replace(/\(.*?\)/g, ''))) {
       const next = lines[i + 1] ?? ''
       if (ANY_DIMENSION_LABEL.test(next) || CSS_OR_JSON_LINE.test(next)) continue
-      rest += ` ${next}`
+      const unitLine = (lines[i + 2] ?? '').trim()
+      const nextHasUnit = new RegExp(`(?:${NUMBER})\\s*(?:mm|cm|m)(?![a-z0-9/])`, 'i').test(next)
+      const extraUnit =
+        !nextHasUnit && /\d/.test(next) && /^(mm|cm|m)$/i.test(unitLine) ? ` ${unitLine}` : ''
+      rest = trimClause(`${rest} ${next}${extraUnit}`)
+      fromNextLine = true
     }
 
     if (key === 'largura' && /espelho|retrovisor|mirror/.test(line)) {
@@ -175,6 +240,7 @@ function parseDimension(lines: string[], key: keyof typeof FIELDS, specs: Parsed
       if (values.length >= 2) {
         specs.largura ??= Math.min(...values)
         specs.largura_com_espelhos ??= Math.max(...values)
+        foundStructured = true
         continue
       }
       const withoutMirrors = /\b(sem|without|excl|excluding|sin|sans)\b|rebatid|folded|recolhid/.test(line)
@@ -186,8 +252,18 @@ function parseDimension(lines: string[], key: keyof typeof FIELDS, specs: Parsed
       if (/rebatid|folded|recolhid/.test(line)) continue
     }
 
-    specs[key] ??= lengthAfter(key, rest, line)
+    if (foundStructured) continue
+    const value = lengthAfter(key, rest, line)
+    if (value === undefined) continue
+    if (isStructuredMatch(line, match.index, match[0].length, fromNextLine)) {
+      specs[key] = value
+      foundStructured = true
+      if (key !== 'largura' || specs.largura_com_espelhos !== undefined) return
+      continue
+    }
+    proseFallback ??= value
   }
+  if (!foundStructured && proseFallback !== undefined) specs[key] = proseFallback
 }
 
 /** "Comprimento x Largura x Altura: 4620 x 1880 x 1680 mm" */
@@ -247,6 +323,24 @@ function valueAfterLabel(text: string, key: NumericKey, label: string): number |
   return within(key, value) ? value : undefined
 }
 
+const PRICE_CUE =
+  /\b(?:precos?|prices?|list\s*prices?|listprices?|pvp|precios?|prix)\b|\ba partir de\b|\bdesde\b|\bstarting\b|\bconfiguracao por\b|\bpor\s*:/
+const SOCIAL_CAPITAL = /capital social|\bnipc\b|\bnif\b|contribuinte/
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** Padrões que identificam o nome/versão do modelo no texto. */
+function modelMatchers(model: string | undefined): RegExp[] {
+  const folded = normalizeText(model ?? '').trim()
+  if (!folded) return []
+  const tokens = folded.split(/[^a-z0-9#]+/).filter(Boolean)
+  const strong = tokens.filter((token) => token.length >= 2 || /^#\d/.test(token))
+  const selected = strong.length ? strong : tokens
+  return selected.map((token) => new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(token)}(?:[^a-z0-9]|$)`))
+}
+
 const EQUIPMENT_HEADER = /^(equipamento|equipment|features?|dotacao|opcionais|extras?|equipamiento)\b/
 const SECTION_STOP =
   /^(preco|price|motor|potencia|power|dimens|consumo|emiss|garantia|financiamento|versao|version|peso|weight)\b/
@@ -288,7 +382,7 @@ function parseEquipment(lines: string[]): string[] {
   return items
 }
 
-export function parseSpecs(input: string): ParseResult {
+export function parseSpecs(input: string, context: ParseSpecsContext = {}): ParseResult {
   const text = normalizeText(input)
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
   const joined = lines.join('\n')
@@ -326,19 +420,69 @@ export function parseSpecs(input: string): ParseResult {
     }
   }
 
-  // Preço: ignora mensalidades; o limite mínimo afasta valores pequenos.
+  // Preço: exige um sinal de preço na própria linha ou na anterior (ou uma
+  // linha isolada com o valor + IVA). Ignora mensalidades, capital social e rodapés legais.
   const monthly = String.raw`(?!\s*(?:\/|por )\s*(?:mes|month))`
-  const prices = [
-    ...findAll(joined, 'preco_eur', `(${NUMBER})\\s*(?:€|eur(?:os)?\\b)${monthly}`),
-    ...findAll(joined, 'preco_eur', `(?:€|\\beur\\b)\\s*(${NUMBER})${monthly}`),
-  ]
-  if (prices.length) {
-    const unique = [...new Set(prices.map(Math.round))]
-    specs.preco_eur = prices[0]
+  const priceBefore = new RegExp(`(${NUMBER})\\s*(?:€|eur(?:os)?\\b)${monthly}`, 'g')
+  const priceAfter = new RegExp(`(?:€|\\beur\\b)\\s*(${NUMBER})${monthly}`, 'g')
+  const matchers = modelMatchers(context.model)
+  const priceCandidates: Array<{ value: number; byModel: boolean }> = []
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    if (/^[\[{]/.test(line)) continue
+    const prev = lines[i - 1] ?? ''
+    if (SOCIAL_CAPITAL.test(line) || SOCIAL_CAPITAL.test(prev)) continue
+    const window = [lines[i - 2] ?? '', prev, line]
+    const matches: Array<{ start: number; end: number; raw: string }> = []
+    for (const match of line.matchAll(priceBefore)) {
+      const start = match.index ?? 0
+      matches.push({ start, end: start + match[0].length, raw: match[1] })
+    }
+    for (const match of line.matchAll(priceAfter)) {
+      const start = match.index ?? 0
+      matches.push({ start, end: start + match[0].length, raw: match[1] })
+    }
+    if (!matches.length) continue
+    matches.sort((a, b) => a.start - b.start)
+    const cue = PRICE_CUE.test(line) || PRICE_CUE.test(prev)
+    for (const match of matches) {
+      const value = Math.round(parseNumber(match.raw))
+      if (!Number.isFinite(value) || !within('preco_eur', value)) continue
+      const before = line.slice(0, match.start)
+      const after = line.slice(match.end)
+      const iva = /\+\s*iva\b/.test(after)
+      const rest = `${before}${after.replace(/\+\s*iva\b[\s*.,;:!?ª¹²³]*/g, '')}`
+        .replace(/[\s*.,;:!?ª¹²³()%0-9\/-]+/g, ' ')
+        .trim()
+      const isolatedIva = iva && rest.length === 0
+      if (!cue && !isolatedIva) continue
+      const byModel =
+        matchers.length > 0 && matchers.every((pattern) => window.some((text) => pattern.test(text)))
+      priceCandidates.push({ value, byModel })
+    }
+  }
+  if (priceCandidates.length) {
+    const unique = [...new Set(priceCandidates.map((candidate) => candidate.value))]
+    // Numa página com várias versões, o preço junto ao nome do modelo ganha.
+    const withModel = priceCandidates.filter((candidate) => candidate.byModel)
+    const pool = withModel.length ? withModel : priceCandidates
+    // Fica o candidato mais frequente; em empate, o primeiro que apareceu.
+    const counts = new Map<number, number>()
+    for (const candidate of pool) counts.set(candidate.value, (counts.get(candidate.value) ?? 0) + 1)
+    let chosen = pool[0].value
+    let best = counts.get(chosen) ?? 1
+    for (const candidate of pool) {
+      const count = counts.get(candidate.value) ?? 0
+      if (count > best) {
+        best = count
+        chosen = candidate.value
+      }
+    }
+    specs.preco_eur = chosen
     if (unique.length > 1) {
       specs.precos_eur = unique
       warnings.push(
-        `Há vários preços no texto (${unique.join(', ')} €). Ficou o primeiro; vê precos_eur.`,
+        `Há vários preços no texto (${unique.join(', ')} €). Ficou o mais frequente; vê precos_eur.`,
       )
     }
   }

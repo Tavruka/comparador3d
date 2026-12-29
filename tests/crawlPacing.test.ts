@@ -8,6 +8,7 @@ import {
   DEFAULT_RETRIES,
   DEFAULT_SETTLE_MS,
   backoffDelay,
+  classifyNavigation,
   detectBlock,
   jitteredDelay,
   resolvePacing,
@@ -104,6 +105,64 @@ test('detectBlock: páginas normais longas com "captcha" em scripts não são bl
   const longPage = 'Conteúdo da ficha técnica do modelo. '.repeat(400) + ' captcha '
   assert.deepEqual(detectBlock({ status: 200, text: longPage }), { blocked: false, retryable: false })
   assert.deepEqual(detectBlock({ status: 200, text: 'BMW iX3 2026' }), { blocked: false, retryable: false })
+})
+
+test('classifyNavigation: bloqueios anti-bot mantêm prioridade', () => {
+  assert.deepEqual(classifyNavigation({ status: 200, text: 'BMW iX3' }), {
+    ok: true,
+    kind: 'ok',
+    retryable: false,
+  })
+
+  const forbidden = classifyNavigation({ status: 403 })
+  assert.equal(forbidden.ok, false)
+  assert.equal(forbidden.kind, 'blocked')
+  assert.equal(forbidden.retryable, true)
+  assert.match(forbidden.reason ?? '', /403/)
+
+  const auth = classifyNavigation({ status: 401 })
+  assert.equal(auth.kind, 'blocked')
+  assert.equal(auth.retryable, false)
+
+  // Um bloqueio conhecido não é reclassificado como erro HTTP genérico.
+  const unavailable = classifyNavigation({ status: 503, error: new Error('net::ERR_FAILED') })
+  assert.equal(unavailable.kind, 'blocked')
+  assert.equal(unavailable.retryable, true)
+})
+
+test('classifyNavigation: erros HTTP 4xx não repetem, 5xx e 408 repetem', () => {
+  const missing = classifyNavigation({ status: 404 })
+  assert.equal(missing.ok, false)
+  assert.equal(missing.kind, 'http')
+  assert.equal(missing.retryable, false)
+  assert.equal(missing.reason, 'HTTP 404 (página não encontrada)')
+
+  const bad = classifyNavigation({ status: 400 })
+  assert.equal(bad.retryable, false)
+
+  const timeout = classifyNavigation({ status: 408 })
+  assert.equal(timeout.retryable, true)
+
+  const serverError = classifyNavigation({ status: 500 })
+  assert.equal(serverError.kind, 'http')
+  assert.equal(serverError.retryable, true)
+  assert.equal(serverError.reason, 'HTTP 500 (erro interno do servidor)')
+
+  const gateway = classifyNavigation({ status: 502 })
+  assert.equal(gateway.retryable, true)
+})
+
+test('classifyNavigation: erro/timeout de navegação é falha repetível', () => {
+  const timeout = classifyNavigation({ error: new Error('page.goto: Timeout 90000ms exceeded.') })
+  assert.equal(timeout.ok, false)
+  assert.equal(timeout.kind, 'navigation')
+  assert.equal(timeout.retryable, true)
+  assert.match(timeout.reason ?? '', /tempo esgotado/i)
+
+  const reset = classifyNavigation({ error: new Error('net::ERR_CONNECTION_RESET') })
+  assert.equal(reset.kind, 'navigation')
+  assert.equal(reset.retryable, true)
+  assert.match(reset.reason ?? '', /ERR_CONNECTION_RESET/)
 })
 
 test('sleep: espera cancelável por AbortSignal', async () => {

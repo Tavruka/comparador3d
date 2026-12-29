@@ -132,6 +132,34 @@ test('normalizador: limpa texto com unidades e preenche o contrato', () => {
   assert.ok(vehicle.id.length > 0)
 })
 
+test('normalizador: campos extra opcionais validados e só incluídos quando presentes', () => {
+  const extras = normalizeVehicleData({
+    bootLitres: '520 litros' as unknown as number,
+    torqueNm: '500 Nm' as unknown as number,
+    co2Gkm: 0,
+    batteryKwh: '82,6 kWh' as unknown as number,
+    rangeWltpKm: '532 km' as unknown as number,
+  })
+  assert.equal(extras.bootLitres, 520)
+  assert.equal(extras.torqueNm, 500)
+  assert.equal(extras.co2Gkm, 0)
+  assert.equal(extras.batteryKwh, 82.6)
+  assert.equal(extras.rangeWltpKm, 532)
+
+  const invalid = normalizeVehicleData({
+    bootLitres: 10,
+    torqueNm: 9999,
+    co2Gkm: 999,
+    batteryKwh: 1,
+    rangeWltpKm: 10,
+  })
+  const empty = normalizeVehicleData({})
+  for (const key of ['bootLitres', 'torqueNm', 'co2Gkm', 'batteryKwh', 'rangeWltpKm'] as const) {
+    assert.ok(!(key in invalid), `valor inválido não devia ficar: ${key}`)
+    assert.ok(!(key in empty), `campo ausente não devia aparecer: ${key}`)
+  }
+})
+
 test('normalizador: valores implausíveis caem no fallback', () => {
   const vehicle = normalizeVehicleData({
     dimensions: { lengthMm: 0, widthMm: -10, heightMm: 99_999, wheelbaseMm: 9999 },

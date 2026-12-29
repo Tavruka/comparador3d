@@ -91,12 +91,37 @@ Distância entre eixos em mm
   assert.equal(specs?.lengthMm, 4782)
 })
 
+function compareModelsJson(models: Array<{ modelName: string; modelCode: string; power: string; range?: string }>): string {
+  return JSON.stringify({
+    compareModels: models.map((model) => ({
+      modelName: model.modelName,
+      modelCode: model.modelCode,
+      technicalDataGroupList: [
+        {
+          items: [
+            { id: 'POWER_TRAIN_SYSTEM_POWER_ID', value: model.power },
+            ...(model.range ? [{ id: 'ELECTRIC_RANGE_COMBINED_ID', value: model.range }] : []),
+          ],
+        },
+      ],
+    })),
+  })
+}
+
 test('JSON compareModels do Aceman inclui E, SE e JCW sem reduzir intervalos', async () => {
   let text = ''
   try {
     text = await readFile('.cache/vehicle-text/www-mini-pt-pt-pt-home-gama-mini-aceman-dados-tecnicos-html-7cf5fb8894.txt', 'utf8')
   } catch {
-    return
+    // sem cache: usa fixture equivalente
+  }
+  // O arquivo por innerText pode substituir o texto original (sem JSON inline).
+  if (!text.includes('compareModels')) {
+    text = compareModelsJson([
+      { modelName: 'MINI Aceman E', modelCode: '31GC', power: '135 (184)', range: '301–309' },
+      { modelName: 'MINI Aceman SE', modelCode: '81GC', power: '160 (218)', range: '384–405' },
+      { modelName: 'MINI John Cooper Works Aceman', modelCode: '21HF', power: '190 (258)', range: '345–355' },
+    ])
   }
   const versions = extractCompareModelVersions(text, 'MINI')
   const names = versions.map((version) => version.versionName)
@@ -116,7 +141,12 @@ test('MINI Countryman: a potência da versão não é substituída pelo motor de
   try {
     text = await readFile('.cache/vehicle-text/www-mini-pt-pt-pt-home-gama-mini-countryman-dados-tecnicos-h-29fec77393.txt', 'utf8')
   } catch {
-    return
+    // sem cache: usa fixture equivalente
+  }
+  if (!text.includes('compareModels')) {
+    text = compareModelsJson([
+      { modelName: 'MINI Countryman C Mild Hybrid', modelCode: '11GA', power: '125 (170)' },
+    ])
   }
   const versions = extractCompareModelVersions(text, 'MINI')
   const countrymanC = versions.find((version) => /Countryman C/i.test(version.versionName))

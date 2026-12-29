@@ -38,6 +38,7 @@ import {
 import { imageCandidates } from './imageCandidates'
 import { readPageImages } from './readPageImages'
 import { extractJsonWithLlm, type LlmOptions } from './llmClient'
+import { mergeVehicleData } from './mergeVehicleData'
 import { foldText, inferFuelType, normalizeVehicleData } from './normalizer'
 import { cacheGet, cacheSet, cacheSetText } from './persistentCache'
 import {
@@ -48,7 +49,7 @@ import {
   DEFAULT_RETRIES,
   DEFAULT_SETTLE_MS,
   backoffDelay,
-  detectBlock,
+  classifyNavigation,
   jitteredDelay,
   resolvePacing,
   sleep,
@@ -335,11 +336,13 @@ async function readVehicle(
       })
 
       const issues: string[] = []
+      const fuelEstimated = details.fuelType == null
       const vehicle = normalizeVehicleData(
         {
           ...details,
           year: details.year ?? undefined,
           fuelType: details.fuelType ?? inferFuelType(`${details.model} ${term}`),
+          ...(fuelEstimated ? { estimated: ['fuelType'] } : {}),
           bodyStyle: details.bodyStyle ?? undefined,
           priceEur: details.priceEur,
           source: 'stagehand',
@@ -503,7 +506,19 @@ export async function openCrawlerSession(options: CrawlerSessionOptions = {}): P
     const timeoutMs = navOptions.timeoutMs ?? DEFAULT_TIMEOUT_MS
     const maxAttempts = pacing.retries + 1
     let lastReason = ''
+    let lastKind: 'blocked' | 'http' | 'navigation' = 'navigation'
     let attemptsUsed = 0
+
+    const wait = async (ms: number): Promise<void> => {
+      try {
+        await sleep(ms, activeSignal)
+      } catch (error) {
+        if (activeSignal?.aborted) {
+          throw new VehicleServiceError('Navegação cancelada.', { provider: 'manufacturer' })
+        }
+        throw error
+      }
+    }
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       attemptsUsed = attempt
@@ -513,7 +528,7 @@ export async function openCrawlerSession(options: CrawlerSessionOptions = {}): P
 
       // Pausa entre páginas; numa repetição já se esperou o recuo (backoff).
       if (navigations > 0 && attempt === 1 && pacing.delayMs > 0) {
-        await sleep(jitteredDelay(pacing.delayMs, { jitterRatio: pacing.jitterRatio }), activeSignal)
+        await wait(jitteredDelay(pacing.delayMs, { jitterRatio: pacing.jitterRatio }))
       }
       navigations++
 
@@ -529,33 +544,51 @@ export async function openCrawlerSession(options: CrawlerSessionOptions = {}): P
       } catch (error) {
         navigationError = error
       }
-      if (navigationError) throw navigationError
-
-      let text = ''
-      try {
-        text = await page.evaluate(() => document.body?.innerText ?? '')
-      } catch {
-        // Página sem body legível: o estado HTTP decide.
+      if (activeSignal?.aborted) {
+        throw new VehicleServiceError('Navegação cancelada.', { provider: 'manufacturer' })
       }
 
-      const verdict = detectBlock({ status, text, headers })
-      if (!verdict.blocked) {
-        if (pacing.settleMs > 0) await sleep(pacing.settleMs, activeSignal)
+      let text = ''
+      if (!navigationError) {
+        try {
+          text = await page.evaluate(() => document.body?.innerText ?? '')
+        } catch {
+          // Página sem body legível: o estado HTTP decide.
+        }
+      }
+
+      const verdict = classifyNavigation({ status, text, headers, error: navigationError })
+      if (verdict.ok) {
+        if (pacing.settleMs > 0) await wait(pacing.settleMs)
         return
       }
 
-      lastReason = verdict.reason ?? `HTTP ${status ?? '?'}`
+      lastKind = verdict.kind === 'ok' ? 'navigation' : verdict.kind
+      lastReason =
+        verdict.reason ?? (verdict.kind === 'http' ? `HTTP ${status ?? '?'}` : 'erro de navegação')
       if (!verdict.retryable || attempt >= maxAttempts) break
 
       const waitMs = backoffDelay(attempt, pacing.backoffBaseMs, pacing.backoffMaxMs)
+      const label = verdict.kind === 'blocked' ? 'Bloqueio anti-bot' : 'Falha ao abrir'
       navOnProgress?.(
-        `Bloqueio anti-bot em ${url} (${lastReason}); tentativa ${attempt + 1}/${maxAttempts} dentro de ${(waitMs / 1000).toFixed(1)} s…`,
+        `${label} em ${url} (${lastReason}); tentativa ${attempt + 1}/${maxAttempts} dentro de ${(waitMs / 1000).toFixed(1)} s…`,
       )
-      await sleep(waitMs, activeSignal)
+      await wait(waitMs)
+    }
+
+    if (activeSignal?.aborted) {
+      throw new VehicleServiceError('Navegação cancelada.', { provider: 'manufacturer' })
+    }
+
+    if (lastKind === 'blocked') {
+      throw new VehicleServiceError(
+        `Bloqueado por anti-bot em ${url} (${lastReason}); ${attemptsUsed} tentativa(s) sem sucesso.`,
+        { provider: 'manufacturer' },
+      )
     }
 
     throw new VehicleServiceError(
-      `Bloqueado por anti-bot em ${url} (${lastReason}); ${attemptsUsed} tentativa(s) sem sucesso.`,
+      `Falha ao abrir ${url} (${lastReason}); ${attemptsUsed} tentativa(s) sem sucesso.`,
       { provider: 'manufacturer' },
     )
   }
@@ -901,6 +934,10 @@ async function visitModel(
       result.pages = [...(result.pages ?? []), ...pagesFromLinks(specsLinks, url)]
       result = {
         ...detailed,
+        vehicle: mergeVehicleData(result.vehicle, detailed.vehicle),
+        complete: result.complete || detailed.complete,
+        rawTextFile: detailed.rawTextFile ?? result.rawTextFile,
+        rawText: detailed.rawText ?? result.rawText,
         imageUrls: [...new Set([...(result.imageUrls ?? []), ...(detailed.imageUrls ?? [])])],
         sourceUrl: actualSpecsUrl,
         parentUrl: url,

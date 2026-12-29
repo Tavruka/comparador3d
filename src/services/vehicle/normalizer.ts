@@ -21,6 +21,11 @@ export const VEHICLE_LIMITS = {
   weightKg: [400, 4500],
   powerHp: [20, 2500],
   priceEur: [1000, 5_000_000],
+  bootLitres: [50, 4000],
+  torqueNm: [50, 2500],
+  co2Gkm: [0, 600],
+  batteryKwh: [5, 300],
+  rangeWltpKm: [50, 1500],
 } as const
 
 type LimitKey = keyof typeof VEHICLE_LIMITS
@@ -234,6 +239,19 @@ function measured(raw: unknown, key: 'lengthMm' | 'widthMm' | 'heightMm' | 'whee
   return value != null && within(key, value) ? value : null
 }
 
+/** Campo extra opcional (bagageira, binário, CO₂, bateria, autonomia). */
+function optionalMeasured(
+  raw: unknown,
+  key: 'bootLitres' | 'torqueNm' | 'co2Gkm' | 'batteryKwh' | 'rangeWltpKm',
+  convert: (value: number) => number,
+): number | null {
+  if (raw == null) return null
+  const parsed = parseNumeric(raw)
+  if (parsed == null) return null
+  const value = convert(parsed)
+  return within(key, value) ? value : null
+}
+
 function withFallback(value: number | null, estimate: number, message: string, issues: string[]): number {
   if (value != null) return value
   issues.push(message)
@@ -304,6 +322,11 @@ export function normalizeVehicleData(
   const weightKg = toKilograms(input.weightKg)
   const priceEur = toEuros(input.priceEur)
   const powerHp = toHorsepower(input.powerHp)
+  const bootLitres = optionalMeasured(input.bootLitres, 'bootLitres', Math.round)
+  const torqueNm = optionalMeasured(input.torqueNm, 'torqueNm', Math.round)
+  const co2Gkm = optionalMeasured(input.co2Gkm, 'co2Gkm', Math.round)
+  const batteryKwh = optionalMeasured(input.batteryKwh, 'batteryKwh', (value) => Math.round(value * 10) / 10)
+  const rangeWltpKm = optionalMeasured(input.rangeWltpKm, 'rangeWltpKm', Math.round)
   const source = pickSource(input.source)
 
   const id = cleanText(input.id) || slugify(`${brand}-${model}-${year}`)
@@ -330,6 +353,11 @@ export function normalizeVehicleData(
     fuelType,
     bodyStyle,
     weightKg,
+    ...(bootLitres != null ? { bootLitres } : {}),
+    ...(torqueNm != null ? { torqueNm } : {}),
+    ...(co2Gkm != null ? { co2Gkm } : {}),
+    ...(batteryKwh != null ? { batteryKwh } : {}),
+    ...(rangeWltpKm != null ? { rangeWltpKm } : {}),
     dimensions: { lengthMm, widthMm, heightMm, wheelbaseMm },
     source,
   }

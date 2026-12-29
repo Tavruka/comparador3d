@@ -33,7 +33,7 @@ test('ficha portuguesa com etiqueta e valor na mesma linha', () => {
 })
 
 test('tabela copiada de um site: valor na linha seguinte, unidade na etiqueta', () => {
-  const { specs } = parseSpecs(`Comprimento (mm)\n4694\nLargura (mm)\n1849\nAltura (mm)\n1443\nEntre-eixos (mm)\n2875\nBagageira (l)\n594\nAutonomia (WLTP)\n702 km\nBateria útil\n75 kWh\nPotência\n283 CV\n39 990 €`)
+  const { specs } = parseSpecs(`Comprimento (mm)\n4694\nLargura (mm)\n1849\nAltura (mm)\n1443\nEntre-eixos (mm)\n2875\nBagageira (l)\n594\nAutonomia (WLTP)\n702 km\nBateria útil\n75 kWh\nPotência\n283 CV\nPreço\n39 990 €`)
   assert.equal(specs.comprimento, 4694)
   assert.equal(specs.largura, 1849)
   assert.equal(specs.altura, 1443)
@@ -43,6 +43,57 @@ test('tabela copiada de um site: valor na linha seguinte, unidade na etiqueta', 
   assert.equal(specs.bateria_kwh, 75)
   assert.equal(specs.potencia_cv, 283)
   assert.equal(specs.preco_eur, 39990)
+})
+
+test('preço: exige sinal de preço e ignora capital social/rodapé', () => {
+  // Linha isolada sem contexto nem "+ IVA": não é preço.
+  assert.equal(parseSpecs('Potência\n283 CV\n39 990 €').specs.preco_eur, undefined)
+  // Linha isolada com "+ IVA": aceite.
+  assert.equal(parseSpecs('34 900 € + IVA').specs.preco_eur, 34900)
+  // "esta configuração por" na linha anterior autoriza o valor isolado.
+  assert.equal(parseSpecs('Esta configuração por\n48.150 €').specs.preco_eur, 48150)
+  assert.equal(parseSpecs('Por:15.900€').specs.preco_eur, 15900)
+
+  const social = parseSpecs('Preço: 44.900 €\nCapital social 435.000,00 Euros')
+  assert.equal(social.specs.preco_eur, 44900)
+  assert.deepEqual(social.specs.precos_eur, undefined)
+
+  const footerOnly = parseSpecs('AUDI AG\nSede em Ingolstadt\nCapital social 435.000,00 Euros')
+  assert.equal(footerOnly.specs.preco_eur, undefined)
+
+  // Mensalidade continua fora, mesmo com um valor dentro do intervalo.
+  assert.equal(parseSpecs('Preço: 3.500 €/mês').specs.preco_eur, undefined)
+})
+
+test('preço: escolhe o mais frequente e guarda todos por ordem de aparição', () => {
+  const { specs, warnings } = parseSpecs(`
+    Entrada inicial 8 000 €
+    A partir de 36 450 € c/IVA
+    A partir de 19 990 € c/IVA
+    A partir de 39 950 € c/IVA
+    A partir de 39 950 € c/IVA
+  `)
+  assert.equal(specs.preco_eur, 39950)
+  assert.deepEqual(specs.precos_eur, [36450, 19990, 39950])
+  assert.ok(warnings.some((warning) => /mais frequente/.test(warning)))
+
+  // Empate: fica o primeiro que apareceu.
+  const tie = parseSpecs('Preço: 45 000 €\n48 000 €')
+  assert.equal(tie.specs.preco_eur, 45000)
+  assert.deepEqual(tie.specs.precos_eur, [45000, 48000])
+})
+
+test('preço: contexto do modelo prefere o valor junto ao nome procurado', () => {
+  const text = `
+    MODELOS
+    smart #1
+    Um SUV urbano. A partir de 36 450 € c/IVA
+    smart #3
+    Elegância orientada para o desempenho. A partir de 39 950 € c/IVA
+  `
+  assert.equal(parseSpecs(text).specs.preco_eur, 36450)
+  assert.equal(parseSpecs(text, { model: '#3' }).specs.preco_eur, 39950)
+  assert.equal(parseSpecs(text, { model: '#1' }).specs.preco_eur, 36450)
 })
 
 test('ficha inglesa combinada, kW convertido', () => {
@@ -166,6 +217,26 @@ test('ignora ano em prosa depois da palavra comprimento', () => {
   assert.equal(specs.comprimento, undefined)
 })
 
+test('não lê valores de outra dimensão/raio de viragem depois da etiqueta', () => {
+  // "2,50 m de comprimento" já tem o valor antes da etiqueta; o número seguinte
+  // pertence à largura, não ao comprimento.
+  const reverse = parseSpecs(
+    'O modelo mede 2,50 m de comprimento, 1,50 m de largura e 1,50 m de altura.',
+  )
+  assert.equal(reverse.specs.comprimento, undefined)
+  assert.equal(reverse.specs.largura, undefined)
+  assert.equal(reverse.specs.altura, undefined)
+
+  // O raio de viragem na frase seguinte não pode virar comprimento/altura.
+  const prose = parseSpecs(
+    'O seu raio de viragem diminuiu de quase 9 m. ' +
+      'O modelo mantém o mesmo comprimento. O seu raio de viragem é de 7 m. ' +
+      'A altura é de 1,55 m e o raio de viragem de 8,5 m.',
+  )
+  assert.equal(prose.specs.comprimento, undefined)
+  assert.equal(prose.specs.altura, 1550)
+})
+
 test('não mistura peso bruto ou máximo autorizado em peso_kg', () => {
   const { specs } = parseSpecs(`
     Peso bruto admissível: 2 625 kg
@@ -174,4 +245,73 @@ test('não mistura peso bruto ou máximo autorizado em peso_kg', () => {
   `)
   assert.equal(specs.peso_kg, undefined)
   assert.equal(specs.peso_bruto_kg, 2625)
+})
+
+test('remove soft hyphens (\\u00AD) nas etiquetas (ex.: Mazda)', () => {
+  const { specs } = parseSpecs(
+    'Com\u00ADpri\u00ADmento\n4995 mm\nLar\u00ADgu\u00ADra\n1890 mm\nAl\u00ADtu\u00ADra\n1713 mm\nDistância En\u00ADtre-Ei\u00ADxos\n3120 mm',
+  )
+  assert.equal(specs.comprimento, 4995)
+  assert.equal(specs.largura, 1890)
+  assert.equal(specs.altura, 1713)
+  assert.equal(specs.distancia_eixos, 3120)
+})
+
+test('blocos verticais de 3 linhas (etiqueta / valor / unidade) e prioridade sobre prosa', () => {
+  const ds3Excerpt = [
+    'As dimensões do DS 3 E-TENSE foram concebidas para garantir uma habitabilidade modular ótima: 4.118 mm de comprimento e 1.534 mm de altura.',
+    'O DS 3 tem altura de 1.534 mm na versão de referência em prosa.',
+    'Altura exterior',
+    '1536',
+    'mm',
+    'Largura exterior',
+    '1791',
+    'mm',
+    'Comprimento exterior',
+    '4118',
+    'mm',
+  ].join('\n')
+  const { specs } = parseSpecs(ds3Excerpt)
+  assert.equal(specs.comprimento, 4118)
+  assert.equal(specs.largura, 1791)
+  assert.equal(specs.altura, 1536)
+
+  const metricBlock = parseSpecs('Altura exterior\n1,53\nm\nLargura exterior\n179,1\ncm')
+  assert.equal(metricBlock.specs.altura, 1530)
+  assert.equal(metricBlock.specs.largura, 1791)
+})
+
+test('headerUnit na etiqueta sem unidade no valor (ex.: Renault)', () => {
+  const { specs } = parseSpecs(
+    'comprimento total (mm)\n4144\nlargura total (mm)\n1800\naltura total (mm)\n1500\ndistância entre eixos (mm)\n2600',
+  )
+  assert.equal(specs.comprimento, 4144)
+  assert.equal(specs.largura, 1800)
+  assert.equal(specs.altura, 1500)
+  assert.equal(specs.distancia_eixos, 2600)
+})
+
+test('prefixos (B)/(C), linha única separada por vírgula e separadores de milhares (Polestar/Smart/Nissan)', () => {
+  const polestar = parseSpecs(
+    '(B) Distância entre eixos 2 999 mm\n(C) Comprimento 4 840 mm\n(D) Largura 1 968 mm\n(A) Altura 1 614 mm',
+  )
+  assert.equal(polestar.specs.distancia_eixos, 2999)
+  assert.equal(polestar.specs.comprimento, 4840)
+  assert.equal(polestar.specs.largura, 1968)
+  assert.equal(polestar.specs.altura, 1614)
+
+  const smart = parseSpecs(
+    'Dimensões: Comprimento: 4695\u202fmm, Largura (com espelhos): 2169\u202fmm, Altura: 1705\u202fmm, Distância entre eixos: 2900\u202fmm',
+  )
+  assert.equal(smart.specs.comprimento, 4695)
+  assert.equal(smart.specs.largura_com_espelhos, 2169)
+  assert.equal(smart.specs.altura, 1705)
+  assert.equal(smart.specs.distancia_eixos, 2900)
+
+  const nissan = parseSpecs('Comprimento: 4 210 MM\nLargura: 1,810 mm')
+  assert.equal(nissan.specs.comprimento, 4210)
+  assert.equal(nissan.specs.largura, 1810)
+
+  const nissanComma = parseSpecs('Comprimento: 4,690 mm')
+  assert.equal(nissanComma.specs.comprimento, 4690)
 })

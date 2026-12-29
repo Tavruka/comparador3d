@@ -18,11 +18,13 @@
 
 import { localBrowser, Stagehand, type Page } from '@browserbasehq/stagehand'
 import { z } from 'zod'
-import { parseSpecs } from '../../lib/parseSpecs'
 import { extractJsonWithLlm, type LlmOptions } from './llmClient'
-import { foldText, inferFuelType, normalizeVehicleData } from './normalizer'
+import { inferFuelType, normalizeVehicleData } from './normalizer'
 import { cacheGet, cacheSet } from './persistentCache'
-import { VehicleServiceError, type FuelType, type VehicleData } from './types'
+import { VehicleServiceError, type VehicleData } from './types'
+import { vehicleFromText } from './vehicleFromText'
+
+export { splitBrandModel, vehicleFromText } from './vehicleFromText'
 
 export type ExtractionMode = 'auto' | 'text' | 'llm'
 
@@ -100,74 +102,6 @@ export const extractedVehicleSchema = z.object({
 })
 
 export type ExtractedVehicle = z.infer<typeof extractedVehicleSchema>
-
-const MULTI_WORD_BRANDS = [
-  'alfa romeo',
-  'aston martin',
-  'land rover',
-  'mercedes-benz',
-  'range rover',
-  'rolls-royce',
-]
-
-/** Separa "BMW i4 eDrive40" em marca e modelo. */
-export function splitBrandModel(query: string): { brand: string; model: string } {
-  const text = query.replace(/\s+/g, ' ').trim()
-  const folded = foldText(text)
-  const brand = [...MULTI_WORD_BRANDS]
-    .sort((a, b) => b.length - a.length)
-    .find((candidate) => folded === candidate || folded.startsWith(`${candidate} `))
-
-  if (brand) {
-    return { brand: text.slice(0, brand.length), model: text.slice(brand.length).trim() || text }
-  }
-
-  const [first, ...rest] = text.split(' ')
-  return { brand: first, model: rest.join(' ') || first }
-}
-
-/** Combustível a partir da pesquisa, do título e do início do texto da página. */
-function fuelFromContext(query: string, title: string, text: string): FuelType {
-  const direct = inferFuelType(`${query} ${title}`)
-  return direct !== 'Petrol' ? direct : inferFuelType(text.slice(0, 4000))
-}
-
-/**
- * Extrai o veículo do texto da página, sem LLM, reutilizando o `parseSpecs`.
- * `complete` indica se as três medidas críticas para a cena foram encontradas.
- */
-export function vehicleFromText(
-  query: string,
-  text: string,
-  title: string,
-): { vehicle: VehicleData; complete: boolean; issues: string[] } {
-  const { specs, warnings } = parseSpecs(text)
-  const { brand, model } = splitBrandModel(query)
-  const issues = [...warnings]
-
-  const vehicle = normalizeVehicleData(
-    {
-      brand,
-      model,
-      year: Number(/(20\d{2})/.exec(title)?.[1]) || undefined,
-      priceEur: specs.preco_eur ?? null,
-      powerHp: specs.potencia_cv ?? null,
-      fuelType: fuelFromContext(query, title, text),
-      weightKg: specs.peso_kg ?? null,
-      dimensions: {
-        lengthMm: specs.comprimento,
-        widthMm: specs.largura,
-        heightMm: specs.altura,
-        wheelbaseMm: specs.distancia_eixos,
-      },
-      source: 'stagehand',
-    },
-    issues,
-  )
-
-  const complete = specs.comprimento != null && specs.largura != null && specs.altura != null
-  return { vehicle, complete, issues }
-}
 
 /** Valida o URL da página oficial indicada pelo utilizador. */
 export function parseSourceUrl(raw: string | undefined): string {
@@ -319,11 +253,13 @@ export async function scrapeVehicleDetails(
           extractedVehicleSchema,
           { timeoutMs, ...llm },
         )
+        const fuelEstimated = details.fuelType == null
         vehicle = normalizeVehicleData(
           {
             ...details,
             year: details.year ?? undefined,
             fuelType: details.fuelType ?? inferFuelType(`${details.model} ${term}`),
+            ...(fuelEstimated ? { estimated: ['fuelType'] } : {}),
             bodyStyle: details.bodyStyle ?? undefined,
             priceEur: details.priceEur,
             source: 'stagehand',

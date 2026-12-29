@@ -35,6 +35,16 @@ export interface VehicleData {
   fuelType: FuelType
   bodyStyle: BodyStyle
   weightKg?: number | null
+  /** Capacidade da bagageira, em litros. */
+  bootLitres?: number | null
+  /** Binário máximo, em Nm. */
+  torqueNm?: number | null
+  /** Emissões de CO₂, em g/km. */
+  co2Gkm?: number | null
+  /** Capacidade da bateria, em kWh. */
+  batteryKwh?: number | null
+  /** Autonomia WLTP, em km. */
+  rangeWltpKm?: number | null
   dimensions: VehicleDimensions
   source: VehicleSource
   /** Campos preenchidos por estimativa, não lidos da fonte. */

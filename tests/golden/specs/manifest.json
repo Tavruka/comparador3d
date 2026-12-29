@@ -118,13 +118,12 @@
             368,
             428
           ],
-          "preco_eur": 36450,
+          "preco_eur": 39950,
           "precos_eur": [
             36450,
             19990,
             39950,
-            52400,
-            8000
+            52400
           ],
           "bateria_kwh": 66,
           "autonomia_km": 455,
@@ -136,7 +135,7 @@
         },
         "warnings": [
           "Há várias potências no texto (272, 368, 428 cv). Ficou a primeira; vê potencias_cv.",
-          "Há vários preços no texto (36450, 19990, 39950, 52400, 8000 €). Ficou o primeiro; vê precos_eur."
+          "Há vários preços no texto (36450, 19990, 39950, 52400 €). Ficou o mais frequente; vê precos_eur."
         ]
       }
     },

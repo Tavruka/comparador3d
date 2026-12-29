@@ -38,6 +38,7 @@ import {
   modelVisitTargets,
   type SiteTreeFile,
 } from '../src/services/vehicle/siteTree'
+import { isSupportPageUrl } from '../src/services/vehicle/supportPages'
 import { writeBrandStructure, writeSiteTree } from './brandStructure'
 
 const envNumber = (name: string, fallback: number): number => {
@@ -91,9 +92,6 @@ for (const vehicle of previous) {
   trackedByBrand.set(vehicle.brand, set)
 }
 
-const JUNK_URL =
-  /\/(configur|oferta|campanh|promoc|servic|manutenc|assistenc|garanti|acessor|pecas|loja|store|shop|blog|noticia|news|imprensa|press|carreir|career|sustentab|legal|privacid|cookie|recall|oficina|reparac|agendar|marcar|compar|used|seminov|usad|stock|frota|fleet|empres|business|profission|comercial|concession|dealer|rede|stand|test-?drive|newsletter|contact|financ|leasing|renting|seguro|insurance|my[-_]|login|conta|account|app|download|pdf|brochur|catalogo-geral|links-uteis|mencoes-legais|politica|termos|aviso)(\/|[-_.?]|$)/i
-
 function modelCandidateScore(brand: string, link: CatalogBrand['links'][number]): number {
   const url = link.url
   const text = `${link.text ?? ''}`.trim()
@@ -109,8 +107,8 @@ function modelCandidateScore(brand: string, link: CatalogBrand['links'][number])
   score += Math.min(segments, 6) * 0.3
   // texto curto tipo nome de modelo é bom sinal
   if (text.length > 0 && text.length <= 40) score += 1
-  // penalizar junk
-  if (JUNK_URL.test(lower)) score -= 8
+  // penalizar páginas de apoio (configurador, serviços, notícias, usados…)
+  if (isSupportPageUrl(url)) score -= 8
   if (/\.(pdf|jpg|png|svg|zip)(\?|$)/i.test(lower)) score -= 10
   if (/youtube\.com|linkedin\.com|facebook\.com|instagram\.com|onetrust\.com|google\.com/i.test(lower)) score -= 10
   // configuradores raramente têm specs legíveis
@@ -129,10 +127,12 @@ function linksToVisit(brand: string, links: CatalogBrand['links']): CatalogBrand
     ? fromTree.map((target) => ({ url: target.url, text: target.text }))
     : links
   const seen = new Set<string>()
+  // O filtro também se aplica ao que já está gravado: entradas antigas de
+  // páginas de apoio (serviços, notícias, configurador…) não voltam a ser visitadas.
   const unique = pool.filter((link) => {
     if (!link?.url || seen.has(link.url)) return false
     seen.add(link.url)
-    return true
+    return !isSupportPageUrl(link.url)
   })
 
   const trackedHit = (url: string): boolean => {
