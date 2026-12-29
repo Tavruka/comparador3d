@@ -326,6 +326,8 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   const result = validatePublicCatalog(base)
   assert.deepEqual(result.errors, [])
   assert.notDeepEqual(base.mergedLocal, base.catalog)
+  // O público publica o catálogo local completo (oficiais + crawler elegível + adições), sem sourceUrl.
+  assert.equal(base.catalog.length, base.mergedLocal.length)
   assert.equal(base.catalog.every((e) => e.sourceUrl == null), true)
   assert.equal(base.mergedLocal.every((e) => typeof e.sourceUrl === 'string' && e.sourceUrl.startsWith('https://')), true)
   assert.equal(stableStringify({ b: 1, a: 2 }), stableStringify({ a: 2, b: 1 }))
@@ -380,28 +382,41 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   // Valores de referência da curadoria / regras ASTRA.
   const formentor = byId.get('cupra-formentor')!
   assert.equal(formentor.dimensions.lengthMm, 4451)
-  assert.equal(formentor.source, 'crawler')
+  assert.equal(formentor.source, localById.get('cupra-formentor')?.source)
   assert.equal(formentor.astraMatch.method, 'ta_and_variant')
   assert.equal(localById.get('cupra-formentor')?.dimensions.wheelbaseMm, 2679)
 
-  const polestar = localById.get('polestar-3')!
-  assert.equal(byId.has('polestar-3'), false)
+  const polestar = byId.get('polestar-3')!
   assert.equal(polestar.dimensions.heightMm, 1614)
   assert.equal(polestar.weightKg, 2315)
   assert.equal(polestar.bootLitres, 484)
   assert.equal(polestar.torqueNm, 480)
   assert.equal(polestar.co2Gkm, 0)
+  assert.equal(polestar.sourceUrl, undefined)
+  assert.equal(localById.get('polestar-3')!.sourceUrl, 'https://www.polestar.com/pt/polestar-3')
+
+  const lexus = byId.get('lexus-es')!
+  assert.equal(lexus.weightKg, 2270)
+  assert.equal(lexus.torqueNm, 268.6)
+  assert.equal(lexus.sourceUrl, undefined)
 
   const polestar4 = byId.get('polestar-4-coupe')!
-  assert.equal(polestar4.bootLitres, null)
+  assert.equal(polestar4.bootLitres, 526)
   assert.equal(localById.get('polestar-4-coupe')?.bootLitres, 526)
 
   const smart1 = byId.get('smart-1')!
-  assert.equal(smart1.torqueNm, null)
+  assert.equal(smart1.torqueNm, 343)
+  assert.equal(smart1.batteryKwh, null)
   assert.equal(localById.get('smart-1')?.torqueNm, 343)
+  assert.equal(byId.get('mini-countryman-eletrico')?.batteryKwh, null)
+  assert.equal(byId.get('mini-countryman-eletrico')?.rangeWltpKm, null)
+  assert.equal(byId.get('mini-countryman')?.batteryKwh, null)
+  assert.equal(byId.get('toyota-rav4')?.batteryKwh, null)
+  assert.equal(byId.get('alfa-romeo-tonale-ibrida-plug-in')?.rangeWltpKm, null)
+  assert.equal(byId.get('bmw-serie-3-berlina')?.rangeWltpKm, null)
 
   const r4 = byId.get('renault-4-roland-garros')!
-  assert.equal(r4.bootLitres, null)
+  assert.equal(r4.bootLitres, 375)
   assert.equal(localById.get('renault-4-roland-garros')?.bootLitres, 375)
 
   const xpengG9 = byId.get('xpeng-g9')!
@@ -411,8 +426,9 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   // iX3 40 e 50 xDrive são fichas separadas: nenhum campo passa de uma para a outra.
   const ix3 = byId.get('bmw-ix3')!
   assert.equal(ix3.rangeWltpKm, null)
-  assert.equal(ix3.batteryKwh, null)
-  assert.equal(ix3.bootLitres, null)
+  assert.equal(ix3.batteryKwh, 82.6)
+  assert.equal(ix3.bootLitres, 520)
+  assert.equal(ix3.chargeDcKw, 300)
   assert.equal(localById.get('bmw-ix3')?.powerHp, 320)
   assert.equal(localById.get('bmw-ix3')?.batteryKwh, 82.6)
   assert.equal(ix3.astraMatch.matchedVariant, '11HR')
@@ -420,22 +436,30 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
 
   const i7 = byId.get('bmw-i7')!
   assert.equal(i7.rangeWltpKm, null)
-  assert.equal(i7.batteryKwh, null)
+  assert.equal(i7.batteryKwh, 112.5)
+  assert.equal(i7.bootLitres, 500)
+  assert.equal(i7.chargeAcKw, 22)
+  assert.equal(i7.chargeDcKw, 250)
   assert.equal(localById.get('bmw-i7')?.batteryKwh, 112.5)
   assert.equal(i7.astraMatch.matchedVariant, '71HY')
 
   const ix2 = byId.get('bmw-ix2')!
-  assert.equal(ix2.batteryKwh, null)
+  assert.equal(ix2.batteryKwh, 65.2)
   assert.equal(ix2.rangeWltpKm, null)
+  assert.equal(ix2.bootLitres, 525)
+  assert.equal(ix2.torqueNm, 250)
   assert.equal(localById.get('bmw-ix2')?.batteryKwh, 65.2)
 
   const ix1 = byId.get('bmw-ix1')!
-  assert.equal(ix1.batteryKwh, null)
+  assert.equal(ix1.batteryKwh, 65.2)
+  assert.equal(ix1.bootLitres, 490)
+  assert.equal(ix1.rangeWltpKm, null)
   assert.equal(localById.get('bmw-ix1')?.chargeDcKw, 130)
 
   const i5 = byId.get('bmw-i5')!
-  assert.equal(i5.batteryKwh, null)
+  assert.equal(i5.batteryKwh, 81.2)
   assert.equal(i5.rangeWltpKm, null)
+  assert.equal(i5.bootLitres, 490)
   assert.equal(localById.get('bmw-i5')?.batteryKwh, 81.2)
   assert.equal(localById.get('bmw-i5')?.rangeWltpKm, null)
   assert.equal(localById.get('bmw-i5')?.weightKg, 2195)
@@ -445,17 +469,27 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   assert.equal(aceman.rangeWltpKm, null)
   assert.equal(aceman.consumptionValue, null)
   assert.equal(aceman.model, 'ACEMAN E')
+  assert.equal(aceman.batteryKwh, 38.5)
+  assert.equal(aceman.bootLitres, 300)
+  assert.equal(aceman.chargeDcKw, 75)
   assert.equal(localById.get('mini-aceman')?.rangeWltpKm, null)
   assert.equal(localById.get('mini-aceman')?.consumptionValue, null)
   assert.match(String(localById.get('mini-aceman')?.versionNote ?? ''), /301–309/)
   assert.equal(aceman.astraMatch.matchedVariant, '31GC')
 
-  const ix350 = localById.get('bmw-ix3-50-xdrive')!
-  assert.equal(byId.has('bmw-ix3-50-xdrive'), false)
+  // Adição de curadoria passa a entrar no público (sem sourceUrl).
+  const ix350 = byId.get('bmw-ix3-50-xdrive')!
+  assert.equal(localById.get('bmw-ix3-50-xdrive')?.rangeWltpKm, null)
   assert.deepEqual([ix350.powerHp, ix350.rangeWltpKm, ix350.consumptionValue, ix350.topSpeedKmh, ix350.batteryKwh], [469, null, null, 210, 108.7])
   assert.equal(ix350.weightKg, 2360)
   assert.equal(ix350.torqueNm, 645)
   assert.equal(ix350.bootLitres, 520)
+  assert.equal(ix350.sourceUrl, undefined)
+
+  const ds3 = byId.get('ds-3-e-tense')!
+  assert.deepEqual([ds3.rangeWltpKm, ds3.batteryKwh, ds3.torqueNm, ds3.bootLitres], [404, 54, 260, 350])
+  assert.equal(ds3.sourceUrl, undefined)
+  assert.equal(ds3.astraMatch.method, 'unmatched')
 
   const leon = byId.get('cupra-leon')!
   assert.equal(leon.model, 'LEON SPORTSTOURER')
@@ -593,6 +627,24 @@ test('validatePublicCatalog deteta violações introduzidas no catálogo', () =>
     c.splice(idx, 1)
   })
   assert.ok(missing.errors.some((e) => /candidato crawler em falta \(cupra-leon\)/.test(e)))
+
+  const localDrift = run((c) => {
+    const e = c.find((x) => x.id === 'bmw-ix2')!
+    e.bootLitres = 999
+  })
+  assert.ok(localDrift.errors.some((e) => /bootLitres público \(999\) != local curado \(525\)/.test(e)))
+
+  const missingAddition = run((c) => {
+    const idx = c.findIndex((x) => x.id === 'bmw-ix3-50-xdrive')
+    c.splice(idx, 1)
+  })
+  assert.ok(missingAddition.errors.some((e) => /adição de curadoria em falta \(bmw-ix3-50-xdrive\)/.test(e)))
+
+  const interval = run((c) => {
+    const e = c.find((x) => x.id === 'bmw-ix3')!
+    e.rangeWltpKm = 600
+  })
+  assert.ok(interval.errors.some((e) => /rangeWltpKm escalar com intervalo WLTP/.test(e)))
 
   const badCuration = structuredClone(base.curation)
   badCuration.exclusions.push(exclusion('toyota-yaris'))

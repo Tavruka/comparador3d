@@ -99,7 +99,10 @@ export function pageHasWltpConsumptionInterval(text: string): boolean {
 /** A nota local já declara um intervalo WLTP (curadoria). */
 export function versionNoteDeclaresWltpInterval(note: unknown): boolean {
   if (typeof note !== 'string' || !note.trim()) return false
-  return /wltp/i.test(note) && /\d+(?:[.,]\d+)?\s*[–-]\s*\d+(?:[.,]\d+)?/.test(note)
+  if (!/wltp/i.test(note)) return false
+  // Só intervalos de autonomia/consumo (km ou kWh/l por 100 km), não outros números.
+  return /(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)\s*(?:km\b|kwh\s*\/\s*100(?:\s*km)?|l\s*\/\s*100(?:\s*km)?)/i.test(note)
+    || /(?:autonomia|consumo)\s+(?:combinad[ao]|wltp)?[^\n]{0,40}?(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)/i.test(note)
 }
 
 /**

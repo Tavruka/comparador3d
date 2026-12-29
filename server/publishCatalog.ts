@@ -15,7 +15,14 @@
  *   - data/sources/astra-variants-index.json
  *
  * Regras:
- *   - `priceEur` é sempre `null` no catálogo público.
+ *   - O catálogo público publica todas as entradas do catálogo local (oficiais, candidatos
+ *     crawler com medidas reais e adições de curadoria), sem `priceEur`, sem `sourceUrl`
+ *     e sem campos internos do crawler.
+ *   - Os campos vêm da entrada local já curada; a fonte (página/ficha oficial, recolha
+ *     própria) é atribuída de forma genérica nos termos, nunca pelo URL.
+ *   - ASTRA e a base aberta são selo de qualidade (`verification`, `astraMatch`,
+ *     `dataConfidence`), não condição de publicação.
+ *   - Intervalos WLTP declarados na nota da versão ficam sem escalar (`null`).
  *   - Nomes de loja em MAIÚSCULAS; a nomenclatura ASTRA fica só em `astraMatch`.
  *   - Dimensões dos 16 oficiais: ASTRA eDatenblatt (1 mm) quando o match é `ta_and_variant`
  *     (variante exata); valores em intervalo mantêm-se se estiverem dentro do intervalo.
@@ -28,12 +35,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeVehicleRecord } from '../src/lib/mergeVehicleSources.ts';
-import {
-  archiveTextMatchesVehicle,
-  pageHasWltpConsumptionInterval,
-  pageHasWltpRangeInterval,
-  versionNoteDeclaresWltpInterval,
-} from '../src/lib/pageWltp.ts';
+import { versionNoteDeclaresWltpInterval } from '../src/lib/pageWltp.ts';
 import { runCrossCheck } from './crossCheckAstra.ts';
 import type {
   AstraEdRecord,
@@ -212,23 +214,6 @@ function orderEntry(obj: Record<string, unknown>, omitSourceUrl = false): Catalo
   return out;
 }
 
-const PUBLIC_CORROBORATED_FIELDS = [
-  'weightKg',
-  'emptyKg',
-  'maxPermissibleKg',
-  'doors',
-  'seats',
-  'topSpeedKmh',
-  'bootLitres',
-  'batteryKwh',
-  'rangeWltpKm',
-  'consumptionValue',
-  'torqueNm',
-  'co2Gkm',
-  'chargeDcKw',
-  'chargeAcKw',
-] as const;
-
 function nearlyEqual(a: unknown, b: unknown, tolerance: number): boolean {
   return typeof a === 'number' && typeof b === 'number' && Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= tolerance;
 }
@@ -247,83 +232,26 @@ function dimCorroborated(crawler: unknown, astra: unknown, rdw: unknown): boolea
 }
 
 /**
- * Texto arquivado da página, só quando o ficheiro corresponde ao veículo local.
- * URLs MINI de ofertas por vezes apontam para o Aceman: esses ficheiros são ignorados.
- */
-function archiveTextByUrl(root: string): Map<string, string> {
-  const cachePath = path.join(root, '.cache/vehicle-data.json');
-  const out = new Map<string, string>();
-  if (!fs.existsSync(cachePath)) return out;
-  const cache = JSON.parse(fs.readFileSync(cachePath, 'utf8')) as Record<string, { value?: { rawTextFile?: string } }>;
-  for (const [key, entry] of Object.entries(cache)) {
-    if (!key.startsWith('crawl|') && !key.startsWith('scrape|')) continue;
-    const url = key.split('|')[1];
-    const file = entry.value?.rawTextFile;
-    if (!url || !file || !fs.existsSync(file)) continue;
-    try {
-      out.set(url, fs.readFileSync(file, 'utf8'));
-    } catch {
-      // Texto em falta: a curadoria local continua a mandar.
-    }
-  }
-  return out;
-}
-
-function localArchiveText(
-  local: CatalogEntryJson,
-  archive: Map<string, string>,
-): string | undefined {
-  const urls = [local.sourceUrl].filter((u): u is string => typeof u === 'string');
-  for (const url of urls) {
-    const text = archive.get(url);
-    if (text && archiveTextMatchesVehicle(text, local.brand, local.model, local.version)) return text;
-  }
-  return undefined;
-}
-
-/**
- * Catálogo público: identidade da entrada local já curada. ASTRA/base aberta só confirmam
- * specs extra. Intervalos WLTP da página ficam sem escalar. Sem URL da página.
+ * Catálogo público: cópia curada das entradas locais (oficiais, crawler elegível e adições),
+ * sem `priceEur`, sem `sourceUrl` e sem campos internos do crawler. ASTRA/base aberta ficam
+ * apenas como selo de qualidade (`verification`). Se a nota da versão declara um intervalo
+ * WLTP, os escalares de autonomia/consumo ficam `null` (nunca se reduz um intervalo a um valor).
  */
 export function buildPublicCatalogEntries(
   localEntries: CatalogEntryJson[],
-  rawList: CatalogEntryJson[],
   rdwList: RdwRecord[],
   rows: CrossCheckRow[],
-  root = process.cwd(),
 ): CatalogEntryJson[] {
-  const rawById = new Map(rawList.map((r) => [r.id, r]));
-  const archive = archiveTextByUrl(root);
   const rdwById = new Map(rdwList.map((r) => [r.id, r]));
   const rowById = new Map(rows.map((r) => [r.id, r]));
   const out: CatalogEntryJson[] = [];
 
   for (const local of localEntries) {
-    const stored = rawById.get(local.id);
-    if (!stored || !isRealCrawlerCandidate(stored)) continue;
     const rdw = rdwById.get(local.id);
     const row = rowById.get(local.id);
     const entry = cleanCrawlerEntry(local);
-    entry.source = 'crawler';
     entry.priceEur = null;
     delete entry.sourceUrl;
-    if (local.astraMatch) entry.astraMatch = local.astraMatch;
-    if (local.dataConfidence) entry.dataConfidence = local.dataConfidence;
-    if (typeof local.version === 'string') entry.version = local.version;
-    if (typeof local.versionNote === 'string') entry.versionNote = local.versionNote;
-    if (typeof local.powerNote === 'string') entry.powerNote = local.powerNote;
-    if (typeof local.model === 'string' && local.model) entry.model = String(local.model).trim().toUpperCase();
-    if (typeof local.powerHp === 'number' || local.powerHp === null) entry.powerHp = local.powerHp;
-    if (typeof local.fuelType === 'string' && local.fuelType) entry.fuelType = local.fuelType;
-    if (typeof local.bodyStyle === 'string' && local.bodyStyle) entry.bodyStyle = local.bodyStyle;
-    if (local.dimensions) {
-      entry.dimensions = {
-        lengthMm: local.dimensions.lengthMm,
-        widthMm: local.dimensions.widthMm,
-        heightMm: local.dimensions.heightMm,
-        wheelbaseMm: local.dimensions.wheelbaseMm,
-      };
-    }
 
     const verification: Record<string, string> = {};
     const astra = row?.dimensionsMm?.astra as Record<string, unknown> | undefined;
@@ -334,36 +262,11 @@ export function buildPublicCatalogEntries(
     }
     entry.verification = verification;
 
-    const pageText = localArchiveText(local, archive);
-    const rangeInterval =
-      versionNoteDeclaresWltpInterval(local.versionNote) || (pageText ? pageHasWltpRangeInterval(pageText) : false);
-    const consumptionInterval =
-      versionNoteDeclaresWltpInterval(local.versionNote) || (pageText ? pageHasWltpConsumptionInterval(pageText) : false);
-
-    for (const field of PUBLIC_CORROBORATED_FIELDS) {
-      let localValue = local[field];
-      if (field === 'rangeWltpKm' && rangeInterval) localValue = null;
-      if (field === 'consumptionValue' && consumptionInterval) localValue = null;
-      if (localValue == null) {
-        entry[field] = null;
-        continue;
-      }
-      let corroborated = false;
-      if (field === 'rangeWltpKm') corroborated = nearlyEqual(localValue, rdw?.fuel?.find((f) => f.wltpRangeKm != null)?.wltpRangeKm, 1);
-      else if (field === 'consumptionValue') {
-        const wh = rdw?.fuel?.find((f) => f.wltpConsumptionWhKm != null)?.wltpConsumptionWhKm;
-        const open = typeof wh === 'number' ? Math.round((wh / 10) * 10) / 10 : null;
-        corroborated = nearlyEqual(localValue, open, 0.2);
-      } else if (field === 'weightKg') corroborated = nearlyEqual(localValue, rdw?.massKg?.runningOrderKg, 15);
-      else if (field === 'emptyKg') corroborated = nearlyEqual(localValue, rdw?.massKg?.emptyKg, 15);
-      else if (field === 'maxPermissibleKg') corroborated = nearlyEqual(localValue, rdw?.massKg?.maxPermissibleKg, 15);
-      else if (field === 'doors') corroborated = localValue === rdw?.doors;
-      else if (field === 'seats') corroborated = localValue === rdw?.seats;
-      else if (field === 'topSpeedKmh') corroborated = nearlyEqual(localValue, rdw?.topSpeedKmh, 1);
-      entry[field] = corroborated ? localValue : null;
+    if (versionNoteDeclaresWltpInterval(local.versionNote)) {
+      if (entry.rangeWltpKm != null) entry.rangeWltpKm = null;
+      if (entry.consumptionValue != null) entry.consumptionValue = null;
     }
-    if (entry.consumptionValue == null) entry.consumptionUnit = null;
-    else if (typeof local.consumptionUnit === 'string') entry.consumptionUnit = local.consumptionUnit;
+    if (entry.consumptionValue == null && entry.consumptionUnit != null) entry.consumptionUnit = null;
 
     out.push(orderEntry(entry, true));
   }
@@ -794,9 +697,8 @@ function main(): void {
   const data = buildCatalogData({ root });
   const p = resolvePaths({ root });
 
-  const rawList = readJson<CatalogEntryJson[]>(p.raw);
   const rdwList = readJson<RdwRecord[]>(p.rdw);
-  const publicEntries = buildPublicCatalogEntries(data.entries, rawList, rdwList, data.report.rows, root);
+  const publicEntries = buildPublicCatalogEntries(data.entries, rdwList, data.report.rows);
   writeJson(path.join(root, 'public/data/veiculos-abertos.json'), publicEntries);
   writeJson(path.join(root, 'data/sources/merged-local.json'), data.entries);
   writeJson(path.join(root, 'data/sources/astra-cross-report-public.json'), data.report);
@@ -806,7 +708,7 @@ function main(): void {
   for (const e of data.entries) conf[e.dataConfidence] = (conf[e.dataConfidence] ?? 0) + 1;
 
   console.log(`Catálogo local: ${data.stats.total} carros, com URL de verificação.`);
-  console.log(`Catálogo público: ${publicEntries.length} carros do crawler, sem URL da página oficial.`);
+  console.log(`Catálogo público: ${publicEntries.length} carros do catálogo local, sem preços nem URL de origem.`);
   console.log(`Sem preços (priceEur=null em todos).`);
   console.log(`Confiança: ${Object.entries(conf).map(([k, v]) => `${k}=${v}`).join(', ')}`);
   console.log(`ASTRA: ${JSON.stringify(data.report.summary)}`);

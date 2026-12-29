@@ -2,7 +2,7 @@
 
 Guia interno de **quem manda** em cada campo do catálogo público e que fontes podem só cruzar, nunca substituir em silêncio. Complementa [`curadoria-catalogo.md`](curadoria-catalogo.md) e [`cruzamento-astra.md`](cruzamento-astra.md).
 
-Regra geral: as páginas oficiais e sítios de terceiros **não autorizam reutilizar** os dados no catálogo público. Ficam só no arquivo local, para verificação. ASTRA e a base aberta de homologação são as fontes livres que decidem o que pode ser publicado. A curadoria é a única correção manual. A identidade pública (`model`, `powerHp`, `fuelType`, `bodyStyle`, dimensões) segue a entrada local já curada, não o JSON cru do crawler, e só se publica o que a homologação confirma. Um spec extra só entra no catálogo público quando o valor local bate com a corroboração **e** a página não dá só um intervalo. O URL da página fica no catálogo local (`merged-local.json`) apenas para verificação; o público não o publica nem o apresenta como fonte. Intervalos não se convertem num escalar inventado. A base aberta pode ficar em `rdw.json` para cruzamento, mas não preenche autonomia/consumo WLTP no catálogo local como se fosse o valor da página. Campos em falta ficam `null`.
+Regra geral: o catálogo público publica as entradas do catálogo local já curado — oficiais, candidatos do crawler com medidas reais e adições de curadoria (`additions`) —, sem `priceEur`, sem `sourceUrl` e sem campos internos do crawler. Os valores vêm das páginas/fichas oficiais dos fabricantes e da recolha própria; a atribuição de fonte é genérica nos termos da aplicação (o URL fica só no catálogo local, para verificação) e não substitui a autorização legal das marcas — esse risco é assumido pelo responsável da publicação. ASTRA e a base aberta de homologação são selo de qualidade (`verification`, `astraMatch`, `dataConfidence`) e cruzam valores, mas **não** são condição de publicação. A curadoria é a única correção manual; `additions` acrescenta uma entrada completa. Valores em falta ficam `null`; não se inventam valores. Intervalos WLTP declarados na nota da versão (`versionNote`) não se convertem num escalar: autonomia/consumo ficam `null`. A base aberta pode ficar em `rdw.json` para cruzamento, mas não preenche autonomia/consumo WLTP no catálogo local como se fosse o valor da página.
 
 Ordem de trabalho: primeiro o catálogo fica estruturado (marca → modelo → versão, cada campo na versão certa), a partir dos sites oficiais. Um checklist de terceiros pode só apontar modelos em falta. Depois a ASTRA fica estruturada da mesma forma (marca, nome comercial, variante, medidas, motorização). As outras fontes seguem o mesmo esquema. Só então se cruza. Cruzar fichas ainda misturadas escolhe a variante errada.
 
@@ -14,14 +14,14 @@ O golden de proveniência está em [`data/curation/golden-set.json`](../data/cur
 
 | Papel | Fonte | O que pode fazer | O que não pode fazer |
 | --- | --- | --- | --- |
-| Recolha crawler | `data/sources/veiculos.json` + texto arquivado | Recolha local por versão, para cruzar depois | Não autoriza publicação; não mistura duas versões; não publica `imageUrls`, preços, `junkCandidate` |
-| Página oficial do fabricante (PT) | `sourceUrl` só no catálogo local | Verificação local da versão e dos valores | Não autoriza reutilizar os dados no público; não é a fonte declarada |
-| Sítios de terceiros (ex.: Guia do Automóvel, Standvirtual) | consulta local | Checklist de modelos para ver se a recolha oficial deixou algum de fora | Não curam fichas; não alimentam o público; um número só entra se a ASTRA/base aberta o confirmar |
-| ASTRA / homologação (eDatenblatt) | `.cache/astra/prepared/edatenblatt-m1.json` | Fonte livre que confirma dimensões e variante para publicação | `ta_only` / `name_fallback` não confirmam a versão |
-| Base aberta de homologação (interna) | `data/sources/rdw.json` | Fonte livre que confirma massa, potência, autonomia e consumo da mesma versão | Não entra se a variante for outra; nunca aparece na UI |
-| Curadoria | `data/curation/catalog-overrides.json` | Única via para corrigir, anular ou acrescentar um valor confirmado | Não inventa; `priceEur` continua proibido no público |
+| Recolha crawler | `data/sources/veiculos.json` + texto arquivado | Base local para publicar entradas curadas com medidas reais (sem lixo, placeholder ou dimensões estimadas) | Não mistura duas versões; não publica `imageUrls`, preços, `junkCandidate` nem `sourceUrl` |
+| Página oficial do fabricante (PT) | `sourceUrl` só no catálogo local | Fonte dos valores curados; verificação local da versão e dos valores | O URL não é publicado nem citado individualmente (atribuição genérica nos termos); não substitui autorização legal da marca |
+| Sítios de terceiros (ex.: Guia do Automóvel, Standvirtual) | consulta local | Checklist de modelos para ver se a recolha oficial deixou algum de fora | Não curam fichas; não alimentam o público |
+| ASTRA / homologação (eDatenblatt) | `.cache/astra/prepared/edatenblatt-m1.json` | Selo de qualidade: confirma dimensões/variante (`verification`, `astraMatch`, `dataConfidence`); aplica dimensões eDatenblatt 1 mm aos oficiais com `ta_and_variant` | `ta_only` / `name_fallback` / `unmatched` não confirmam a versão; não condiciona a publicação |
+| Base aberta de homologação (interna) | `data/sources/rdw.json` | Selo interno e cruzamento: enriquece oficiais (`mergeVehicleRecord`) e valida dimensões, massa, potência, autonomia e consumo da mesma versão | Não entra se a variante for outra; não condiciona a publicação; nunca aparece na UI |
+| Curadoria | `data/curation/catalog-overrides.json` | Única via para corrigir, anular, excluir ou acrescentar (`additions`) um valor ou entrada confirmados | Não inventa; `priceEur` continua proibido no público |
 | Demo / showcase | presets antigos, CLA de demonstração | Fora do catálogo aberto atual | Não alimenta `veiculos-abertos.json` |
-| Estimado | `estimated[]`, normalizador | Só `year` (e entre-eixos no crawler, se já vinha estimado) | Comprimento/largura/altura estimados impedem publicação |
+| Estimado | `estimated[]`, normalizador | Metadados do que foi inferido: `year`, `fuelType` e entre-eixos no crawler (se já vinha estimado) | Comprimento/largura/altura estimados impedem a entrada do crawler no catálogo |
 
 ---
 
@@ -37,11 +37,12 @@ O golden de proveniência está em [`data/curation/golden-set.json`](../data/cur
 | `torqueNm` | Ficha oficial da variante | TAS só com `tasStrictVariantMatched` | Binário de outra potência na mesma página |
 | `co2Gkm` | WLTP de utilização da ficha (0 nos EV) | ASTRA/TAS da variante | Cradle-to-gate / ACV (Polestar 30/2 g/km parseados) |
 | `powerHp` | Ficha da variante publicada | kW de homologação × 1,35962, se a variante coincidir | Máximo de marketing (Born 326 cv, Raval VZ 226 cv, P7 606 cv) |
-| `rangeWltpKm` / `consumptionValue` | Ficha oficial da variante. Se a ficha só dá intervalo, o escalar fica `null` e o intervalo vai para `versionNote` | Base aberta/ASTRA só se a variante coincidir **e** o valor cair dentro do intervalo oficial | Valor de outra variante, mesmo que caia por acaso no intervalo (i7 60 vs M70); valor fora do intervalo oficial (iX3 40: 14,6 kWh/100 km) |
+| `rangeWltpKm` / `consumptionValue` | Ficha oficial da variante. Se a ficha só dá intervalo, o escalar fica `null` e o intervalo vai para `versionNote`; o público nunca reduz um intervalo a escalar | Base aberta/ASTRA só para cruzar/selo, e só se a variante coincidir e o valor cair dentro do intervalo oficial | Valor de outra variante, mesmo que caia por acaso no intervalo (i7 60 vs M70); valor fora do intervalo oficial (iX3 40: 14,6 kWh/100 km) |
 | `batteryKwh` / `chargeDcKw` | Ficha da variante selecionada | Cruzar com ASTRA se existir | Bateria de outra motorização na mesma página |
 | `chargeAcKw` | Ficha, só quando há um único valor | — | `11 / 22` kW: intervalo, fica `null` |
 | `priceEur` | Nenhum no público (`null` forçado) | `data/sources/precos-referencia.json` e crawler em bruto, só interno | Publicar preço, mensalidade ou campanha |
-| `model` / `powerHp` / `fuelType` / `bodyStyle` / dimensões | Entrada local já curada (página + override). O público copia essa identidade | ASTRA/nome só como alerta | JSON cru do crawler com máximo de marketing, outra versão ou medidas de outro modelo (Born 326 cv, Raval VZ 226 cv, P7 606 cv, C-HR+, MINI com medidas do Aceman, BMW a gasolina marcados EV) |
+| `model` / `powerHp` / `fuelType` / `bodyStyle` / dimensões e restantes campos públicos | Entrada local já curada (página + override + `additions`). O público copia-a integralmente | ASTRA/nome só como selo (`astraMatch`, `dataConfidence`, `verification`) | JSON cru do crawler com máximo de marketing, outra versão ou medidas de outro modelo (Born 326 cv, Raval VZ 226 cv, P7 606 cv, C-HR+, MINI com medidas do Aceman, BMW a gasolina marcados EV) |
+| `verification` / `astraMatch` / `dataConfidence` | Derivados do relatório ASTRA/base aberta e das notas da curadoria (`astraNote`/`astraMatch` manual) | Selo de qualidade e aviso; não bloqueia a publicação | Editar à mão; `astraMatch` manual só com referência real no eDatenblatt |
 | Versões do mesmo modelo | Um modelo, várias versões | Campos iguais ficam no modelo; potência, binário, peso, bateria, autonomia e consumo ficam na versão | Publicar um único número misturando versões, ou o intervalo de uma versão como se fosse de outra |
 | `imageUrls` | Crawler interno | Ranking de vistas local | Catálogo público |
 
@@ -58,6 +59,7 @@ O golden de proveniência está em [`data/curation/golden-set.json`](../data/cur
 7. **Páginas com várias versões.** Smart #1/#3/#5, Mercedes CLA, XPENG G6/G9: o parser fica com o primeiro número. Sem versão escolhida, potência/binário/peso não se publicam.
 8. **URL ≠ ficha selecionada.** Vários BMW (iX2, X1 M35i, M440i, Série 5 PHEV) abrem uma versão diferente da do URL. Vale a tabela da versão, não o cabeçalho da página. O URL fica só no catálogo local, para verificação.
 9. **Yaris comprimento.** Catálogo 3940 mm (oficial/ASTRA) vs base aberta 3960 mm (Δ −20 mm, arredondamento).
+10. **Valores inválidos anulados antes da publicação (2026-12-29).** `smart-1/3/5` bateria 8 kWh (leitura de «8 anos de garantia»), `mini-countryman-eletrico` 5 kWh / 136 km, `mini-countryman` 6 kWh, `toyota-rav4` 22,7 kWh (variante PHEV com `fuelType` HEV estimado), `alfa-romeo-tonale-ibrida-plug-in` 600 km (autonomia total, não elétrica) e `bmw-serie-3-berlina` 912 km (autonomia de depósito) ficaram `null` via override. Campo vazio é preferível a número errado.
 
 ---
 
@@ -78,7 +80,7 @@ Captura atual:
 - `imageUrls` só se `COLLECT_IMAGES=1` (hoje 2 veículos em `veiculos.json`)
 - a análise só completa `priceEur`, `powerHp` e `weightKg` em falta
 
-`vehicleFromText` / `parseSpecs` até lêem mala, binário, CO₂, bateria e autonomia, mas **não os copiam** para o `VehicleData` gravado. Por isso o catálogo crawler depende da curadoria para esses campos.
+`vehicleFromText` / `parseSpecs` lêem e guardam bagageira, binário, CO₂, bateria e autonomia (campos opcionais, só quando presentes no texto). O combustível inferido pelo texto fica marcado em `estimated` (`fuelType`). O texto arquivado pode ser reprocessado sem abrir sites com `npm run dados:reprocessar` (`-- --dry-run` só mostra o que mudaria).
 
 ---
 

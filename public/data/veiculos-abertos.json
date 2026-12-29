@@ -8,26 +8,26 @@
     "powerHp": 320,
     "fuelType": "EV",
     "bodyStyle": "SUV",
-    "weightKg": null,
+    "weightKg": 2160,
     "emptyKg": null,
-    "maxPermissibleKg": null,
+    "maxPermissibleKg": 2625,
     "doors": 5,
     "seats": 5,
-    "topSpeedKmh": null,
+    "topSpeedKmh": 200,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 500,
     "typeApproval": null,
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 520,
     "frunkLitres": null,
-    "batteryKwh": null,
+    "batteryKwh": 82.6,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
     "chargeAcKw": null,
-    "chargeDcKw": null,
+    "chargeDcKw": 300,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4782,
       "widthMm": 1895,
@@ -43,7 +43,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-24T11:26:48.060Z",
     "versionNote": "WLTP oficial iX3 40: autonomia 532–645 km; consumo 18,9–15,7 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
@@ -73,19 +73,19 @@
     "seats": 5,
     "topSpeedKmh": 170,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 250,
     "typeApproval": "e1*2018/858*00371*06",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 525,
     "frunkLitres": null,
-    "batteryKwh": null,
+    "batteryKwh": 65.2,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
     "chargeAcKw": null,
-    "chargeDcKw": null,
+    "chargeDcKw": 130,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4554,
       "widthMm": 1845,
@@ -101,7 +101,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-24T11:26:57.593Z",
     "version": "iX2 eDrive20",
     "versionNote": "WLTP oficial iX2 eDrive20: autonomia 477–516 km; consumo 15,6–14,3 kWh/100 km. Sem valor escalar único confirmado.",
@@ -131,19 +131,19 @@
     "seats": 5,
     "topSpeedKmh": 170,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 250,
     "typeApproval": "e1*2018/858*00153*11",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 490,
     "frunkLitres": null,
-    "batteryKwh": null,
+    "batteryKwh": 65.2,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
     "chargeAcKw": null,
-    "chargeDcKw": null,
+    "chargeDcKw": 130,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4500,
       "widthMm": 1845,
@@ -159,7 +159,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:09.193Z",
     "version": "iX1 eDrive20",
     "versionNote": "WLTP oficial iX1 eDrive20: autonomia 460–516 km; consumo 16–14,2 kWh/100 km. Sem valor escalar único confirmado.",
@@ -174,25 +174,25 @@
     "dataConfidence": "high"
   },
   {
-    "id": "bmw-i7",
-    "brand": "BMW",
-    "model": "I7 60 XDRIVE",
+    "id": "polestar-3",
+    "brand": "POLESTAR",
+    "model": "3",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 544,
+    "powerHp": 333,
     "fuelType": "EV",
-    "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": 4,
+    "bodyStyle": "SUV",
+    "weightKg": 2315,
+    "emptyKg": 2290,
+    "maxPermissibleKg": 2960,
+    "doors": 5,
     "seats": 5,
-    "topSpeedKmh": null,
+    "topSpeedKmh": 210,
     "accel0to100S": null,
-    "torqueNm": null,
-    "typeApproval": "e1*2018/858*00154*13",
+    "torqueNm": 480,
+    "typeApproval": "e9*2018/858*11452*04",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 484,
     "frunkLitres": null,
     "batteryKwh": null,
     "rangeWltpKm": null,
@@ -201,7 +201,64 @@
     "chargeAcKw": null,
     "chargeDcKw": null,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4900,
+      "widthMm": 1968,
+      "heightMm": 1614,
+      "wheelbaseMm": 2985
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-23T19:50:07.879Z",
+    "versionNote": "Sem texto arquivado da página oficial Polestar 3. Autonomia e consumo WLTP ficam a null até haver ficha.",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e9*2018/858*11452",
+      "matchedName": "3",
+      "matchedVariant": "YKDD",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
+  },
+  {
+    "id": "bmw-i7",
+    "brand": "BMW",
+    "model": "I7 60 XDRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 544,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 2770,
+    "emptyKg": null,
+    "maxPermissibleKg": 3290,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 240,
+    "accel0to100S": null,
+    "torqueNm": 745,
+    "typeApproval": "e1*2018/858*00154*13",
+    "widthWithMirrorsMm": null,
+    "bootLitres": 500,
+    "frunkLitres": null,
+    "batteryKwh": 112.5,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 22,
+    "chargeDcKw": 250,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5395,
       "widthMm": 1950,
@@ -217,7 +274,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T19:51:00.853Z",
     "versionNote": "WLTP oficial i7 60 xDrive: autonomia 608–726 km; consumo 20,8–17,6 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
@@ -240,26 +297,26 @@
     "powerHp": 340,
     "fuelType": "EV",
     "bodyStyle": "Sedan",
-    "weightKg": null,
+    "weightKg": 2195,
     "emptyKg": 2155,
-    "maxPermissibleKg": null,
+    "maxPermissibleKg": 2740,
     "doors": 4,
     "seats": 5,
     "topSpeedKmh": 193,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 400,
     "typeApproval": "e1*2018/858*00317*08",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 490,
     "frunkLitres": null,
-    "batteryKwh": null,
+    "batteryKwh": 81.2,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
     "chargeAcKw": null,
-    "chargeDcKw": null,
+    "chargeDcKw": 205,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
@@ -275,7 +332,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:13.096Z",
     "version": "i5 eDrive40 Berlina",
     "versionNote": "WLTP oficial i5 eDrive40 Berlina: autonomia 518–626 km; consumo 14,7–18 kWh/100 km. Sem valor escalar único confirmado.",
@@ -317,7 +374,7 @@
     "chargeAcKw": null,
     "chargeDcKw": null,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 87,
     "dimensions": {
       "lengthMm": 3940,
       "widthMm": 1745,
@@ -333,7 +390,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:44.273Z",
     "versionNote": "Ficha Toyota Yaris: tara 1090–1175 kg; peso bruto 1615 kg. Sem tara escalar única.",
     "astraMatch": {
@@ -365,7 +422,7 @@
     "torqueNm": null,
     "typeApproval": "e6*2018/858*00294*05",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 388,
     "frunkLitres": null,
     "batteryKwh": null,
     "rangeWltpKm": null,
@@ -374,7 +431,7 @@
     "chargeAcKw": null,
     "chargeDcKw": null,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 105,
     "dimensions": {
       "lengthMm": 4362,
       "widthMm": 1832,
@@ -390,7 +447,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:47.101Z",
     "versionNote": "Ficha Toyota C-HR: tara 1430–1455 kg; peso bruto 1930 kg. Sem tara escalar única.",
     "astraMatch": {
@@ -422,16 +479,16 @@
     "torqueNm": null,
     "typeApproval": "e9*2018/858*11812*01",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 441,
     "frunkLitres": null,
     "batteryKwh": null,
     "rangeWltpKm": 329,
-    "consumptionValue": null,
-    "consumptionUnit": null,
+    "consumptionValue": 13.77,
+    "consumptionUnit": "kWh/100 km",
     "chargeAcKw": null,
     "chargeDcKw": null,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4046,
       "widthMm": 1784,
@@ -445,7 +502,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:31.652Z",
     "version": "Raval Plus 38,5 kWh 135 cv",
     "versionNote": "Ficha CUPRA Raval Plus 38,5 kWh 135 cv: autonomia 329 km; consumo combinado 13,77 kWh/100 km.",
@@ -478,16 +535,16 @@
     "torqueNm": null,
     "typeApproval": "e9*2018/858*04001*20",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 385,
     "frunkLitres": null,
     "batteryKwh": null,
-    "rangeWltpKm": null,
+    "rangeWltpKm": 627,
     "consumptionValue": 14.39,
     "consumptionUnit": "kWh/100 km",
     "chargeAcKw": null,
     "chargeDcKw": null,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4336,
       "widthMm": 1809,
@@ -501,7 +558,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:34.365Z",
     "version": "Born 79 kWh 231 cv",
     "versionNote": "Ficha CUPRA Born Endurance 79 kWh 231 cv: autonomia 627 km; consumo combinado 14,39 kWh/100 km.",
@@ -531,7 +588,7 @@
     "seats": 5,
     "topSpeedKmh": 220,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 350,
     "typeApproval": "e9*2007/46*4008*34",
     "widthWithMirrorsMm": null,
     "bootLitres": null,
@@ -559,13 +616,71 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:37.047Z",
     "astraMatch": {
       "method": "ta_and_variant",
       "typeApprovalBase": "e9*2007/46*4008",
       "matchedName": "FORMENTOR E-HYBRID",
       "matchedVariant": "CXDUCAX0",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "high"
+  },
+  {
+    "id": "lexus-es",
+    "brand": "LEXUS",
+    "model": "ES",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 224,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 2270,
+    "emptyKg": 2125,
+    "maxPermissibleKg": 2695,
+    "doors": 4,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "accel0to100S": null,
+    "torqueNm": 268.6,
+    "typeApproval": "e5*2018/858*00527*01",
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 5145,
+      "widthMm": 1920,
+      "heightMm": 1560,
+      "wheelbaseMm": 2950
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-23T20:40:39.741Z",
+    "version": "ES350e",
+    "versionNote": "Ficha Lexus ES350e: tara 2270 kg. Consumo WLTP até 16,2 kWh/100 km. Sem autonomia/consumo escalar único confirmado.",
+    "astraMatch": {
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e5*2018/858*00527",
+      "matchedName": "ES350E",
+      "matchedVariant": "XXZM21(E)",
       "strictVariant": false,
       "conflicts": 0
     },
@@ -580,26 +695,26 @@
     "powerHp": 184,
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
-    "weightKg": null,
+    "weightKg": 1720,
     "emptyKg": null,
-    "maxPermissibleKg": null,
+    "maxPermissibleKg": 2170,
     "doors": 4,
     "seats": 5,
-    "topSpeedKmh": null,
+    "topSpeedKmh": 160,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 290,
     "typeApproval": "e1*2018/858*00382*04",
     "widthWithMirrorsMm": null,
-    "bootLitres": null,
+    "bootLitres": 300,
     "frunkLitres": null,
-    "batteryKwh": null,
+    "batteryKwh": 38.5,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
+    "chargeAcKw": 11,
+    "chargeDcKw": 75,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4079,
       "widthMm": 1754,
@@ -615,7 +730,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:46.625Z",
     "versionNote": "WLTP oficial Aceman E: autonomia 301–309 km; consumo 14,6–14,1 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
@@ -645,7 +760,7 @@
     "seats": 5,
     "topSpeedKmh": 200,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 660,
     "typeApproval": "e4*2018/858*00205*00",
     "widthWithMirrorsMm": null,
     "bootLitres": null,
@@ -673,7 +788,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:41:31.421Z",
     "version": "AWD Performance",
     "versionNote": "Página XPENG G6: AWD Performance até 510 km WLTP combinado. Sem consumo escalar único da versão. Sem valor escalar único confirmado.",
@@ -703,7 +818,7 @@
     "seats": 5,
     "topSpeedKmh": 200,
     "accel0to100S": null,
-    "torqueNm": null,
+    "torqueNm": 695,
     "typeApproval": "e4*2018/858*00277*02",
     "widthWithMirrorsMm": null,
     "bootLitres": null,
@@ -731,7 +846,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:41:33.385Z",
     "version": "AWD Performance",
     "versionNote": "Página XPENG G9: AWD Performance 540 km WLTP combinado. Consumo citado 18,4/18,6 kWh/100 km sem ficha única da versão. Sem valor escalar único confirmado.",
@@ -774,7 +889,7 @@
     "chargeAcKw": null,
     "chargeDcKw": null,
     "charge10to80Min": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5071,
       "widthMm": 1937,
@@ -790,7 +905,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-23T20:41:35.352Z",
     "version": "P7+ RWD Long Range",
     "versionNote": "Página XPENG P7+: autonomia até 530 km WLTP combinado (cerca de 530 km na Long Range); consumo indicado 15,2 kWh/100 km. Sem escalar único de ficha para publicar.",
@@ -814,20 +929,10 @@
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
+    "torqueNm": 343,
+    "bootLitres": 370,
     "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4400,
       "widthMm": 1844,
@@ -835,7 +940,8 @@
       "wheelbaseMm": 2785
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -843,7 +949,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T15:42:33.334Z",
     "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW.",
     "astraMatch": {
@@ -867,20 +973,7 @@
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 2558,
       "widthMm": 1400,
@@ -889,6 +982,7 @@
     },
     "estimated": [
       "year",
+      "fuelType",
       "wheelbaseMm"
     ],
     "verification": {
@@ -897,7 +991,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T15:09:25.721Z",
     "astraMatch": {
       "method": "unmatched",
@@ -916,23 +1010,12 @@
     "year": 2026,
     "priceEur": null,
     "powerHp": null,
-    "fuelType": "HEV",
+    "fuelType": "PHEV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 190,
+    "bootLitres": 380,
+    "co2Gkm": 114,
     "dimensions": {
       "lengthMm": 4116,
       "widthMm": 1768,
@@ -940,7 +1023,48 @@
       "wheelbaseMm": 2591
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T15:09:52.918Z",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e6*2018/858*00350",
+      "matchedName": "CLIO",
+      "matchedVariant": "BH2",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "ds-automobiles-hybrid",
+    "brand": "DS",
+    "model": "N°4 HYBRID",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 145,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "bootLitres": 430,
+    "co2Gkm": 50,
+    "dimensions": {
+      "lengthMm": 4400,
+      "widthMm": 1830,
+      "heightMm": 1490,
+      "wheelbaseMm": 2675
+    },
+    "estimated": [
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -948,8 +1072,10 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
-    "updatedAt": "2026-12-25T15:09:52.918Z",
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:51:50.510Z",
+    "version": "N°4 Hybrid 145 cv",
+    "versionNote": "Página N°4 Híbrido (PT): 145 cv, até 119 g/km CO2. Dimensões reais no crawler (4400/1830/1490/2675); preço não publicado.",
     "astraMatch": {
       "method": "unmatched",
       "typeApprovalBase": null,
@@ -969,21 +1095,12 @@
     "powerHp": 272,
     "fuelType": "EV",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2230,
+    "torqueNm": 343,
+    "bootLitres": 526,
+    "batteryKwh": 100,
+    "rangeWltpKm": 620,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4840,
       "widthMm": 1994,
@@ -991,7 +1108,8 @@
       "wheelbaseMm": 2999
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -999,7 +1117,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T15:43:29.487Z",
     "astraMatch": {
       "method": "unmatched",
@@ -1021,20 +1139,9 @@
     "fuelType": "EV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
+    "torqueNm": 343,
     "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4270,
       "widthMm": 1822,
@@ -1042,7 +1149,8 @@
       "wheelbaseMm": 2750
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -1050,7 +1158,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T15:42:50.814Z",
     "powerNote": "272 cv nas versões com 4270 mm; BRABUS 428 cv / 4300 mm fora desta ficha.",
     "astraMatch": {
@@ -1073,21 +1181,12 @@
     "powerHp": 272,
     "fuelType": "EV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2265,
+    "torqueNm": 343,
+    "bootLitres": 530,
+    "batteryKwh": 100,
+    "rangeWltpKm": 630,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4840,
       "widthMm": 1994,
@@ -1095,7 +1194,8 @@
       "wheelbaseMm": 2999
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1103,7 +1203,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T15:43:29.487Z",
     "astraMatch": {
       "method": "unmatched",
@@ -1125,20 +1225,10 @@
     "fuelType": "EV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
+    "torqueNm": 373,
+    "bootLitres": 630,
     "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4695,
       "widthMm": 1920,
@@ -1146,7 +1236,8 @@
       "wheelbaseMm": 2900
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -1154,7 +1245,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T15:43:05.341Z",
     "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW.",
     "astraMatch": {
@@ -1177,21 +1268,13 @@
     "powerHp": 578,
     "fuelType": "EV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2900,
+    "maxPermissibleKg": 3495,
+    "torqueNm": 805,
+    "bootLitres": 655,
+    "batteryKwh": 141.2,
+    "rangeWltpKm": 724,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4994,
       "widthMm": 2000,
@@ -1199,7 +1282,8 @@
       "wheelbaseMm": 3035
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1207,7 +1291,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:52:57.666Z",
     "version": "iX5 60 xDrive",
     "astraMatch": {
@@ -1229,21 +1313,13 @@
     "powerHp": 469,
     "fuelType": "EV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2380,
+    "maxPermissibleKg": 2825,
+    "torqueNm": 645,
+    "bootLitres": 490,
+    "batteryKwh": 108.7,
+    "rangeWltpKm": 680,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4782,
       "widthMm": 1895,
@@ -1251,7 +1327,8 @@
       "wheelbaseMm": 2897
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1259,7 +1336,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:52:28.962Z",
     "version": "iX4 50 xDrive",
     "astraMatch": {
@@ -1281,21 +1358,11 @@
     "powerHp": 400,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2365,
+    "maxPermissibleKg": 3000,
+    "torqueNm": 580,
+    "bootLitres": 655,
+    "co2Gkm": 205,
     "dimensions": {
       "lengthMm": 4994,
       "widthMm": 2000,
@@ -1303,7 +1370,8 @@
       "wheelbaseMm": 3035
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1311,7 +1379,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:59:47.007Z",
     "version": "X5 40 xDrive",
     "astraMatch": {
@@ -1333,21 +1401,13 @@
     "powerHp": 340,
     "fuelType": "EV",
     "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2195,
+    "maxPermissibleKg": 2740,
+    "torqueNm": 400,
+    "bootLitres": 490,
+    "batteryKwh": 81.2,
+    "rangeWltpKm": 518,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
@@ -1355,7 +1415,8 @@
       "wheelbaseMm": 2995
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1363,7 +1424,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:57:36.369Z",
     "version": "i5 eDrive40 Berlina",
     "astraMatch": {
@@ -1382,24 +1443,14 @@
     "model": "SERIE 5 BERLINA",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 340,
+    "powerHp": 208,
     "fuelType": "EV",
     "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2195,
+    "maxPermissibleKg": 2740,
+    "torqueNm": 400,
+    "bootLitres": 490,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
@@ -1407,7 +1458,8 @@
       "wheelbaseMm": 2995
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1415,7 +1467,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T15:47:04.041Z",
     "version": "i5 eDrive40 Berlina",
     "astraMatch": {
@@ -1437,21 +1489,11 @@
     "powerHp": 184,
     "fuelType": "Petrol",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1600,
+    "maxPermissibleKg": 2015,
+    "torqueNm": 300,
+    "bootLitres": 440,
+    "co2Gkm": 149,
     "dimensions": {
       "lengthMm": 4768,
       "widthMm": 1852,
@@ -1459,7 +1501,8 @@
       "wheelbaseMm": 2851
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1467,7 +1510,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:49:06.311Z",
     "version": "420i Coupé",
     "astraMatch": {
@@ -1489,21 +1532,13 @@
     "powerHp": 340,
     "fuelType": "EV",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2255,
+    "maxPermissibleKg": 2790,
+    "torqueNm": 400,
+    "bootLitres": 570,
+    "batteryKwh": 81.2,
+    "rangeWltpKm": 499,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
@@ -1511,7 +1546,8 @@
       "wheelbaseMm": 2995
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1519,7 +1555,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:51:01.804Z",
     "version": "i5 eDrive40 Touring",
     "astraMatch": {
@@ -1541,21 +1577,13 @@
     "powerHp": 469,
     "fuelType": "EV",
     "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2280,
+    "maxPermissibleKg": 2710,
+    "torqueNm": 645,
+    "bootLitres": 420,
+    "batteryKwh": 108.7,
+    "rangeWltpKm": 833,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4760,
       "widthMm": 1865,
@@ -1563,7 +1591,8 @@
       "wheelbaseMm": 2897
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1571,7 +1600,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:50:01.742Z",
     "version": "i3 50 xDrive Berlina",
     "astraMatch": {
@@ -1593,21 +1622,13 @@
     "powerHp": 340,
     "fuelType": "EV",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2255,
+    "maxPermissibleKg": 2790,
+    "torqueNm": 400,
+    "bootLitres": 570,
+    "batteryKwh": 81.2,
+    "rangeWltpKm": 499,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
@@ -1615,7 +1636,8 @@
       "wheelbaseMm": 2995
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1623,7 +1645,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:51:13.320Z",
     "version": "i5 eDrive40 Touring",
     "astraMatch": {
@@ -1645,21 +1667,13 @@
     "powerHp": 340,
     "fuelType": "EV",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2125,
+    "maxPermissibleKg": 2605,
+    "torqueNm": 430,
+    "bootLitres": 470,
+    "batteryKwh": 81.3,
+    "rangeWltpKm": 491,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4783,
       "widthMm": 1852,
@@ -1667,7 +1681,8 @@
       "wheelbaseMm": 2856
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1675,7 +1690,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:50:13.189Z",
     "version": "i4 eDrive40",
     "astraMatch": {
@@ -1697,21 +1712,13 @@
     "powerHp": 601,
     "fuelType": "EV",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2285,
+    "maxPermissibleKg": 2730,
+    "torqueNm": 795,
+    "bootLitres": 470,
+    "batteryKwh": 81.1,
+    "rangeWltpKm": 435,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4783,
       "widthMm": 1852,
@@ -1719,7 +1726,8 @@
       "wheelbaseMm": 2856
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1727,7 +1735,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:50:32.527Z",
     "version": "i4 M60 xDrive",
     "astraMatch": {
@@ -1749,21 +1757,13 @@
     "powerHp": 748,
     "fuelType": "PHEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2795,
+    "maxPermissibleKg": 3300,
+    "torqueNm": 1000,
+    "bootLitres": 527,
+    "batteryKwh": 25.7,
+    "rangeWltpKm": 76,
+    "co2Gkm": 53,
     "dimensions": {
       "lengthMm": 5110,
       "widthMm": 2005,
@@ -1771,7 +1771,8 @@
       "wheelbaseMm": 3105
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -1779,7 +1780,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T14:01:12.968Z",
     "version": "XM Label",
     "astraMatch": {
@@ -1802,21 +1803,13 @@
     "powerHp": 272,
     "fuelType": "PHEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2140,
+    "maxPermissibleKg": 2710,
+    "torqueNm": 450,
+    "bootLitres": 460,
+    "batteryKwh": 19.7,
+    "rangeWltpKm": 80,
+    "co2Gkm": 26,
     "dimensions": {
       "lengthMm": 4755,
       "widthMm": 1920,
@@ -1824,7 +1817,8 @@
       "wheelbaseMm": 2865
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1832,7 +1826,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:59:34.443Z",
     "version": "X3 30e xDrive",
     "astraMatch": {
@@ -1854,21 +1848,13 @@
     "powerHp": 489,
     "fuelType": "PHEV",
     "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2495,
+    "maxPermissibleKg": 3135,
+    "torqueNm": 700,
+    "bootLitres": 525,
+    "batteryKwh": 18.7,
+    "rangeWltpKm": 79,
+    "co2Gkm": 124,
     "dimensions": {
       "lengthMm": 5395,
       "widthMm": 1950,
@@ -1876,7 +1862,8 @@
       "wheelbaseMm": 3215
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1884,7 +1871,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:57:48.287Z",
     "version": "750e xDrive",
     "astraMatch": {
@@ -1907,20 +1894,11 @@
     "fuelType": "PHEV",
     "bodyStyle": "Sedan",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 1000,
+    "bootLitres": 466,
+    "batteryKwh": 18.6,
+    "rangeWltpKm": 67,
+    "co2Gkm": 39,
     "dimensions": {
       "lengthMm": 5096,
       "widthMm": 1970,
@@ -1928,7 +1906,8 @@
       "wheelbaseMm": 2857
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1936,7 +1915,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:55:05.456Z",
     "version": "M5 Berlina",
     "astraMatch": {
@@ -1958,21 +1937,13 @@
     "powerHp": 340,
     "fuelType": "EV",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2255,
+    "maxPermissibleKg": 2790,
+    "torqueNm": 400,
+    "bootLitres": 570,
+    "batteryKwh": 81.2,
+    "rangeWltpKm": 499,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
@@ -1980,7 +1951,8 @@
       "wheelbaseMm": 2995
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -1988,7 +1960,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:49:49.946Z",
     "version": "i5 eDrive40 Touring",
     "astraMatch": {
@@ -2010,21 +1982,13 @@
     "powerHp": 727,
     "fuelType": "PHEV",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2555,
+    "maxPermissibleKg": 3050,
+    "torqueNm": 1000,
+    "bootLitres": 500,
+    "batteryKwh": 18.6,
+    "rangeWltpKm": 60,
+    "co2Gkm": 124,
     "dimensions": {
       "lengthMm": 5096,
       "widthMm": 1970,
@@ -2032,7 +1996,8 @@
       "wheelbaseMm": 3006
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2040,7 +2005,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:55:18.344Z",
     "version": "M5 Touring",
     "astraMatch": {
@@ -2062,21 +2027,12 @@
     "powerHp": 292,
     "fuelType": "PHEV",
     "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1910,
+    "maxPermissibleKg": 2360,
+    "torqueNm": 420,
+    "bootLitres": 375,
+    "batteryKwh": 19.5,
+    "co2Gkm": 25,
     "dimensions": {
       "lengthMm": 4713,
       "widthMm": 1827,
@@ -2084,7 +2040,8 @@
       "wheelbaseMm": 2851
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2092,7 +2049,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:56:39.881Z",
     "version": "330e Berlina",
     "astraMatch": {
@@ -2114,21 +2071,13 @@
     "powerHp": 292,
     "fuelType": "PHEV",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1970,
+    "maxPermissibleKg": 2420,
+    "torqueNm": 420,
+    "bootLitres": 410,
+    "batteryKwh": 19.5,
+    "rangeWltpKm": 93,
+    "co2Gkm": 63,
     "dimensions": {
       "lengthMm": 4713,
       "widthMm": 1827,
@@ -2136,7 +2085,8 @@
       "wheelbaseMm": 2851
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2144,7 +2094,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:57:12.096Z",
     "version": "330e Touring",
     "astraMatch": {
@@ -2166,21 +2116,11 @@
     "powerHp": 122,
     "fuelType": "Petrol",
     "bodyStyle": "Hatchback",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1545,
+    "maxPermissibleKg": 2015,
+    "torqueNm": 230,
+    "bootLitres": 470,
+    "co2Gkm": 147,
     "dimensions": {
       "lengthMm": 4386,
       "widthMm": 1824,
@@ -2188,7 +2128,8 @@
       "wheelbaseMm": 2670
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2196,7 +2137,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:55:59.065Z",
     "version": "216i Active Tourer",
     "astraMatch": {
@@ -2218,21 +2159,11 @@
     "powerHp": 381,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2490,
+    "maxPermissibleKg": 3215,
+    "torqueNm": 540,
+    "bootLitres": 750,
+    "co2Gkm": 237,
     "dimensions": {
       "lengthMm": 5181,
       "widthMm": 2000,
@@ -2240,7 +2171,8 @@
       "wheelbaseMm": 3105
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2248,7 +2180,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T14:00:47.240Z",
     "version": "X7 xDrive40i",
     "astraMatch": {
@@ -2270,21 +2202,11 @@
     "powerHp": 530,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2675,
+    "maxPermissibleKg": 3355,
+    "torqueNm": 750,
+    "bootLitres": 750,
+    "co2Gkm": 293,
     "dimensions": {
       "lengthMm": 5181,
       "widthMm": 2000,
@@ -2292,7 +2214,8 @@
       "wheelbaseMm": 3105
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2300,7 +2223,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T14:01:00.396Z",
     "version": "X7 M60i xDrive",
     "astraMatch": {
@@ -2322,21 +2245,11 @@
     "powerHp": 530,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2390,
+    "maxPermissibleKg": 3085,
+    "torqueNm": 750,
+    "bootLitres": 580,
+    "co2Gkm": 282,
     "dimensions": {
       "lengthMm": 4960,
       "widthMm": 2004,
@@ -2344,7 +2257,8 @@
       "wheelbaseMm": 2975
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2352,7 +2266,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T14:00:17.688Z",
     "version": "X6 M60i xDrive",
     "astraMatch": {
@@ -2374,21 +2288,11 @@
     "powerHp": 625,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2445,
+    "maxPermissibleKg": 3040,
+    "torqueNm": 750,
+    "bootLitres": 580,
+    "co2Gkm": 289,
     "dimensions": {
       "lengthMm": 4948,
       "widthMm": 2019,
@@ -2396,7 +2300,8 @@
       "wheelbaseMm": 2972
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2404,7 +2309,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T14:00:35.489Z",
     "version": "X6 M Competition",
     "astraMatch": {
@@ -2426,21 +2331,11 @@
     "powerHp": 443,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2040,
+    "maxPermissibleKg": 2625,
+    "torqueNm": 580,
+    "bootLitres": 570,
+    "co2Gkm": 199,
     "dimensions": {
       "lengthMm": 4755,
       "widthMm": 1920,
@@ -2448,7 +2343,8 @@
       "wheelbaseMm": 2865
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2456,7 +2352,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:59:06.669Z",
     "version": "X3 M50 xDrive",
     "astraMatch": {
@@ -2478,21 +2374,11 @@
     "powerHp": 443,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2040,
+    "maxPermissibleKg": 2625,
+    "torqueNm": 580,
+    "bootLitres": 570,
+    "co2Gkm": 199,
     "dimensions": {
       "lengthMm": 4755,
       "widthMm": 1920,
@@ -2500,7 +2386,8 @@
       "wheelbaseMm": 2865
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2508,7 +2395,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:59:19.962Z",
     "version": "X3 M50 xDrive",
     "astraMatch": {
@@ -2530,21 +2417,11 @@
     "powerHp": 170,
     "fuelType": "HEV",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1645,
+    "maxPermissibleKg": 2150,
+    "torqueNm": 280,
+    "bootLitres": 515,
+    "co2Gkm": 139,
     "dimensions": {
       "lengthMm": 4554,
       "widthMm": 1845,
@@ -2552,7 +2429,8 @@
       "wheelbaseMm": 2692
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2560,7 +2438,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:58:38.436Z",
     "version": "X2 sDrive20i",
     "astraMatch": {
@@ -2582,21 +2460,10 @@
     "powerHp": 300,
     "fuelType": "Petrol",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1770,
+    "torqueNm": 400,
+    "bootLitres": 560,
+    "co2Gkm": 182,
     "dimensions": {
       "lengthMm": 4567,
       "widthMm": 1845,
@@ -2604,7 +2471,8 @@
       "wheelbaseMm": 2692
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2612,7 +2480,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:58:50.318Z",
     "version": "X2 M35i xDrive",
     "astraMatch": {
@@ -2634,21 +2502,11 @@
     "powerHp": 136,
     "fuelType": "Petrol",
     "bodyStyle": "SUV",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1575,
+    "maxPermissibleKg": 2075,
+    "torqueNm": 230,
+    "bootLitres": 540,
+    "co2Gkm": 153,
     "dimensions": {
       "lengthMm": 4500,
       "widthMm": 1845,
@@ -2656,7 +2514,8 @@
       "wheelbaseMm": 2692
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2664,7 +2523,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:58:26.028Z",
     "version": "X1 sDrive18i",
     "astraMatch": {
@@ -2686,21 +2545,11 @@
     "powerHp": 197,
     "fuelType": "Diesel",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1910,
+    "maxPermissibleKg": 2495,
+    "torqueNm": 400,
+    "bootLitres": 570,
+    "co2Gkm": 156,
     "dimensions": {
       "lengthMm": 5060,
       "widthMm": 1900,
@@ -2708,7 +2557,8 @@
       "wheelbaseMm": 2995
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2716,7 +2566,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:49:34.736Z",
     "version": "520d Touring",
     "astraMatch": {
@@ -2738,21 +2588,10 @@
     "powerHp": 551,
     "fuelType": "Petrol",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1835,
+    "torqueNm": 650,
+    "bootLitres": 440,
+    "co2Gkm": 232,
     "dimensions": {
       "lengthMm": 4801,
       "widthMm": 1918,
@@ -2760,7 +2599,8 @@
       "wheelbaseMm": 2857
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2768,7 +2608,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:54:40.194Z",
     "version": "M4 CS",
     "astraMatch": {
@@ -2790,21 +2630,11 @@
     "powerHp": 245,
     "fuelType": "Petrol",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1775,
+    "maxPermissibleKg": 2255,
+    "torqueNm": 400,
+    "bootLitres": 470,
+    "co2Gkm": 171,
     "dimensions": {
       "lengthMm": 4783,
       "widthMm": 1852,
@@ -2812,7 +2642,8 @@
       "wheelbaseMm": 2856
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2820,7 +2651,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:49:21.085Z",
     "version": "430i xDrive Gran Coupé",
     "astraMatch": {
@@ -2842,21 +2673,11 @@
     "powerHp": 184,
     "fuelType": "Petrol",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1695,
+    "maxPermissibleKg": 2175,
+    "torqueNm": 300,
+    "bootLitres": 470,
+    "co2Gkm": 159,
     "dimensions": {
       "lengthMm": 4783,
       "widthMm": 1852,
@@ -2864,7 +2685,8 @@
       "wheelbaseMm": 2856
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2872,7 +2694,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:54:54.515Z",
     "version": "420i Gran Coupé",
     "astraMatch": {
@@ -2894,21 +2716,11 @@
     "powerHp": 392,
     "fuelType": "HEV",
     "bodyStyle": "Cabrio",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2000,
+    "maxPermissibleKg": 2410,
+    "torqueNm": 540,
+    "bootLitres": 385,
+    "co2Gkm": 176,
     "dimensions": {
       "lengthMm": 4770,
       "widthMm": 1852,
@@ -2916,7 +2728,8 @@
       "wheelbaseMm": 2851
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2924,7 +2737,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:48:51.225Z",
     "version": "M440i xDrive Cabrio",
     "astraMatch": {
@@ -2946,21 +2759,11 @@
     "powerHp": 530,
     "fuelType": "Petrol",
     "bodyStyle": "Cabrio",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 2000,
+    "maxPermissibleKg": 2345,
+    "torqueNm": 650,
+    "bootLitres": 300,
+    "co2Gkm": 233,
     "dimensions": {
       "lengthMm": 4801,
       "widthMm": 1887,
@@ -2968,7 +2771,8 @@
       "wheelbaseMm": 2857
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -2976,7 +2780,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:54:25.003Z",
     "version": "M4 Competition M xDrive Cabrio",
     "astraMatch": {
@@ -2998,21 +2802,12 @@
     "powerHp": 211,
     "fuelType": "Petrol",
     "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
+    "weightKg": 1755,
+    "maxPermissibleKg": 2230,
+    "torqueNm": 330,
+    "bootLitres": 450,
     "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 169,
     "dimensions": {
       "lengthMm": 4765,
       "widthMm": 1850,
@@ -3020,7 +2815,8 @@
       "wheelbaseMm": 2860
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3028,7 +2824,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:56:26.641Z",
     "version": "320 Berlina",
     "astraMatch": {
@@ -3050,21 +2846,11 @@
     "powerHp": 530,
     "fuelType": "Petrol",
     "bodyStyle": "Sedan",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1865,
+    "maxPermissibleKg": 2260,
+    "torqueNm": 650,
+    "bootLitres": 480,
+    "co2Gkm": 235,
     "dimensions": {
       "lengthMm": 4801,
       "widthMm": 1903,
@@ -3072,7 +2858,8 @@
       "wheelbaseMm": 2857
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3080,7 +2867,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:53:59.003Z",
     "version": "M3 Competition M xDrive Berlina",
     "astraMatch": {
@@ -3102,21 +2889,11 @@
     "powerHp": 245,
     "fuelType": "Petrol",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1735,
+    "maxPermissibleKg": 2255,
+    "torqueNm": 400,
+    "bootLitres": 500,
+    "co2Gkm": 181,
     "dimensions": {
       "lengthMm": 4713,
       "widthMm": 1827,
@@ -3124,7 +2901,8 @@
       "wheelbaseMm": 2851
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3132,7 +2910,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:48:39.658Z",
     "version": "330i xDrive Touring",
     "astraMatch": {
@@ -3154,21 +2932,11 @@
     "powerHp": 530,
     "fuelType": "Petrol",
     "bodyStyle": "Estate",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1940,
+    "maxPermissibleKg": 2370,
+    "torqueNm": 650,
+    "bootLitres": 500,
+    "co2Gkm": 235,
     "dimensions": {
       "lengthMm": 4801,
       "widthMm": 1903,
@@ -3176,7 +2944,8 @@
       "wheelbaseMm": 2857
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3184,7 +2953,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:54:11.011Z",
     "version": "M3 Competition xDrive Touring",
     "astraMatch": {
@@ -3206,21 +2975,11 @@
     "powerHp": 156,
     "fuelType": "Petrol",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1560,
+    "maxPermissibleKg": 1960,
+    "torqueNm": 250,
+    "bootLitres": 390,
+    "co2Gkm": 158,
     "dimensions": {
       "lengthMm": 4537,
       "widthMm": 1838,
@@ -3228,7 +2987,8 @@
       "wheelbaseMm": 2741
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3236,7 +2996,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:56:15.277Z",
     "version": "218i Coupé",
     "astraMatch": {
@@ -3258,21 +3018,11 @@
     "powerHp": 480,
     "fuelType": "Petrol",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1865,
+    "maxPermissibleKg": 2205,
+    "torqueNm": 600,
+    "bootLitres": 390,
+    "co2Gkm": 235,
     "dimensions": {
       "lengthMm": 4580,
       "widthMm": 1887,
@@ -3280,7 +3030,8 @@
       "wheelbaseMm": 2747
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3288,7 +3039,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:53:27.508Z",
     "version": "M2 M xDrive",
     "astraMatch": {
@@ -3310,21 +3061,11 @@
     "powerHp": 170,
     "fuelType": "HEV",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1525,
+    "maxPermissibleKg": 1985,
+    "torqueNm": 280,
+    "bootLitres": 360,
+    "co2Gkm": 123,
     "dimensions": {
       "lengthMm": 4546,
       "widthMm": 1800,
@@ -3332,7 +3073,8 @@
       "wheelbaseMm": 2670
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3340,7 +3082,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:48:22.045Z",
     "version": "220 Gran Coupé",
     "astraMatch": {
@@ -3362,21 +3104,11 @@
     "powerHp": 300,
     "fuelType": "Petrol",
     "bodyStyle": "Coupe",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1650,
+    "maxPermissibleKg": 2130,
+    "torqueNm": 400,
+    "bootLitres": 430,
+    "co2Gkm": 182,
     "dimensions": {
       "lengthMm": 4546,
       "widthMm": 1800,
@@ -3384,7 +3116,8 @@
       "wheelbaseMm": 2670
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3392,7 +3125,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:53:45.006Z",
     "version": "M235 xDrive Gran Coupé",
     "astraMatch": {
@@ -3414,21 +3147,11 @@
     "powerHp": 300,
     "fuelType": "Petrol",
     "bodyStyle": "Hatchback",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1625,
+    "maxPermissibleKg": 2100,
+    "torqueNm": 400,
+    "bootLitres": 380,
+    "co2Gkm": 185,
     "dimensions": {
       "lengthMm": 4361,
       "widthMm": 1800,
@@ -3436,7 +3159,8 @@
       "wheelbaseMm": 2670
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -3444,7 +3168,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T13:53:15.078Z",
     "version": "M135 xDrive",
     "astraMatch": {
@@ -3466,21 +3190,11 @@
     "powerHp": 197,
     "fuelType": "Petrol",
     "bodyStyle": "Cabrio",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1640,
+    "maxPermissibleKg": 1860,
+    "torqueNm": 500,
+    "bootLitres": 281,
+    "co2Gkm": 181,
     "dimensions": {
       "lengthMm": 4324,
       "widthMm": 1864,
@@ -3488,7 +3202,8 @@
       "wheelbaseMm": 2470
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3496,7 +3211,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-27T14:01:36.256Z",
     "version": "Z4 M40i",
     "astraMatch": {
@@ -3516,23 +3231,15 @@
     "year": 2026,
     "priceEur": null,
     "powerHp": 150,
-    "fuelType": "EV",
+    "fuelType": "PHEV",
     "bodyStyle": "Hatchback",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1462,
+    "maxPermissibleKg": 1980,
+    "torqueNm": 245,
+    "bootLitres": 375,
+    "batteryKwh": 52,
+    "rangeWltpKm": 394,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4144,
       "widthMm": 1808,
@@ -3540,7 +3247,8 @@
       "wheelbaseMm": 2624
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3548,8 +3256,169 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:04:22.830Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "dacia-sandero-citadino",
+    "brand": "DACIA",
+    "model": "SANDERO CITADINO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "Petrol",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "torqueNm": 200,
+    "co2Gkm": 121,
+    "dimensions": {
+      "lengthMm": 4102,
+      "widthMm": 1853,
+      "heightMm": 1496,
+      "wheelbaseMm": 2604
+    },
+    "estimated": [
+      "year",
+      "fuelType"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:05:42.202Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "dacia-sandero-stepway-crossover",
+    "brand": "DACIA",
+    "model": "SANDERO STEPWAY CROSSOVER",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "torqueNm": 200,
+    "co2Gkm": 128,
+    "dimensions": {
+      "lengthMm": 4102,
+      "widthMm": 1853,
+      "heightMm": 1496,
+      "wheelbaseMm": 2604
+    },
+    "estimated": [
+      "year",
+      "fuelType"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:05:50.183Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "dacia-logan-berlina",
+    "brand": "DACIA",
+    "model": "LOGAN BERLINA",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": null,
+    "torqueNm": 200,
+    "bootLitres": 390,
+    "co2Gkm": 117,
+    "dimensions": {
+      "lengthMm": 4410,
+      "widthMm": 1853,
+      "heightMm": 1500,
+      "wheelbaseMm": 2649
+    },
+    "estimated": [
+      "year",
+      "fuelType"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:05:57.348Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "dacia-jogger-hibrido",
+    "brand": "DACIA",
+    "model": "JOGGER HIBRIDO",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "torqueNm": 197,
+    "co2Gkm": 119,
+    "dimensions": {
+      "lengthMm": 4550,
+      "widthMm": 1853,
+      "heightMm": 1673,
+      "wheelbaseMm": 2898
+    },
+    "estimated": [
+      "year",
+      "fuelType"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:06:05.622Z",
     "astraMatch": {
       "method": "unmatched",
       "typeApprovalBase": null,
@@ -3570,20 +3439,9 @@
     "fuelType": "HEV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 141,
+    "bootLitres": 350,
+    "co2Gkm": 101,
     "dimensions": {
       "lengthMm": 4172,
       "widthMm": 1765,
@@ -3591,7 +3449,8 @@
       "wheelbaseMm": 2560
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3599,7 +3458,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:06:51.686Z",
     "astraMatch": {
       "method": "unmatched",
@@ -3621,20 +3480,8 @@
     "fuelType": "HEV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 185,
+    "co2Gkm": 97,
     "dimensions": {
       "lengthMm": 4370,
       "widthMm": 1790,
@@ -3642,7 +3489,8 @@
       "wheelbaseMm": 2640
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3650,7 +3498,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:07:24.195Z",
     "astraMatch": {
       "method": "unmatched",
@@ -3672,20 +3520,8 @@
     "fuelType": "HEV",
     "bodyStyle": "Sedan",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 142,
+    "co2Gkm": 98,
     "dimensions": {
       "lengthMm": 4630,
       "widthMm": 1780,
@@ -3693,7 +3529,8 @@
       "wheelbaseMm": 2700
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3701,7 +3538,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:07:57.880Z",
     "astraMatch": {
       "method": "unmatched",
@@ -3723,20 +3560,9 @@
     "fuelType": "HEV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 142,
+    "bootLitres": 473,
+    "co2Gkm": 112,
     "dimensions": {
       "lengthMm": 4460,
       "widthMm": 1825,
@@ -3744,7 +3570,8 @@
       "wheelbaseMm": 2640
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3752,7 +3579,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:08:15.714Z",
     "astraMatch": {
       "method": "unmatched",
@@ -3774,20 +3601,9 @@
     "fuelType": "PHEV",
     "bodyStyle": "Sedan",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 208,
+    "batteryKwh": 13.6,
+    "co2Gkm": 36,
     "dimensions": {
       "lengthMm": 4599,
       "widthMm": 1782,
@@ -3795,7 +3611,8 @@
       "wheelbaseMm": 2750
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3803,7 +3620,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:08:31.928Z",
     "astraMatch": {
       "method": "unmatched",
@@ -3825,20 +3642,9 @@
     "fuelType": "HEV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
+    "torqueNm": 272,
     "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 53,
     "dimensions": {
       "lengthMm": 4600,
       "widthMm": 1855,
@@ -3846,7 +3652,8 @@
       "wheelbaseMm": 2690
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -3854,7 +3661,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:08:49.103Z",
     "astraMatch": {
       "method": "unmatched",
@@ -3876,20 +3683,9 @@
     "fuelType": "EV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 268.6,
+    "batteryKwh": 57.7,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4690,
       "widthMm": 1860,
@@ -3897,7 +3693,8 @@
       "wheelbaseMm": 2850
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -3905,7 +3702,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:09:06.509Z",
     "versionNote": "catalog matches bZ4X (4690mm), not bZ4X Touring (4830mm)",
     "astraMatch": {
@@ -3929,20 +3726,9 @@
     "fuelType": "EV",
     "bodyStyle": "Estate",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 268.6,
+    "batteryKwh": 74.7,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4830,
       "widthMm": 1860,
@@ -3950,7 +3736,8 @@
       "wheelbaseMm": 2850
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -3958,7 +3745,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:09:21.970Z",
     "astraMatch": {
       "method": "name_fallback",
@@ -3980,20 +3767,9 @@
     "fuelType": "HEV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 500,
+    "bootLitres": 511,
+    "co2Gkm": 283,
     "dimensions": {
       "lengthMm": 4925,
       "widthMm": 1980,
@@ -4001,7 +3777,8 @@
       "wheelbaseMm": 2850
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4009,7 +3786,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:09:37.144Z",
     "astraMatch": {
       "method": "unmatched",
@@ -4031,20 +3808,8 @@
     "fuelType": "EV",
     "bodyStyle": "Sedan",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 300,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4975,
       "widthMm": 1885,
@@ -4052,7 +3817,8 @@
       "wheelbaseMm": 2920
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4060,7 +3826,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:09:54.045Z",
     "astraMatch": {
       "method": "unmatched",
@@ -4080,23 +3846,11 @@
     "year": 2026,
     "priceEur": null,
     "powerHp": 280,
-    "fuelType": "Petrol",
+    "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 345,
+    "co2Gkm": 197,
     "dimensions": {
       "lengthMm": 3995,
       "widthMm": 1805,
@@ -4104,26 +3858,27 @@
       "wheelbaseMm": 2560
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:10:09.763Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e6*2007/46*0454",
-      "matchedName": "GR YARIS",
-      "matchedVariant": "GXPA16(G)",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0,
       "note": "Dims batem com ASTRA GR YARIS (e6*2007/46*0454)."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "toyota-proace-city",
@@ -4135,20 +3890,8 @@
     "fuelType": "EV",
     "bodyStyle": "Van",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 250,
+    "co2Gkm": 141,
     "dimensions": {
       "lengthMm": 4403,
       "widthMm": 1848,
@@ -4156,7 +3899,8 @@
       "wheelbaseMm": 2785
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4164,7 +3908,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:10:39.227Z",
     "astraMatch": {
       "method": "name_fallback",
@@ -4187,20 +3931,7 @@
     "fuelType": "EV",
     "bodyStyle": "Van",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 142,
     "dimensions": {
       "lengthMm": 4403,
       "widthMm": 1848,
@@ -4208,7 +3939,8 @@
       "wheelbaseMm": 2785
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4216,7 +3948,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:10:53.908Z",
     "astraMatch": {
       "method": "name_fallback",
@@ -4239,20 +3971,8 @@
     "fuelType": "EV",
     "bodyStyle": "Van",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 300,
+    "co2Gkm": 173,
     "dimensions": {
       "lengthMm": 4980,
       "widthMm": 1920,
@@ -4260,7 +3980,8 @@
       "wheelbaseMm": 3275
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4268,7 +3989,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:11:09.158Z",
     "astraMatch": {
       "method": "name_fallback",
@@ -4290,21 +4011,9 @@
     "powerHp": 140,
     "fuelType": "EV",
     "bodyStyle": "Van",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1985,
+    "torqueNm": 350,
+    "co2Gkm": 262,
     "dimensions": {
       "lengthMm": 5943,
       "widthMm": 2050,
@@ -4312,7 +4021,8 @@
       "wheelbaseMm": 4035
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4320,7 +4030,7 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:11:38.453Z",
     "astraMatch": {
       "method": "unmatched",
@@ -4342,20 +4052,8 @@
     "fuelType": "PHEV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 350,
+    "bootLitres": 400,
     "dimensions": {
       "lengthMm": 4519,
       "widthMm": 1869,
@@ -4363,7 +4061,8 @@
       "wheelbaseMm": 2676
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4371,7 +4070,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:44:02.803Z",
     "astraMatch": {
       "method": "name_fallback",
@@ -4394,20 +4093,8 @@
     "fuelType": "PHEV",
     "bodyStyle": "Estate",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 400,
+    "bootLitres": 470,
     "dimensions": {
       "lengthMm": 4657,
       "widthMm": 1799,
@@ -4415,7 +4102,8 @@
       "wheelbaseMm": 2679
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4423,7 +4111,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:44:31.109Z",
     "version": "Sportstourer",
     "astraMatch": {
@@ -4446,21 +4134,12 @@
     "powerHp": 156,
     "fuelType": "Petrol",
     "bodyStyle": "Hatchback",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1395,
+    "maxPermissibleKg": 1840,
+    "topSpeedKmh": 225,
+    "torqueNm": 230,
+    "bootLitres": 275,
+    "co2Gkm": 137,
     "dimensions": {
       "lengthMm": 4036,
       "widthMm": 1744,
@@ -4468,7 +4147,8 @@
       "wheelbaseMm": 2567
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4476,8 +4156,8 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
-    "updatedAt": "2026-12-27T14:05:31.992Z",
+    "source": "stagehand",
+    "updatedAt": "2026-12-27T14:27:45.460Z",
     "version": "Cooper C",
     "astraMatch": {
       "method": "name_fallback",
@@ -4499,21 +4179,12 @@
     "powerHp": 163,
     "fuelType": "Petrol",
     "bodyStyle": "Cabrio",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1450,
+    "maxPermissibleKg": 1805,
+    "topSpeedKmh": 220,
+    "torqueNm": 250,
+    "bootLitres": 215,
+    "co2Gkm": 154,
     "dimensions": {
       "lengthMm": 3879,
       "widthMm": 1744,
@@ -4521,7 +4192,8 @@
       "wheelbaseMm": 2495
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4529,8 +4201,8 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
-    "updatedAt": "2026-12-27T14:04:41.650Z",
+    "source": "stagehand",
+    "updatedAt": "2026-12-27T14:27:58.751Z",
     "version": "Cooper C",
     "astraMatch": {
       "method": "name_fallback",
@@ -4552,21 +4224,12 @@
     "powerHp": 156,
     "fuelType": "Petrol",
     "bodyStyle": "Hatchback",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "weightKg": 1335,
+    "maxPermissibleKg": 1715,
+    "topSpeedKmh": 225,
+    "torqueNm": 230,
+    "bootLitres": 210,
+    "co2Gkm": 137,
     "dimensions": {
       "lengthMm": 3876,
       "widthMm": 1744,
@@ -4574,7 +4237,8 @@
       "wheelbaseMm": 2495
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4582,8 +4246,8 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
-    "updatedAt": "2026-12-27T14:05:18.692Z",
+    "source": "stagehand",
+    "updatedAt": "2026-12-27T14:27:31.522Z",
     "version": "Cooper C",
     "astraMatch": {
       "method": "name_fallback",
@@ -4605,21 +4269,18 @@
     "powerHp": 184,
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
-    "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
+    "weightKg": 1615,
+    "maxPermissibleKg": 1990,
+    "topSpeedKmh": 160,
+    "torqueNm": 290,
+    "bootLitres": 210,
+    "batteryKwh": 36.6,
     "rangeWltpKm": null,
     "consumptionValue": null,
     "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "chargeAcKw": 11,
+    "chargeDcKw": 75,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 3858,
       "widthMm": 1756,
@@ -4627,7 +4288,8 @@
       "wheelbaseMm": 2526
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4635,8 +4297,8 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
-    "updatedAt": "2026-12-27T14:05:43.880Z",
+    "source": "stagehand",
+    "updatedAt": "2026-12-27T14:28:13.795Z",
     "version": "Cooper E",
     "versionNote": "WLTP oficial Cooper E: autonomia 290–300 km; consumo 14,3–13,8 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
@@ -4653,27 +4315,18 @@
   {
     "id": "mini-countryman-eletrico",
     "brand": "MINI",
-    "model": "COUNTRYMAN ELETRICO",
+    "model": "COUNTRYMAN ELÉTRICO",
     "year": 2026,
     "priceEur": null,
     "powerHp": 204,
     "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
+    "torqueNm": 250,
+    "bootLitres": 460,
     "batteryKwh": null,
     "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 0,
     "dimensions": {
       "lengthMm": 4445,
       "widthMm": 1843,
@@ -4681,7 +4334,8 @@
       "wheelbaseMm": 2692
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4689,8 +4343,8 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
-    "updatedAt": "2026-12-27T14:05:56.295Z",
+    "source": "stagehand",
+    "updatedAt": "2026-12-27T14:28:41.326Z",
     "astraMatch": {
       "method": "unmatched",
       "typeApprovalBase": null,
@@ -4711,20 +4365,10 @@
     "fuelType": "HEV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
+    "torqueNm": 230,
+    "bootLitres": 505,
     "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 152,
     "dimensions": {
       "lengthMm": 4444,
       "widthMm": 1843,
@@ -4732,7 +4376,8 @@
       "wheelbaseMm": 2692
     },
     "estimated": [
-      "year"
+      "year",
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4740,8 +4385,8 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
-    "updatedAt": "2026-12-27T14:04:55.471Z",
+    "source": "stagehand",
+    "updatedAt": "2026-12-27T14:28:28.552Z",
     "astraMatch": {
       "method": "unmatched",
       "typeApprovalBase": null,
@@ -4762,21 +4407,10 @@
     "fuelType": "Petrol",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
+    "torqueNm": 600,
     "widthWithMirrorsMm": 2163,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "bootLitres": 525,
+    "co2Gkm": 267,
     "dimensions": {
       "lengthMm": 4701,
       "widthMm": 1955,
@@ -4785,6 +4419,7 @@
     },
     "estimated": [
       "year",
+      "fuelType",
       "wheelbaseMm"
     ],
     "verification": {
@@ -4793,7 +4428,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:49:45.348Z",
     "astraMatch": {
       "method": "name_fallback",
@@ -4816,20 +4451,9 @@
     "fuelType": "Petrol",
     "bodyStyle": "Sedan",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
-    "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "torqueNm": 600,
+    "bootLitres": 480,
+    "co2Gkm": 228,
     "dimensions": {
       "lengthMm": 4643,
       "widthMm": 1860,
@@ -4838,6 +4462,7 @@
     },
     "estimated": [
       "year",
+      "fuelType",
       "wheelbaseMm"
     ],
     "verification": {
@@ -4846,7 +4471,7 @@
       "heightMm": "verified",
       "wheelbaseMm": "verified"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:50:00.298Z",
     "astraMatch": {
       "method": "name_fallback",
@@ -4868,20 +4493,10 @@
     "fuelType": "PHEV",
     "bodyStyle": "SUV",
     "weightKg": null,
-    "emptyKg": null,
-    "maxPermissibleKg": null,
-    "doors": null,
-    "seats": null,
-    "topSpeedKmh": null,
-    "torqueNm": null,
-    "bootLitres": null,
-    "batteryKwh": null,
+    "bootLitres": 385,
+    "batteryKwh": 15.5,
     "rangeWltpKm": null,
-    "consumptionValue": null,
-    "consumptionUnit": null,
-    "chargeAcKw": null,
-    "chargeDcKw": null,
-    "co2Gkm": null,
+    "co2Gkm": 83,
     "dimensions": {
       "lengthMm": 4522,
       "widthMm": 1841,
@@ -4890,6 +4505,7 @@
     },
     "estimated": [
       "year",
+      "fuelType",
       "wheelbaseMm"
     ],
     "verification": {
@@ -4898,8 +4514,3043 @@
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
-    "source": "crawler",
+    "source": "stagehand",
     "updatedAt": "2026-12-25T16:51:44.213Z",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "ds-automobiles-hibrido",
+    "brand": "DS",
+    "model": "DS 3 HYBRID",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 145,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "bootLitres": 350,
+    "co2Gkm": 50,
+    "dimensions": {
+      "lengthMm": 4118,
+      "widthMm": 1791,
+      "heightMm": 1536,
+      "wheelbaseMm": 2558
+    },
+    "estimated": [
+      "year",
+      "fuelType"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:52:16.346Z",
+    "version": "DS 3 Hybrid 145 cv",
+    "versionNote": "Página DS 3 Hybrid (PT): 145 cv, até 112 g/km CO2, mais de 50% do tempo em cidade em modo elétrico (dado do fabricante). Dimensões reais no crawler; preço não publicado.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "ds-automobiles-descubra",
+    "brand": "DS",
+    "model": "N°4 E-TENSE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 213,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "torqueNm": 343,
+    "bootLitres": 390,
+    "batteryKwh": 61,
+    "rangeWltpKm": 450,
+    "dimensions": {
+      "lengthMm": 4400,
+      "widthMm": 1830,
+      "heightMm": 1490,
+      "wheelbaseMm": 2675
+    },
+    "estimated": [
+      "year",
+      "fuelType"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:52:31.163Z",
+    "version": "N°4 E-TENSE 213 cv (158 kW)",
+    "versionNote": "Página N°4 E-TENSE (PT): 100% elétrico, 213 cv, 343 Nm, autonomia >450 km WLTP combinado. Dimensões reais no crawler (4400/1830/1490/2675); preço não publicado.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "bmw-ix3-50-xdrive",
+    "brand": "BMW",
+    "model": "IX3 50 XDRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 469,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2360,
+    "emptyKg": 2260,
+    "maxPermissibleKg": 2825,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 210,
+    "accel0to100S": null,
+    "torqueNm": 645,
+    "typeApproval": "e1*2018/858*00579*04",
+    "widthWithMirrorsMm": null,
+    "bootLitres": 520,
+    "frunkLitres": 58,
+    "batteryKwh": 108.7,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": null,
+    "chargeDcKw": 400,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4782,
+      "widthMm": 1895,
+      "heightMm": 1635,
+      "wheelbaseMm": 2897
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-24T11:26:48.060Z",
+    "version": "iX3 50 xDrive",
+    "versionNote": "WLTP oficial iX3 50 xDrive: autonomia 668–806 km; consumo 19,3–16,1 kWh/100 km. Sem valor escalar único confirmado.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e1*2018/858*00579",
+      "matchedName": "iX3 50 xDrive",
+      "matchedVariant": "31HR",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "ds-3-e-tense",
+    "brand": "DS",
+    "model": "DS 3 E-TENSE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 154,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "torqueNm": 260,
+    "bootLitres": 350,
+    "batteryKwh": 54,
+    "rangeWltpKm": 404,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4118,
+      "widthMm": 1791,
+      "heightMm": 1536,
+      "wheelbaseMm": 2558
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-28",
+    "version": "DS 3 E-TENSE 115 kW (154 cv) / 54 kWh",
+    "versionNote": "Página DS 3 E-TENSE (PT): 100% elétrico, 154 cv, 54 kWh, 260 Nm, 404 km WLTP combinado. Ficha recuperada do texto arquivado em cache (colisão de slug no crawler); preço não publicado.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev2-urban",
+    "brand": "KIA",
+    "model": "EV2 URBAN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 147,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1617,
+    "emptyKg": null,
+    "maxPermissibleKg": 1990,
+    "doors": null,
+    "seats": 4,
+    "topSpeedKmh": 161,
+    "accel0to100S": 8.5,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 362,
+    "frunkLitres": null,
+    "batteryKwh": 42.2,
+    "rangeWltpKm": 312,
+    "consumptionValue": 15.4,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 100,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4060,
+      "widthMm": 1800,
+      "heightMm": 1575,
+      "wheelbaseMm": 2565
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "URBAN",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV2-MY27-1-1). Versão URBAN.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev2-dynamic",
+    "brand": "KIA",
+    "model": "EV2 DYNAMIC",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 147,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1635,
+    "emptyKg": null,
+    "maxPermissibleKg": 2090,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 161,
+    "accel0to100S": 8.7,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 362,
+    "frunkLitres": null,
+    "batteryKwh": 42.2,
+    "rangeWltpKm": 315,
+    "consumptionValue": 15.2,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 100,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4060,
+      "widthMm": 1800,
+      "heightMm": 1575,
+      "wheelbaseMm": 2565
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DYNAMIC",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV2-MY27-1-1). Versão DYNAMIC.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev2-drive-42-2-kwh",
+    "brand": "KIA",
+    "model": "EV2 DRIVE (42,2 KWH)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 147,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1645,
+    "emptyKg": null,
+    "maxPermissibleKg": 2090,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 161,
+    "accel0to100S": 8.7,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 362,
+    "frunkLitres": null,
+    "batteryKwh": 42.2,
+    "rangeWltpKm": 315,
+    "consumptionValue": 15.2,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 100,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4060,
+      "widthMm": 1800,
+      "heightMm": 1575,
+      "wheelbaseMm": 2565
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE (42,2 kWh)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV2-MY27-1-1). Versão DRIVE (42,2 kWh).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev2-drive-61-kwh",
+    "brand": "KIA",
+    "model": "EV2 DRIVE (61 KWH)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 136,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1661,
+    "emptyKg": null,
+    "maxPermissibleKg": 2100,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 161,
+    "accel0to100S": 9.5,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 362,
+    "frunkLitres": null,
+    "batteryKwh": 61,
+    "rangeWltpKm": 442,
+    "consumptionValue": 15.3,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 100,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4060,
+      "widthMm": 1800,
+      "heightMm": 1575,
+      "wheelbaseMm": 2565
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE (61 kWh)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV2-MY27-1-1). Versão DRIVE (61 kWh).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev3-drive",
+    "brand": "KIA",
+    "model": "EV3 DRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 1819,
+    "emptyKg": null,
+    "maxPermissibleKg": 2270,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.5,
+    "torqueNm": 283,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 460,
+    "frunkLitres": null,
+    "batteryKwh": 58.3,
+    "rangeWltpKm": 436,
+    "consumptionValue": 14.9,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 101,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4300,
+      "widthMm": 1850,
+      "heightMm": 1560,
+      "wheelbaseMm": 2680
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV3-MY27). Versão DRIVE. Correspondência ASTRA parcial; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev3-tech",
+    "brand": "KIA",
+    "model": "EV3 TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 1926,
+    "emptyKg": null,
+    "maxPermissibleKg": 2355,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.9,
+    "torqueNm": 283,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 460,
+    "frunkLitres": null,
+    "batteryKwh": 81.4,
+    "rangeWltpKm": 563,
+    "consumptionValue": 16.2,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 128,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4300,
+      "widthMm": 1850,
+      "heightMm": 1560,
+      "wheelbaseMm": 2680
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV3-MY27). Versão TECH.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev3-gt-line",
+    "brand": "KIA",
+    "model": "EV3 GT-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 1939,
+    "emptyKg": null,
+    "maxPermissibleKg": 2355,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.9,
+    "torqueNm": 283,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 460,
+    "frunkLitres": null,
+    "batteryKwh": 81.4,
+    "rangeWltpKm": 563,
+    "consumptionValue": 16.2,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 128,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4310,
+      "widthMm": 1850,
+      "heightMm": 1570,
+      "wheelbaseMm": 2680
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT-Line",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV3-MY27). Versão GT-Line.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev4-drive",
+    "brand": "KIA",
+    "model": "EV4 DRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 1814,
+    "emptyKg": null,
+    "maxPermissibleKg": 2270,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.4,
+    "torqueNm": 283,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 435,
+    "frunkLitres": null,
+    "batteryKwh": 58.3,
+    "rangeWltpKm": 440,
+    "consumptionValue": 14.7,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 101,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4430,
+      "widthMm": 1860,
+      "heightMm": 1485,
+      "wheelbaseMm": 2820
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV4-MY27). Versão DRIVE.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev4-tech",
+    "brand": "KIA",
+    "model": "EV4 TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 1921,
+    "emptyKg": null,
+    "maxPermissibleKg": 2355,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.8,
+    "torqueNm": 283,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 435,
+    "frunkLitres": null,
+    "batteryKwh": 81.4,
+    "rangeWltpKm": 594,
+    "consumptionValue": 15.5,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 128,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4430,
+      "widthMm": 1860,
+      "heightMm": 1485,
+      "wheelbaseMm": 2820
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV4-MY27). Versão TECH.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev4-gt-line",
+    "brand": "KIA",
+    "model": "EV4 GT-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 1941,
+    "emptyKg": null,
+    "maxPermissibleKg": 2355,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.8,
+    "torqueNm": 283,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 435,
+    "frunkLitres": null,
+    "batteryKwh": 81.4,
+    "rangeWltpKm": 584,
+    "consumptionValue": 15.8,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 128,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4430,
+      "widthMm": 1860,
+      "heightMm": 1485,
+      "wheelbaseMm": 2820
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT-Line",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV4-MY27). Versão GT-Line.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev4-fastback-gt-line",
+    "brand": "KIA",
+    "model": "EV4 FASTBACK GT-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "EV",
+    "bodyStyle": "Sedan",
+    "weightKg": 1944,
+    "emptyKg": null,
+    "maxPermissibleKg": 2355,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.8,
+    "torqueNm": 283,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 490,
+    "frunkLitres": null,
+    "batteryKwh": 81.4,
+    "rangeWltpKm": 617,
+    "consumptionValue": 14.8,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 128,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4730,
+      "widthMm": 1860,
+      "heightMm": 1480,
+      "wheelbaseMm": 2820
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT-Line",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-EV4-FASTBACK-MY27). Versão GT-Line.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev5-tech",
+    "brand": "KIA",
+    "model": "EV5 TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 218,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2094,
+    "emptyKg": null,
+    "maxPermissibleKg": 2580,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 165,
+    "accel0to100S": 8.4,
+    "torqueNm": 295,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 566,
+    "frunkLitres": null,
+    "batteryKwh": 81.4,
+    "rangeWltpKm": 520,
+    "consumptionValue": 17.1,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4610,
+      "widthMm": 1875,
+      "heightMm": 1680,
+      "wheelbaseMm": 2750
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (ficha-de-produto-ev5-my26). Versão TECH.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev5-gt-line",
+    "brand": "KIA",
+    "model": "EV5 GT-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 218,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2091,
+    "emptyKg": null,
+    "maxPermissibleKg": 2580,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 165,
+    "accel0to100S": 8.4,
+    "torqueNm": 295,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 566,
+    "frunkLitres": null,
+    "batteryKwh": 81.4,
+    "rangeWltpKm": 505,
+    "consumptionValue": 17.8,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4610,
+      "widthMm": 1875,
+      "heightMm": 1680,
+      "wheelbaseMm": 2750
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT-Line",
+    "versionNote": "Ficha de produto Kia PT (ficha-de-produto-ev5-my26). Versão GT-Line.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev6-tech",
+    "brand": "KIA",
+    "model": "EV6 TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 229,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2140,
+    "emptyKg": null,
+    "maxPermissibleKg": 2495,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 185,
+    "accel0to100S": 7.7,
+    "torqueNm": 350,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 520,
+    "frunkLitres": null,
+    "batteryKwh": 84,
+    "rangeWltpKm": 582,
+    "consumptionValue": 15.9,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 258,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1880,
+      "heightMm": 1550,
+      "wheelbaseMm": 2900
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (FichadeProduto-EV6MY26-1). Versão TECH.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev6-gt-line",
+    "brand": "KIA",
+    "model": "EV6 GT-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 229,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2140,
+    "emptyKg": null,
+    "maxPermissibleKg": 2495,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 185,
+    "accel0to100S": 7.7,
+    "torqueNm": 350,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 520,
+    "frunkLitres": null,
+    "batteryKwh": 84,
+    "rangeWltpKm": 560,
+    "consumptionValue": 16.9,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 258,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1890,
+      "heightMm": 1550,
+      "wheelbaseMm": 2900
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT-Line",
+    "versionNote": "Ficha de produto Kia PT (FichadeProduto-EV6MY26-1). Versão GT-Line.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev6-gt-awd",
+    "brand": "KIA",
+    "model": "EV6 GT AWD",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 650,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2295,
+    "emptyKg": null,
+    "maxPermissibleKg": 2660,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 260,
+    "accel0to100S": 3.5,
+    "torqueNm": 770,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 480,
+    "frunkLitres": null,
+    "batteryKwh": 84,
+    "rangeWltpKm": 450,
+    "consumptionValue": 20.9,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 258,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1890,
+      "heightMm": 1545,
+      "wheelbaseMm": 2900
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT AWD",
+    "versionNote": "Ficha de produto Kia PT (FichadeProduto-EV6MY26-1). Versão GT AWD.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-ev9-gt-line",
+    "brand": "KIA",
+    "model": "EV9 GT-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 385,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2704,
+    "emptyKg": null,
+    "maxPermissibleKg": 3240,
+    "doors": null,
+    "seats": 7,
+    "topSpeedKmh": 200,
+    "accel0to100S": 5.3,
+    "torqueNm": 700,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 333,
+    "frunkLitres": null,
+    "batteryKwh": 99.8,
+    "rangeWltpKm": 510,
+    "consumptionValue": 22.2,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 350,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 5010,
+      "widthMm": 1980,
+      "heightMm": 1780,
+      "wheelbaseMm": 3100
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT-Line",
+    "versionNote": "Ficha de produto Kia PT (FichadeProduto-EV9MY25). Versão GT-Line.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-k4-tech",
+    "brand": "KIA",
+    "model": "K4 TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 115,
+    "fuelType": "Petrol",
+    "bodyStyle": "Sedan",
+    "weightKg": 1443,
+    "emptyKg": null,
+    "maxPermissibleKg": 1870,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 186,
+    "accel0to100S": 12,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 438,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.9,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 134,
+    "dimensions": {
+      "lengthMm": 4440,
+      "widthMm": 1850,
+      "heightMm": 1435,
+      "wheelbaseMm": 2720
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-K4-MY26). Versão TECH. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-k4-gt-line",
+    "brand": "KIA",
+    "model": "K4 GT-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 115,
+    "fuelType": "Petrol",
+    "bodyStyle": "Sedan",
+    "weightKg": 1495,
+    "emptyKg": null,
+    "maxPermissibleKg": 1900,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 186,
+    "accel0to100S": 12.3,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 328,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.7,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 130,
+    "dimensions": {
+      "lengthMm": 4440,
+      "widthMm": 1850,
+      "heightMm": 1435,
+      "wheelbaseMm": 2720
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "GT-Line",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-K4-MY26). Versão GT-Line. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-k4-sw-tech-6-mt-fwd",
+    "brand": "KIA",
+    "model": "K4 SW TECH (6 MT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 115,
+    "fuelType": "Petrol",
+    "bodyStyle": "Estate",
+    "weightKg": 1484,
+    "emptyKg": null,
+    "maxPermissibleKg": 1910,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 186,
+    "accel0to100S": 12.3,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 604,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6.1,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 138,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1850,
+      "heightMm": 1435,
+      "wheelbaseMm": 2720
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH (6 MT FWD)",
+    "versionNote": "Ficha de produto Kia PT (FichadeProduto-K4SWMY26). Versão TECH (6 MT FWD). Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF. Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-k4-sw-tech-7-dct-fwd",
+    "brand": "KIA",
+    "model": "K4 SW TECH (7 DCT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 115,
+    "fuelType": "Petrol",
+    "bodyStyle": "Estate",
+    "weightKg": 1528,
+    "emptyKg": null,
+    "maxPermissibleKg": 1940,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 186,
+    "accel0to100S": 12,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 482,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 136,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1850,
+      "heightMm": 1435,
+      "wheelbaseMm": 2720
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH (7 DCT FWD)",
+    "versionNote": "Ficha de produto Kia PT (FichadeProduto-K4SWMY26). Versão TECH (7 DCT FWD). Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF. Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-niro-hev-tech",
+    "brand": "KIA",
+    "model": "NIRO HEV TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 138,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": 1474,
+    "emptyKg": null,
+    "maxPermissibleKg": 1940,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 11.4,
+    "torqueNm": 265,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 451,
+    "frunkLitres": null,
+    "batteryKwh": 1.32,
+    "rangeWltpKm": null,
+    "consumptionValue": 4.9,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 110,
+    "dimensions": {
+      "lengthMm": 4420,
+      "widthMm": 1825,
+      "heightMm": 1545,
+      "wheelbaseMm": 2720
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-NIRO-HEV-MY26). Versão TECH.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-picanto-urban",
+    "brand": "KIA",
+    "model": "PICANTO URBAN",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 68,
+    "fuelType": "Petrol",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1056,
+    "emptyKg": null,
+    "maxPermissibleKg": 1460,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 159,
+    "accel0to100S": 17.2,
+    "torqueNm": 96,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 255,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.5,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 126,
+    "dimensions": {
+      "lengthMm": 3605,
+      "widthMm": 1595,
+      "heightMm": 1485,
+      "wheelbaseMm": 2400
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "URBAN",
+    "versionNote": "Ficha de produto Kia PT (Fichadeproduto-PICANTOMY26-1). Versão URBAN. Correspondência ASTRA parcial; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-cargo-l1h1-medium-range",
+    "brand": "KIA",
+    "model": "PV5 CARGO L1H1 MEDIUM RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 122,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 1850,
+    "emptyKg": null,
+    "maxPermissibleKg": 2650,
+    "doors": null,
+    "seats": 2,
+    "topSpeedKmh": 135,
+    "accel0to100S": 16.2,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 51.5,
+    "rangeWltpKm": 288,
+    "consumptionValue": 19.4,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4495,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "L1H1 Medium Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-CARGO-MY27-1). Versão L1H1 Medium Range. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-cargo-l1h1-long-range",
+    "brand": "KIA",
+    "model": "PV5 CARGO L1H1 LONG RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 1950,
+    "emptyKg": null,
+    "maxPermissibleKg": 2650,
+    "doors": null,
+    "seats": 2,
+    "topSpeedKmh": 135,
+    "accel0to100S": 12.4,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 71.2,
+    "rangeWltpKm": 404,
+    "consumptionValue": 19.5,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4495,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "L1H1 Long Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-CARGO-MY27-1). Versão L1H1 Long Range. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-cargo-l2h1-medium-range",
+    "brand": "KIA",
+    "model": "PV5 CARGO L2H1 MEDIUM RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 122,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 1870,
+    "emptyKg": null,
+    "maxPermissibleKg": 2650,
+    "doors": null,
+    "seats": 3,
+    "topSpeedKmh": 135,
+    "accel0to100S": 16.2,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 51.5,
+    "rangeWltpKm": 297,
+    "consumptionValue": 19,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "L2H1 Medium Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-CARGO-MY27-1). Versão L2H1 Medium Range. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-cargo-l2h1-long-range",
+    "brand": "KIA",
+    "model": "PV5 CARGO L2H1 LONG RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 1970,
+    "emptyKg": null,
+    "maxPermissibleKg": 2650,
+    "doors": null,
+    "seats": 2,
+    "topSpeedKmh": 135,
+    "accel0to100S": 12.4,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 71.2,
+    "rangeWltpKm": 416,
+    "consumptionValue": 19.1,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "L2H1 Long Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-CARGO-MY27-1). Versão L2H1 Long Range. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-cargo-l2h2-long-range",
+    "brand": "KIA",
+    "model": "PV5 CARGO L2H2 LONG RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 2035,
+    "emptyKg": null,
+    "maxPermissibleKg": 2650,
+    "doors": null,
+    "seats": 3,
+    "topSpeedKmh": 135,
+    "accel0to100S": 12.4,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 71.2,
+    "rangeWltpKm": 372,
+    "consumptionValue": 21.1,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1895,
+      "heightMm": 2200,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "L2H2 Long Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-CARGO-MY27-1). Versão L2H2 Long Range. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-cargo-l2-long-range",
+    "brand": "KIA",
+    "model": "PV5 CARGO L2 LONG RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 1720,
+    "emptyKg": null,
+    "maxPermissibleKg": 2650,
+    "doors": null,
+    "seats": 2,
+    "topSpeedKmh": 135,
+    "accel0to100S": 12.4,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 71.2,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4610,
+      "widthMm": 1895,
+      "heightMm": 1935,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "L2 Long Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-CHASSIS-MY27). Versão L2 Long Range. Sem referência ASTRA correspondente para esta motorização/configuração; valores da ficha PDF. Consumo/autonomia não confirmados na ficha (TBD/>350).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-passenger-l2h1-medium-range",
+    "brand": "KIA",
+    "model": "PV5 PASSENGER L2H1 MEDIUM RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 122,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 2025,
+    "emptyKg": null,
+    "maxPermissibleKg": 2650,
+    "doors": null,
+    "seats": 2,
+    "topSpeedKmh": 135,
+    "accel0to100S": 16.2,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 51.5,
+    "rangeWltpKm": 283,
+    "consumptionValue": 20.7,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "L2H1 Medium Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-CREW-VAN-MY26). Versão L2H1 Medium Range. Correspondência ASTRA parcial; valores da ficha PDF.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-passenger-passenger-5l",
+    "brand": "KIA",
+    "model": "PV5 PASSENGER PASSENGER 5L",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 2145,
+    "emptyKg": null,
+    "maxPermissibleKg": 2600,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 135,
+    "accel0to100S": 10.6,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 1320,
+    "frunkLitres": null,
+    "batteryKwh": 71.2,
+    "rangeWltpKm": 412,
+    "consumptionValue": 19.3,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "Passenger 5L",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-PASSENGER-MY27-1). Versão Passenger 5L.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-passenger-passenger-7l-long-range",
+    "brand": "KIA",
+    "model": "PV5 PASSENGER PASSENGER 7L LONG RANGE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 2275,
+    "emptyKg": null,
+    "maxPermissibleKg": 2750,
+    "doors": null,
+    "seats": 7,
+    "topSpeedKmh": 135,
+    "accel0to100S": 10.6,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 318,
+    "frunkLitres": null,
+    "batteryKwh": 71.2,
+    "rangeWltpKm": 397,
+    "consumptionValue": 19.6,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "Passenger 7L Long Range",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-PASSENGER-MY27-1). Versão Passenger 7L Long Range.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-pv5-passenger-passenger-wav",
+    "brand": "KIA",
+    "model": "PV5 PASSENGER PASSENGER WAV",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 163,
+    "fuelType": "EV",
+    "bodyStyle": "Van",
+    "weightKg": 2289,
+    "emptyKg": null,
+    "maxPermissibleKg": 2680,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 135,
+    "accel0to100S": 10.6,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 318,
+    "frunkLitres": null,
+    "batteryKwh": 71.2,
+    "rangeWltpKm": 391,
+    "consumptionValue": 20.4,
+    "consumptionUnit": "kWh/100 km",
+    "chargeAcKw": 11,
+    "chargeDcKw": 150,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4695,
+      "widthMm": 1895,
+      "heightMm": 1899,
+      "wheelbaseMm": 2995
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "Passenger WAV",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-produto-PV5-PASSENGER-MY27-1). Versão Passenger WAV.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-seltos-sport",
+    "brand": "KIA",
+    "model": "SELTOS SPORT",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 180,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1544,
+    "emptyKg": null,
+    "maxPermissibleKg": 2000,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 200,
+    "accel0to100S": 9.2,
+    "torqueNm": 265,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 536,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6.8,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 154,
+    "dimensions": {
+      "lengthMm": 4430,
+      "widthMm": 1830,
+      "heightMm": 1615,
+      "wheelbaseMm": 2690
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "SPORT",
+    "versionNote": "Ficha de produto Kia PT (ficha-de-produto-seltos-1). Versão SPORT.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-seltos-x-line",
+    "brand": "KIA",
+    "model": "SELTOS X-LINE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 180,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1615,
+    "emptyKg": null,
+    "maxPermissibleKg": 2035,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 208,
+    "accel0to100S": 8.8,
+    "torqueNm": 265,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 536,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 7,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 158,
+    "dimensions": {
+      "lengthMm": 4430,
+      "widthMm": 1830,
+      "heightMm": 1620,
+      "wheelbaseMm": 2690
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "X-Line",
+    "versionNote": "Ficha de produto Kia PT (ficha-de-produto-seltos-1). Versão X-Line.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-sorento-hev-concept",
+    "brand": "KIA",
+    "model": "SORENTO HEV CONCEPT",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 239,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": 2017,
+    "emptyKg": null,
+    "maxPermissibleKg": 2580,
+    "doors": null,
+    "seats": 7,
+    "topSpeedKmh": 196,
+    "accel0to100S": 8.8,
+    "torqueNm": 380,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 179,
+    "frunkLitres": null,
+    "batteryKwh": 1.49,
+    "rangeWltpKm": null,
+    "consumptionValue": 6.5,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 147,
+    "dimensions": {
+      "lengthMm": 4815,
+      "widthMm": 1900,
+      "heightMm": 1700,
+      "wheelbaseMm": 2815
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "CONCEPT",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-SORENTO-HEV-MY27-1). Versão CONCEPT. Divergência ASTRA/TAS: consumo 7,0 L/159 g e massa máxima 2640 kg (TAS) vs 6,5 L/147 g e 2580 kg (PDF); valores PDF mantidos, sem confirmação cruzada plena.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Conflito TAS F7H14 (consumo/CO2/massa máx.); dims/tara/vmax confirmadas. Valores PDF."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-sorento-phev-concept",
+    "brand": "KIA",
+    "model": "SORENTO PHEV CONCEPT",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 253,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 2705,
+    "doors": null,
+    "seats": 7,
+    "topSpeedKmh": 183,
+    "accel0to100S": 8.8,
+    "torqueNm": 367,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 175,
+    "frunkLitres": null,
+    "batteryKwh": 14,
+    "rangeWltpKm": null,
+    "consumptionValue": 1.6,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 37,
+    "dimensions": {
+      "lengthMm": 4815,
+      "widthMm": 1900,
+      "heightMm": 1700,
+      "wheelbaseMm": 2815
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "CONCEPT",
+    "versionNote": "Ficha de produto Kia PT (FichadeProduto-SORENTOPHEVMY25). Versão CONCEPT. Tara não indicada na ficha PDF; autonomia elétrica combinada não indicada (PDF só urbana 65 km).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-sportage-drive",
+    "brand": "KIA",
+    "model": "SPORTAGE DRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 150,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1552,
+    "emptyKg": null,
+    "maxPermissibleKg": 2125,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 193,
+    "accel0to100S": 9.7,
+    "torqueNm": 250,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 591,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 7.1,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 160,
+    "dimensions": {
+      "lengthMm": 4540,
+      "widthMm": 1865,
+      "heightMm": 1650,
+      "wheelbaseMm": 2680
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-SPORTAGE-MY27). Versão DRIVE.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-sportage-hev-drive",
+    "brand": "KIA",
+    "model": "SPORTAGE HEV DRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 239,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": 1665,
+    "emptyKg": null,
+    "maxPermissibleKg": 2215,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 196,
+    "accel0to100S": 7.9,
+    "torqueNm": 380,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 578,
+    "frunkLitres": null,
+    "batteryKwh": 1.49,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.6,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 126,
+    "dimensions": {
+      "lengthMm": 4540,
+      "widthMm": 1865,
+      "heightMm": 1650,
+      "wheelbaseMm": 2680
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-SPORTAGE-HEV-MY27). Versão DRIVE. Divergência ASTRA/TAS: consumo/CO2 5,9–6,0 L/133–135 g (TAS) vs 5,6 L/126 g (PDF); valores PDF mantidos.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Conflito TAS F5P61/F5P81 (consumo/CO2); restantes campos confirmados. Valores PDF."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-sportage-phev-tech",
+    "brand": "KIA",
+    "model": "SPORTAGE PHEV TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 288,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 2375,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 206,
+    "accel0to100S": 7.5,
+    "torqueNm": 380,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 540,
+    "frunkLitres": null,
+    "batteryKwh": 13.8,
+    "rangeWltpKm": 70,
+    "consumptionValue": 2.8,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": 7.2,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 63,
+    "dimensions": {
+      "lengthMm": 4540,
+      "widthMm": 1865,
+      "heightMm": 1650,
+      "wheelbaseMm": 2680
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-SPORTAGE-PHEV-MY26-2). Versão TECH. Tara anulada: PDF 1665 kg conflituoso com TAS/ED (1842 a 1956 kg / 1905 kg). Divergências ASTRA/TAS: autonomia WLTP 66 km (TAS) vs 70 km (PDF), consumo 2,9/67 g (TAS) vs 2,8/63 g (PDF); valores PDF mantidos.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Tara PDF 1665 kg anulada (conflito TAS F5P71/ED F5P54). Autonomia/consumo/CO2 com pequena divergência TAS; valores PDF mantidos."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-stonic-active-6-mt-fwd",
+    "brand": "KIA",
+    "model": "STONIC ACTIVE (6 MT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 100,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1252,
+    "emptyKg": null,
+    "maxPermissibleKg": 1650,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 179,
+    "accel0to100S": 11,
+    "torqueNm": 172,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 352,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.7,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 128,
+    "dimensions": {
+      "lengthMm": 4165,
+      "widthMm": 1760,
+      "heightMm": 1500,
+      "wheelbaseMm": 2580
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "ACTIVE (6 MT FWD)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-STONIC-MY26-ACTIVE). Versão ACTIVE (6 MT FWD). Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-stonic-active-7-dct-fwd",
+    "brand": "KIA",
+    "model": "STONIC ACTIVE (7 DCT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 100,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1287,
+    "emptyKg": null,
+    "maxPermissibleKg": 1680,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 179,
+    "accel0to100S": 12.1,
+    "torqueNm": 172,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 352,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.6,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 127,
+    "dimensions": {
+      "lengthMm": 4165,
+      "widthMm": 1760,
+      "heightMm": 1520,
+      "wheelbaseMm": 2580
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "ACTIVE (7 DCT FWD)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-STONIC-MY26-ACTIVE). Versão ACTIVE (7 DCT FWD). Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-stonic-drive-6-mt-fwd",
+    "brand": "KIA",
+    "model": "STONIC DRIVE (6 MT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 100,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1240,
+    "emptyKg": null,
+    "maxPermissibleKg": 1650,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 179,
+    "accel0to100S": 11,
+    "torqueNm": 172,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 352,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.7,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 128,
+    "dimensions": {
+      "lengthMm": 4165,
+      "widthMm": 1760,
+      "heightMm": 1500,
+      "wheelbaseMm": 2580
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE (6 MT FWD)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-STONIC-MY27). Versão DRIVE (6 MT FWD). Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-stonic-drive-7-dct-fwd",
+    "brand": "KIA",
+    "model": "STONIC DRIVE (7 DCT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 100,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1275,
+    "emptyKg": null,
+    "maxPermissibleKg": 1680,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 179,
+    "accel0to100S": 12.1,
+    "torqueNm": 172,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 352,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.6,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 127,
+    "dimensions": {
+      "lengthMm": 4165,
+      "widthMm": 1760,
+      "heightMm": 1500,
+      "wheelbaseMm": 2580
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE (7 DCT FWD)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-STONIC-MY27). Versão DRIVE (7 DCT FWD). Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-stonic-tech-6-mt-fwd",
+    "brand": "KIA",
+    "model": "STONIC TECH (6 MT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 100,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1247,
+    "emptyKg": null,
+    "maxPermissibleKg": 1650,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 179,
+    "accel0to100S": 11,
+    "torqueNm": 172,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 352,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.8,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 132,
+    "dimensions": {
+      "lengthMm": 4165,
+      "widthMm": 1760,
+      "heightMm": 1520,
+      "wheelbaseMm": 2580
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH (6 MT FWD)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-STONIC-MY27). Versão TECH (6 MT FWD). Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-stonic-tech-7-dct-fwd",
+    "brand": "KIA",
+    "model": "STONIC TECH (7 DCT FWD)",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 100,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1283,
+    "emptyKg": null,
+    "maxPermissibleKg": 1680,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 179,
+    "accel0to100S": 12.1,
+    "torqueNm": 172,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 352,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.7,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 129,
+    "dimensions": {
+      "lengthMm": 4165,
+      "widthMm": 1760,
+      "heightMm": 1520,
+      "wheelbaseMm": 2580
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH (7 DCT FWD)",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-STONIC-MY27). Versão TECH (7 DCT FWD). Transmissão indicada no nome da versão (6 MT / 7 DCT).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-xceed-dynamic",
+    "brand": "KIA",
+    "model": "XCEED DYNAMIC",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 115,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1379,
+    "emptyKg": null,
+    "maxPermissibleKg": 1830,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 182,
+    "accel0to100S": 11.7,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 426,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 137,
+    "dimensions": {
+      "lengthMm": 4380,
+      "widthMm": 1826,
+      "heightMm": 1483,
+      "wheelbaseMm": 2650
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DYNAMIC",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-XCEED-MY27). Versão DYNAMIC. Divergência ASTRA/TAS: binário TAS 172 Nm vs 200 Nm (PDF); valor PDF mantido.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Conflito TAS BCP21 (binário 172 vs 200 Nm); restantes campos compatíveis. Valor PDF."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-xceed-drive",
+    "brand": "KIA",
+    "model": "XCEED DRIVE",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 115,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1414,
+    "emptyKg": null,
+    "maxPermissibleKg": 1830,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 182,
+    "accel0to100S": 11.7,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 426,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6.3,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 142,
+    "dimensions": {
+      "lengthMm": 4380,
+      "widthMm": 1826,
+      "heightMm": 1495,
+      "wheelbaseMm": 2650
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "DRIVE",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-XCEED-MY27). Versão DRIVE. Divergência ASTRA/TAS: massa máxima TAS 1890 kg vs 1830 kg (PDF); valor PDF mantido.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "Conflito TAS BCP91 (massa máx. 1890 vs 1830 kg); restantes campos compatíveis. Valor PDF."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-xceed-tech",
+    "brand": "KIA",
+    "model": "XCEED TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 115,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1470,
+    "emptyKg": null,
+    "maxPermissibleKg": 1890,
+    "doors": null,
+    "seats": 5,
+    "topSpeedKmh": 182,
+    "accel0to100S": 11.6,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 380,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6.3,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 142,
+    "dimensions": {
+      "lengthMm": 4380,
+      "widthMm": 1826,
+      "heightMm": 1495,
+      "wheelbaseMm": 2650
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-29",
+    "version": "TECH",
+    "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-XCEED-MY27). Versão TECH.",
     "astraMatch": {
       "method": "unmatched",
       "typeApprovalBase": null,

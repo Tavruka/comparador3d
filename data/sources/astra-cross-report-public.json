@@ -1,11 +1,11 @@
 {
   "summary": {
-    "generatedAt": "2026-12-27T14:22:23.589Z",
-    "totalCatalogIds": 96,
+    "generatedAt": "2026-12-29T10:02:50.188Z",
+    "totalCatalogIds": 153,
     "matchedTaAndVariant": 15,
     "matchedTaOnly": 1,
     "matchedNameFallback": 20,
-    "unmatched": 60,
+    "unmatched": 117,
     "tasStrictVariantMatched": 12,
     "rowsWithConflicts": 0,
     "totalConflicts": 0
@@ -1012,6 +1012,49 @@
       "id": "renault-clio",
       "brand": "RENAULT",
       "model": "CLIO",
+      "powertrain": "PHEV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e6*2018/858*00350",
+      "matchedName": "CLIO",
+      "matchedVariant": "BH2",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4117,
+          "widthMm": 1768,
+          "heightMm": 1441,
+          "wheelbaseMm": 2591,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 667
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4116,
+          "widthMm": 1768,
+          "heightMm": 1451,
+          "wheelbaseMm": 2591
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1540,
+        "axleTrack2Mm": 1510,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EC",
+        "towingBrakedKg": 900,
+        "towingUnbrakedKg": 670
+      }
+    },
+    {
+      "id": "ds-automobiles-hybrid",
+      "brand": "DS",
+      "model": "N°4 HYBRID",
       "powertrain": "HEV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
@@ -1022,10 +1065,10 @@
         "astra": null,
         "rdw": null,
         "official": {
-          "lengthMm": 4116,
-          "widthMm": 1768,
-          "heightMm": 1451,
-          "wheelbaseMm": 2591
+          "lengthMm": 4400,
+          "widthMm": 1830,
+          "heightMm": 1490,
+          "wheelbaseMm": 2675
         }
       },
       "conflicts": [],
@@ -2888,7 +2931,7 @@
       "id": "renault-4-roland-garros",
       "brand": "RENAULT",
       "model": "4 ROLAND GARROS",
-      "powertrain": "EV",
+      "powertrain": "PHEV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -2902,6 +2945,150 @@
           "widthMm": 1808,
           "heightMm": 1552,
           "wheelbaseMm": 2624
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "dacia-sandero-citadino",
+      "brand": "DACIA",
+      "model": "SANDERO CITADINO",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4102,
+          "widthMm": 1853,
+          "heightMm": 1496,
+          "wheelbaseMm": 2604
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "dacia-sandero-stepway-crossover",
+      "brand": "DACIA",
+      "model": "SANDERO STEPWAY CROSSOVER",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4102,
+          "widthMm": 1853,
+          "heightMm": 1496,
+          "wheelbaseMm": 2604
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "dacia-logan-berlina",
+      "brand": "DACIA",
+      "model": "LOGAN BERLINA",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4410,
+          "widthMm": 1853,
+          "heightMm": 1500,
+          "wheelbaseMm": 2649
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "dacia-jogger-hibrido",
+      "brand": "DACIA",
+      "model": "JOGGER HIBRIDO",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4550,
+          "widthMm": 1853,
+          "heightMm": 1673,
+          "wheelbaseMm": 2898
         }
       },
       "conflicts": [],
@@ -3317,21 +3504,14 @@
       "id": "toyota-gr-yaris",
       "brand": "TOYOTA",
       "model": "GR YARIS",
-      "powertrain": "ICE",
-      "matchMethod": "name_fallback",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
-      "typeApprovalBase": "e6*2007/46*0454",
-      "matchedName": "GR YARIS",
-      "matchedVariant": "GXPA16(G)",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "dimensionsMm": {
-        "astra": {
-          "lengthMm": 3995,
-          "widthMm": 1805,
-          "heightMm": 1455,
-          "wheelbaseMm": 2560,
-          "frontOverhangMm": null,
-          "rearOverhangMm": 605
-        },
+        "astra": null,
         "rdw": null,
         "official": {
           "lengthMm": 3995,
@@ -3342,22 +3522,16 @@
       },
       "conflicts": [],
       "extras": {
-        "axleTrack1Mm": 1535,
-        "axleTrack2Mm": 1570,
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
         "frontalAreaM2": null,
         "torqueNm": null,
-        "wltpFuelL100": [
-          8.2,
-          9.6
-        ],
-        "wltpCo2Gkm": [
-          186,
-          215
-        ],
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
         "wltpElecWhKm": null,
         "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
-        "euroLevel": "EURO 6 EA",
+        "euroLevel": null,
         "towingBrakedKg": null,
         "towingUnbrakedKg": null
       }
@@ -3907,7 +4081,7 @@
     {
       "id": "mini-countryman-eletrico",
       "brand": "MINI",
-      "model": "COUNTRYMAN ELETRICO",
+      "model": "COUNTRYMAN ELÉTRICO",
       "powertrain": "EV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
@@ -4102,6 +4276,78 @@
       }
     },
     {
+      "id": "ds-automobiles-hibrido",
+      "brand": "DS",
+      "model": "DS 3 HYBRID",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4118,
+          "widthMm": 1791,
+          "heightMm": 1536,
+          "wheelbaseMm": 2558
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "ds-automobiles-descubra",
+      "brand": "DS",
+      "model": "N°4 E-TENSE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4400,
+          "widthMm": 1830,
+          "heightMm": 1490,
+          "wheelbaseMm": 2675
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
       "id": "bmw-ix3-50-xdrive",
       "brand": "BMW",
       "model": "IX3 50 XDRIVE",
@@ -4151,6 +4397,1806 @@
         "euroLevel": "AX",
         "towingBrakedKg": 2000,
         "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "ds-3-e-tense",
+      "brand": "DS",
+      "model": "DS 3 E-TENSE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4118,
+          "widthMm": 1791,
+          "heightMm": 1536,
+          "wheelbaseMm": 2558
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev2-urban",
+      "brand": "KIA",
+      "model": "EV2 URBAN",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4060,
+          "widthMm": 1800,
+          "heightMm": 1575,
+          "wheelbaseMm": 2565
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev2-dynamic",
+      "brand": "KIA",
+      "model": "EV2 DYNAMIC",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4060,
+          "widthMm": 1800,
+          "heightMm": 1575,
+          "wheelbaseMm": 2565
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev2-drive-42-2-kwh",
+      "brand": "KIA",
+      "model": "EV2 DRIVE (42,2 KWH)",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4060,
+          "widthMm": 1800,
+          "heightMm": 1575,
+          "wheelbaseMm": 2565
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev2-drive-61-kwh",
+      "brand": "KIA",
+      "model": "EV2 DRIVE (61 KWH)",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4060,
+          "widthMm": 1800,
+          "heightMm": 1575,
+          "wheelbaseMm": 2565
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev3-drive",
+      "brand": "KIA",
+      "model": "EV3 DRIVE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4300,
+          "widthMm": 1850,
+          "heightMm": 1560,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev3-tech",
+      "brand": "KIA",
+      "model": "EV3 TECH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4300,
+          "widthMm": 1850,
+          "heightMm": 1560,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev3-gt-line",
+      "brand": "KIA",
+      "model": "EV3 GT-LINE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4310,
+          "widthMm": 1850,
+          "heightMm": 1570,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev4-drive",
+      "brand": "KIA",
+      "model": "EV4 DRIVE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1860,
+          "heightMm": 1485,
+          "wheelbaseMm": 2820
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev4-tech",
+      "brand": "KIA",
+      "model": "EV4 TECH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1860,
+          "heightMm": 1485,
+          "wheelbaseMm": 2820
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev4-gt-line",
+      "brand": "KIA",
+      "model": "EV4 GT-LINE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1860,
+          "heightMm": 1485,
+          "wheelbaseMm": 2820
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev4-fastback-gt-line",
+      "brand": "KIA",
+      "model": "EV4 FASTBACK GT-LINE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4730,
+          "widthMm": 1860,
+          "heightMm": 1480,
+          "wheelbaseMm": 2820
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev5-tech",
+      "brand": "KIA",
+      "model": "EV5 TECH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4610,
+          "widthMm": 1875,
+          "heightMm": 1680,
+          "wheelbaseMm": 2750
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev5-gt-line",
+      "brand": "KIA",
+      "model": "EV5 GT-LINE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4610,
+          "widthMm": 1875,
+          "heightMm": 1680,
+          "wheelbaseMm": 2750
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev6-tech",
+      "brand": "KIA",
+      "model": "EV6 TECH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1880,
+          "heightMm": 1550,
+          "wheelbaseMm": 2900
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev6-gt-line",
+      "brand": "KIA",
+      "model": "EV6 GT-LINE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1890,
+          "heightMm": 1550,
+          "wheelbaseMm": 2900
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev6-gt-awd",
+      "brand": "KIA",
+      "model": "EV6 GT AWD",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1890,
+          "heightMm": 1545,
+          "wheelbaseMm": 2900
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-ev9-gt-line",
+      "brand": "KIA",
+      "model": "EV9 GT-LINE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5010,
+          "widthMm": 1980,
+          "heightMm": 1780,
+          "wheelbaseMm": 3100
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-k4-tech",
+      "brand": "KIA",
+      "model": "K4 TECH",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4440,
+          "widthMm": 1850,
+          "heightMm": 1435,
+          "wheelbaseMm": 2720
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-k4-gt-line",
+      "brand": "KIA",
+      "model": "K4 GT-LINE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4440,
+          "widthMm": 1850,
+          "heightMm": 1435,
+          "wheelbaseMm": 2720
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-k4-sw-tech-6-mt-fwd",
+      "brand": "KIA",
+      "model": "K4 SW TECH (6 MT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1850,
+          "heightMm": 1435,
+          "wheelbaseMm": 2720
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-k4-sw-tech-7-dct-fwd",
+      "brand": "KIA",
+      "model": "K4 SW TECH (7 DCT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1850,
+          "heightMm": 1435,
+          "wheelbaseMm": 2720
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-niro-hev-tech",
+      "brand": "KIA",
+      "model": "NIRO HEV TECH",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4420,
+          "widthMm": 1825,
+          "heightMm": 1545,
+          "wheelbaseMm": 2720
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-picanto-urban",
+      "brand": "KIA",
+      "model": "PICANTO URBAN",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 3605,
+          "widthMm": 1595,
+          "heightMm": 1485,
+          "wheelbaseMm": 2400
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-cargo-l1h1-medium-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L1H1 MEDIUM RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4495,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-cargo-l1h1-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L1H1 LONG RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4495,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-cargo-l2h1-medium-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2H1 MEDIUM RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-cargo-l2h1-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2H1 LONG RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-cargo-l2h2-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2H2 LONG RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1895,
+          "heightMm": 2200,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-cargo-l2-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2 LONG RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4610,
+          "widthMm": 1895,
+          "heightMm": 1935,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-passenger-l2h1-medium-range",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER L2H1 MEDIUM RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-passenger-passenger-5l",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER PASSENGER 5L",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-passenger-passenger-7l-long-range",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER PASSENGER 7L LONG RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-pv5-passenger-passenger-wav",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER PASSENGER WAV",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4695,
+          "widthMm": 1895,
+          "heightMm": 1899,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-seltos-sport",
+      "brand": "KIA",
+      "model": "SELTOS SPORT",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1830,
+          "heightMm": 1615,
+          "wheelbaseMm": 2690
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-seltos-x-line",
+      "brand": "KIA",
+      "model": "SELTOS X-LINE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1830,
+          "heightMm": 1620,
+          "wheelbaseMm": 2690
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-sorento-hev-concept",
+      "brand": "KIA",
+      "model": "SORENTO HEV CONCEPT",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4815,
+          "widthMm": 1900,
+          "heightMm": 1700,
+          "wheelbaseMm": 2815
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-sorento-phev-concept",
+      "brand": "KIA",
+      "model": "SORENTO PHEV CONCEPT",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4815,
+          "widthMm": 1900,
+          "heightMm": 1700,
+          "wheelbaseMm": 2815
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-sportage-drive",
+      "brand": "KIA",
+      "model": "SPORTAGE DRIVE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4540,
+          "widthMm": 1865,
+          "heightMm": 1650,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-sportage-hev-drive",
+      "brand": "KIA",
+      "model": "SPORTAGE HEV DRIVE",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4540,
+          "widthMm": 1865,
+          "heightMm": 1650,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-sportage-phev-tech",
+      "brand": "KIA",
+      "model": "SPORTAGE PHEV TECH",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4540,
+          "widthMm": 1865,
+          "heightMm": 1650,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-stonic-active-6-mt-fwd",
+      "brand": "KIA",
+      "model": "STONIC ACTIVE (6 MT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4165,
+          "widthMm": 1760,
+          "heightMm": 1500,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-stonic-active-7-dct-fwd",
+      "brand": "KIA",
+      "model": "STONIC ACTIVE (7 DCT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4165,
+          "widthMm": 1760,
+          "heightMm": 1520,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-stonic-drive-6-mt-fwd",
+      "brand": "KIA",
+      "model": "STONIC DRIVE (6 MT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4165,
+          "widthMm": 1760,
+          "heightMm": 1500,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-stonic-drive-7-dct-fwd",
+      "brand": "KIA",
+      "model": "STONIC DRIVE (7 DCT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4165,
+          "widthMm": 1760,
+          "heightMm": 1500,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-stonic-tech-6-mt-fwd",
+      "brand": "KIA",
+      "model": "STONIC TECH (6 MT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4165,
+          "widthMm": 1760,
+          "heightMm": 1520,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-stonic-tech-7-dct-fwd",
+      "brand": "KIA",
+      "model": "STONIC TECH (7 DCT FWD)",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4165,
+          "widthMm": 1760,
+          "heightMm": 1520,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-xceed-dynamic",
+      "brand": "KIA",
+      "model": "XCEED DYNAMIC",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4380,
+          "widthMm": 1826,
+          "heightMm": 1483,
+          "wheelbaseMm": 2650
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-xceed-drive",
+      "brand": "KIA",
+      "model": "XCEED DRIVE",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4380,
+          "widthMm": 1826,
+          "heightMm": 1495,
+          "wheelbaseMm": 2650
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-xceed-tech",
+      "brand": "KIA",
+      "model": "XCEED TECH",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4380,
+          "widthMm": 1826,
+          "heightMm": 1495,
+          "wheelbaseMm": 2650
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
       }
     }
   ]

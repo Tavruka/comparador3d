@@ -32,7 +32,7 @@ data/curation/catalog-overrides.json ─┤                         data/sources
 Comandos:
 
 ```bash
-npm run dados:publicar          # público: crawler sem URL; local: URL só para verificação
+npm run dados:publicar          # público: catálogo local curado, sem URL/preço; local: URL só para verificação
 npm run dados:validar           # valida e regenera validation-report.json + docs/estado-dados.md
 npm run dados:validar -- --check  # só valida (não escreve ficheiros)
 npm test                        # inclui tests/publicCatalog.test.ts (invariantes do catálogo real)
@@ -46,14 +46,14 @@ Os ficheiros em `data/sources/` e `.cache/astra/` são lidos em modo só-leitura
 
 ## 2. Regras de publicação
 
-1. **Ordem do catálogo:** os 16 registos oficiais (ordem de `official.json`) seguidos dos candidatos do crawler (ordem de `veiculos.json`).
+1. **Ordem do catálogo:** os 16 registos oficiais (ordem de `official.json`), seguidos dos candidatos do crawler elegíveis (ordem de `veiculos.json`) e das adições de curadoria (`additions`, por ordem no ficheiro).
 2. **Oficiais (`official.json`):** passam por `mergeVehicleRecord` com a base aberta (enriquecimento de peso, portas, lugares, velocidade máxima e aprovação). A autonomia/consumo WLTP **não** é preenchida pela base aberta: se a página não traz um escalar único, o campo fica `null`. Recebem dimensões ASTRA eDatenblatt (1 mm) apenas quando o match é `ta_and_variant`:
    - valor escalar ASTRA → substitui e marca `verification.* = "verified"`;
    - intervalo `[min, max]` ASTRA → mantém o valor atual se estiver dentro do intervalo e marca `verified`; se ficar fora fica `to_confirm` (e o relatório assinala conflito);
    - `ta_only`, `name_fallback` e `unmatched` **não** alteram dimensões;
    - a chave `estimated` perde a dimensão quando passa a verificada.
 3. **Crawler (`veiculos.json`):** só entram candidatos com as quatro medidas reais (comprimento, largura, altura e entre-eixos), que não sejam o placeholder `4050/1800/1450/2430`, não estejam marcados `junkCandidate` e não tenham `lengthMm`/`widthMm`/`heightMm` em `estimated`. Campos internos (`imageUrls`, `dimensionStatus`, `junkCandidate`, `versionConflict`) nunca passam ao público. As dimensões só mudam por override da curadoria.
-3b. **Catálogo público vs local:** o público só inclui candidatos crawler elegíveis, sem `sourceUrl`. A identidade (`model`, `powerHp`, `fuelType`, `bodyStyle`, dimensões) copia a entrada local já curada. Specs extra só saem se a corroboração bater e a página não der só um intervalo WLTP.
+3b. **Catálogo público vs local:** o público publica **todas** as entradas do catálogo local (oficiais, crawler elegível e `additions`), sem `sourceUrl`, sem `priceEur` e sem campos internos; todos os campos públicos são copiados da entrada local já curada. ASTRA e a base aberta são selo de qualidade (`verification`, `astraMatch`, `dataConfidence`), não condição de publicação. O `verification` é derivado das dimensões contra ASTRA/base aberta. Se a nota da versão (`versionNote`) declara um intervalo WLTP, `rangeWltpKm`/`consumptionValue` ficam `null` no público; `consumptionUnit` fica `null` sem consumo escalar. O URL da página fica só no catálogo local, para verificação; a atribuição pública é genérica nos termos.
 4. **Nomes:** `brand` e `model` ficam em MAIÚSCULAS, com o nome de loja em PT; a nomenclatura ASTRA fica apenas em `astraMatch` (metadados internos).
 5. **Sem preços:** `priceEur` é forçado a `null` em todas as entradas públicas. A recolha em bruto mantém-se intacta em `data/sources/`; `data/sources/precos-referencia.json` não é publicado.
 6. **`dataConfidence`** é sempre derivado de `astraMatch` (nunca escrito à mão):
@@ -82,6 +82,7 @@ Os ficheiros em `data/sources/` e `.cache/astra/` são lidos em modo só-leitura
   "updatedAt": "2026-12-26",
   "notes": ["…"],
   "exclusions": [ … ],
+  "additions": [ … ],
   "overrides": { "<id>": { … } }
 }
 ```
@@ -169,16 +170,20 @@ Usar quando o matcher automático escolhe a variante errada ou não encontra cor
 - `strictVariant` e `conflicts` são recalculados pelo cruzamento (TAS estrita e deltas ASTRA vs RDW/oficial); o override tem de coincidir com o resultado. Se a ASTRA mudar e o valor deixar de bater, `npm run dados:validar` acusa erro e obriga a rever.
 - A nota pode ficar em `astraMatch.note` (quando há referência manual) ou em `astraNote` (para referências automáticas); a nota é a única parte do override que não é recalculada.
 
+### 3.4 Adições (`additions[]`)
+
+Entradas completas para versões que não existem nas fontes em bruto (ex.: `bmw-ix3-50-xdrive`, `ds-3-e-tense`). Cada adição segue o contrato público — `brand`/`model` em MAIÚSCULAS, `priceEur: null`, `sourceUrl` só no local para verificação, `astraMatch` coerente com o relatório e `dataConfidence` derivado — e é publicada como as restantes entradas locais. `npm run dados:validar` exige que cada id de `additions` exista no catálogo público e que os campos públicos coincidam com o local. Campos sem fonte confirmada ficam `null`; intervalos WLTP vão para `versionNote` e nunca viram escalar.
+
 ---
 
 ## 4. O que `npm run dados:validar` verifica
 
 ### Erros (bloqueiam)
 
-- **Estrutura:** ficheiros presentes; o público e o local partilham ids elegíveis, mas o público não leva `sourceUrl` e a identidade pública tem de coincidir com a local curada; ids únicos e válidos (`[a-z0-9-]`); apenas campos conhecidos (sem chaves de preço extra, `imageUrls`, `vin`); campos obrigatórios presentes.
+- **Estrutura:** ficheiros presentes; todas as entradas locais têm de existir no público; o público não leva `sourceUrl`; todos os campos públicos (exceto `priceEur`, `sourceUrl`, `verification` e WLTP) têm de coincidir com o local curado; `verification` só é comparada quando existe no local; nota local com intervalo WLTP obriga a autonomia/consumo escalares `null`; ids únicos e válidos (`[a-z0-9-]`); apenas campos conhecidos (sem chaves de preço extra, `imageUrls`, `vin`); campos obrigatórios presentes.
 - **Nomes:** `brand`/`model` em MAIÚSCULAS, sem espaços nas pontas, únicos; sem nomes de páginas institucionais (`MODELOS`, `COMPARAR`, `VERSÕES`, `DESEMPENHO`, `EXPERIÊNCIA`, `HERANÇA`, `BLACKYARD`, `SIMULAR`, `PREÇOS`).
 - **Sem preços:** `priceEur === null` em todas as entradas.
-- **Rastreabilidade:** entradas não oficiais têm de existir em `veiculos.json` como candidatos elegíveis (medidas reais, sem `junkCandidate`, sem placeholder); todos os ids oficiais e todos os candidatos não excluídos têm de estar no catálogo.
+- **Rastreabilidade:** entradas crawler têm de existir em `veiculos.json` como candidatos elegíveis (medidas reais, sem `junkCandidate`, sem placeholder); todos os ids oficiais, todos os candidatos não excluídos e todas as adições de curadoria têm de estar no catálogo público e no local.
 - **Enums e limites:** `year` inteiro 1990–2030; `fuelType` ∈ `EV/PHEV/HEV/Petrol/Diesel`; `bodyStyle` ∈ `Sedan/SUV/Hatchback/Estate/Coupe`; `doors`/`seats` inteiros 1–9; `typeApproval` `e<n>*…` ou `null`; limites dos numéricos opcionais (potência 20–2500 cv, peso 500–4500 kg, `emptyKg` 400–4500, `maxPermissibleKg` 600–6000, autonomia 50–1500 km, consumo 0,5–100, etc.); coerência `emptyKg ≤ weightKg ≤ maxPermissibleKg`.
 - **Dimensões:** as quatro presentes, finitas e positivas; limites 2500–6500 / 1300–2300 / 1000–2600 / 1400–4500 mm; `wheelbase < length`; `width ≤ length`; volume ≥ 5e9 mm³; nunca o placeholder `4050/1800/1450/2430`; `lengthMm`/`widthMm`/`heightMm` não podem estar em `estimated` (`wheelbaseMm` pode).
 - **Verificação e ASTRA:** chaves de `verification` só dimensões e valores `verified`/`to_confirm`; `astraMatch` bem formado (`conflicts ≥ 0`, `unmatched` com 0 conflitos); `dataConfidence` igual ao derivado; `astraMatch` do catálogo igual ao derivado da linha do relatório + nota da curadoria; `override.astraMatch` igual ao derivado (incluindo `strictVariant`/`conflicts`) e com `manualReference: true` na linha; entradas `ta_and_variant` com dimensões estritamente iguais ao valor ASTRA ou dentro do intervalo.
@@ -198,16 +203,19 @@ Usar quando o matcher automático escolhe a variante errada ou não encontra cor
 
 ---
 
-## 5. Estado em 2026-12-27
+## 5. Estado em 2026-12-29
 
-- Catálogo público: **94 carros** = 16 oficiais + 77 crawler + 1 adição (`bmw-ix3-50-xdrive`); **19 exclusões**; **93 overrides**.
-- Confiança: `high=15`, `medium=10`, `low=11`, `needs_review=0`, `unverified=58`.
-- Relatório ASTRA: `ta_and_variant=15`, `ta_only=1`, `name_fallback=20`, `unmatched=58`, `tasStrictVariantMatched=12`, **0 linhas com conflitos**.
+- Catálogo público: **153 carros** = 16 oficiais + 86 crawler + 51 adições (2 BMW/DS + 49 versões Kia de 21 famílias, extraídas de fichas de produto PDF em `.cache/pilots/`); **30 exclusões**; **103 overrides**.
+- Confiança: `high=15`, `medium=10`, `low=11`, `needs_review=0`, `unverified=117` (Kia entra como `unverified` no cruzamento ASTRA automático por nome; o cruzamento offline Kia fica em `.cache/pilots/kia-cross.json`).
+- Relatório ASTRA: `ta_and_variant=15`, `ta_only=1`, `name_fallback=20`, `unmatched=117`, `tasStrictVariantMatched=12`, **0 linhas com conflitos**.
 - Referências manuais: `bmw-i7`, `bmw-ix3`, `cupra-leon`, `mini-aceman`, `mini-cooper-3-portas`, `mini-cooper-5-portas`, `mini-cooper-cabrio`, `mini-cooper-eletrico`, `toyota-bz4x`.
 - MINI Cooper 3/5 portas, Cabrio e Elétrico já têm medidas próprias; o Clubman continua excluído.
+- `source` no público é preservado do local (`stagehand` em 152 entradas, `crawler` em `ds-3-e-tense`).
 - RDW interno: 16 correspondências por id; único delta > 10 mm é `toyota-yaris.lengthMm` (3940 vs 3960).
-- Crawler em bruto: 814 entradas, 65 `junkCandidate`.
-- WLTP em intervalo oficial (iX3 40, iX3 50, i7 60) fica sem escalar até haver um valor único da variante.
+- Crawler em bruto: 817 entradas, 65 `junkCandidate`; 113 candidatos com medidas reais, 27 excluídos, 86 publicados.
+- WLTP em intervalo oficial (iX3 40, iX3 50, i7 60, i5, Aceman, etc.) fica sem escalar; a regra aplica-se a qualquer `versionNote` com intervalo WLTP.
+- Valores inválidos anulados por override antes de publicar (ver `docs/propriedade-dados.md` §3, ponto 10).
+- Kia: 49 versões adicionadas por curadoria (`additions`) com dados das fichas PDF; `sourceUrl` só no local. Conflitos/divergências anotados em `versionNote` (Sportage PHEV tara anulada; Sorento PHEV sem tara/autonomia elétrica combinada na ficha; XCeed/Sportage HEV/Sorento HEV com divergências ASTRA/TAS anotadas). Sem preços, sem VIN.
 
 ---
 
@@ -217,7 +225,8 @@ Usar quando o matcher automático escolhe a variante errada ou não encontra cor
 - Arquivar texto oficial em falta dos 11 oficiais sem cache (`golden-set.json`).
 - Confirmar motorização/versão ambígua (Proace EV vs diesel, Mirai FCEV, páginas BMW com URL ≠ ficha).
 - Decidir/implementar `identityStatus` / `dimsStatus` / `specStatus` com regras determinísticas.
-- Confirmar fichas oficiais ainda sem texto arquivado (Polestar 3) antes de voltar a publicar autonomia/consumo.
+- Afinar correspondência ASTRA automática das adições Kia (nomes/modelos não batem com o matcher atual; selo fica `unverified` apesar do cruzamento offline em `.cache/pilots/kia-cross.json`).
+- Rever versões Kia com divergência ASTRA/TAS quando houver fonte mais clara (Sportage PHEV/HEV, Sorento HEV/PHEV, XCeed).
 
 ---
 

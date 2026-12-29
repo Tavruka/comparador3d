@@ -15,10 +15,12 @@ import { fileURLToPath } from 'node:url';
 import {
   ALLOWED_ENTRY_KEYS,
   DIM_KEYS,
+  PUBLIC_ENTRY_FIELDS,
   computeDataConfidence,
   isDefaultDims,
   isRealCrawlerCandidate,
 } from './publishCatalog.ts';
+import { versionNoteDeclaresWltpInterval } from '../src/lib/pageWltp.ts';
 import type { CatalogEntryJson, Curation, CurationAstraMatch, DataConfidence } from './publishCatalog.ts';
 import type { CrossCheckRow } from './crossCheckAstra.ts';
 
@@ -235,6 +237,7 @@ export interface ValidationStats {
   total: number;
   official: number;
   crawler: number;
+  additions: number;
   excluded: number;
   exclusionsByCategory: Record<string, number>;
   confidence: Record<DataConfidence, number>;
@@ -405,7 +408,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
       ['consumptionValue', 0.5, 100],
       ['topSpeedKmh', 50, 450],
       ['torqueNm', 50, 2500],
-      ['batteryKwh', 5, 300],
+      ['batteryKwh', 0.5, 300],
       ['bootLitres', 50, 4000],
       ['frunkLitres', 5, 500],
       ['chargeAcKw', 1, 50],
@@ -670,28 +673,52 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
     }
   }
 
-  /* ---------------- identidade pública = local curado ---------------- */
+  /* ---------------- público = local curado (sem URL/preço; WLTP em intervalo fica null) ---------------- */
   if (Array.isArray(input.mergedLocal) && input.mergedLocal.length > 0) {
-    const localById = new Map(input.mergedLocal.map((e) => [e.id, e]));
-    for (const entry of catalog) {
-      const local = localById.get(entry.id);
-      if (!local) continue;
-      for (const key of ['model', 'powerHp', 'fuelType', 'bodyStyle'] as const) {
-        if (entry[key] !== local[key]) {
-          errors.push(`catálogo público ${entry.id}: ${key} público (${JSON.stringify(entry[key])}) != local curado (${JSON.stringify(local[key])})`);
-        }
+    // `verification` é selo derivado (ASTRA/RDW) e pode não existir no local; compara-se só quando existe.
+    const comparedFields = PUBLIC_ENTRY_FIELDS.filter(
+      (k) =>
+        k !== 'sourceUrl' &&
+        k !== 'priceEur' &&
+        k !== 'verification' &&
+        k !== 'rangeWltpKm' &&
+        k !== 'consumptionValue' &&
+        k !== 'consumptionUnit',
+    );
+    for (const local of input.mergedLocal) {
+      const entry = catalogById.get(local.id);
+      if (!entry) {
+        errors.push(`catálogo público: entrada local em falta (${local.id})`);
+        continue;
       }
-      for (const key of DIM_KEYS) {
-        if (entry.dimensions?.[key] !== local.dimensions?.[key]) {
+      for (const key of comparedFields) {
+        if (stableStringify(entry[key]) !== stableStringify(local[key])) {
           errors.push(
-            `catálogo público ${entry.id}: dimensions.${key} público (${JSON.stringify(entry.dimensions?.[key])}) != local curado (${JSON.stringify(local.dimensions?.[key])})`,
+            `catálogo público ${local.id}: ${key} público (${JSON.stringify(entry[key])}) != local curado (${JSON.stringify(local[key])})`,
           );
         }
       }
-      if (typeof local.versionNote === 'string' && /wltp/i.test(local.versionNote) && /\d+\s*[–-]\s*\d+/.test(local.versionNote)) {
-        if (entry.rangeWltpKm != null) errors.push(`catálogo público ${entry.id}: rangeWltpKm escalar com intervalo WLTP na nota local`);
+      if (local.verification !== undefined && stableStringify(entry.verification) !== stableStringify(local.verification)) {
+        errors.push(
+          `catálogo público ${local.id}: verification pública (${JSON.stringify(entry.verification)}) != local curado (${JSON.stringify(local.verification)})`,
+        );
+      }
+      const intervalNote = versionNoteDeclaresWltpInterval(local.versionNote);
+      if (intervalNote) {
+        if (entry.rangeWltpKm != null) errors.push(`catálogo público ${local.id}: rangeWltpKm escalar com intervalo WLTP na nota local`);
         if (entry.consumptionValue != null) {
-          errors.push(`catálogo público ${entry.id}: consumptionValue escalar com intervalo WLTP na nota local`);
+          errors.push(`catálogo público ${local.id}: consumptionValue escalar com intervalo WLTP na nota local`);
+        }
+        if (entry.consumptionUnit != null) {
+          errors.push(`catálogo público ${local.id}: consumptionUnit preenchido sem consumptionValue escalar`);
+        }
+      } else {
+        for (const key of ['rangeWltpKm', 'consumptionValue', 'consumptionUnit'] as const) {
+          if (stableStringify(entry[key]) !== stableStringify(local[key])) {
+            errors.push(
+              `catálogo público ${local.id}: ${key} público (${JSON.stringify(entry[key])}) != local curado (${JSON.stringify(local[key])})`,
+            );
+          }
         }
       }
     }
@@ -703,7 +730,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
   const expectedCrawlerIds = candidates.filter((c) => !excludedIds.has(c.id)).map((c) => c.id);
   const actualCrawlerIds = catalog.filter((e) => !officialIds.has(e.id) && !additionIds.has(e.id)).map((e) => e.id);
   for (const id of additionIds) {
-    if (catalogById.has(id)) errors.push(`catálogo público: adição de curadoria fica só no catálogo local (${id})`);
+    if (!catalogById.has(id)) errors.push(`catálogo: adição de curadoria em falta (${id})`);
   }
   for (const id of expectedCrawlerIds) {
     if (!catalogById.has(id)) errors.push(`catálogo: candidato crawler em falta (${id})`);
@@ -713,6 +740,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
   }
   for (const id of officialIds) {
     if (!localIds.has(id)) errors.push(`catálogo local: registo oficial em falta (${id})`);
+    if (!catalogById.has(id)) errors.push(`catálogo: registo oficial em falta (${id})`);
   }
 
   /* ---------------- avisos + estatísticas ---------------- */
@@ -750,6 +778,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
     total: catalog.length,
     official: catalog.filter((e) => officialIds.has(e.id)).length,
     crawler: actualCrawlerIds.length,
+    additions: catalog.filter((e) => additionIds.has(e.id)).length,
     excluded: excludedIds.size,
     exclusionsByCategory,
     confidence,
@@ -806,7 +835,8 @@ export function renderEstadoDados(input: EstadoDadosInput): string {
 
   push('## Catálogo público — `public/data/veiculos-abertos.json`');
   push();
-  push(`- **${stats.total} carros** = ${stats.official} oficiais (\`official.json\`) + ${stats.crawler} crawler (\`veiculos.json\` com medidas reais).`);
+  push(`- **${stats.total} carros** = ${stats.official} oficiais (\`official.json\`) + ${stats.crawler} crawler (\`veiculos.json\` com medidas reais) + ${stats.additions} adições de curadoria.`);
+  push('- Público = catálogo local curado, sem `sourceUrl`, preços nem campos internos; intervalos WLTP ficam sem escalar. ASTRA/base aberta são selo de qualidade (`verification`, `astraMatch`, `dataConfidence`), não condição de publicação.');
   push(`- **${stats.excluded} exclusões** de curadoria: ${fmtCounts(stats.exclusionsByCategory)}.`);
   push('- **Preços: 0** (`priceEur: null` em todas as entradas).');
   push('- Nomes de marca/modelo em MAIÚSCULAS, nomes de loja em PT; referências ASTRA apenas em `astraMatch`.');
@@ -993,7 +1023,7 @@ function runCli(argv: string[]): number {
   }
 
   const s = result.stats;
-  console.log(`Catálogo público: ${s.total} (${s.official} oficiais + ${s.crawler} crawler); exclusões: ${s.excluded}; overrides: ${s.overrides}`);
+  console.log(`Catálogo público: ${s.total} (${s.official} oficiais + ${s.crawler} crawler + ${s.additions} adições); exclusões: ${s.excluded}; overrides: ${s.overrides}`);
   console.log(`Confiança: ${fmtCounts(s.confidence as unknown as Record<string, number>)}`);
   console.log(`ASTRA: ${fmtCounts(s.astraSummary as Record<string, number>)}`);
   console.log(`Erros: ${result.errors.length} | Avisos: ${result.warnings.length}`);

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T14:22:23.589Z",
-  "total": 96,
+  "generatedAt": "2026-12-29T10:02:50.188Z",
+  "total": 153,
   "items": [
     {
       "catalogId": "bmw-ix3",
@@ -4064,6 +4064,21 @@
           "wltpElecRangeKm": null
         }
       ]
+    },
+    {
+      "catalogId": "ds-automobiles-hybrid",
+      "brand": "DS",
+      "model": "N°4 HYBRID",
+      "catalogDims": {
+        "lengthMm": 4400,
+        "widthMm": 1830,
+        "heightMm": 1490,
+        "wheelbaseMm": 2675
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
     },
     {
       "catalogId": "polestar-4-coupe",
@@ -8909,6 +8924,66 @@
         "widthMm": 1808,
         "heightMm": 1552,
         "wheelbaseMm": 2624
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "dacia-sandero-citadino",
+      "brand": "DACIA",
+      "model": "SANDERO CITADINO",
+      "catalogDims": {
+        "lengthMm": 4102,
+        "widthMm": 1853,
+        "heightMm": 1496,
+        "wheelbaseMm": 2604
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "dacia-sandero-stepway-crossover",
+      "brand": "DACIA",
+      "model": "SANDERO STEPWAY CROSSOVER",
+      "catalogDims": {
+        "lengthMm": 4102,
+        "widthMm": 1853,
+        "heightMm": 1496,
+        "wheelbaseMm": 2604
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "dacia-logan-berlina",
+      "brand": "DACIA",
+      "model": "LOGAN BERLINA",
+      "catalogDims": {
+        "lengthMm": 4410,
+        "widthMm": 1853,
+        "heightMm": 1500,
+        "wheelbaseMm": 2649
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "dacia-jogger-hibrido",
+      "brand": "DACIA",
+      "model": "JOGGER HIBRIDO",
+      "catalogDims": {
+        "lengthMm": 4550,
+        "widthMm": 1853,
+        "heightMm": 1673,
+        "wheelbaseMm": 2898
       },
       "edCount": 0,
       "tasCount": 0,
@@ -15233,7 +15308,7 @@
     {
       "catalogId": "mini-countryman-eletrico",
       "brand": "MINI",
-      "model": "COUNTRYMAN ELETRICO",
+      "model": "COUNTRYMAN ELÉTRICO",
       "catalogDims": {
         "lengthMm": 4445,
         "widthMm": 1843,
@@ -16584,6 +16659,36 @@
       "tasVariants": []
     },
     {
+      "catalogId": "ds-automobiles-hibrido",
+      "brand": "DS",
+      "model": "DS 3 HYBRID",
+      "catalogDims": {
+        "lengthMm": 4118,
+        "widthMm": 1791,
+        "heightMm": 1536,
+        "wheelbaseMm": 2558
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "ds-automobiles-descubra",
+      "brand": "DS",
+      "model": "N°4 E-TENSE",
+      "catalogDims": {
+        "lengthMm": 4400,
+        "widthMm": 1830,
+        "heightMm": 1490,
+        "wheelbaseMm": 2675
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
       "catalogId": "bmw-ix3-50-xdrive",
       "brand": "BMW",
       "model": "IX3 50 XDRIVE",
@@ -16609,6 +16714,756 @@
           "seats": 5
         }
       ],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "ds-3-e-tense",
+      "brand": "DS",
+      "model": "DS 3 E-TENSE",
+      "catalogDims": {
+        "lengthMm": 4118,
+        "widthMm": 1791,
+        "heightMm": 1536,
+        "wheelbaseMm": 2558
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev2-urban",
+      "brand": "KIA",
+      "model": "EV2 URBAN",
+      "catalogDims": {
+        "lengthMm": 4060,
+        "widthMm": 1800,
+        "heightMm": 1575,
+        "wheelbaseMm": 2565
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev2-dynamic",
+      "brand": "KIA",
+      "model": "EV2 DYNAMIC",
+      "catalogDims": {
+        "lengthMm": 4060,
+        "widthMm": 1800,
+        "heightMm": 1575,
+        "wheelbaseMm": 2565
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev2-drive-42-2-kwh",
+      "brand": "KIA",
+      "model": "EV2 DRIVE (42,2 KWH)",
+      "catalogDims": {
+        "lengthMm": 4060,
+        "widthMm": 1800,
+        "heightMm": 1575,
+        "wheelbaseMm": 2565
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev2-drive-61-kwh",
+      "brand": "KIA",
+      "model": "EV2 DRIVE (61 KWH)",
+      "catalogDims": {
+        "lengthMm": 4060,
+        "widthMm": 1800,
+        "heightMm": 1575,
+        "wheelbaseMm": 2565
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev3-drive",
+      "brand": "KIA",
+      "model": "EV3 DRIVE",
+      "catalogDims": {
+        "lengthMm": 4300,
+        "widthMm": 1850,
+        "heightMm": 1560,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev3-tech",
+      "brand": "KIA",
+      "model": "EV3 TECH",
+      "catalogDims": {
+        "lengthMm": 4300,
+        "widthMm": 1850,
+        "heightMm": 1560,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev3-gt-line",
+      "brand": "KIA",
+      "model": "EV3 GT-LINE",
+      "catalogDims": {
+        "lengthMm": 4310,
+        "widthMm": 1850,
+        "heightMm": 1570,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev4-drive",
+      "brand": "KIA",
+      "model": "EV4 DRIVE",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1860,
+        "heightMm": 1485,
+        "wheelbaseMm": 2820
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev4-tech",
+      "brand": "KIA",
+      "model": "EV4 TECH",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1860,
+        "heightMm": 1485,
+        "wheelbaseMm": 2820
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev4-gt-line",
+      "brand": "KIA",
+      "model": "EV4 GT-LINE",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1860,
+        "heightMm": 1485,
+        "wheelbaseMm": 2820
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev4-fastback-gt-line",
+      "brand": "KIA",
+      "model": "EV4 FASTBACK GT-LINE",
+      "catalogDims": {
+        "lengthMm": 4730,
+        "widthMm": 1860,
+        "heightMm": 1480,
+        "wheelbaseMm": 2820
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev5-tech",
+      "brand": "KIA",
+      "model": "EV5 TECH",
+      "catalogDims": {
+        "lengthMm": 4610,
+        "widthMm": 1875,
+        "heightMm": 1680,
+        "wheelbaseMm": 2750
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev5-gt-line",
+      "brand": "KIA",
+      "model": "EV5 GT-LINE",
+      "catalogDims": {
+        "lengthMm": 4610,
+        "widthMm": 1875,
+        "heightMm": 1680,
+        "wheelbaseMm": 2750
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev6-tech",
+      "brand": "KIA",
+      "model": "EV6 TECH",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1880,
+        "heightMm": 1550,
+        "wheelbaseMm": 2900
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev6-gt-line",
+      "brand": "KIA",
+      "model": "EV6 GT-LINE",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1890,
+        "heightMm": 1550,
+        "wheelbaseMm": 2900
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev6-gt-awd",
+      "brand": "KIA",
+      "model": "EV6 GT AWD",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1890,
+        "heightMm": 1545,
+        "wheelbaseMm": 2900
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-ev9-gt-line",
+      "brand": "KIA",
+      "model": "EV9 GT-LINE",
+      "catalogDims": {
+        "lengthMm": 5010,
+        "widthMm": 1980,
+        "heightMm": 1780,
+        "wheelbaseMm": 3100
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-k4-tech",
+      "brand": "KIA",
+      "model": "K4 TECH",
+      "catalogDims": {
+        "lengthMm": 4440,
+        "widthMm": 1850,
+        "heightMm": 1435,
+        "wheelbaseMm": 2720
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-k4-gt-line",
+      "brand": "KIA",
+      "model": "K4 GT-LINE",
+      "catalogDims": {
+        "lengthMm": 4440,
+        "widthMm": 1850,
+        "heightMm": 1435,
+        "wheelbaseMm": 2720
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-k4-sw-tech-6-mt-fwd",
+      "brand": "KIA",
+      "model": "K4 SW TECH (6 MT FWD)",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1850,
+        "heightMm": 1435,
+        "wheelbaseMm": 2720
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-k4-sw-tech-7-dct-fwd",
+      "brand": "KIA",
+      "model": "K4 SW TECH (7 DCT FWD)",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1850,
+        "heightMm": 1435,
+        "wheelbaseMm": 2720
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-niro-hev-tech",
+      "brand": "KIA",
+      "model": "NIRO HEV TECH",
+      "catalogDims": {
+        "lengthMm": 4420,
+        "widthMm": 1825,
+        "heightMm": 1545,
+        "wheelbaseMm": 2720
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-picanto-urban",
+      "brand": "KIA",
+      "model": "PICANTO URBAN",
+      "catalogDims": {
+        "lengthMm": 3605,
+        "widthMm": 1595,
+        "heightMm": 1485,
+        "wheelbaseMm": 2400
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-cargo-l1h1-medium-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L1H1 MEDIUM RANGE",
+      "catalogDims": {
+        "lengthMm": 4495,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-cargo-l1h1-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L1H1 LONG RANGE",
+      "catalogDims": {
+        "lengthMm": 4495,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-cargo-l2h1-medium-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2H1 MEDIUM RANGE",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-cargo-l2h1-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2H1 LONG RANGE",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-cargo-l2h2-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2H2 LONG RANGE",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1895,
+        "heightMm": 2200,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-cargo-l2-long-range",
+      "brand": "KIA",
+      "model": "PV5 CARGO L2 LONG RANGE",
+      "catalogDims": {
+        "lengthMm": 4610,
+        "widthMm": 1895,
+        "heightMm": 1935,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-passenger-l2h1-medium-range",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER L2H1 MEDIUM RANGE",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-passenger-passenger-5l",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER PASSENGER 5L",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-passenger-passenger-7l-long-range",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER PASSENGER 7L LONG RANGE",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-pv5-passenger-passenger-wav",
+      "brand": "KIA",
+      "model": "PV5 PASSENGER PASSENGER WAV",
+      "catalogDims": {
+        "lengthMm": 4695,
+        "widthMm": 1895,
+        "heightMm": 1899,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-seltos-sport",
+      "brand": "KIA",
+      "model": "SELTOS SPORT",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1830,
+        "heightMm": 1615,
+        "wheelbaseMm": 2690
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-seltos-x-line",
+      "brand": "KIA",
+      "model": "SELTOS X-LINE",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1830,
+        "heightMm": 1620,
+        "wheelbaseMm": 2690
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-sorento-hev-concept",
+      "brand": "KIA",
+      "model": "SORENTO HEV CONCEPT",
+      "catalogDims": {
+        "lengthMm": 4815,
+        "widthMm": 1900,
+        "heightMm": 1700,
+        "wheelbaseMm": 2815
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-sorento-phev-concept",
+      "brand": "KIA",
+      "model": "SORENTO PHEV CONCEPT",
+      "catalogDims": {
+        "lengthMm": 4815,
+        "widthMm": 1900,
+        "heightMm": 1700,
+        "wheelbaseMm": 2815
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-sportage-drive",
+      "brand": "KIA",
+      "model": "SPORTAGE DRIVE",
+      "catalogDims": {
+        "lengthMm": 4540,
+        "widthMm": 1865,
+        "heightMm": 1650,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-sportage-hev-drive",
+      "brand": "KIA",
+      "model": "SPORTAGE HEV DRIVE",
+      "catalogDims": {
+        "lengthMm": 4540,
+        "widthMm": 1865,
+        "heightMm": 1650,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-sportage-phev-tech",
+      "brand": "KIA",
+      "model": "SPORTAGE PHEV TECH",
+      "catalogDims": {
+        "lengthMm": 4540,
+        "widthMm": 1865,
+        "heightMm": 1650,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-stonic-active-6-mt-fwd",
+      "brand": "KIA",
+      "model": "STONIC ACTIVE (6 MT FWD)",
+      "catalogDims": {
+        "lengthMm": 4165,
+        "widthMm": 1760,
+        "heightMm": 1500,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-stonic-active-7-dct-fwd",
+      "brand": "KIA",
+      "model": "STONIC ACTIVE (7 DCT FWD)",
+      "catalogDims": {
+        "lengthMm": 4165,
+        "widthMm": 1760,
+        "heightMm": 1520,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-stonic-drive-6-mt-fwd",
+      "brand": "KIA",
+      "model": "STONIC DRIVE (6 MT FWD)",
+      "catalogDims": {
+        "lengthMm": 4165,
+        "widthMm": 1760,
+        "heightMm": 1500,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-stonic-drive-7-dct-fwd",
+      "brand": "KIA",
+      "model": "STONIC DRIVE (7 DCT FWD)",
+      "catalogDims": {
+        "lengthMm": 4165,
+        "widthMm": 1760,
+        "heightMm": 1500,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-stonic-tech-6-mt-fwd",
+      "brand": "KIA",
+      "model": "STONIC TECH (6 MT FWD)",
+      "catalogDims": {
+        "lengthMm": 4165,
+        "widthMm": 1760,
+        "heightMm": 1520,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-stonic-tech-7-dct-fwd",
+      "brand": "KIA",
+      "model": "STONIC TECH (7 DCT FWD)",
+      "catalogDims": {
+        "lengthMm": 4165,
+        "widthMm": 1760,
+        "heightMm": 1520,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-xceed-dynamic",
+      "brand": "KIA",
+      "model": "XCEED DYNAMIC",
+      "catalogDims": {
+        "lengthMm": 4380,
+        "widthMm": 1826,
+        "heightMm": 1483,
+        "wheelbaseMm": 2650
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-xceed-drive",
+      "brand": "KIA",
+      "model": "XCEED DRIVE",
+      "catalogDims": {
+        "lengthMm": 4380,
+        "widthMm": 1826,
+        "heightMm": 1495,
+        "wheelbaseMm": 2650
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-xceed-tech",
+      "brand": "KIA",
+      "model": "XCEED TECH",
+      "catalogDims": {
+        "lengthMm": 4380,
+        "widthMm": 1826,
+        "heightMm": 1495,
+        "wheelbaseMm": 2650
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
       "tasVariants": []
     }
   ]

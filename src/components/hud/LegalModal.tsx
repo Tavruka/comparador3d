@@ -77,20 +77,22 @@ export default function LegalModal({ open, onClose }: LegalModalProps) {
 
           <section className="space-y-1.5">
             <h3 className="text-[11px] font-semibold tracking-[0.14em] text-white uppercase">
-              Fontes de dados e selos de validação
+              Fontes de dados e selos de qualidade
             </h3>
             <p>
-              As especificações públicas vêm da recolha do crawler e só ficam confirmadas quando outra fonte independente
-              bate certo. Podem variar consoante a versão, o equipamento ou o ano-modelo.
+              As especificações públicas são compiladas a partir de informação publicada pelos fabricantes nas suas
+              páginas e fichas técnicas oficiais, complementada por recolha própria e registos públicos de homologação.
+              Podem variar consoante a versão, o equipamento ou o ano-modelo. Os dados são apresentados sem preços e
+              sem indicação individual da página de origem.
             </p>
             <ul className="list-disc space-y-1 pl-4 text-white/70">
               <li>
-                <strong className="text-white">Verificada:</strong> medida confirmada por validação cruzada entre a fonte
-                de referência e registo independente de homologação.
+                <strong className="text-white">Verificada:</strong> medida confirmada por validação cruzada com registo
+                independente de homologação.
               </li>
               <li>
-                <strong className="text-white">A confirmar:</strong> valor obtido de uma única fonte pública, ainda sem
-                validação cruzada registada.
+                <strong className="text-white">A confirmar:</strong> valor proveniente da ficha ou recolha própria,
+                ainda sem validação cruzada registada.
               </li>
               <li>
                 <strong className="text-white">Estimada / Em falta:</strong> medida aproximada por proporção típica ou
@@ -99,7 +101,7 @@ export default function LegalModal({ open, onClose }: LegalModalProps) {
             </ul>
             <p className="text-white/65">
               Quando aplicável, o cruzamento de dimensões baseia-se em registos públicos europeus de homologação
-              automóvel em domínio público (CC0) e na base suíça de homologação ASTRA. Caso sejam incorporados dados do registo finlandês{' '}
+              automóvel em domínio público (CC0). Caso sejam incorporados dados do registo finlandês{' '}
               <em>Ajoneuvojen avoin data</em> da Traficom, estes são tratados e filtrados sob licença{' '}
               <a
                 href="https://creativecommons.org/licenses/by/4.0/"

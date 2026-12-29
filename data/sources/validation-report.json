@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:22:27.840Z",
+  "generatedAt": "2026-12-29T10:02:56.955Z",
   "total": 817,
   "issues": {
     "junkName": [
@@ -417,6 +417,7 @@
       }
     ],
     "defaultDims": [
+      "polestar-3",
       "lexus-es",
       "mercedes-benz-classe-e-all-terrain",
       "citroen-berlingo-van",
@@ -427,8 +428,8 @@
       "seat-service",
       "skoda-visao-geral-do-modelo",
       "nissan-e-power",
+      "mazda-saiba-mais",
       "audi-stories-of-progress",
-      "ds-automobiles-hybrid",
       "land-rover-veiculos-disponiveis",
       "jaguar-competicao",
       "porsche-em-detalhe",
@@ -505,7 +506,6 @@
       "peugeot-hibridos",
       "peugeot-sport",
       "mercedes-benz-comparar-modelos",
-      "peugeot-saiba-mais",
       "mercedes-benz-modelos-eletricos",
       "mercedes-benz-glanovoeletrico",
       "mercedes-benz-glanovo",
@@ -530,7 +530,6 @@
       "citroen-e-c4",
       "peugeot-custo-e-poupanca",
       "peugeot-encontrar-estacoes-de-recarga-publicas",
-      "citroen-ami",
       "peugeot-tempos-de-carregamento-em-autoestradas",
       "citroen-comerciais",
       "peugeot-maior-autonomia-eletrica",
@@ -554,7 +553,6 @@
       "peugeot-solucoes-para-frotas",
       "peugeot-atualizacao-de-mapas-e-cartografia",
       "peugeot-veiculos-de-transporte-de-passageiros",
-      "peugeot-tco-custo-total-de-utilizacao",
       "citroen-eletrico-e-hibrido",
       "citroen-saiba-mais",
       "peugeot-ofertas-do-momento-de-apos-venda",
@@ -669,11 +667,9 @@
       "volkswagen-tapetes-originais",
       "dacia-novo-sandero-stepway-jogger-logan",
       "volkswagen-cortinas-de-sol-originais",
-      "dacia-sandero-citadino",
       "volkswagen-solucoes-de-transporte",
       "volkswagen-cadeiras-de-criancas",
       "volkswagen-lifestyle",
-      "dacia-jogger-hibrido",
       "volkswagen-protecao-e-limpeza",
       "volkswagen-sistema-de-viagem-e-conforto",
       "volkswagen-atualizacoes-do-id-software",
@@ -848,6 +844,17 @@
       "nissan-e-4orce",
       "nissan-autonomia-e-carregamento",
       "nissan-carros-eletricos",
+      "mazda-descubra-mais",
+      "mazda-cx",
+      "mazda-6e",
+      "mazda-empresas",
+      "mazda-ofertas-atuais",
+      "mazda-peca-ja-uma-proposta",
+      "mazda-mymazda",
+      "mazda-cuidar-do-meu-automovel",
+      "mazda-conectividade",
+      "mazda-st0-offer-fill-none-stroke-linecap-round-stroke-linejoin-round-pedido-de-proposta",
+      "mazda-o-toque-humano-durante-a-concecao-de-um-mazdadescubra-a-mestria-na-construcao-japonesa",
       "audi-descubra-mais",
       "audi-a3-sportback",
       "audi-a3-sportback-e-hybrid",
@@ -890,7 +897,6 @@
       "audi-sq8",
       "audi-rs-q8",
       "audi-rs-q8-performance",
-      "lexus-tz",
       "audi-mobilidade-eletrica",
       "audi-usados-audi",
       "audi-servico-e-acessorios",
@@ -913,8 +919,6 @@
       "alfa-romeo-todas-as-faq",
       "ds-automobiles-n-7",
       "ds-automobiles-eletrico",
-      "ds-automobiles-hibrido",
-      "ds-automobiles-descubra",
       "ds-automobiles-heranca",
       "ds-automobiles-atualidades-ds",
       "ds-automobiles-parcerias",
@@ -960,7 +964,6 @@
       "ds-automobiles-ds-e-tense-performance",
       "ds-automobiles-ds-aero-sport-lounge",
       "ds-automobiles-ds-x-e-tense",
-      "ds-automobiles-ds-sm-tribute",
       "ds-automobiles-n-4-taylor-made",
       "ds-automobiles-ds-f3ver",
       "ds-automobiles-ambiente",
@@ -1060,11 +1063,24 @@
           "lengthMm": 2164,
           "widthMm": 1782,
           "heightMm": 1450,
-          "wheelbaseMm": 1298
+          "wheelbaseMm": 2995
         },
         "bad": [
           "lengthMm=2164",
-          "wheelbaseMm=1298"
+          "wheelbase>=length"
+        ]
+      },
+      {
+        "id": "mercedes-benz-gls",
+        "name": "MERCEDES-BENZ GLS",
+        "dims": {
+          "lengthMm": 3135,
+          "widthMm": 1850,
+          "heightMm": 1663,
+          "wheelbaseMm": 3135
+        },
+        "bad": [
+          "wheelbase>=length"
         ]
       },
       {
@@ -1074,10 +1090,23 @@
           "lengthMm": 2865,
           "widthMm": 1428,
           "heightMm": 1450,
-          "wheelbaseMm": 1719
+          "wheelbaseMm": 2865
         },
         "bad": [
-          "wheelbaseMm=1719"
+          "wheelbase>=length"
+        ]
+      },
+      {
+        "id": "peugeot-saiba-mais",
+        "name": "PEUGEOT SAIBA MAIS",
+        "dims": {
+          "lengthMm": 4304,
+          "widthMm": 1370,
+          "heightMm": 1550,
+          "wheelbaseMm": 2582
+        },
+        "bad": [
+          "widthMm=1370"
         ]
       },
       {
@@ -1112,7 +1141,7 @@
         "name": "XPENG G9L",
         "dims": {
           "lengthMm": 5120,
-          "widthMm": 1850,
+          "widthMm": 1800,
           "heightMm": 2160,
           "wheelbaseMm": 3100
         },
@@ -1128,25 +1157,31 @@
           "lengthMm": 2900,
           "widthMm": 1650,
           "heightMm": 1450,
-          "wheelbaseMm": 1740
+          "wheelbaseMm": 2900
         },
         "bad": [
-          "wheelbaseMm=1740"
+          "wheelbase>=length"
         ]
       }
     ],
     "missingBrand": [],
     "badYear": [],
-    "inconsistent": []
+    "inconsistent": [
+      {
+        "id": "dacia-saber-mais-sobre-eco-g-120",
+        "issue": "rangeTooHigh",
+        "range": 1500
+      }
+    ]
   },
   "counts": {
     "junkName": 103,
-    "defaultDims": 606,
+    "defaultDims": 609,
     "dupIds": 0,
     "dupName": 0,
-    "badDims": 8,
+    "badDims": 10,
     "missingBrand": 0,
     "badYear": 0,
-    "inconsistent": 0
+    "inconsistent": 1
   }
 }

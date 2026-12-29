@@ -1,17 +1,6 @@
 # AXIS // 3D — Comparador de Carros 3D
 
-> **Atualização de 26/12/2026** (prevalece sobre o texto abaixo): catálogo público curado com
-> **94 carros** (16 oficiais + 78 crawler), **sem preços** (`priceEur: null`), gerado por
-> `npm run dados:publicar` a partir de `data/curation/catalog-overrides.json`; validação
-> automática com `npm run dados:validar` e `tests/publicCatalog.test.ts`; `npm test` 116/116.
-> Ver [`docs/curadoria-catalogo.md`](docs/curadoria-catalogo.md) e
-> [`docs/estado-dados.md`](docs/estado-dados.md).
->
-> **Atualização de 25/12/2026** (prevalece sobre o texto abaixo): filtros por tipo de veículo;
-> preços retirados da app e guardados em `data/sources/precos-referencia.json`; `veiculos.json`
-> passou de `public/data/` para `data/sources/`; silhuetas com vidros, jantes e sombra, e carro B em
-> contorno na sobreposição; removidos `scripts/mesh-fitter/`, `public/draco/`, `public/data/catalogo/`,
-> a importação de `.glb` e os passos de imagens/divisão da recolha. 98/98 testes; validador 34/34.
+> **Estado atual**: ver [`docs/estado-dados.md`](docs/estado-dados.md) (gerado por `npm run dados:validar`) e [`docs/handoff-2026-12-28.md`](docs/handoff-2026-12-28.md). O catálogo público é gerado por `npm run dados:publicar` a partir de `data/curation/catalog-overrides.json`; preços não são publicados (`priceEur: null`). Documentação: [`docs/README.md`](docs/README.md).
 
 Plataforma **AXIS // 3D** para comparar carros reais vendidos em Portugal à escala real:
 Início, Explorar Catálogo, Comparador 3D com Consultor IA, Rankings, pesquisa rápida
@@ -48,13 +37,17 @@ a resolução e desliga o Ambient Occlusion se detetar que o desempenho caiu.
 ## Dados públicos e autorização de marcas
 
 - Por omissão a aplicação lê `public/data/veiculos-abertos.json`, gerado por
-  `npm run dados:publicar` (`server/publishCatalog.ts`). O catálogo público junta os
-  16 registos oficiais (`official.json`, com dados completados pela base aberta) e os
-  candidatos do crawler com medidas reais (78), depois de aplicar a curadoria
-  (`data/curation/catalog-overrides.json`): **94 carros**, **sem preços**
-  (`priceEur: null`), sem imagens e sem menção à entidade de origem. Cada entrada leva
-  `astraMatch` e `dataConfidence` (derivado) para uso interno; a UI não mostra referências
-  ASTRA.
+  `npm run dados:publicar` (`server/publishCatalog.ts`). O catálogo público publica o
+  catálogo local curado: os 16 registos oficiais (`official.json`), os candidatos do
+  crawler com medidas reais (86) e as adições de curadoria (51, incluindo 49 versões Kia
+  extraídas de fichas de produto), depois de aplicar
+  `data/curation/catalog-overrides.json` — **153 carros**, **sem preços**
+  (`priceEur: null`), **sem `sourceUrl`**, sem imagens e sem menção à entidade de origem.
+  Os campos vêm da entrada local curada; ASTRA e a base aberta ficam como selo de
+  qualidade (`verification`, `astraMatch`, `dataConfidence`), não como condição de
+  publicação. A atribuição de fonte é genérica nos termos (páginas/fichas oficiais dos
+  fabricantes, recolha própria e registos públicos de homologação); a UI não mostra
+  referências ASTRA.
 - `data/sources/official.json`, `data/sources/veiculos.json` e `data/sources/rdw.json` são
   fontes em bruto só-leitura: não se editam à mão. Correções de dados entram sempre na
   camada de curadoria (`catalog-overrides.json`) e são reproduzíveis.
@@ -62,7 +55,8 @@ a resolução e desliga o Ambient Occlusion se detetar que o desempenho caiu.
   0 erros e regenera `data/sources/validation-report.json` + `docs/estado-dados.md`.
 - `src/config/brandAccess.ts` mantém `BRAND_ACCESS` com todas as marcas a
   `authorized: false`; o catálogo público atual não usa esse flag (o antigo
-  `npm run dados:merge` fica como legado).
+  `npm run dados:merge` fica como legado). A atribuição genérica de fonte não substitui a
+  autorização legal das marcas; esse risco é assumido pelo responsável da publicação.
 - Para testes locais privados com `LOCAL_CATALOG=1 npm run dev`, o Vite serve em
   `/__local/catalog` o `data/sources/merged-local.json` escrito por `npm run dados:publicar`
   (igual ao catálogo público; nunca entra no `dist/`).
@@ -75,7 +69,7 @@ Detalhes: [`docs/curadoria-catalogo.md`](docs/curadoria-catalogo.md),
 
 ## Plataforma AXIS // 3D
 
-- **Início** (`/`): hero, seletores A/B com os 32 carros públicos, “Iniciar Duelo 3D” e
+- **Início** (`/`): hero, seletores A/B com os 104 carros públicos, “Iniciar Duelo 3D” e
   3 duelos em destaque.
 - **Explorar Catálogo** (`/?view=catalog`): pesquisa sem acentos, filtros de marca e
   motorização, ordenação (preço, autonomia, potência), grelha `md:grid-cols-3`, favorito,
