@@ -1,14 +1,14 @@
 {
   "summary": {
-    "generatedAt": "2026-12-29T10:02:50.188Z",
-    "totalCatalogIds": 153,
-    "matchedTaAndVariant": 15,
+    "generatedAt": "2026-12-29T21:19:30.973Z",
+    "totalCatalogIds": 170,
+    "matchedTaAndVariant": 4,
     "matchedTaOnly": 1,
-    "matchedNameFallback": 20,
-    "unmatched": 117,
-    "tasStrictVariantMatched": 12,
-    "rowsWithConflicts": 0,
-    "totalConflicts": 0
+    "matchedNameFallback": 34,
+    "unmatched": 131,
+    "tasStrictVariantMatched": 15,
+    "rowsWithConflicts": 4,
+    "totalConflicts": 6
   },
   "rows": [
     {
@@ -121,24 +121,14 @@
       "id": "toyota-yaris",
       "brand": "TOYOTA",
       "model": "YARIS",
-      "powertrain": "PHEV",
-      "matchMethod": "ta_and_variant",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
-      "typeApprovalBase": "e6*2007/46*0437",
-      "matchedName": "YARIS",
-      "matchedVariant": "MXPH11(H)",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "dimensionsMm": {
-        "astra": {
-          "lengthMm": [
-            3940,
-            3955
-          ],
-          "widthMm": 1745,
-          "heightMm": 1500,
-          "wheelbaseMm": 2560,
-          "frontOverhangMm": null,
-          "rearOverhangMm": 580
-        },
+        "astra": null,
         "rdw": {
           "lengthMm": 3960,
           "widthMm": 1750,
@@ -154,14 +144,8 @@
       },
       "conflicts": [],
       "extras": {
-        "axleTrack1Mm": [
-          1520,
-          1530
-        ],
-        "axleTrack2Mm": [
-          1520,
-          1530
-        ],
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
         "frontalAreaM2": null,
         "torqueNm": null,
         "wltpFuelL100": null,
@@ -169,9 +153,9 @@
         "wltpElecWhKm": null,
         "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
-        "euroLevel": "EURO 6 EA",
-        "towingBrakedKg": 450,
-        "towingUnbrakedKg": 450
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
       }
     },
     {
@@ -179,7 +163,7 @@
       "brand": "CUPRA",
       "model": "RAVAL",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e9*2018/858*11812",
       "matchedName": "RAVAL 99kW",
@@ -203,7 +187,7 @@
           "lengthMm": 4046,
           "widthMm": 1784,
           "heightMm": 1514,
-          "wheelbaseMm": 2593
+          "wheelbaseMm": 2590
         }
       },
       "conflicts": [],
@@ -236,20 +220,13 @@
       "brand": "LEXUS",
       "model": "ES",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
-      "typeApprovalBase": "e5*2018/858*00527",
-      "matchedName": "ES350E",
-      "matchedVariant": "XXZM21(E)",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "dimensionsMm": {
-        "astra": {
-          "lengthMm": 5145,
-          "widthMm": 1920,
-          "heightMm": 1560,
-          "wheelbaseMm": 2950,
-          "frontOverhangMm": null,
-          "rearOverhangMm": null
-        },
+        "astra": null,
         "rdw": {
           "lengthMm": 5150,
           "widthMm": 1920,
@@ -265,25 +242,16 @@
       },
       "conflicts": [],
       "extras": {
-        "axleTrack1Mm": 1655,
-        "axleTrack2Mm": 1695,
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
         "frontalAreaM2": null,
         "torqueNm": null,
         "wltpFuelL100": null,
         "wltpCo2Gkm": null,
-        "wltpElecWhKm": [
-          160,
-          162
-        ],
-        "wltpElecRangeKm": [
-          525,
-          531
-        ],
-        "wltpElecRangeCityKm": [
-          665,
-          676
-        ],
-        "euroLevel": "AX",
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
         "towingBrakedKg": null,
         "towingUnbrakedKg": null
       }
@@ -351,7 +319,7 @@
       "brand": "XPENG",
       "model": "G6",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": true,
       "typeApprovalBase": "e4*2018/858*00205",
       "matchedName": "G6",
@@ -417,11 +385,11 @@
       "brand": "BMW",
       "model": "IX2",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e1*2018/858*00371",
-      "matchedName": "iX2 eDrive20",
-      "matchedVariant": "71GN",
+      "matchedName": "iX2 xDrive30",
+      "matchedVariant": "81GN",
       "dimensionsMm": {
         "astra": {
           "lengthMm": 4554,
@@ -462,19 +430,19 @@
         "wltpFuelL100": null,
         "wltpCo2Gkm": null,
         "wltpElecWhKm": [
-          142,
-          153
+          153,
+          166
         ],
         "wltpElecRangeKm": [
-          481,
-          516
+          447,
+          479
         ],
         "wltpElecRangeCityKm": [
-          610,
-          674
+          549,
+          611
         ],
         "euroLevel": "AX",
-        "towingBrakedKg": 750,
+        "towingBrakedKg": 1200,
         "towingUnbrakedKg": 750
       }
     },
@@ -483,7 +451,7 @@
       "brand": "BMW",
       "model": "IX1",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e1*2018/858*00153",
       "matchedName": "iX1 eDrive20",
@@ -607,7 +575,7 @@
       "brand": "BMW",
       "model": "I5",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e1*2018/858*00317",
       "matchedName": "i5 eDrive40",
@@ -666,21 +634,14 @@
       "id": "toyota-c-hr",
       "brand": "TOYOTA",
       "model": "C-HR",
-      "powertrain": "PHEV",
-      "matchMethod": "ta_and_variant",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
-      "typeApprovalBase": "e6*2018/858*00294",
-      "matchedName": "C-HR",
-      "matchedVariant": "ZYX20(H)",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "dimensionsMm": {
-        "astra": {
-          "lengthMm": 4362,
-          "widthMm": 1832,
-          "heightMm": 1558,
-          "wheelbaseMm": 2640,
-          "frontOverhangMm": null,
-          "rearOverhangMm": 805
-        },
+        "astra": null,
         "rdw": {
           "lengthMm": 4360,
           "widthMm": 1830,
@@ -696,14 +657,8 @@
       },
       "conflicts": [],
       "extras": {
-        "axleTrack1Mm": [
-          1570,
-          1580
-        ],
-        "axleTrack2Mm": [
-          1585,
-          1595
-        ],
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
         "frontalAreaM2": null,
         "torqueNm": null,
         "wltpFuelL100": null,
@@ -711,9 +666,9 @@
         "wltpElecWhKm": null,
         "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
-        "euroLevel": "EURO 6 EA",
-        "towingBrakedKg": 725,
-        "towingUnbrakedKg": 725
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
       }
     },
     {
@@ -721,11 +676,11 @@
       "brand": "CUPRA",
       "model": "BORN",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e9*2018/858*04001",
-      "matchedName": "BORN 170 KW 79/84 KWH",
-      "matchedVariant": "BEEJAD8SX2",
+      "matchedName": "BORN 140 KW 58/61 KWH",
+      "matchedVariant": "BEEJEM2AX2",
       "dimensionsMm": {
         "astra": {
           "lengthMm": 4336,
@@ -745,7 +700,7 @@
           "lengthMm": 4336,
           "widthMm": 1809,
           "heightMm": 1543,
-          "wheelbaseMm": 2771
+          "wheelbaseMm": 2770
         }
       },
       "conflicts": [],
@@ -757,16 +712,16 @@
         "wltpFuelL100": null,
         "wltpCo2Gkm": null,
         "wltpElecWhKm": [
-          147,
-          168
+          143,
+          166
         ],
         "wltpElecRangeKm": [
-          537,
-          616
+          415,
+          482
         ],
         "wltpElecRangeCityKm": [
-          701,
-          803
+          542,
+          641
         ],
         "euroLevel": "AX",
         "towingBrakedKg": null,
@@ -778,11 +733,11 @@
       "brand": "CUPRA",
       "model": "FORMENTOR",
       "powertrain": "PHEV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": "e9*2007/46*4008",
-      "matchedName": "FORMENTOR E-HYBRID",
-      "matchedVariant": "CXDUCAX0",
+      "matchedName": "FORMENTOR",
+      "matchedVariant": "CXDXDBX0",
       "dimensionsMm": {
         "astra": {
           "lengthMm": 4451,
@@ -801,36 +756,32 @@
         "official": {
           "lengthMm": 4451,
           "widthMm": 1839,
-          "heightMm": 1537,
-          "wheelbaseMm": 2679
+          "heightMm": 1520,
+          "wheelbaseMm": 2680
         }
       },
-      "conflicts": [],
+      "conflicts": [
+        {
+          "field": "heightMm",
+          "pair": "astra_vs_official",
+          "astra": 1537,
+          "other": 1520,
+          "deltaMm": 17
+        }
+      ],
       "extras": {
         "axleTrack1Mm": 1583,
         "axleTrack2Mm": 1555,
         "frontalAreaM2": null,
         "torqueNm": null,
-        "wltpFuelL100": [
-          0.4,
-          1.7
-        ],
-        "wltpCo2Gkm": [
-          10,
-          38
-        ],
-        "wltpElecWhKm": [
-          136,
-          181
-        ],
-        "wltpElecRangeKm": [
-          112,
-          118
-        ],
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
         "euroLevel": "EURO 6 EA",
-        "towingBrakedKg": 1700,
-        "towingUnbrakedKg": 750
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 740
       }
     },
     {
@@ -886,7 +837,7 @@
       "brand": "XPENG",
       "model": "P7+",
       "powertrain": "EV",
-      "matchMethod": "ta_and_variant",
+      "matchMethod": "name_fallback",
       "tasStrictVariantMatched": true,
       "typeApprovalBase": "e5*2018/858*00541",
       "matchedName": "P7+",
@@ -1012,21 +963,14 @@
       "id": "renault-clio",
       "brand": "RENAULT",
       "model": "CLIO",
-      "powertrain": "PHEV",
-      "matchMethod": "name_fallback",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
-      "typeApprovalBase": "e6*2018/858*00350",
-      "matchedName": "CLIO",
-      "matchedVariant": "BH2",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "dimensionsMm": {
-        "astra": {
-          "lengthMm": 4117,
-          "widthMm": 1768,
-          "heightMm": 1441,
-          "wheelbaseMm": 2591,
-          "frontOverhangMm": null,
-          "rearOverhangMm": 667
-        },
+        "astra": null,
         "rdw": null,
         "official": {
           "lengthMm": 4116,
@@ -1037,8 +981,8 @@
       },
       "conflicts": [],
       "extras": {
-        "axleTrack1Mm": 1540,
-        "axleTrack2Mm": 1510,
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
         "frontalAreaM2": null,
         "torqueNm": null,
         "wltpFuelL100": null,
@@ -1046,9 +990,9 @@
         "wltpElecWhKm": null,
         "wltpElecRangeKm": null,
         "wltpElecRangeCityKm": null,
-        "euroLevel": "EURO 6 EC",
-        "towingBrakedKg": 900,
-        "towingUnbrakedKg": 670
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
       }
     },
     {
@@ -2931,7 +2875,7 @@
       "id": "renault-4-roland-garros",
       "brand": "RENAULT",
       "model": "4 ROLAND GARROS",
-      "powertrain": "PHEV",
+      "powertrain": "EV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -3108,6 +3052,42 @@
       }
     },
     {
+      "id": "toyota-aygo-x",
+      "brand": "TOYOTA",
+      "model": "AYGO X",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 3776,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
       "id": "toyota-yaris-cross",
       "brand": "TOYOTA",
       "model": "YARIS CROSS",
@@ -3180,10 +3160,46 @@
       }
     },
     {
+      "id": "toyota-corolla-touring-sports",
+      "brand": "TOYOTA",
+      "model": "COROLLA TOURING SPORTS",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4650,
+          "widthMm": 1790,
+          "heightMm": 1460,
+          "wheelbaseMm": 2700
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
       "id": "toyota-corolla-sedan",
       "brand": "TOYOTA",
       "model": "COROLLA SEDAN",
-      "powertrain": "HEV",
+      "powertrain": "EV",
       "matchMethod": "unmatched",
       "tasStrictVariantMatched": false,
       "typeApprovalBase": null,
@@ -3753,6 +3769,80 @@
         "euroLevel": null,
         "towingBrakedKg": null,
         "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mazda-6e",
+      "brand": "MAZDA",
+      "model": "6E",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e5*2018/858*00511",
+      "matchedName": "CX-6e",
+      "matchedVariant": "AARA",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4850,
+          "widthMm": 1935,
+          "heightMm": 1620,
+          "wheelbaseMm": 2902,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4921,
+          "widthMm": 1890,
+          "heightMm": 1485,
+          "wheelbaseMm": 2895
+        }
+      },
+      "conflicts": [
+        {
+          "field": "lengthMm",
+          "pair": "astra_vs_official",
+          "astra": 4850,
+          "other": 4921,
+          "deltaMm": -71
+        },
+        {
+          "field": "widthMm",
+          "pair": "astra_vs_official",
+          "astra": 1935,
+          "other": 1890,
+          "deltaMm": 45
+        },
+        {
+          "field": "heightMm",
+          "pair": "astra_vs_official",
+          "astra": 1620,
+          "other": 1485,
+          "deltaMm": 135
+        }
+      ],
+      "extras": {
+        "axleTrack1Mm": 1643,
+        "axleTrack2Mm": 1652,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          189,
+          194
+        ],
+        "wltpElecRangeKm": [
+          468,
+          484
+        ],
+        "wltpElecRangeCityKm": [
+          607,
+          610
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
       }
     },
     {
@@ -6181,6 +6271,646 @@
           "widthMm": 1826,
           "heightMm": 1495,
           "wheelbaseMm": 2650
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "ds-7-diesel",
+      "brand": "DS",
+      "model": "DS 7 BLUEHDI",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4595,
+          "widthMm": 1895,
+          "heightMm": 1631,
+          "wheelbaseMm": 2738
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "ds-7-plug-in-hybrid",
+      "brand": "DS",
+      "model": "DS 7 PLUG-IN HYBRID",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4595,
+          "widthMm": 1895,
+          "heightMm": 1631,
+          "wheelbaseMm": 2738
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "ds-n4-plug-in-hybrid",
+      "brand": "DS",
+      "model": "N°4 PLUG-IN HYBRID",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4400,
+          "widthMm": 1830,
+          "heightMm": 1490,
+          "wheelbaseMm": 2675
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "ds-n7-hybrid",
+      "brand": "DS",
+      "model": "N°7 HYBRID",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4660,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2790
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "renault-5-turbo-3e",
+      "brand": "RENAULT",
+      "model": "5 TURBO 3E",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4080,
+          "widthMm": 2030,
+          "heightMm": 1380,
+          "wheelbaseMm": 2570
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "renault-megane-e-tech",
+      "brand": "RENAULT",
+      "model": "MEGANE E-TECH",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e2*2018/858*00018",
+      "matchedName": "MEGANE E-TECH ELECTRIC",
+      "matchedVariant": "BE2",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 715
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4200,
+          "widthMm": 1782,
+          "heightMm": 1522,
+          "wheelbaseMm": 2685
+        }
+      },
+      "conflicts": [
+        {
+          "field": "heightMm",
+          "pair": "astra_vs_official",
+          "astra": 1500,
+          "other": 1522,
+          "deltaMm": -22
+        }
+      ],
+      "extras": {
+        "axleTrack1Mm": 1555,
+        "axleTrack2Mm": 1545,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          152,
+          160
+        ],
+        "wltpElecRangeKm": [
+          292,
+          461
+        ],
+        "wltpElecRangeCityKm": [
+          387,
+          605
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": [
+          500,
+          900
+        ],
+        "towingUnbrakedKg": [
+          500,
+          750
+        ]
+      }
+    },
+    {
+      "id": "renault-scenic-e-tech",
+      "brand": "RENAULT",
+      "model": "SCENIC E-TECH",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e2*2018/858*00018",
+      "matchedName": "SCENIC E-TECH ELECTRIC",
+      "matchedVariant": "HE2",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4470,
+          "widthMm": 1864,
+          "heightMm": [
+            1519,
+            1565
+          ],
+          "wheelbaseMm": 2785,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 843
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4470,
+          "widthMm": 1908,
+          "heightMm": 1571,
+          "wheelbaseMm": 2785
+        }
+      },
+      "conflicts": [
+        {
+          "field": "widthMm",
+          "pair": "astra_vs_official",
+          "astra": 1864,
+          "other": 1908,
+          "deltaMm": -44
+        }
+      ],
+      "extras": {
+        "axleTrack1Mm": 1625,
+        "axleTrack2Mm": [
+          1600,
+          1620
+        ],
+        "frontalAreaM2": null,
+        "torqueNm": [
+          280,
+          300
+        ],
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          168,
+          181
+        ],
+        "wltpElecRangeKm": [
+          583,
+          625
+        ],
+        "wltpElecRangeCityKm": [
+          767,
+          834
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1100,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "renault-twingo-e-tech",
+      "brand": "RENAULT",
+      "model": "TWINGO E-TECH",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e9*2018/858*11804",
+      "matchedName": "TWINGO E-TECH ELECTRIC",
+      "matchedVariant": "RBE",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 3788,
+          "widthMm": 1737,
+          "heightMm": 1486,
+          "wheelbaseMm": 2492,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 555
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 3789,
+          "widthMm": 1737,
+          "heightMm": 1491,
+          "wheelbaseMm": 2493
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1498,
+        "axleTrack2Mm": 1492,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          122,
+          137
+        ],
+        "wltpElecRangeKm": [
+          248,
+          263
+        ],
+        "wltpElecRangeCityKm": [
+          370,
+          391
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "renault-austral",
+      "brand": "RENAULT",
+      "model": "AUSTRAL",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4532,
+          "widthMm": 1843,
+          "heightMm": 1649,
+          "wheelbaseMm": 2667
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "renault-symbioz",
+      "brand": "RENAULT",
+      "model": "SYMBIOZ",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4413,
+          "widthMm": 1797,
+          "heightMm": 1575,
+          "wheelbaseMm": 2638
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "polestar-2",
+      "brand": "POLESTAR",
+      "model": "2",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": true,
+      "typeApprovalBase": "e9*2018/858*11085",
+      "matchedName": "2",
+      "matchedVariant": "VSFD",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 4606,
+          "widthMm": [
+            1859,
+            1891
+          ],
+          "heightMm": 1477,
+          "wheelbaseMm": 2735,
+          "frontOverhangMm": null,
+          "rearOverhangMm": 1011
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 4606,
+          "widthMm": 1859,
+          "heightMm": 1479,
+          "wheelbaseMm": 2735
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1602,
+        "axleTrack2Mm": 1601,
+        "frontalAreaM2": 2.31,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          159,
+          167
+        ],
+        "wltpElecRangeKm": [
+          570,
+          593
+        ],
+        "wltpElecRangeCityKm": [
+          706,
+          732
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1500,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "polestar-5",
+      "brand": "POLESTAR",
+      "model": "5",
+      "powertrain": "EV",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e9*2018/858*11792",
+      "matchedName": "5",
+      "matchedVariant": "AGC",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1429,
+          "wheelbaseMm": 3054,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1425,
+          "wheelbaseMm": 3054
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": [
+          1704,
+          1716
+        ],
+        "axleTrack2Mm": [
+          1672,
+          1684
+        ],
+        "frontalAreaM2": 2.393,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": [
+          178,
+          183
+        ],
+        "wltpElecRangeKm": [
+          654,
+          678
+        ],
+        "wltpElecRangeCityKm": [
+          752,
+          773
+        ],
+        "euroLevel": "AX",
+        "towingBrakedKg": 1800,
+        "towingUnbrakedKg": 750
+      }
+    },
+    {
+      "id": "mazda-mx-5",
+      "brand": "MAZDA",
+      "model": "MX-5",
+      "powertrain": "ICE",
+      "matchMethod": "name_fallback",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": "e5*2007/46*0069",
+      "matchedName": "MX-5",
+      "matchedVariant": "6EA",
+      "dimensionsMm": {
+        "astra": {
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1225,
+            1230
+          ],
+          "wheelbaseMm": 2310,
+          "frontOverhangMm": null,
+          "rearOverhangMm": null
+        },
+        "rdw": null,
+        "official": {
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": 1495,
+        "axleTrack2Mm": 1505,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": [
+          6.1,
+          6.3
+        ],
+        "wltpCo2Gkm": [
+          139,
+          142
+        ],
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": "EURO 6 EB",
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mazda-cx-80",
+      "brand": "MAZDA",
+      "model": "CX-80",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4995,
+          "widthMm": 1890,
+          "heightMm": 1713,
+          "wheelbaseMm": 3120
         }
       },
       "conflicts": [],

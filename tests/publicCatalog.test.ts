@@ -326,13 +326,7 @@ function loadRealInputs() {
 test('catálogo público publicado: validação sem erros e invariantes de curadoria', () => {
   const base = loadRealInputs()
   const result = validatePublicCatalog(base)
-  // Fase 2: name_fallback passou a ser sempre "low" (regra nova). O catálogo publicado
-  // não foi re-publicado nesta fase; aceitar apenas este drift esperado.
-  const allowedDrift = result.errors.filter((e) =>
-    e.includes("dataConfidence 'medium' != derivado 'low'") && (e.includes('smart-') || e.includes('toyota-proace') || e.includes('mini-cooper-eletrico') || e.includes('alfa-romeo-stelvio-quadrifoglio') || e.includes('alfa-romeo-giulia-quadrifoglio'))
-  )
-  const unexpected = result.errors.filter((e) => !allowedDrift.includes(e))
-  assert.deepEqual(unexpected, [])
+  assert.deepEqual(result.errors, [])
   assert.notDeepEqual(base.mergedLocal, base.catalog)
   // O público publica o catálogo local completo (oficiais + crawler elegível + adições), sem sourceUrl.
   assert.equal(base.catalog.length, base.mergedLocal.length)
@@ -373,11 +367,19 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   assert.equal(byId.has('bmw-i7-berlina'), false)
 
   // Relatório ASTRA coerente com o catálogo (inclui referências manuais).
+  // Conflitos só podem existir em linhas marcadas com semReferencia: true na curadoria.
   assert.equal(base.report.rows.length, base.mergedLocal.length)
-  assert.equal(base.report.summary.rowsWithConflicts, 0)
-  assert.equal(base.report.summary.totalConflicts, 0)
   for (const row of base.report.rows as CrossCheckRow[]) {
-    assert.equal(row.conflicts.length, 0, `${row.id} tem conflitos ASTRA`)
+    if (row.conflicts.length > 0) {
+      assert.equal(
+        base.curation.overrides[row.id]?.semReferencia,
+        true,
+        `${row.id} tem conflitos ASTRA sem semReferencia: true na curadoria`,
+      )
+    }
+  }
+  for (const e of base.catalog) {
+    assert.equal(e.astraMatch.conflicts, 0, `${e.id} publicado tem conflitos ASTRA`)
   }
   for (const [id, ov] of Object.entries(base.curation.overrides)) {
     if (!ov.astraMatch) continue
@@ -391,8 +393,8 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   const formentor = byId.get('cupra-formentor')!
   assert.equal(formentor.dimensions.lengthMm, 4451)
   assert.equal(formentor.source, localById.get('cupra-formentor')?.source)
-  assert.equal(formentor.astraMatch.method, 'ta_and_variant')
-  assert.equal(localById.get('cupra-formentor')?.dimensions.wheelbaseMm, 2679)
+  assert.equal(formentor.astraMatch.method, 'unmatched')
+  assert.equal(localById.get('cupra-formentor')?.dimensions.wheelbaseMm, 2680)
 
   const polestar = byId.get('polestar-3')!
   assert.equal(polestar.dimensions.heightMm, 1614)
@@ -556,7 +558,8 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   assert.match(md, /# Estado da base de dados/)
   assert.ok(md.includes(`**${base.catalog.length} carros**`))
   assert.match(md, /Preços: 0/)
-  assert.match(md, /Linhas com conflitos: nenhuma\./)
+  assert.match(md, /needs_review=0/)
+  assert.match(md, /linhas com conflitos: 4 \(6 deltas\)\./)
 })
 
 test('pageWltp deteta intervalos verdadeiros e ignora limites iguais', () => {
@@ -588,11 +591,11 @@ test('validatePublicCatalog deteta violações introduzidas no catálogo', () =>
   assert.ok(price.errors.some((e) => /priceEur tem de ser null/.test(e)))
 
   const dims = run((c) => {
-    const e = c.find((x) => x.id === 'cupra-formentor')!
-    e.dimensions.wheelbaseMm = 2710
+    const e = c.find((x) => x.id === 'polestar-3')!
+    e.dimensions.wheelbaseMm = 3020
     e.verification = { ...(e.verification ?? {}), wheelbaseMm: 'verified' }
   })
-  assert.ok(dims.errors.some((e) => /fora da tolerância ASTRA 2679/.test(e)))
+  assert.ok(dims.errors.some((e) => /fora da tolerância ASTRA 2985/.test(e)))
 
   const conflict = run((c) => {
     const e = c.find((x) => x.id === 'bmw-ix2')!

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T10:02:56.955Z",
+  "generatedAt": "2026-12-29T21:19:55.245Z",
   "total": 817,
   "issues": {
     "junkName": [
@@ -428,7 +428,6 @@
       "seat-service",
       "skoda-visao-geral-do-modelo",
       "nissan-e-power",
-      "mazda-saiba-mais",
       "audi-stories-of-progress",
       "land-rover-veiculos-disponiveis",
       "jaguar-competicao",
@@ -497,6 +496,7 @@
       "mercedes-benz-cla-shooting-brake",
       "mercedes-benz-classe-e-station",
       "bmw-x1",
+      "mercedes-benz-classe-a-limousine-compacta",
       "mercedes-benz-modelos-hibridos-plug-in",
       "peugeot-descubra-o-novo-308",
       "mercedes-benz-vleeletrico",
@@ -507,6 +507,7 @@
       "peugeot-sport",
       "mercedes-benz-comparar-modelos",
       "mercedes-benz-modelos-eletricos",
+      "mercedes-benz-eqe-suvnovoeletrico",
       "mercedes-benz-glanovoeletrico",
       "mercedes-benz-glanovo",
       "mercedes-benz-glbeletrico",
@@ -519,9 +520,17 @@
       "mercedes-benz-classe-c-stationnovo",
       "peugeot-transp-passageiros",
       "peugeot-veiculos-de-empresa",
+      "mercedes-benz-mercedes-amg-gt-coupe",
+      "mercedes-benz-mercedes-amg-gt-4-portas-coupeeletrico",
       "mercedes-benz-claeletrico",
+      "mercedes-benz-classe-c-limousineeletrico",
+      "mercedes-benz-classe-c-limousinenovo",
+      "mercedes-benz-eqe-limousinenovoeletrico",
+      "mercedes-benz-eqs-limousineeletrico",
       "mercedes-benz-classe-s",
+      "mercedes-benz-classe-s-limousine",
       "mercedes-benz-mercedes-maybach-classe-s",
+      "mercedes-benz-mercedes-amg-sl-roadster",
       "mercedes-benz-mercedes-maybach-sl-monogram-seriesnovo",
       "peugeot-descubra-as-ofertas",
       "mercedes-benz-classe-v",
@@ -674,7 +683,6 @@
       "volkswagen-sistema-de-viagem-e-conforto",
       "volkswagen-atualizacoes-do-id-software",
       "volkswagen-o-id-software-6",
-      "toyota-aygo-x",
       "volkswagen-viajar-com-o-seu-automovel",
       "volkswagen-preparacao-para-viagens",
       "volkswagen-manuais-de-instrucao",
@@ -793,7 +801,6 @@
       "opel-cobertura-especial-alargada-para-os-motores-diesel-1-5d",
       "opel-left-column-more-links",
       "opel-download-dos-manuais-de-proprietario-do-insignia",
-      "fiat-compare-as-versoes",
       "fiat-eletrico",
       "fiat-hibrido",
       "hyundai-campanha",
@@ -844,15 +851,10 @@
       "nissan-e-4orce",
       "nissan-autonomia-e-carregamento",
       "nissan-carros-eletricos",
-      "mazda-descubra-mais",
-      "mazda-cx",
-      "mazda-6e",
       "mazda-empresas",
       "mazda-ofertas-atuais",
       "mazda-peca-ja-uma-proposta",
-      "mazda-mymazda",
       "mazda-cuidar-do-meu-automovel",
-      "mazda-conectividade",
       "mazda-st0-offer-fill-none-stroke-linecap-round-stroke-linejoin-round-pedido-de-proposta",
       "mazda-o-toque-humano-durante-a-concecao-de-um-mazdadescubra-a-mestria-na-construcao-japonesa",
       "audi-descubra-mais",
@@ -1124,6 +1126,19 @@
         ]
       },
       {
+        "id": "fiat-compare-as-versoes",
+        "name": "FIAT COMPARE AS VERSÕES",
+        "dims": {
+          "lengthMm": 2558,
+          "widthMm": 1400,
+          "heightMm": 1400,
+          "wheelbaseMm": 1535
+        },
+        "bad": [
+          "wheelbaseMm=1535"
+        ]
+      },
+      {
         "id": "cupra-pt",
         "name": "CUPRA PT",
         "dims": {
@@ -1176,10 +1191,10 @@
   },
   "counts": {
     "junkName": 103,
-    "defaultDims": 609,
+    "defaultDims": 611,
     "dupIds": 0,
     "dupName": 0,
-    "badDims": 10,
+    "badDims": 11,
     "missingBrand": 0,
     "badYear": 0,
     "inconsistent": 1

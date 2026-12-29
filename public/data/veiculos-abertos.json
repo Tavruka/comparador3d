@@ -106,14 +106,14 @@
     "version": "iX2 eDrive20",
     "versionNote": "WLTP oficial iX2 eDrive20: autonomia 477–516 km; consumo 15,6–14,3 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "ta_and_variant",
+      "method": "name_fallback",
       "typeApprovalBase": "e1*2018/858*00371",
-      "matchedName": "iX2 eDrive20",
-      "matchedVariant": "71GN",
+      "matchedName": "iX2 xDrive30",
+      "matchedVariant": "81GN",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "low"
   },
   {
     "id": "bmw-ix1",
@@ -164,14 +164,14 @@
     "version": "iX1 eDrive20",
     "versionNote": "WLTP oficial iX1 eDrive20: autonomia 460–516 km; consumo 16–14,2 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "ta_and_variant",
+      "method": "name_fallback",
       "typeApprovalBase": "e1*2018/858*00153",
       "matchedName": "iX1 eDrive20",
       "matchedVariant": "11HM",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "low"
   },
   {
     "id": "polestar-3",
@@ -337,14 +337,14 @@
     "version": "i5 eDrive40 Berlina",
     "versionNote": "WLTP oficial i5 eDrive40 Berlina: autonomia 518–626 km; consumo 14,7–18 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "ta_and_variant",
+      "method": "name_fallback",
       "typeApprovalBase": "e1*2018/858*00317",
       "matchedName": "i5 eDrive40",
       "matchedVariant": "71HH",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "low"
   },
   {
     "id": "toyota-yaris",
@@ -385,23 +385,23 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:44.273Z",
     "versionNote": "Ficha Toyota Yaris: tara 1090–1175 kg; peso bruto 1615 kg. Sem tara escalar única.",
     "astraMatch": {
-      "method": "ta_and_variant",
-      "typeApprovalBase": "e6*2007/46*0437",
-      "matchedName": "YARIS",
-      "matchedVariant": "MXPH11(H)",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "unverified"
   },
   {
     "id": "toyota-c-hr",
@@ -442,23 +442,23 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:47.101Z",
     "versionNote": "Ficha Toyota C-HR: tara 1430–1455 kg; peso bruto 1930 kg. Sem tara escalar única.",
     "astraMatch": {
-      "method": "ta_and_variant",
-      "typeApprovalBase": "e6*2018/858*00294",
-      "matchedName": "C-HR",
-      "matchedVariant": "ZYX20(H)",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "unverified"
   },
   {
     "id": "cupra-raval",
@@ -493,28 +493,28 @@
       "lengthMm": 4046,
       "widthMm": 1784,
       "heightMm": 1514,
-      "wheelbaseMm": 2593
+      "wheelbaseMm": 2590
     },
     "estimated": [],
     "verification": {
       "lengthMm": "verified",
       "widthMm": "verified",
       "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:31.652Z",
     "version": "Raval Plus 38,5 kWh 135 cv",
     "versionNote": "Ficha CUPRA Raval Plus 38,5 kWh 135 cv: autonomia 329 km; consumo combinado 13,77 kWh/100 km.",
     "astraMatch": {
-      "method": "ta_and_variant",
+      "method": "name_fallback",
       "typeApprovalBase": "e9*2018/858*11812",
       "matchedName": "RAVAL 99kW",
       "matchedVariant": "ACEEEFMA1X0",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "low"
   },
   {
     "id": "cupra-born",
@@ -549,28 +549,28 @@
       "lengthMm": 4336,
       "widthMm": 1809,
       "heightMm": 1543,
-      "wheelbaseMm": 2771
+      "wheelbaseMm": 2770
     },
     "estimated": [],
     "verification": {
       "lengthMm": "verified",
       "widthMm": "verified",
       "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:34.365Z",
     "version": "Born 79 kWh 231 cv",
     "versionNote": "Ficha CUPRA Born Endurance 79 kWh 231 cv: autonomia 627 km; consumo combinado 14,39 kWh/100 km.",
     "astraMatch": {
-      "method": "ta_and_variant",
+      "method": "name_fallback",
       "typeApprovalBase": "e9*2018/858*04001",
-      "matchedName": "BORN 170 KW 79/84 KWH",
-      "matchedVariant": "BEEJAD8SX2",
+      "matchedName": "BORN 140 KW 58/61 KWH",
+      "matchedVariant": "BEEJEM2AX2",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "low"
   },
   {
     "id": "cupra-formentor",
@@ -604,29 +604,30 @@
     "dimensions": {
       "lengthMm": 4451,
       "widthMm": 1839,
-      "heightMm": 1537,
-      "wheelbaseMm": 2679
+      "heightMm": 1520,
+      "wheelbaseMm": 2680
     },
     "estimated": [
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:37.047Z",
     "astraMatch": {
-      "method": "ta_and_variant",
-      "typeApprovalBase": "e9*2007/46*4008",
-      "matchedName": "FORMENTOR E-HYBRID",
-      "matchedVariant": "CXDUCAX0",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
-      "conflicts": 0
+      "conflicts": 0,
+      "note": "Diagnóstico de homologação ambíguo; name_fallback ASTRA (CXDXDBX0) apresenta heightMm 1537 mm vs 1520 mm (Δ +17 mm, fora da tolerância de 15 mm). Mantida sem referência ASTRA até confirmar a variante exata."
     },
-    "dataConfidence": "high"
+    "dataConfidence": "unverified"
   },
   {
     "id": "lexus-es",
@@ -667,24 +668,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:40:39.741Z",
     "version": "ES350e",
     "versionNote": "Ficha Lexus ES350e: tara 2270 kg. Consumo WLTP até 16,2 kWh/100 km. Sem autonomia/consumo escalar único confirmado.",
     "astraMatch": {
-      "method": "ta_and_variant",
-      "typeApprovalBase": "e5*2018/858*00527",
-      "matchedName": "ES350E",
-      "matchedVariant": "XXZM21(E)",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "unverified"
   },
   {
     "id": "mini-aceman",
@@ -793,14 +794,14 @@
     "version": "AWD Performance",
     "versionNote": "Página XPENG G6: AWD Performance até 510 km WLTP combinado. Sem consumo escalar único da versão. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "ta_and_variant",
+      "method": "name_fallback",
       "typeApprovalBase": "e4*2018/858*00205",
       "matchedName": "G6",
       "matchedVariant": "A0B0",
       "strictVariant": true,
       "conflicts": 0
     },
-    "dataConfidence": "high"
+    "dataConfidence": "low"
   },
   {
     "id": "xpeng-g9",
@@ -900,24 +901,25 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:41:35.352Z",
     "version": "P7+ RWD Long Range",
     "versionNote": "Página XPENG P7+: autonomia até 530 km WLTP combinado (cerca de 530 km na Long Range); consumo indicado 15,2 kWh/100 km. Sem escalar único de ficha para publicar.",
     "astraMatch": {
-      "method": "ta_and_variant",
-      "typeApprovalBase": "e5*2018/858*00541",
-      "matchedName": "P7+",
-      "matchedVariant": "A0A0",
-      "strictVariant": true,
-      "conflicts": 0
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "O name_fallback ASTRA correspondia ao XPeng P7+, modelo diferente do XPeng P7. Mantida sem referência ASTRA até confirmar correspondência exata do P7."
     },
-    "dataConfidence": "high"
+    "dataConfidence": "unverified"
   },
   {
     "id": "smart-3",
@@ -961,7 +963,7 @@
       "conflicts": 0,
       "note": "Dims batem com ASTRA #3 (e1*2018/858*00349)."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "fiat-topolino",
@@ -1010,7 +1012,7 @@
     "year": 2026,
     "priceEur": null,
     "powerHp": null,
-    "fuelType": "PHEV",
+    "fuelType": "HEV",
     "bodyStyle": "Hatchback",
     "weightKg": null,
     "torqueNm": 190,
@@ -1027,22 +1029,22 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T15:09:52.918Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e6*2018/858*00350",
-      "matchedName": "CLIO",
-      "matchedVariant": "BH2",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "ds-automobiles-hybrid",
@@ -1170,7 +1172,7 @@
       "conflicts": 0,
       "note": "Dims batem com ASTRA #1 (e1*2018/858*00227). Variantes de potência 110-200kW."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "polestar-4-suv",
@@ -1257,7 +1259,7 @@
       "conflicts": 0,
       "note": "Dims batem com ASTRA #5 (e1*2018/858*00532)."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "bmw-ix5",
@@ -3231,7 +3233,7 @@
     "year": 2026,
     "priceEur": null,
     "powerHp": 150,
-    "fuelType": "PHEV",
+    "fuelType": "EV",
     "bodyStyle": "Hatchback",
     "weightKg": 1462,
     "maxPermissibleKg": 1980,
@@ -3430,6 +3432,53 @@
     "dataConfidence": "unverified"
   },
   {
+    "id": "toyota-aygo-x",
+    "brand": "TOYOTA",
+    "model": "AYGO X",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 116,
+    "fuelType": "HEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "maxPermissibleKg": 1510,
+    "seats": 4,
+    "topSpeedKmh": 172,
+    "accel0to100S": 9.2,
+    "torqueNm": 141,
+    "consumptionValue": 3.7,
+    "consumptionUnit": "l/100 km",
+    "co2Gkm": 85,
+    "dimensions": {
+      "lengthMm": 3776,
+      "widthMm": 1740,
+      "heightMm": 1525,
+      "wheelbaseMm": 2430
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:06:35.717Z",
+    "version": "1.5 Hybrid 115",
+    "versionNote": "Ficha oficial Toyota PT (Aygo X especificações): HEV 116 cv, 141 Nm, consumo combinado WLTP 3,7 l/100 km, CO₂ 85 g/km; tara truncada na fonte ('-1185 kg'), mantida a null.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
     "id": "toyota-yaris-cross",
     "brand": "TOYOTA",
     "model": "YARIS CROSS",
@@ -3511,16 +3560,62 @@
     "dataConfidence": "unverified"
   },
   {
+    "id": "toyota-corolla-touring-sports",
+    "brand": "TOYOTA",
+    "model": "COROLLA TOURING SPORTS",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 140,
+    "fuelType": "HEV",
+    "bodyStyle": "Estate",
+    "weightKg": null,
+    "maxPermissibleKg": 1885,
+    "seats": 5,
+    "topSpeedKmh": 180,
+    "accel0to100S": 9.4,
+    "torqueNm": 185,
+    "consumptionValue": 4.4,
+    "consumptionUnit": "l/100 km",
+    "co2Gkm": 100,
+    "dimensions": {
+      "lengthMm": 4650,
+      "widthMm": 1790,
+      "heightMm": 1460,
+      "wheelbaseMm": 2700
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:07:40.272Z",
+    "version": "1.8 Hybrid 140",
+    "versionNote": "Ficha oficial Toyota PT (Corolla Touring Sports especificações): HEV 140 cv, 185 Nm, consumo combinado WLTP 4,4 l/100 km, CO₂ 100 g/km; tara em intervalo 1400–1480 kg.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
     "id": "toyota-corolla-sedan",
     "brand": "TOYOTA",
     "model": "COROLLA SEDAN",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 140,
-    "fuelType": "HEV",
+    "powerHp": null,
+    "fuelType": "EV",
     "bodyStyle": "Sedan",
     "weightKg": null,
-    "torqueNm": 142,
     "co2Gkm": 98,
     "dimensions": {
       "lengthMm": 4630,
@@ -3597,12 +3692,10 @@
     "model": "PRIUS PLUG-IN",
     "year": 2026,
     "priceEur": null,
-    "powerHp": 223,
+    "powerHp": null,
     "fuelType": "PHEV",
     "bodyStyle": "Sedan",
     "weightKg": null,
-    "torqueNm": 208,
-    "batteryKwh": 13.6,
     "co2Gkm": 36,
     "dimensions": {
       "lengthMm": 4599,
@@ -3919,7 +4012,7 @@
       "conflicts": 0,
       "note": "Mesma família ASTRA que City Verso (4403/2785 L1). Confirmar se City vs City Verso."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "toyota-proace-city-verso",
@@ -3959,7 +4052,7 @@
       "conflicts": 0,
       "note": "L1 4403/2785 confirmado. Existe versão longa 4753/2975; elétrica vs combustão por confirmar."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "toyota-proace",
@@ -4000,7 +4093,7 @@
       "conflicts": 0,
       "note": "Dims compatíveis com PROACE L2 (3275mm WB). Versão L1/L2/Combi por confirmar."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "toyota-proace-max",
@@ -4039,6 +4132,58 @@
       "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "mazda-6e",
+    "brand": "MAZDA",
+    "model": "6E",
+    "year": 2027,
+    "priceEur": null,
+    "powerHp": 258,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 2090,
+    "maxPermissibleKg": 2440,
+    "doors": 5,
+    "topSpeedKmh": 175,
+    "accel0to100S": 7.3,
+    "torqueNm": 290,
+    "bootLitres": 337,
+    "frunkLitres": 72,
+    "batteryKwh": 77.94,
+    "rangeWltpKm": 560,
+    "consumptionValue": 16.1,
+    "consumptionUnit": "kWh/100 km",
+    "chargeDcKw": 200,
+    "charge10to80Min": 24,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4921,
+      "widthMm": 1890,
+      "heightMm": 1485,
+      "wheelbaseMm": 2895
+    },
+    "estimated": [],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2026-12-25T16:34:36.938Z",
+    "version": "EV 258 cv (77,94 kWh)",
+    "versionNote": "Ficha oficial Mazda PT (especificações e comparação): 190 kW / 258 cv RWD, bateria 77,94 kWh, WLTP combinado 560 km (cidade 703 km), consumo combinado 16,1 kWh/100 km, bagageira 337 L (5 lugares; 466 L incl. subcompartimento) e frunk 72 L.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "O matcher por nome apanhou erradamente o Mazda CX-6e (e5*2018/858*00511, variante AARA, SUV 4850/1935/1620), incompatível com o Mazda 6e (hatchback 4921/1890/1485). Sem referência ASTRA para o 6e nesta base."
     },
     "dataConfidence": "unverified"
   },
@@ -4310,7 +4455,7 @@
       "conflicts": 0,
       "note": "Cooper E 135 kW / 184 cv (11GC)."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "mini-countryman-eletrico",
@@ -4439,7 +4584,7 @@
       "conflicts": 0,
       "note": "Largura 1955 mm sem espelhos (ASTRA); 2163 mm com espelhos."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "alfa-romeo-giulia-quadrifoglio",
@@ -4481,7 +4626,7 @@
       "strictVariant": true,
       "conflicts": 0
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "low"
   },
   {
     "id": "alfa-romeo-tonale-ibrida-plug-in",
@@ -7551,6 +7696,816 @@
     "updatedAt": "2026-12-29",
     "version": "TECH",
     "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-XCEED-MY27). Versão TECH.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "ds-7-diesel",
+    "brand": "DS",
+    "model": "DS 7 BLUEHDI",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 130,
+    "fuelType": "Diesel",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": null,
+    "seats": null,
+    "topSpeedKmh": null,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 541,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
+    "dimensions": {
+      "lengthMm": 4595,
+      "widthMm": 1895,
+      "heightMm": 1631,
+      "wheelbaseMm": 2738
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "BlueHDi 130",
+    "versionNote": "Página oficial DS PT (/modelos/ds7/diesel.html): 130 cv, consumo WLTP 5,5–5,6 l/100 km, CO₂ WLTP 143–147 g/km, bagageira até 541 L. Texto refere 4593 mm de comprimento e tabela indica 4595 mm. Sem escalar único para consumo/CO₂.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "ds-7-plug-in-hybrid",
+    "brand": "DS",
+    "model": "DS 7 PLUG-IN HYBRID",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "PHEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": null,
+    "seats": null,
+    "topSpeedKmh": null,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 541,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": null,
+    "dimensions": {
+      "lengthMm": 4595,
+      "widthMm": 1895,
+      "heightMm": 1631,
+      "wheelbaseMm": 2738
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "PHEV 225 / 300 / 360",
+    "versionNote": "Página oficial DS PT (/modelos/ds7/hibrido-plug-in.html): agrega versões 225 cv (65 km), 300 cv AWD (63 km) e 360 cv AWD (57 km); consumo WLTP 1,5–1,9 l/100 km e CO₂ 31–44 g/km. Bagageira até 541 L. Texto refere 4593 mm e tabela indica 4595 mm.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "ds-n4-plug-in-hybrid",
+    "brand": "DS",
+    "model": "N°4 PLUG-IN HYBRID",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 240,
+    "fuelType": "PHEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": null,
+    "seats": null,
+    "topSpeedKmh": null,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 390,
+    "frunkLitres": null,
+    "batteryKwh": 14.6,
+    "rangeWltpKm": null,
+    "consumptionValue": 3,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 59,
+    "dimensions": {
+      "lengthMm": 4400,
+      "widthMm": 1830,
+      "heightMm": 1490,
+      "wheelbaseMm": 2675
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "PLUG-IN HYBRID 240",
+    "versionNote": "Página oficial DS PT (/modelos/dsn4/plug-in-hybrid.html): PHEV 240 cv, bateria 14,6 kWh, consumo 3 l/100 km, CO₂ desde 59 g/km, bagageira 390 L (até 1240 L). Autonomia elétrica contraditória na própria página (até 82 km no destaque vs até 62 km nas FAQs), mantida a null.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "ds-n7-hybrid",
+    "brand": "DS",
+    "model": "N°7 HYBRID",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 145,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": null,
+    "seats": null,
+    "topSpeedKmh": null,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 560,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.3,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 119,
+    "dimensions": {
+      "lengthMm": 4660,
+      "widthMm": 1895,
+      "heightMm": 1635,
+      "wheelbaseMm": 2790
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "HYBRID 145",
+    "versionNote": "Página oficial DS PT (/modelos/dsn7/hibrido.html): HYBRID 145 cv (um destaque menciona 194 cv, mas a página identifica HYBRID 145 quatro vezes), consumo WLTP 5,3 l/100 km, CO₂ 119 g/km, bagageira 560 L.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "renault-5-turbo-3e",
+    "brand": "RENAULT",
+    "model": "5 TURBO 3E",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 555,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1450,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": null,
+    "seats": null,
+    "topSpeedKmh": 270,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": null,
+    "frunkLitres": null,
+    "batteryKwh": 70,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 11,
+    "chargeDcKw": 350,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4080,
+      "widthMm": 2030,
+      "heightMm": 1380,
+      "wheelbaseMm": 2570
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "555 cv (70 kWh, 800 V)",
+    "versionNote": "Página oficial Renault PT (5 Turbo 3E desempenhos): carroçaria widebody 4,08 × 2,03 × 1,38 m (eixos 2,57 m; fonte não especifica se largura exclui espelhos), 555 cv (410 kW), binário nas rodas 4800 Nm (acima do teto do validador, não preenchido em torqueNm), bateria 70 kWh úteis, carregamento CC até 350 kW (15–80% em 15 min), peso em vazio 1450 kg. Autonomia WLTP estimada (>400 km) e 0–100 km/h (<3,5 s) sujeitos a homologação.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "renault-megane-e-tech",
+    "brand": "RENAULT",
+    "model": "MEGANE E-TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 220,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 2265,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "accel0to100S": 7.6,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": 2055,
+    "bootLitres": 389,
+    "frunkLitres": null,
+    "batteryKwh": 67,
+    "rangeWltpKm": 488,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 22,
+    "chargeDcKw": 165,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4200,
+      "widthMm": 1782,
+      "heightMm": 1522,
+      "wheelbaseMm": 2685
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "220 cv autonomia conforto",
+    "versionNote": "Ficha oficial Renault PT (Megane E-Tech especificações): 160 kW / 220 cv, bateria 67 kWh, WLTP combinado 488 km (visão geral cita até 500 km), largura sem espelhos 1782 mm (2055 mm com espelhos), bagageira 389 dm³ (440 L).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "name_fallback BE2 (altura 1500 mm) difere da ficha oficial PT 2026 (1522 mm, Δ -22 mm); entrada sem referência ASTRA."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "renault-scenic-e-tech",
+    "brand": "RENAULT",
+    "model": "SCENIC E-TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 220,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 2335,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 170,
+    "accel0to100S": 7.9,
+    "torqueNm": 300,
+    "typeApproval": null,
+    "widthWithMirrorsMm": 2085,
+    "bootLitres": 478,
+    "frunkLitres": null,
+    "batteryKwh": 67,
+    "rangeWltpKm": 467,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 22,
+    "chargeDcKw": 165,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4470,
+      "widthMm": 1908,
+      "heightMm": 1571,
+      "wheelbaseMm": 2785
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "220 cv autonomia conforto",
+    "versionNote": "Ficha oficial Renault PT (Scenic E-Tech ficha técnica): 160 kW / 220 cv, 300 Nm, bateria 67 kWh, WLTP combinado 467 km, largura sem espelhos 1908 mm (2085 mm com espelhos), bagageira 478 dm³ (545 L).",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0,
+      "note": "name_fallback HE2 (largura 1864 mm) difere da ficha oficial PT 2026 (1908 mm, Δ -44 mm); entrada sem referência ASTRA."
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "renault-twingo-e-tech",
+    "brand": "RENAULT",
+    "model": "TWINGO E-TECH",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 82,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 1595,
+    "doors": 5,
+    "seats": 4,
+    "topSpeedKmh": 130,
+    "accel0to100S": 12.1,
+    "torqueNm": 175,
+    "typeApproval": null,
+    "widthWithMirrorsMm": 1953,
+    "bootLitres": 305,
+    "frunkLitres": null,
+    "batteryKwh": 27.5,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 11,
+    "chargeDcKw": 50,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 3789,
+      "widthMm": 1737,
+      "heightMm": 1491,
+      "wheelbaseMm": 2493
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "80 cv autonomia urbana",
+    "versionNote": "Ficha oficial Renault PT (Twingo E-Tech características): 60 kW / 82 cv, 175 Nm, bateria 27,5 kWh, WLTP em intervalo 251–264 km, tara em intervalo 1200–1219 kg, largura sem espelhos 1737 mm (1953 mm com espelhos), bagageira 305 dm³.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e9*2018/858*11804",
+      "matchedName": "TWINGO E-TECH ELECTRIC",
+      "matchedVariant": "RBE",
+      "strictVariant": true,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "renault-austral",
+    "brand": "RENAULT",
+    "model": "AUSTRAL",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 150,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 2003,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 180,
+    "accel0to100S": 9.9,
+    "torqueNm": 270,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 517,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6.4,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 144,
+    "dimensions": {
+      "lengthMm": 4532,
+      "widthMm": 1843,
+      "heightMm": 1649,
+      "wheelbaseMm": 2667
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "mild hybrid 150 auto",
+    "versionNote": "Ficha oficial Renault PT (Austral especificações): gasolina mild hybrid 12V, 109 kW / 150 cv, 270 Nm, consumo WLTP 6,4 l/100 km, CO₂ 144 g/km, bagageira 517 dm³ (555 L). Sem enum MHEV no esquema, classificado como Petrol.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "renault-symbioz",
+    "brand": "RENAULT",
+    "model": "SYMBIOZ",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 120,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 1835,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 180,
+    "accel0to100S": 12.1,
+    "torqueNm": 200,
+    "typeApproval": null,
+    "widthWithMirrorsMm": 2037,
+    "bootLitres": 307,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.9,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 133,
+    "dimensions": {
+      "lengthMm": 4413,
+      "widthMm": 1797,
+      "heightMm": 1575,
+      "wheelbaseMm": 2638
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "Eco-G 120",
+    "versionNote": "Ficha oficial Renault PT (Symbioz especificações): gasolina + GPL, 90 kW / 120 cv, 200 Nm, consumo WLTP 5,9 l/100 km (GPL 7,2 l/100 km), CO₂ 133 g/km, largura sem espelhos 1797 mm (2037 mm com espelhos), bagageira 307 dm³. Sem enum GPL no esquema, classificado como Petrol.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "polestar-2",
+    "brand": "POLESTAR",
+    "model": "2",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": 5,
+    "seats": null,
+    "topSpeedKmh": 205,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": 1985,
+    "bootLitres": 407,
+    "frunkLitres": 41,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 11,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4606,
+      "widthMm": 1859,
+      "heightMm": 1479,
+      "wheelbaseMm": 2735
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "MY26 (gama 272–476 cv)",
+    "versionNote": "Especificações oficiais Polestar PT (Polestar 2): altura 1479 mm (1473 mm com Pack Performance), largura sem espelhos 1859 mm (1985 mm com espelhos), bagageira traseira 407 L e frunk 41 L, CO₂ 0 g/km. Variantes 272/299/421/476 cv, baterias 70/82 kWh, autonomia WLTP 554–659 km e consumo 14,8–17,2 kWh/100 km variam por versão.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e9*2018/858*11085",
+      "matchedName": "2",
+      "matchedVariant": "VSFD",
+      "strictVariant": true,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "polestar-5",
+    "brand": "POLESTAR",
+    "model": "5",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "EV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 2500,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": 5,
+    "seats": null,
+    "topSpeedKmh": 250,
+    "accel0to100S": null,
+    "torqueNm": null,
+    "typeApproval": null,
+    "widthWithMirrorsMm": 2063,
+    "bootLitres": 365,
+    "frunkLitres": 62,
+    "batteryKwh": 112,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "chargeAcKw": 11,
+    "chargeDcKw": 350,
+    "charge10to80Min": 22,
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 5087,
+      "widthMm": 1979,
+      "heightMm": 1425,
+      "wheelbaseMm": 3054
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "Dual motor / Performance (112 kWh)",
+    "versionNote": "Especificações oficiais Polestar PT (Polestar 5): 5 portas com porta traseira articulada no tejadilho, altura Dual motor 1425 mm (Performance 1419 mm), largura carroçaria 1979 mm (2063 mm com espelhos abertos), bateria 112 kWh 800 V, tara 2500 kg, bagageira 365 L e frunk 62 L, CO₂ 0 g/km. Potência (748/884 cv), binário (812/1015 Nm), autonomia WLTP (678/558 km) e consumo (17,8–21,2 kWh/100 km) variam por versão.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e9*2018/858*11792",
+      "matchedName": "5",
+      "matchedVariant": "AGC",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "mazda-mx-5",
+    "brand": "MAZDA",
+    "model": "MX-5",
+    "year": 2027,
+    "priceEur": null,
+    "powerHp": 136,
+    "fuelType": "Petrol",
+    "bodyStyle": "Cabrio",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": 1240,
+    "doors": 2,
+    "seats": 2,
+    "topSpeedKmh": 204,
+    "accel0to100S": null,
+    "torqueNm": 155,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 130,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 6.1,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 139,
+    "dimensions": {
+      "lengthMm": 3915,
+      "widthMm": 1735,
+      "heightMm": 1225,
+      "wheelbaseMm": 2310
+    },
+    "estimated": [],
+    "verification": {
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "1.5L SKYACTIV-G 136",
+    "versionNote": "Ficha oficial Mazda PT (MX-5 especificações e comparação): roadster 2 lugares, gasolina 1.5L 136 cv (100 kW), 155 Nm, consumo combinado WLTP 6,1 l/100 km, CO₂ 139 g/km, bagageira 130 L, peso em vazio em intervalo 1084–1109 kg.",
+    "astraMatch": {
+      "method": "name_fallback",
+      "typeApprovalBase": "e5*2007/46*0069",
+      "matchedName": "MX-5",
+      "matchedVariant": "6EA",
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "low"
+  },
+  {
+    "id": "mazda-cx-80",
+    "brand": "MAZDA",
+    "model": "CX-80",
+    "year": 2026,
+    "priceEur": null,
+    "powerHp": 254,
+    "fuelType": "Diesel",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "emptyKg": null,
+    "maxPermissibleKg": null,
+    "doors": null,
+    "seats": null,
+    "topSpeedKmh": 219,
+    "accel0to100S": 8.4,
+    "torqueNm": 550,
+    "typeApproval": null,
+    "widthWithMirrorsMm": null,
+    "bootLitres": 258,
+    "frunkLitres": null,
+    "batteryKwh": null,
+    "rangeWltpKm": null,
+    "consumptionValue": 5.6,
+    "consumptionUnit": "l/100 km",
+    "chargeAcKw": null,
+    "chargeDcKw": null,
+    "charge10to80Min": null,
+    "co2Gkm": 146,
+    "dimensions": {
+      "lengthMm": 4995,
+      "widthMm": 1890,
+      "heightMm": 1713,
+      "wheelbaseMm": 3120
+    },
+    "estimated": [],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "crawler",
+    "updatedAt": "2026-12-29",
+    "version": "3.3L e-SKYACTIV D 254 AWD",
+    "versionNote": "Ficha oficial Mazda PT (CX-80 especificações): Diesel 3.3L mild-hybrid 254 cv (187 kW) AWD, 550 Nm, consumo combinado WLTP 5,6 l/100 km, CO₂ 146 g/km, bagageira VDA 258 L (todos os bancos levantados; 566–687 L em 5 lugares), tara 2118–2119 kg.",
     "astraMatch": {
       "method": "unmatched",
       "typeApprovalBase": null,

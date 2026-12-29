@@ -43,6 +43,7 @@ import type {
   CrossCheckManualMatch,
   CrossCheckRow,
   OfficialRecord,
+  RdwConfirmedMatch,
   RdwRecord,
 } from './crossCheckAstra.ts';
 
@@ -232,6 +233,41 @@ function dimCorroborated(crawler: unknown, astra: unknown, rdw: unknown): boolea
 }
 
 /**
+ * Calcula `verification` das 4 dimensões alinhando local e público:
+ *   - dimensões já marcadas `to_confirm` (ex.: `wheelbaseMm` estimado ou intervalo ASTRA fora)
+ *     mantêm `to_confirm`;
+ *   - `astra` só corrobora quando a entrada tem match ativo (`astraMatch.method !== 'unmatched'`);
+ *   - `rdw` só corrobora quando o diagnóstico RDW v2 confirma o registo (`state === 'confirmado'`).
+ */
+export function computeDimVerification(
+  entry: CatalogEntryJson,
+  rdw: RdwRecord | undefined,
+  row: CrossCheckRow | undefined,
+  rdwConfirmed?: Record<string, RdwConfirmedMatch>,
+  prev?: Record<string, string>,
+): Record<string, string> {
+  const verification: Record<string, string> = {};
+  const astra = entry.astraMatch?.method === 'unmatched'
+    ? undefined
+    : (row?.dimensionsMm?.astra as Record<string, unknown> | undefined);
+  const rdwOk = !rdwConfirmed || rdwConfirmed[entry.id]?.state === 'confirmado';
+  for (const key of DIM_KEYS) {
+    if (prev?.[key] === 'to_confirm') {
+      verification[key] = 'to_confirm';
+      continue;
+    }
+    verification[key] = dimCorroborated(
+      entry.dimensions?.[key],
+      astra?.[key],
+      rdwOk ? rdw?.dimensionsMm?.[key] : undefined,
+    )
+      ? 'verified'
+      : 'to_confirm';
+  }
+  return verification;
+}
+
+/**
  * Catálogo público: cópia curada das entradas locais (oficiais, crawler elegível e adições),
  * sem `priceEur`, sem `sourceUrl` e sem campos internos do crawler. ASTRA/base aberta ficam
  * apenas como selo de qualidade (`verification`). Se a nota da versão declara um intervalo
@@ -241,6 +277,7 @@ export function buildPublicCatalogEntries(
   localEntries: CatalogEntryJson[],
   rdwList: RdwRecord[],
   rows: CrossCheckRow[],
+  rdwConfirmed?: Record<string, RdwConfirmedMatch>,
 ): CatalogEntryJson[] {
   const rdwById = new Map(rdwList.map((r) => [r.id, r]));
   const rowById = new Map(rows.map((r) => [r.id, r]));
@@ -253,14 +290,8 @@ export function buildPublicCatalogEntries(
     entry.priceEur = null;
     delete entry.sourceUrl;
 
-    const verification: Record<string, string> = {};
-    const astra = row?.dimensionsMm?.astra as Record<string, unknown> | undefined;
-    for (const key of DIM_KEYS) {
-      verification[key] = dimCorroborated(entry.dimensions?.[key], astra?.[key], rdw?.dimensionsMm?.[key])
-        ? 'verified'
-        : 'to_confirm';
-    }
-    entry.verification = verification;
+    const prev = isPlainObject(local.verification) ? (local.verification as Record<string, string>) : undefined;
+    entry.verification = computeDimVerification(entry, rdw, row, rdwConfirmed, prev);
 
     if (versionNoteDeclaresWltpInterval(local.versionNote)) {
       if (entry.rangeWltpKm != null) entry.rangeWltpKm = null;
@@ -575,6 +606,7 @@ export interface CatalogPaths {
   official?: string;
   raw?: string;
   rdw?: string;
+  rdwDiagnosis?: string;
   curation?: string;
   ed?: string;
   tas?: string;
@@ -595,22 +627,38 @@ function readJson<T>(p: string): T {
   return JSON.parse(fs.readFileSync(p, 'utf8')) as T;
 }
 
-
 function loadRdwConfirmed(pathFile: string): Record<string, RdwConfirmedMatch> | undefined {
   if (!fs.existsSync(pathFile)) return undefined;
-  const raw = readJson<{ cars?: Array<{ id: string; state: string; confirmedFields?: Record<string, any>; compatibleCandidates?: Array<{ typeApproval?: string|null; variant?: string|null }> }> }>(pathFile);
+  const raw = readJson<{
+    cars?: Array<{
+      id: string;
+      state: string;
+      confirmedFields?: Record<string, unknown>;
+      compatibleCandidates?: Array<{ typeApproval?: string | null; variant?: string | null }>;
+    }>;
+  }>(pathFile);
   const out: Record<string, RdwConfirmedMatch> = {};
   for (const car of raw.cars ?? []) {
     const rep = car.compatibleCandidates?.[0];
+    const confirmedFields: NonNullable<RdwConfirmedMatch['confirmedFields']> = {};
+    for (const [key, entry] of Object.entries(car.confirmedFields ?? {})) {
+      if (isPlainObject(entry) && 'value' in entry) {
+        confirmedFields[key] = {
+          value: entry.value,
+          ...(typeof entry.evidence === 'string' ? { evidence: entry.evidence } : {}),
+        };
+      }
+    }
     out[car.id] = {
       state: car.state,
       typeApprovalBase: rep?.typeApproval ? rep.typeApproval.replace(/\*\d+$/, '').toLowerCase() : null,
       variant: rep?.variant ?? null,
-      confirmedFields: car.confirmedFields ?? {},
+      confirmedFields,
     };
   }
   return out;
 }
+
 export function resolvePaths(opts: CatalogPaths = {}) {
   const root = opts.root ?? process.cwd();
   return {
@@ -618,6 +666,7 @@ export function resolvePaths(opts: CatalogPaths = {}) {
     official: opts.official ?? path.join(root, 'data/sources/official.json'),
     raw: opts.raw ?? path.join(root, 'data/sources/veiculos.json'),
     rdw: opts.rdw ?? path.join(root, 'data/sources/rdw.json'),
+    rdwDiagnosis: opts.rdwDiagnosis ?? path.join(root, 'data/sources/rdw-variant-diagnosis-v2-summary.json'),
     curation: opts.curation ?? path.join(root, 'data/curation/catalog-overrides.json'),
     ed: opts.ed ?? path.join(root, '.cache/astra/prepared/edatenblatt-m1.json'),
     tas: opts.tas ?? path.join(root, '.cache/astra/prepared/tas-m1-active.json'),
@@ -688,6 +737,15 @@ export function buildCatalogData(opts: CatalogPaths = {}): CatalogData {
 
   // 5) Metadados internos (astraMatch/dataConfidence) e ordem canónica dos campos.
   attachAstraMetadata(entries, secondById, curation);
+
+  // 5b) Alinha `verification` local com o mesmo gate RDW/ASTRA usado na publicação.
+  const rdwById = new Map(rdwList.map((r) => [r.id, r]));
+  for (const entry of entries) {
+    if (entry.verification === undefined) continue;
+    const prev = isPlainObject(entry.verification) ? (entry.verification as Record<string, string>) : undefined;
+    entry.verification = computeDimVerification(entry, rdwById.get(entry.id), secondById.get(entry.id), rdwConfirmed, prev);
+  }
+
   const ordered = entries.map((e) => orderEntry(e));
 
   const variantsIndex = buildVariantsIndex(ordered, edList, tasList, generatedAt);
@@ -717,7 +775,8 @@ function main(): void {
   const p = resolvePaths({ root });
 
   const rdwList = readJson<RdwRecord[]>(p.rdw);
-  const publicEntries = buildPublicCatalogEntries(data.entries, rdwList, data.report.rows);
+  const rdwConfirmed = loadRdwConfirmed(p.rdwDiagnosis);
+  const publicEntries = buildPublicCatalogEntries(data.entries, rdwList, data.report.rows, rdwConfirmed);
   writeJson(path.join(root, 'public/data/veiculos-abertos.json'), publicEntries);
   writeJson(path.join(root, 'data/sources/merged-local.json'), data.entries);
   writeJson(path.join(root, 'data/sources/astra-cross-report-public.json'), data.report);

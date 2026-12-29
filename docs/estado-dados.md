@@ -1,17 +1,17 @@
 # Estado da base de dados
 
-> Gerado automaticamente por `npm run dados:validar` em 2026-12-29T10:02:56.955Z.
+> Gerado automaticamente por `npm run dados:validar` em 2026-12-29T21:19:55.245Z.
 > Não editar à mão: alterar fontes/curadoria (`data/curation/catalog-overrides.json`) e voltar a correr `npm run dados:publicar` e `npm run dados:validar`.
 
 ## Catálogo público — `public/data/veiculos-abertos.json`
 
-- **153 carros** = 16 oficiais (`official.json`) + 86 crawler (`veiculos.json` com medidas reais) + 51 adições de curadoria.
+- **170 carros** = 16 oficiais (`official.json`) + 89 crawler (`veiculos.json` com medidas reais) + 65 adições de curadoria.
 - Público = catálogo local curado, sem `sourceUrl`, preços nem campos internos; intervalos WLTP ficam sem escalar. ASTRA/base aberta são selo de qualidade (`verification`, `astraMatch`, `dataConfidence`), não condição de publicação.
-- **30 exclusões** de curadoria: non_vehicle_page=17, invalid_name=3, duplicate_entry=3, unverified_dims=7.
+- **36 exclusões** de curadoria: non_vehicle_page=19, invalid_name=6, duplicate_entry=4, unverified_dims=7.
 - **Preços: 0** (`priceEur: null` em todas as entradas).
 - Nomes de marca/modelo em MAIÚSCULAS, nomes de loja em PT; referências ASTRA apenas em `astraMatch`.
-- Confiança: high=15, medium=10, low=11, needs_review=0, unverified=117.
-- Candidatos crawler com medidas reais: 113; excluídos: 27; publicados: 86.
+- Confiança: high=4, medium=1, low=29, needs_review=0, unverified=136.
+- Candidatos crawler com medidas reais: 122; excluídos: 33; publicados: 89.
 
 ### Exclusões de curadoria
 
@@ -47,13 +47,23 @@
 | `ds-automobiles-n-7` | unverified_dims | Página DS N°7 La Première em cache, mas as dimensões publicadas ficaram nas defaults (4050/1800/1450/2430) e a página mistura versões; falta confirmação de versão/dimensões reais. |
 | `ds-automobiles-eletrico` | unverified_dims | Página DS N°7 E-TENSE em cache, mas as dimensões ficaram nas defaults (4050/1800/1450/2430) e a página mistura versões (FWD/Long Range/AWD); falta confirmação de versão/dimensões reais. |
 | `ds-automobiles-dsn8` | unverified_dims | Página DS N°8 em cache, mas comprimento/largura/altura ficaram estimados (defaults) e a página mistura versões (230/245/350 cv). Só a distância entre eixos 2900 mm foi lida. |
+| `fiat-compare-as-versoes` | duplicate_entry | Página comparador de versões do Fiat Topolino; duplicado de fiat-topolino. |
+| `mazda-mymazda` | non_vehicle_page | Página da aplicação móvel MyMazda, não é um modelo automóvel. |
+| `mazda-conectividade` | non_vehicle_page | Página institucional de conectividade da Mazda, não é um modelo automóvel. |
+| `mazda-saiba-mais` | invalid_name | Ligação CTA 'Saiba mais' da página do Mazda CX-6e com largura 2088 mm (com espelhos). |
+| `mazda-descubra-mais` | invalid_name | Ligação CTA 'Descubra mais' da página do Mazda MX-5; modelo real promovido em additions como mazda-mx-5. |
+| `mazda-cx` | invalid_name | Nome truncado 'MAZDA CX' da página do Mazda CX-80; modelo real promovido em additions como mazda-cx-80. |
 
 ## Cruzamento ASTRA — `data/sources/astra-cross-report-public.json`
 
-- `ta_and_variant`: 15 · `ta_only`: 1 · `name_fallback`: 20 · `unmatched`: 117
-- `tasStrictVariantMatched`: 12 · linhas com conflitos: 0 (0 deltas).
+- `ta_and_variant`: 4 · `ta_only`: 1 · `name_fallback`: 34 · `unmatched`: 131
+- `tasStrictVariantMatched`: 15 · linhas com conflitos: 4 (6 deltas).
 - O relatório usa o matcher automático **e** as referências manuais da curadoria (`override.astraMatch`, aplicadas quando `typeApprovalBase` + `matchedVariant` existem no eDatenblatt): `bmw-i7`, `bmw-ix3`, `cupra-leon`, `mini-aceman`, `mini-cooper-3-portas`, `mini-cooper-5-portas`, `mini-cooper-cabrio`, `mini-cooper-eletrico`, `toyota-bz4x`.
-- Linhas com conflitos: nenhuma.
+- Linhas com conflitos:
+  - `cupra-formentor`: heightMm +17 mm (astra_vs_official)
+  - `mazda-6e`: lengthMm -71 mm (astra_vs_official); widthMm +45 mm (astra_vs_official); heightMm +135 mm (astra_vs_official)
+  - `renault-megane-e-tech`: heightMm -22 mm (astra_vs_official)
+  - `renault-scenic-e-tech`: widthMm -44 mm (astra_vs_official)
 - Regras: ASTRA eDatenblatt (1 mm) aplicada aos oficiais com `ta_and_variant` (intervalos mantêm o valor se dentro); `ta_only`/`name_fallback` não alteram dimensões; tolerâncias de alerta ASTRA vs RDW > 10 mm e ASTRA vs oficial > 15 mm.
 
 ## Confiança dos dados (`dataConfidence`)
@@ -64,22 +74,23 @@
 - `needs_review`: conflitos > 0.
 - `unverified`: sem correspondência ASTRA.
 
-Distribuição: high=15, medium=10, low=11, needs_review=0, unverified=117.
+Distribuição: high=4, medium=1, low=29, needs_review=0, unverified=136.
 
 ## RDW (interno — nunca exposto na UI)
 
 - 16 carros com correspondência RDW por id.
 - Delta > 10 mm: `toyota-yaris.lengthMm` catálogo 3940 vs RDW 3960 (Δ -20 mm).
+- Delta > 10 mm: `cupra-formentor.heightMm` catálogo 1520 vs RDW 1540 (Δ -20 mm).
 
 ## Crawler em bruto — `data/sources/veiculos.json` + `data/sources/validation-report.json`
 
 - Total: 817 entradas; `junkCandidate` marcados: 65.
-- Validação automática: junkName=103, defaultDims=609, dupIds=0, dupName=0, badDims=10, missingBrand=0, badYear=0, inconsistent=1.
+- Validação automática: junkName=103, defaultDims=611, dupIds=0, dupName=0, badDims=11, missingBrand=0, badYear=0, inconsistent=1.
 - `veiculos.json` é lido em só-leitura pelo publicador; correções manuais vivem na curadoria.
 
 ## Curadoria — overrides ativos
 
-103 overrides em `data/curation/catalog-overrides.json`:
+108 overrides em `data/curation/catalog-overrides.json`:
 
 - `smart-1` [high] — fields: powerHp, torqueNm, co2Gkm, powerNote, batteryKwh · astraNote: Dims batem com ASTRA #1 (e1*2018/858*00227). Variantes de potência 110-200kW. (Página oficial SMART PT (#1 especificações) + ASTRA eDatenblatt (e1*2018/858*00227))
 - `smart-3` [high] — fields: powerHp, bootLitres, co2Gkm, powerNote, batteryKwh · astraNote: Dims batem com ASTRA #3 (e1*2018/858*00349). (Página oficial SMART PT (#3 especificações) + ASTRA eDatenblatt (e1*2018/858*00349))
@@ -107,7 +118,7 @@ Distribuição: high=15, medium=10, low=11, needs_review=0, unverified=117.
 - `bmw-m135` [high] — fields: fuelType, version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm (Página oficial BMW PT (M135 xDrive) + cache local)
 - `bmw-m235-xdrive-gran-coupe` [high] — fields: fuelType, version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm (Página oficial BMW PT (M235 xDrive Gran Coupé) + cache local)
 - `mini-cooper-cabrio` [high] — fields: fuelType, bodyStyle, version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm, topSpeedKmh · astraMatch manual (name_fallback — Cooper Cabrio C (11GX).) (Página oficial MINI PT (Cooper Cabrio dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00373, variante 11GX))
-- `cupra-formentor` [high] — fields: bodyStyle, torqueNm (ASTRA eDatenblatt (e9*2007/46*4008) + ficha CUPRA PT (Formentor dados técnicos))
+- `cupra-formentor` [low] — fields: bodyStyle, torqueNm · astraNote: Diagnóstico de homologação ambíguo; name_fallback ASTRA (CXDXDBX0) apresenta heightMm 1537 mm vs 1520 mm (Δ +17 mm, fora da tolerância de 15 mm). Mantida sem referência ASTRA até confirmar a variante exata. (ASTRA eDatenblatt (e9*2007/46*4008) + ficha CUPRA PT (Formentor dados técnicos))
 - `toyota-proace-max` [medium] — fields: bodyStyle (Página oficial Toyota PT (Proace Max) + cache local)
 - `bmw-4-series-convertible` [high] — fields: bodyStyle, version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm (Página oficial BMW PT (M440i xDrive Cabrio) + cache local)
 - `toyota-mirai` [low] — fields: fuelType, torqueNm, co2Gkm · astraNote: Fuel cell (hidrogénio); tipo FCEV não existe no esquema atual. (Página oficial Toyota PT (Mirai especificações))
@@ -124,7 +135,7 @@ Distribuição: high=15, medium=10, low=11, needs_review=0, unverified=117.
 - `bmw-serie-3-berlina` [high] — fields: fuelType, version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm, rangeWltpKm (Página oficial BMW PT (320 Berlina) + cache local)
 - `cupra-born` [high] — fields: powerHp, bootLitres, co2Gkm, rangeWltpKm, consumptionValue, consumptionUnit, version, versionNote (Ficha CUPRA PT (Born) + ASTRA/RDW variante BEEJAD8SX2 (170 kW))
 - `cupra-raval` [high] — fields: powerHp, bootLitres, co2Gkm, rangeWltpKm, consumptionValue, consumptionUnit, version, versionNote (Ficha CUPRA PT (Raval) + ASTRA/RDW variante ACEEEFMA1X0 (99 kW))
-- `xpeng-p7` [high] — fields: powerHp, co2Gkm, rangeWltpKm, consumptionValue, consumptionUnit, version, versionNote (Página oficial XPENG PT (P7+) + ASTRA/RDW variante A0A0 (230 kW))
+- `xpeng-p7` [low] — fields: powerHp, co2Gkm, rangeWltpKm, consumptionValue, consumptionUnit, version, versionNote · astraNote: O name_fallback ASTRA correspondia ao XPeng P7+, modelo diferente do XPeng P7. Mantida sem referência ASTRA até confirmar correspondência exata do P7. (Página oficial XPENG PT (P7+) + ASTRA/RDW variante A0A0 (230 kW))
 - `mini-cooper-3-portas` [high] — fields: version, fuelType, bodyStyle, powerHp, dimensions, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm, topSpeedKmh · astraMatch manual (name_fallback — Cooper C 3 portas (11GD); medidas oficiais 3876/1744/1452/2495.) (Página oficial MINI PT (Cooper 3 portas dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00373, variante 11GD))
 - `mini-cooper-5-portas` [high] — fields: version, fuelType, bodyStyle, powerHp, dimensions, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm, topSpeedKmh · astraMatch manual (name_fallback — Cooper C 5 portas (41GD); medidas oficiais 4036/1744/1464/2567.) (Página oficial MINI PT (Cooper 5 portas dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00373, variante 41GD))
 - `mini-cooper-eletrico` [high] — fields: model, version, fuelType, bodyStyle, powerHp, dimensions, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm, topSpeedKmh, batteryKwh, rangeWltpKm, consumptionValue, consumptionUnit, versionNote, chargeAcKw, chargeDcKw · astraMatch manual (name_fallback — Cooper E 135 kW / 184 cv (11GC).) (Página oficial MINI PT (Cooper Elétrico dados técnicos) + ASTRA eDatenblatt (e1*2018/858*00347, variante 11GC))
@@ -184,6 +195,11 @@ Distribuição: high=15, medium=10, low=11, needs_review=0, unverified=117.
 - `kia-sportage-phev-tech` [medium] — astraNote: Tara PDF 1665 kg anulada (conflito TAS F5P71/ED F5P54). Autonomia/consumo/CO2 com pequena divergência TAS; valores PDF mantidos. (Kia PT ficha de produto + cruzamento ASTRA/TAS (.cache/pilots/kia-cross.json))
 - `kia-xceed-dynamic` [medium] — astraNote: Conflito TAS BCP21 (binário 172 vs 200 Nm); restantes campos compatíveis. Valor PDF. (Kia PT ficha de produto + cruzamento ASTRA/TAS (.cache/pilots/kia-cross.json))
 - `kia-xceed-drive` [medium] — astraNote: Conflito TAS BCP91 (massa máx. 1890 vs 1830 kg); restantes campos compatíveis. Valor PDF. (Kia PT ficha de produto + cruzamento ASTRA/TAS (.cache/pilots/kia-cross.json))
+- `toyota-aygo-x` [high] — fields: fuelType, bodyStyle, weightKg, maxPermissibleKg, seats, topSpeedKmh, accel0to100S, consumptionValue, consumptionUnit, co2Gkm, estimated, version, versionNote (Ficha oficial Toyota PT (/carros/aygo-x/especificacoes, arquivo local))
+- `toyota-corolla-touring-sports` [high] — fields: fuelType, bodyStyle, weightKg, maxPermissibleKg, seats, topSpeedKmh, accel0to100S, consumptionValue, consumptionUnit, co2Gkm, estimated, version, versionNote (Ficha oficial Toyota PT (/carros/corolla-touring-sports/especificacoes, arquivo local))
+- `mazda-6e` [high] — fields: powerHp, fuelType, bodyStyle, weightKg, maxPermissibleKg, doors, topSpeedKmh, accel0to100S, torqueNm, bootLitres, frunkLitres, batteryKwh, rangeWltpKm, consumptionValue, consumptionUnit, chargeDcKw, charge10to80Min, co2Gkm, estimated, version, versionNote · astraNote: O matcher por nome apanhou erradamente o Mazda CX-6e (e5*2018/858*00511, variante AARA, SUV 4850/1935/1620), incompatível com o Mazda 6e (hatchback 4921/1890/1485). Sem referência ASTRA para o 6e nesta base. (Ficha oficial Mazda PT (/carros/mazda-6e + especificações e comparação, arquivo local))
+- `renault-megane-e-tech` [low] — astraNote: name_fallback BE2 (altura 1500 mm) difere da ficha oficial PT 2026 (1522 mm, Δ -22 mm); entrada sem referência ASTRA. (Ficha oficial Renault PT (/veiculos-eletricos/megane-e-tech-eletrico/especificacoes.html) vs ASTRA eDatenblatt (e2*2018/858*00018, variante BE2))
+- `renault-scenic-e-tech` [low] — astraNote: name_fallback HE2 (largura 1864 mm) difere da ficha oficial PT 2026 (1908 mm, Δ -44 mm); entrada sem referência ASTRA. (Ficha oficial Renault PT (/veiculos-eletricos/scenic-e-tech-eletrico/ficha-tecnica.html) vs ASTRA eDatenblatt (e2*2018/858*00018, variante HE2))
 
 ## Avisos automáticos
 
@@ -192,15 +208,17 @@ Distribuição: high=15, medium=10, low=11, needs_review=0, unverified=117.
 - Medidas repetidas em 4 entradas (4060/1800/1575/2565): kia-ev2-urban, kia-ev2-dynamic, kia-ev2-drive-42-2-kwh, kia-ev2-drive-61-kwh
 - Medidas repetidas em 3 entradas (4165/1760/1500/2580): kia-stonic-active-6-mt-fwd, kia-stonic-drive-6-mt-fwd, kia-stonic-drive-7-dct-fwd
 - Medidas repetidas em 3 entradas (4165/1760/1520/2580): kia-stonic-active-7-dct-fwd, kia-stonic-tech-6-mt-fwd, kia-stonic-tech-7-dct-fwd
+- Medidas repetidas em 3 entradas (4400/1830/1490/2675): ds-automobiles-hybrid, ds-automobiles-descubra, ds-n4-plug-in-hybrid
 - Medidas repetidas em 3 entradas (4430/1860/1485/2820): kia-ev4-drive, kia-ev4-tech, kia-ev4-gt-line
 - Medidas repetidas em 3 entradas (4540/1865/1650/2680): kia-sportage-drive, kia-sportage-hev-drive, kia-sportage-phev-tech
 - Medidas repetidas em 3 entradas (4755/1920/1660/2865): bmw-x3-phev, bmw-x3, bmw-x3-m50
-- 117 entradas sem correspondência ASTRA (dataConfidence=unverified)
-- 11 entradas com correspondência ASTRA fraca (dataConfidence=low)
-- 151 entradas com ano estimado
+- 136 entradas sem correspondência ASTRA (dataConfidence=unverified)
+- 29 entradas com correspondência ASTRA fraca (dataConfidence=low)
+- 165 entradas com ano estimado
 - 86 entradas com fuelType estimado
 - RDW vs catálogo: toyota-yaris.lengthMm Δ -20 mm (catálogo 3940, RDW 3960)
-- Especificações em falta (null): powerHp=8, weightKg=39, rangeWltpKm=104, consumptionValue=103, emptyKg=139, maxPermissibleKg=40, doors=136, seats=87, topSpeedKmh=83, torqueNm=10, batteryKwh=88, bootLitres=30, accel0to100S=104, co2Gkm=6
+- RDW vs catálogo: cupra-formentor.heightMm Δ -20 mm (catálogo 1520, RDW 1540)
+- Especificações em falta (null): powerHp=13, weightKg=53, rangeWltpKm=118, consumptionValue=111, emptyKg=156, maxPermissibleKg=48, doors=144, seats=96, topSpeedKmh=87, torqueNm=20, batteryKwh=99, bootLitres=33, accel0to100S=112, co2Gkm=8
 
 ## Pendências conhecidas (P1/P2)
 

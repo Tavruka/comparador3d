@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T10:02:50.188Z",
-  "total": 153,
+  "generatedAt": "2026-12-29T21:19:30.973Z",
+  "total": 170,
   "items": [
     {
       "catalogId": "bmw-ix3",
@@ -2012,7 +2012,7 @@
         "lengthMm": 4046,
         "widthMm": 1784,
         "heightMm": 1514,
-        "wheelbaseMm": 2593
+        "wheelbaseMm": 2590
       },
       "edCount": 3,
       "tasCount": 0,
@@ -2064,7 +2064,7 @@
         "lengthMm": 4336,
         "widthMm": 1809,
         "heightMm": 1543,
-        "wheelbaseMm": 2771
+        "wheelbaseMm": 2770
       },
       "edCount": 11,
       "tasCount": 5,
@@ -2316,8 +2316,8 @@
       "catalogDims": {
         "lengthMm": 4451,
         "widthMm": 1839,
-        "heightMm": 1537,
-        "wheelbaseMm": 2679
+        "heightMm": 1520,
+        "wheelbaseMm": 2680
       },
       "edCount": 17,
       "tasCount": 7,
@@ -8991,6 +8991,178 @@
       "tasVariants": []
     },
     {
+      "catalogId": "toyota-aygo-x",
+      "brand": "TOYOTA",
+      "model": "AYGO X",
+      "catalogDims": {
+        "lengthMm": 3776,
+        "widthMm": 1740,
+        "heightMm": 1525,
+        "wheelbaseMm": 2430
+      },
+      "edCount": 2,
+      "tasCount": 8,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "TOYOTA",
+          "commercialName": "AYGO X",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70(H)",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "TOYOTA",
+          "commercialName": "AYGO X",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "MABH10(H)",
+          "lengthMm": 3776,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X 1.0",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AH??KW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": 158,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X 1.0",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AH?KKW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": [
+            151,
+            158
+          ],
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X 1.0",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AH?GKW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": 158,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X 1.0",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AHX?KW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": 151,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X Undercover",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AH??KW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": 158,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X 1.0",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AHXGKW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": 151,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X 1.0",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AHM?KW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": 158,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "TOYOTA",
+          "commercialName": "Aygo X 1.0",
+          "typeApprovalBase": "e6*2018/858*00060",
+          "variant": "KGB70L-AHMGKW",
+          "lengthMm": 3700,
+          "widthMm": 1740,
+          "heightMm": 1525,
+          "wheelbaseMm": 2430,
+          "seats": 4,
+          "powerKw": 53,
+          "torqueNm": 93,
+          "topSpeedKmh": 158,
+          "wltpElecRangeKm": null
+        }
+      ]
+    },
+    {
       "catalogId": "toyota-yaris-cross",
       "brand": "TOYOTA",
       "model": "YARIS CROSS",
@@ -10075,6 +10247,21 @@
           "wltpElecRangeKm": null
         }
       ]
+    },
+    {
+      "catalogId": "toyota-corolla-touring-sports",
+      "brand": "TOYOTA",
+      "model": "COROLLA TOURING SPORTS",
+      "catalogDims": {
+        "lengthMm": 4650,
+        "widthMm": 1790,
+        "heightMm": 1460,
+        "wheelbaseMm": 2700
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
     },
     {
       "catalogId": "toyota-corolla-sedan",
@@ -14651,6 +14838,46 @@
       "tasVariants": []
     },
     {
+      "catalogId": "mazda-6e",
+      "brand": "MAZDA",
+      "model": "6E",
+      "catalogDims": {
+        "lengthMm": 4921,
+        "widthMm": 1890,
+        "heightMm": 1485,
+        "wheelbaseMm": 2895
+      },
+      "edCount": 2,
+      "tasCount": 0,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "MAZDA",
+          "commercialName": "6e",
+          "typeApprovalBase": "e5*2018/858*00424",
+          "variant": "AARA",
+          "lengthMm": 4921,
+          "widthMm": 1890,
+          "heightMm": 1485,
+          "wheelbaseMm": 2895,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "MAZDA",
+          "commercialName": "CX-6e",
+          "typeApprovalBase": "e5*2018/858*00511",
+          "variant": "AARA",
+          "lengthMm": 4850,
+          "widthMm": 1935,
+          "heightMm": 1620,
+          "wheelbaseMm": 2902,
+          "seats": 5
+        }
+      ],
+      "tasVariants": []
+    },
+    {
       "catalogId": "cupra-terramar",
       "brand": "CUPRA",
       "model": "TERRAMAR",
@@ -17464,6 +17691,1896 @@
       "edCount": 0,
       "tasCount": 0,
       "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "ds-7-diesel",
+      "brand": "DS",
+      "model": "DS 7 BLUEHDI",
+      "catalogDims": {
+        "lengthMm": 4595,
+        "widthMm": 1895,
+        "heightMm": 1631,
+        "wheelbaseMm": 2738
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "ds-7-plug-in-hybrid",
+      "brand": "DS",
+      "model": "DS 7 PLUG-IN HYBRID",
+      "catalogDims": {
+        "lengthMm": 4595,
+        "widthMm": 1895,
+        "heightMm": 1631,
+        "wheelbaseMm": 2738
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "ds-n4-plug-in-hybrid",
+      "brand": "DS",
+      "model": "N°4 PLUG-IN HYBRID",
+      "catalogDims": {
+        "lengthMm": 4400,
+        "widthMm": 1830,
+        "heightMm": 1490,
+        "wheelbaseMm": 2675
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "ds-n7-hybrid",
+      "brand": "DS",
+      "model": "N°7 HYBRID",
+      "catalogDims": {
+        "lengthMm": 4660,
+        "widthMm": 1895,
+        "heightMm": 1635,
+        "wheelbaseMm": 2790
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "renault-5-turbo-3e",
+      "brand": "RENAULT",
+      "model": "5 TURBO 3E",
+      "catalogDims": {
+        "lengthMm": 4080,
+        "widthMm": 2030,
+        "heightMm": 1380,
+        "wheelbaseMm": 2570
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "renault-megane-e-tech",
+      "brand": "RENAULT",
+      "model": "MEGANE E-TECH",
+      "catalogDims": {
+        "lengthMm": 4200,
+        "widthMm": 1782,
+        "heightMm": 1522,
+        "wheelbaseMm": 2685
+      },
+      "edCount": 1,
+      "tasCount": 14,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "RENAULT",
+          "commercialName": "MEGANE E-TECH ELECTRIC",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "BE2",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2007/46*0546",
+          "variant": "RFBKJ2NH4UC0120100",
+          "lengthMm": 4626,
+          "widthMm": 1814,
+          "heightMm": [
+            1441,
+            1448
+          ],
+          "wheelbaseMm": 2712,
+          "seats": 5,
+          "powerKw": 67,
+          "torqueNm": 144,
+          "topSpeedKmh": 178,
+          "wltpElecRangeKm": [
+            46,
+            48
+          ]
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2007/46*0546",
+          "variant": "RFBBJ2NH4UC0C20100",
+          "lengthMm": 4359,
+          "widthMm": 1814,
+          "heightMm": 1438,
+          "wheelbaseMm": 2670,
+          "seats": 5,
+          "powerKw": 69,
+          "torqueNm": 144,
+          "topSpeedKmh": 175,
+          "wltpElecRangeKm": 47
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA1000000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 395
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J1EEA1000000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 160,
+          "torqueNm": null,
+          "topSpeedKmh": 160,
+          "wltpElecRangeKm": 395
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA2000000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 273
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA3000000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 273
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA1C00000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 395
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J1EEA1D00000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 160,
+          "torqueNm": null,
+          "topSpeedKmh": 160,
+          "wltpElecRangeKm": 395
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA2B00000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 273
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA3A00000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 273
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA2E00000",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 273
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J1EEA4H000B0",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 160,
+          "torqueNm": null,
+          "topSpeedKmh": 160,
+          "wltpElecRangeKm": 430
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA5F000B0",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 288
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Megane E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBBE2J2EEA4G000B0",
+          "lengthMm": 4200,
+          "widthMm": 1768,
+          "heightMm": 1500,
+          "wheelbaseMm": 2685,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": null,
+          "topSpeedKmh": 150,
+          "wltpElecRangeKm": 430
+        }
+      ]
+    },
+    {
+      "catalogId": "renault-scenic-e-tech",
+      "brand": "RENAULT",
+      "model": "SCENIC E-TECH",
+      "catalogDims": {
+        "lengthMm": 4470,
+        "widthMm": 1908,
+        "heightMm": 1571,
+        "wheelbaseMm": 2785
+      },
+      "edCount": 1,
+      "tasCount": 2,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "RENAULT",
+          "commercialName": "SCENIC E-TECH ELECTRIC",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "HE2",
+          "lengthMm": 4470,
+          "widthMm": 1864,
+          "heightMm": [
+            1519,
+            1565
+          ],
+          "wheelbaseMm": 2785,
+          "seats": 5
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Scenic E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBHE2J1EEA7K00000",
+          "lengthMm": 4470,
+          "widthMm": 1864,
+          "heightMm": 1565,
+          "wheelbaseMm": 2785,
+          "seats": 5,
+          "powerKw": 160,
+          "torqueNm": null,
+          "topSpeedKmh": 160,
+          "wltpElecRangeKm": 556
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Scenic E-TECH",
+          "typeApprovalBase": "e2*2018/858*00018",
+          "variant": "RCBHE2J1EEA7K000B0",
+          "lengthMm": 4470,
+          "widthMm": 1864,
+          "heightMm": 1565,
+          "wheelbaseMm": 2785,
+          "seats": 5,
+          "powerKw": 160,
+          "torqueNm": null,
+          "topSpeedKmh": 170,
+          "wltpElecRangeKm": 556
+        }
+      ]
+    },
+    {
+      "catalogId": "renault-twingo-e-tech",
+      "brand": "RENAULT",
+      "model": "TWINGO E-TECH",
+      "catalogDims": {
+        "lengthMm": 3789,
+        "widthMm": 1737,
+        "heightMm": 1491,
+        "wheelbaseMm": 2493
+      },
+      "edCount": 1,
+      "tasCount": 1,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "RENAULT",
+          "commercialName": "TWINGO E-TECH ELECTRIC",
+          "typeApprovalBase": "e9*2018/858*11804",
+          "variant": "RBE",
+          "lengthMm": 3788,
+          "widthMm": 1737,
+          "heightMm": 1486,
+          "wheelbaseMm": 2492,
+          "seats": 4
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "TWINGO E-TECH",
+          "typeApprovalBase": "e9*2018/858*11804",
+          "variant": "RBE",
+          "lengthMm": 3788,
+          "widthMm": 1737,
+          "heightMm": 1486,
+          "wheelbaseMm": 2492,
+          "seats": 4,
+          "powerKw": 60,
+          "torqueNm": null,
+          "topSpeedKmh": 130,
+          "wltpElecRangeKm": 240
+        }
+      ]
+    },
+    {
+      "catalogId": "renault-austral",
+      "brand": "RENAULT",
+      "model": "AUSTRAL",
+      "catalogDims": {
+        "lengthMm": 4532,
+        "widthMm": 1843,
+        "heightMm": 1649,
+        "wheelbaseMm": 2667
+      },
+      "edCount": 3,
+      "tasCount": 7,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "RENAULT",
+          "commercialName": "AUSTRAL",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "HF1",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": 1620,
+          "wheelbaseMm": 2665,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "RENAULT",
+          "commercialName": "AUSTRAL",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "HH1",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": 1620,
+          "wheelbaseMm": 2665,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "RENAULT",
+          "commercialName": "AUSTRAL",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "HH2",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": 1620,
+          "wheelbaseMm": 2665,
+          "seats": 5
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Austral",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "RHNHF1BJ5U?3?00000",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": [
+            1620,
+            1625
+          ],
+          "wheelbaseMm": 2665,
+          "seats": 5,
+          "powerKw": 116,
+          "torqueNm": 270,
+          "topSpeedKmh": 174,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Austral",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "RHNHF1BF5U?2?00000",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": [
+            1620,
+            1625
+          ],
+          "wheelbaseMm": 2665,
+          "seats": 5,
+          "powerKw": 103,
+          "torqueNm": 260,
+          "topSpeedKmh": 174,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Austral",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "RHNHF1AF5U?1?00000",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": [
+            1620,
+            1625
+          ],
+          "wheelbaseMm": 2665,
+          "seats": 5,
+          "powerKw": 103,
+          "torqueNm": 260,
+          "topSpeedKmh": 174,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Austral",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "RHNHH???5W??100000",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": [
+            1620,
+            1625
+          ],
+          "wheelbaseMm": 2665,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": 205,
+          "topSpeedKmh": 174,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Austral",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "RHNHF1BJ5W?3?0000B",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": [
+            1620,
+            1625
+          ],
+          "wheelbaseMm": 2665,
+          "seats": 5,
+          "powerKw": 116,
+          "torqueNm": 270,
+          "topSpeedKmh": 180,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Austral",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "RHNHH???5W??10000B",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": [
+            1620,
+            1625
+          ],
+          "wheelbaseMm": 2665,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": 205,
+          "topSpeedKmh": 180,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Austral",
+          "typeApprovalBase": "e9*2018/858*30002",
+          "variant": "RHNHH???5X??10000B",
+          "lengthMm": 4505,
+          "widthMm": 1830,
+          "heightMm": [
+            1620,
+            1625
+          ],
+          "wheelbaseMm": 2665,
+          "seats": 5,
+          "powerKw": 96,
+          "torqueNm": 205,
+          "topSpeedKmh": 180,
+          "wltpElecRangeKm": null
+        }
+      ]
+    },
+    {
+      "catalogId": "renault-symbioz",
+      "brand": "RENAULT",
+      "model": "SYMBIOZ",
+      "catalogDims": {
+        "lengthMm": 4413,
+        "widthMm": 1797,
+        "heightMm": 1575,
+        "wheelbaseMm": 2638
+      },
+      "edCount": 1,
+      "tasCount": 5,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "RENAULT",
+          "commercialName": "SYMBIOZ",
+          "typeApprovalBase": "e2*2007/46*0684",
+          "variant": "DH2",
+          "lengthMm": 4412,
+          "widthMm": 1797,
+          "heightMm": 1567,
+          "wheelbaseMm": 2639,
+          "seats": 5
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Symbioz E-TECH",
+          "typeApprovalBase": "e2*2007/46*0684",
+          "variant": "RJBDH2N44WB32A500B",
+          "lengthMm": 4412,
+          "widthMm": 1797,
+          "heightMm": 1567,
+          "wheelbaseMm": 2639,
+          "seats": 5,
+          "powerKw": 69,
+          "torqueNm": 148,
+          "topSpeedKmh": 170,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Symbioz E-TECH",
+          "typeApprovalBase": "e2*2007/46*0684",
+          "variant": "RJBDH2N74XB16A500B",
+          "lengthMm": 4412,
+          "widthMm": 1797,
+          "heightMm": 1567,
+          "wheelbaseMm": 2639,
+          "seats": 5,
+          "powerKw": 80,
+          "torqueNm": 172,
+          "topSpeedKmh": 180,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Symbioz E-TECH",
+          "typeApprovalBase": "e2*2007/46*0684",
+          "variant": "RJBDH2N0BXB2?A500B",
+          "lengthMm": 4412,
+          "widthMm": 1797,
+          "heightMm": [
+            1567,
+            1576
+          ],
+          "wheelbaseMm": 2639,
+          "seats": 5,
+          "powerKw": 104,
+          "torqueNm": 245,
+          "topSpeedKmh": 180,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Symbioz E-TECH",
+          "typeApprovalBase": "e2*2007/46*0684",
+          "variant": "RJBDH2N74XB16A500C",
+          "lengthMm": 4412,
+          "widthMm": 1797,
+          "heightMm": 1567,
+          "wheelbaseMm": 2639,
+          "seats": 5,
+          "powerKw": 80,
+          "torqueNm": 172,
+          "topSpeedKmh": 180,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "RENAULT",
+          "commercialName": "Symbioz",
+          "typeApprovalBase": "e2*2007/46*0684",
+          "variant": "RJBDH2N0BXB2?A500C",
+          "lengthMm": 4412,
+          "widthMm": 1797,
+          "heightMm": 1567,
+          "wheelbaseMm": 2639,
+          "seats": 5,
+          "powerKw": 104,
+          "torqueNm": 245,
+          "topSpeedKmh": 180,
+          "wltpElecRangeKm": null
+        }
+      ]
+    },
+    {
+      "catalogId": "polestar-2",
+      "brand": "POLESTAR",
+      "model": "2",
+      "catalogDims": {
+        "lengthMm": 4606,
+        "widthMm": 1859,
+        "heightMm": 1479,
+        "wheelbaseMm": 2735
+      },
+      "edCount": 4,
+      "tasCount": 11,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "POLESTAR",
+          "commercialName": "2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSFE",
+          "lengthMm": 4606,
+          "widthMm": [
+            1859,
+            1891
+          ],
+          "heightMm": 1477,
+          "wheelbaseMm": 2735,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "POLESTAR",
+          "commercialName": "2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSFD",
+          "lengthMm": 4606,
+          "widthMm": [
+            1859,
+            1891
+          ],
+          "heightMm": 1477,
+          "wheelbaseMm": 2735,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "POLESTAR",
+          "commercialName": "2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSFF",
+          "lengthMm": 4606,
+          "widthMm": [
+            1859,
+            1891
+          ],
+          "heightMm": 1477,
+          "wheelbaseMm": 2735,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "POLESTAR",
+          "commercialName": "2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSEU",
+          "lengthMm": 4606,
+          "widthMm": [
+            1859,
+            1891
+          ],
+          "heightMm": 1477,
+          "wheelbaseMm": 2735,
+          "seats": 5
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2007/46*6834",
+          "variant": "VSED",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 300,
+          "torqueNm": 660,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 420
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSED",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": [
+            300,
+            350
+          ],
+          "torqueNm": null,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 428
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSEG",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 170,
+          "torqueNm": null,
+          "topSpeedKmh": 160,
+          "wltpElecRangeKm": 485
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSEC",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 165,
+          "torqueNm": null,
+          "topSpeedKmh": 160,
+          "wltpElecRangeKm": 405
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSEF",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 170,
+          "torqueNm": null,
+          "topSpeedKmh": 160,
+          "wltpElecRangeKm": 430
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSET",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 350,
+          "torqueNm": null,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 428
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSFE",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 220,
+          "torqueNm": null,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 585
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSFD",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 310,
+          "torqueNm": null,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 520
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSFF",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 350,
+          "torqueNm": null,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 520
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSFC",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": [
+            1475,
+            1482
+          ],
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 200,
+          "torqueNm": null,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 485
+        },
+        {
+          "source": "TAS",
+          "make": "POLESTAR",
+          "commercialName": "Polestar 2",
+          "typeApprovalBase": "e9*2018/858*11085",
+          "variant": "VSEU",
+          "lengthMm": 4606,
+          "widthMm": 1891,
+          "heightMm": 1477,
+          "wheelbaseMm": 2735,
+          "seats": 5,
+          "powerKw": 200,
+          "torqueNm": null,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": 485
+        }
+      ]
+    },
+    {
+      "catalogId": "polestar-5",
+      "brand": "POLESTAR",
+      "model": "5",
+      "catalogDims": {
+        "lengthMm": 5087,
+        "widthMm": 1979,
+        "heightMm": 1425,
+        "wheelbaseMm": 3054
+      },
+      "edCount": 2,
+      "tasCount": 0,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "POLESTAR",
+          "commercialName": "5",
+          "typeApprovalBase": "e9*2018/858*11792",
+          "variant": "AGA",
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1429,
+          "wheelbaseMm": 3054,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "POLESTAR",
+          "commercialName": "5",
+          "typeApprovalBase": "e9*2018/858*11792",
+          "variant": "AGC",
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1429,
+          "wheelbaseMm": 3054,
+          "seats": 5
+        }
+      ],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "mazda-mx-5",
+      "brand": "MAZDA",
+      "model": "MX-5",
+      "catalogDims": {
+        "lengthMm": 3915,
+        "widthMm": 1735,
+        "heightMm": 1225,
+        "wheelbaseMm": 2310
+      },
+      "edCount": 2,
+      "tasCount": 57,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "Mazda",
+          "commercialName": "MX-5",
+          "typeApprovalBase": "e5*2007/46*0069",
+          "variant": "6E7",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1230,
+            1235
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "Mazda",
+          "commercialName": "MX-5",
+          "typeApprovalBase": "e5*2007/46*0069",
+          "variant": "6EA",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1225,
+            1230
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.6",
+          "typeApprovalBase": null,
+          "variant": null,
+          "lengthMm": 3950,
+          "widthMm": 1675,
+          "heightMm": 1230,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": 66,
+          "torqueNm": 129,
+          "topSpeedKmh": 175,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.8",
+          "typeApprovalBase": null,
+          "variant": null,
+          "lengthMm": 3950,
+          "widthMm": 1675,
+          "heightMm": 1230,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": 96,
+          "torqueNm": 152,
+          "topSpeedKmh": 197,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.6",
+          "typeApprovalBase": "e2*70/156-93/81*0163",
+          "variant": null,
+          "lengthMm": 3950,
+          "widthMm": 1675,
+          "heightMm": 1230,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": 66,
+          "torqueNm": 129,
+          "topSpeedKmh": 175,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.8",
+          "typeApprovalBase": "e2*70/156-93/81*0163",
+          "variant": null,
+          "lengthMm": 3950,
+          "widthMm": 1675,
+          "heightMm": 1230,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": 96,
+          "torqueNm": 152,
+          "topSpeedKmh": 197,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.6",
+          "typeApprovalBase": "e11*70/156-96/79*0083",
+          "variant": "186",
+          "lengthMm": 3975,
+          "widthMm": 1680,
+          "heightMm": 1225,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": 81,
+          "torqueNm": 134,
+          "topSpeedKmh": 191,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.8",
+          "typeApprovalBase": "e11*70/156-96/79*0083",
+          "variant": "18P",
+          "lengthMm": 3975,
+          "widthMm": 1680,
+          "heightMm": 1225,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": 103,
+          "torqueNm": 162,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.6",
+          "typeApprovalBase": "e11*70/156-98/14*0083",
+          "variant": null,
+          "lengthMm": 3975,
+          "widthMm": 1680,
+          "heightMm": 1225,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": 81,
+          "torqueNm": 134,
+          "topSpeedKmh": 191,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.8",
+          "typeApprovalBase": "e11*70/156-98/14*0083",
+          "variant": null,
+          "lengthMm": 3975,
+          "widthMm": 1680,
+          "heightMm": 1225,
+          "wheelbaseMm": 2265,
+          "seats": 2,
+          "powerKw": [
+            102,
+            107
+          ],
+          "torqueNm": [
+            168,
+            170
+          ],
+          "topSpeedKmh": [
+            190,
+            208
+          ],
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.8",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "188",
+          "lengthMm": 3995,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 93,
+          "torqueNm": 167,
+          "topSpeedKmh": 200,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 2.0",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "18F",
+          "lengthMm": 3995,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 215,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 1.8   FL",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "188",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 93,
+          "torqueNm": 167,
+          "topSpeedKmh": 198,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 2.0       FL",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "18F",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": [
+            194,
+            218
+          ],
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5   FL",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "18F",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 217,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL II",
+          "typeApprovalBase": "e11*70/156-2007/37*0202",
+          "variant": "A882",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 93,
+          "torqueNm": 167,
+          "topSpeedKmh": 198,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL II",
+          "typeApprovalBase": "e11*70/156-2007/37*0202",
+          "variant": "A8F2",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 217,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL II",
+          "typeApprovalBase": "e11*70/156-2007/37*0202",
+          "variant": "A8F6",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 218,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL II",
+          "typeApprovalBase": "e11*70/156-2007/37*0202",
+          "variant": "A8F8",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 194,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL III",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A882",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 93,
+          "torqueNm": 167,
+          "topSpeedKmh": 198,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL III",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A8F2",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 217,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL III",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A8F6",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 218,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL III",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A8F8",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 194,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL lll",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A882",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 93,
+          "torqueNm": 167,
+          "topSpeedKmh": 198,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL IIl",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A8F2",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 217,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL IIl",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A8F6",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 218,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  FL IIl",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A8F8",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 194,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  1.8",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A882",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 93,
+          "torqueNm": 167,
+          "topSpeedKmh": 198,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5  2.0",
+          "typeApprovalBase": "e11*70/156-2001/116*0202",
+          "variant": "A8F6",
+          "lengthMm": 4020,
+          "widthMm": 1720,
+          "heightMm": [
+            1245,
+            1255
+          ],
+          "wheelbaseMm": 2330,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 188,
+          "topSpeedKmh": 218,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 SkyG 131",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6EA61W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 96,
+          "torqueNm": 150,
+          "topSpeedKmh": 204,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 SkyG 160",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E761W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1225,
+            1230
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 200,
+          "topSpeedKmh": 214,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 SkyG 160",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E764W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1225,
+            1230
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 200,
+          "topSpeedKmh": 214,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 131",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6EA61W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 96,
+          "torqueNm": 150,
+          "topSpeedKmh": 204,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 160",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E761W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1225,
+            1230
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 200,
+          "topSpeedKmh": 214,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 160",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E764W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1225,
+            1230
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 200,
+          "topSpeedKmh": 214,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 RF 131",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6EA62W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1230,
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 96,
+          "torqueNm": 150,
+          "topSpeedKmh": 203,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 RF 160",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E762W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1230,
+            1235
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 200,
+          "topSpeedKmh": 215,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 RF 160",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E763W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1230,
+            1235
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 200,
+          "topSpeedKmh": 215,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 RF 160 AT",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E783W1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": [
+            1230,
+            1235
+          ],
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 118,
+          "torqueNm": 200,
+          "topSpeedKmh": 194,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 132",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6EA6AW1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 97,
+          "torqueNm": 152,
+          "topSpeedKmh": 204,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 184",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E76AW1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1230,
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 135,
+          "torqueNm": 205,
+          "topSpeedKmh": 219,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "MAZDA",
+          "commercialName": "MX-5 184",
+          "typeApprovalBase": "e11*2007/46*2661",
+          "variant": "6E76DW1",
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1230,
+          "wheelbaseMm": 2310,
+          "seats": 2,
+          "powerKw": 135,
+          "torqueNm": 205,
+          "topSpeedKmh": 219,
+          "wltpElecRangeKm": null
+        }
+      ]
+    },
+    {
+      "catalogId": "mazda-cx-80",
+      "brand": "MAZDA",
+      "model": "CX-80",
+      "catalogDims": {
+        "lengthMm": 4995,
+        "widthMm": 1890,
+        "heightMm": 1713,
+        "wheelbaseMm": 3120
+      },
+      "edCount": 2,
+      "tasCount": 0,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "Mazda",
+          "commercialName": "CX-80",
+          "typeApprovalBase": "e13*2018/858*00760",
+          "variant": "4CC",
+          "lengthMm": 4995,
+          "widthMm": 1890,
+          "heightMm": 1710,
+          "wheelbaseMm": 3120,
+          "seats": [
+            6,
+            7
+          ]
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "Mazda",
+          "commercialName": "CX-80",
+          "typeApprovalBase": "e13*2018/858*00760",
+          "variant": "4AC",
+          "lengthMm": 4995,
+          "widthMm": 1890,
+          "heightMm": 1710,
+          "wheelbaseMm": 3120,
+          "seats": [
+            6,
+            7
+          ]
+        }
+      ],
       "tasVariants": []
     }
   ]
