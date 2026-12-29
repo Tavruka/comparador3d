@@ -116,8 +116,26 @@ function isVersionToken(token: string, index: number, tokens: string[]): boolean
  * modelo diferente (CROSS, PLUS como parte do nome P7+, FASTBACK) ficam no base.
  */
 const MODEL_SUFFIX_DISTINGUISHERS = new Set([
-  'CROSS', 'FASTBACK', 'TOURING', 'SW', 'CC', 'CABRIO', 'COUPE', 'GRAND', 'SPACE',
+  'CROSS', 'FASTBACK', 'TOURING', 'SW', 'CC', 'CABRIO', 'COUPE', 'GRAND', 'SPACE', 'LAND', 'CRUISER',
 ]);
+
+// Modelos base conhecidos de 2 tokens (quando aparecem no início).
+const TWO_TOKEN_BASES = new Set([
+  'C HR', 'S CROSS', 'V CROSS', 'X CROSS', 'E CROSS', 'LAND CRUISER', 'MODEL Y', 'MODEL 3', 'MODEL S', 'MODEL X',
+]);
+
+function isBaseContinuation(token: string, baseTokens: string[], versionTokens: string[]): boolean {
+  if (versionTokens.length > 0) return false;
+  if (baseTokens.length === 0) return false;
+  // "C HR" => HR continua o nome base
+  const joined = [...baseTokens, token].join(' ');
+  if (TWO_TOKEN_BASES.has(joined)) return true;
+  // Se base é 1 token curto (C, S, V, X, E) e próximo é letras puras curtas, provável continuação (C-HR)
+  if (baseTokens.length === 1 && baseTokens[0].length <= 2 && /^[A-Z]{1,3}$/.test(token)) return true;
+  // Série BMW "SERIE 3" etc
+  if (baseTokens[0] === 'SERIE' && /^\d+$/.test(token) && baseTokens.length === 1) return true;
+  return false;
+}
 
 export function splitBaseAndVersion(modelRaw: string | null | undefined, brandRaw?: string | null | undefined): { baseTokens: string[]; versionTokens: string[]; model: string } {
   const model = stripBrandPrefix(modelRaw, brandRaw);
@@ -129,40 +147,24 @@ export function splitBaseAndVersion(modelRaw: string | null | undefined, brandRa
 
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
-    // Primeiro token é sempre base (IX3, I7, YARIS, ACEMAN, G9, C-HR, etc.)
-    if (i === 0) {
-      baseTokens.push(t);
-      continue;
-    }
-    // Sufixos que distinguem modelo diferente ficam no base.
-    if (MODEL_SUFFIX_DISTINGUISHERS.has(t)) {
-      // "YARIS CROSS" => CROSS distingue modelo; "SERIE 5 TOURING"? TOURING distingue.
-      // Mas cuidado: "GRAND COUPE"? 
-      baseTokens.push(t);
-      continue;
-    }
-    // "P7+" foi normalizado para "P7" + ? normText keeps '+' as char but we replaced non A-Z0-9+ with space => "P7+" stays as "P7+"
-    if (t.includes('+')) {
-      // Ex.: "P7+" como token único não chega aqui porque já seria token 0; "G9+" idem.
-      // Se aparecer como segundo token, é distinguidor de modelo.
-      baseTokens.push(t);
-      continue;
-    }
-    if (isVersionToken(t, i, tokens)) {
-      versionTokens.push(t);
-      continue;
-    }
-    // Token alfanumérico desconhecido após base: se o base já tem um "nome principal",
-    // e o token parece parte do nome (ex.: "MODEL Y"? não comum) tratamos como base
-    // quando curto e não puramente numérico? Para segurança, tokens não reconhecidos
-    // após o primeiro vão para versão apenas se número; senão ficam no base.
-    // Ex.: "C HR" -> after C, HR é parte do nome? but C-HR normaliza para "C HR".
-    // Melhor: se o base tem só 1 token e este parece continuação do nome (letras, sem número), junta ao base.
-    if (/^[A-Z]+$/.test(t) && baseTokens.length <= 2 && versionTokens.length === 0) {
-      baseTokens.push(t);
-    } else {
-      versionTokens.push(t);
-    }
+    if (i === 0) { baseTokens.push(t); continue; }
+    if (MODEL_SUFFIX_DISTINGUISHERS.has(t)) { baseTokens.push(t); continue; }
+    if (t.includes('+')) { baseTokens.push(t); continue; }
+    if (isBaseContinuation(t, baseTokens, versionTokens)) { baseTokens.push(t); continue; }
+    if (isVersionToken(t, i, tokens)) { versionTokens.push(t); continue; }
+    // Token alfanumérico tipo XDRIVE20I / M50I / SDRIVE18I / EDRIVE40 => versão
+    if (/^(XDRIVE|SDRIVE|EDRIVE)?\d{2,3}[A-Z]*$/i.test(t) && baseTokens.length >= 1) { versionTokens.push(t); continue; }
+    if (/^M\d{2,3}[A-Z]*$/i.test(t) && baseTokens.length >= 1) { versionTokens.push(t); continue; }
+    // Tokens desconhecidos após versão conhecida: versão/equipamento
+    if (versionTokens.length > 0) { versionTokens.push(t); continue; }
+    // Token de letras puro depois de base de 1-2 tokens: se parece trim/equipamento (TECH, DRIVE, ACTIVE, SPORT etc) vai para versão
+    const EQUIP_TOKENS = new Set(['TECH','DRIVE','ACTIVE','SPORT','PLUS','PRO','MAX','STYLE','LINE','URBAN','ELEGANCE','GR','GT','BUSINESS','COMFORT','LUXURY','PREMIUM','EXCLUSIVE','ADVANCE','DYNAMIC','LIMITED','LAUNCH','EDITION','FIRST','ONE','COOPER','JCW','FAVOURED','TWIN','MOTOR','PERFORMANCE','LONG','RANGE','STANDARD','CONCEPT','INSPIRATION','MOTION','ELITE','PRIME','EXPERIENCE']);
+    if (EQUIP_TOKENS.has(t)) { versionTokens.push(t); continue; }
+    // Por defeito: se já temos base >=2 tokens, tratar como versão/trim
+    if (baseTokens.length >= 2) { versionTokens.push(t); continue; }
+    // base com 1 token e token curto de letras: pode ser parte do nome (ex: COROLLA CROSS já tratado; "SERIES"?)
+    if (/^[A-Z]+$/.test(t) && t.length <= 4) { baseTokens.push(t); continue; }
+    versionTokens.push(t);
   }
 
   return { baseTokens, versionTokens, model };
