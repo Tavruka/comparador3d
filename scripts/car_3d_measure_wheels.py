@@ -27,7 +27,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out", required=True)
     p.add_argument("--height-mm", type=float, required=True, help="Altura do veículo (identity.dimensions_mm.height_mm).")
     p.add_argument("--min-confidence", type=float, default=0.65)
-    p.add_argument("--force", action="store_true", help="Grava medições mesmo com confiança baixa.")
+    p.add_argument(
+        "--force",
+        action="store_true",
+        help="Ignorado: confiança baixa pára sempre e mostra as medições.",
+    )
     return p.parse_args(argv)
 
 
@@ -90,10 +94,12 @@ def main() -> None:
     out.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"ok": True, "out": str(out), **doc}, ensure_ascii=False))
 
-    if conf_score < args.min_confidence and not args.force:
+    if args.force:
+        print("[measure-wheels] --force ignorado: confiança baixa não autoriza um raio.", flush=True)
+    if conf_score < args.min_confidence:
         raise SystemExit(
             f"Confiança da medição de rodas insuficiente ({conf_score} < {args.min_confidence}): {issues}. "
-            "Corrigir deteção ou passar --wheel-radius manualmente; não usar valor automático."
+            f"Medições: {json.dumps(doc, ensure_ascii=False)}"
         )
 
 

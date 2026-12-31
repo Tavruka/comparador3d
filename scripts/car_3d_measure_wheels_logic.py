@@ -47,7 +47,9 @@ def assess_confidence(
         per_ok, per_issue = validate_radius_against_height(est, height_mm)
         if not per_ok and per_issue:
             issues.append(f"{k}_{per_issue}")
-        if est < 0.22 or est > 0.48:
+        if est <= 0.0:
+            issues.append(f"{k}_radius_detect_failed")
+        elif est < 0.22 or est > 0.48:
             issues.append(f"{k}_radius_abs_out_of_range={est:.4f}")
 
     wb = float(det.get("wheelbase", 0))
@@ -58,6 +60,7 @@ def assess_confidence(
     score -= min(0.5, spread * 4.0)
     score -= 0.2 * len([i for i in issues if "radius_too_large" in i or "height" in i])
     score -= 0.12 * len([i for i in issues if "out_of_range" in i])
+    score -= 0.25 * len([i for i in issues if "detect_failed" in i])
     score = max(0.0, min(1.0, score))
     level = "high" if score >= 0.75 else ("medium" if score >= 0.55 else "low")
     return round(score, 4), level, issues

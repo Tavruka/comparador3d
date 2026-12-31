@@ -25,7 +25,10 @@ print("ok")
 import sys
 sys.path.insert(0, "scripts")
 from car_3d_wheel_radius_detect import self_test_synthetic_wheel_well
-self_test_synthetic_wheel_well()
+rep = self_test_synthetic_wheel_well()
+assert rep["z_top_tire_m"] > 0.60, rep
+assert abs(rep["est_radius_m"] - 0.34) < 0.03, rep
+assert rep["legacy_radius_m"] > 0.38, rep
 print("ok")
 `;
     const r = spawnSync(py, ["-c", code], { cwd: ROOT, encoding: "utf-8" });

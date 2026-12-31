@@ -203,8 +203,6 @@ def detect_wheel_geometry(body: bpy.types.Object, forced_radius: float) -> dict[
 
         side_tuple = [Point3(p.x, p.y, p.z) for p in side_pts]
         est_r, radius_meta = estimate_corner_tire_radius(side_tuple, y_axle, x_min_wheel, x_outer)
-        if est_r <= 0.0:
-            est_r = 0.34
         est_r_clamped = clamp_radius(est_r)
         auto_radii.append(est_r_clamped)
 
@@ -230,9 +228,12 @@ def detect_wheel_geometry(body: bpy.types.Object, forced_radius: float) -> dict[
         radius = forced_radius
         radius_source = "cli"
     else:
-        radius = sum(auto_radii) / len(auto_radii)
-        radius = max(0.28, min(0.44, radius))
-        radius_source = "autodetect"
+        if any(r <= 0.0 for r in auto_radii):
+            radius = 0.0
+            radius_source = "autodetect_failed"
+        else:
+            radius = sum(auto_radii) / len(auto_radii)
+            radius_source = "autodetect"
 
     return {
         "y_front": y_front,
@@ -1467,6 +1468,11 @@ def main() -> None:
     body = import_body_glb(input_path)
     detection = detect_wheel_geometry(body, args.wheel_radius)
     radius = float(detection["radius"])
+    if radius <= 0.0:
+        raise SystemExit(
+            "Deteção do raio do pneu falhou; medições: "
+            + json.dumps(detection.get("corners_raw", {}), ensure_ascii=False)
+        )
     tire_width = float(args.tire_width)
     wheel_inset = float(args.wheel_inset)
     corners = detection["corners"]
