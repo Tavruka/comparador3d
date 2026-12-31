@@ -521,9 +521,17 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
 
     // 2) Match TAS estrito: SO funde dados TAS (binario, consumos, balancos) quando variant
     //    E motorizacao coincidem (evita leak gasolina -> PHEV/EV).
-    const chosenVariant = edMatch?.variant || rdwVariantTrusted || null;
+    //    Em `ta_only` com diagnóstico confirmado, o eDatenblatt só tem outra variante da mesma
+    //    TA (ex.: kia-seltos-sport: diagnóstico C5P12, eDatenblatt C5P14): não herdar dados
+    //    dependentes dessa variante; a TAS estrita passa a usar a variante confirmada.
+    const variantMismatch = rdwDiagnosisActive && rdwDiagConfirmed && edMethod === 'ta_only'
+      && !!rdwVariantTrusted && !!edMatch?.variant && edMatch.variant !== rdwVariantTrusted;
+    const edData = variantMismatch ? null : edMatch;
+    const chosenVariant = variantMismatch
+      ? rdwVariantTrusted
+      : (edMatch?.variant || rdwVariantTrusted || null);
     const chosenTaBase = taBase || edMatch?.typeApprovalBase || '';
-    const chosenPt = edMatch ? classifyEdPowertrain(edMatch) : targetPt;
+    const chosenPt = edData ? classifyEdPowertrain(edData) : targetPt;
 
     let tasStrictMatch: AstraTasRecord | null = null;
     if (chosenTaBase && chosenVariant) {
@@ -535,9 +543,9 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
 
     // Balancos sao geometricos (nao dependem de binario/consumo), mas ainda assim exigem variant exata
     // ou mesmo typeApprovalBase com comprimento igual a Â±5 mm.
-    let tasRearOverhang: RangeOrNum = edMatch?.rearOverhangMm ?? tasStrictMatch?.rearOverhangMm ?? null;
-    if (tasRearOverhang == null && chosenTaBase && edMatch) {
-      const edLen = numVal(edMatch.lengthMm);
+    let tasRearOverhang: RangeOrNum = edData?.rearOverhangMm ?? tasStrictMatch?.rearOverhangMm ?? null;
+    if (tasRearOverhang == null && chosenTaBase && edData) {
+      const edLen = numVal(edData.lengthMm);
       const geo = (tasByTa.get(chosenTaBase) || []).find(
         (c) => c.rearOverhangMm != null && edLen != null && Math.abs((numVal(c.lengthMm) ?? -9999) - edLen) <= 5,
       );
@@ -552,9 +560,9 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
       ['heightMm', 'heightMm'],
       ['wheelbaseMm', 'wheelbaseMm'],
     ];
-    if (edMatch) {
+    if (edData) {
       for (const [k] of dimPairs) {
-        const aVal = edMatch[k];
+        const aVal = edData[k];
         const rVal = rdw?.dimensionsMm?.[k] ?? null;
         const dRdw = deltaFromRangeOrNum(aVal, rVal);
         if (dRdw != null && Math.abs(dRdw) > 10 && rVal != null) {
@@ -573,17 +581,17 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
     const isHybridPt = chosenPt === 'PHEV' || chosenPt === 'HEV';
     const rdwDiagConfirmedHybrid = isHybridPt && !manualReference && rdwDiag?.state === 'confirmado';
     const wltpFuelL100 = rdwDiagConfirmedHybrid ? null : (isPhev
-      ? (edMatch?.wltpWeightedFuelL100 ?? null)
-      : (edMatch?.wltpFuelL100 ?? tasStrictMatch?.wltpFuelL100 ?? null));
+      ? (edData?.wltpWeightedFuelL100 ?? null)
+      : (edData?.wltpFuelL100 ?? tasStrictMatch?.wltpFuelL100 ?? null));
     const wltpCo2Gkm = rdwDiagConfirmedHybrid ? null : (isPhev
-      ? (edMatch?.wltpWeightedCo2Gkm ?? null)
-      : (edMatch?.wltpCo2Gkm ?? tasStrictMatch?.wltpCo2Gkm ?? null));
+      ? (edData?.wltpWeightedCo2Gkm ?? null)
+      : (edData?.wltpCo2Gkm ?? tasStrictMatch?.wltpCo2Gkm ?? null));
     const wltpElecRangeKm = rdwDiagConfirmedHybrid ? null : (isPhev
-      ? (edMatch?.wltpPhevRangeKm ?? null)
-      : (edMatch?.wltpElecRangeKm ?? tasStrictMatch?.wltpElecRangeKm ?? null));
+      ? (edData?.wltpPhevRangeKm ?? null)
+      : (edData?.wltpElecRangeKm ?? tasStrictMatch?.wltpElecRangeKm ?? null));
     const wltpElecWhKm = rdwDiagConfirmedHybrid ? null : (isPhev
-      ? (edMatch?.wltpPhevElecWhKm ?? null)
-      : (edMatch?.wltpElecWhKm ?? tasStrictMatch?.wltpElecWhKm ?? null));
+      ? (edData?.wltpPhevElecWhKm ?? null)
+      : (edData?.wltpElecWhKm ?? tasStrictMatch?.wltpElecWhKm ?? null));
 
     reportRows.push({
       id,
@@ -594,13 +602,13 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
       tasStrictVariantMatched: !!tasStrictMatch,
       typeApprovalBase: chosenTaBase || null,
       matchedName: edMatch?.commercialName || null,
-      matchedVariant: edMatch?.variant || null,
+      matchedVariant: edData?.variant || null,
       dimensionsMm: {
-        astra: edMatch ? {
-          lengthMm: edMatch.lengthMm,
-          widthMm: edMatch.widthMm,
-          heightMm: edMatch.heightMm,
-          wheelbaseMm: edMatch.wheelbaseMm,
+        astra: edData ? {
+          lengthMm: edData.lengthMm,
+          widthMm: edData.widthMm,
+          heightMm: edData.heightMm,
+          wheelbaseMm: edData.wheelbaseMm,
           frontOverhangMm: tasStrictMatch?.frontOverhangMm ?? null,
           rearOverhangMm: tasRearOverhang,
         } : null,
@@ -609,23 +617,23 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
       },
       conflicts,
       extras: {
-        axleTrack1Mm: edMatch?.axleTrack1Mm ?? tasStrictMatch?.axleTrack1Mm ?? null,
-        axleTrack2Mm: edMatch?.axleTrack2Mm ?? tasStrictMatch?.axleTrack2Mm ?? null,
-        frontalAreaM2: edMatch?.frontalAreaM2 ?? null,
+        axleTrack1Mm: edData?.axleTrack1Mm ?? tasStrictMatch?.axleTrack1Mm ?? null,
+        axleTrack2Mm: edData?.axleTrack2Mm ?? tasStrictMatch?.axleTrack2Mm ?? null,
+        frontalAreaM2: edData?.frontalAreaM2 ?? null,
         torqueNm: rdwDiagConfirmedHybrid ? null : (tasStrictMatch?.torqueNm ?? null),
         wltpFuelL100,
         wltpCo2Gkm,
         wltpElecWhKm,
         wltpElecRangeKm,
-        wltpElecRangeCityKm: edMatch?.wltpElecRangeCityKm ?? null,
-        euroLevel: edMatch?.euroLevel ?? tasStrictMatch?.euroLevel ?? null,
-        towingBrakedKg: edMatch?.towingBrakedKg ?? tasStrictMatch?.towingBrakedKg ?? null,
-        towingUnbrakedKg: edMatch?.towingUnbrakedKg ?? tasStrictMatch?.towingUnbrakedKg ?? null,
+        wltpElecRangeCityKm: edData?.wltpElecRangeCityKm ?? null,
+        euroLevel: edData?.euroLevel ?? tasStrictMatch?.euroLevel ?? null,
+        towingBrakedKg: edData?.towingBrakedKg ?? tasStrictMatch?.towingBrakedKg ?? null,
+        towingUnbrakedKg: edData?.towingUnbrakedKg ?? tasStrictMatch?.towingUnbrakedKg ?? null,
       },
       ...(manualReference ? { manualReference: true as const } : {}),
     });
 
-    if (edMatch) {
+    if (edData) {
       astraDbRows.push({
         id,
         brand,
@@ -633,48 +641,48 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
         source: 'astra_ogd',
         matchMethod: edMethod,
         powertrain: chosenPt,
-        matchedName: edMatch.commercialName,
+        matchedName: edData.commercialName,
         typeApprovalBase: chosenTaBase || null,
-        variant: edMatch.variant,
+        variant: edData.variant,
         dimensionsMm: {
-          lengthMm: edMatch.lengthMm,
-          widthMm: edMatch.widthMm,
-          heightMm: edMatch.heightMm,
-          wheelbaseMm: edMatch.wheelbaseMm,
+          lengthMm: edData.lengthMm,
+          widthMm: edData.widthMm,
+          heightMm: edData.heightMm,
+          wheelbaseMm: edData.wheelbaseMm,
           frontOverhangMm: tasStrictMatch?.frontOverhangMm ?? null,
           rearOverhangMm: tasRearOverhang,
-          axleTrack1Mm: edMatch.axleTrack1Mm ?? tasStrictMatch?.axleTrack1Mm ?? null,
-          axleTrack2Mm: edMatch.axleTrack2Mm ?? tasStrictMatch?.axleTrack2Mm ?? null,
+          axleTrack1Mm: edData.axleTrack1Mm ?? tasStrictMatch?.axleTrack1Mm ?? null,
+          axleTrack2Mm: edData.axleTrack2Mm ?? tasStrictMatch?.axleTrack2Mm ?? null,
         },
         precisionMm: 1,
         massKg: {
-          runningOrderKg: edMatch.runningOrderKg,
-          actualMassKg: edMatch.actualMassKg,
-          maxPermissibleKg: edMatch.maxMassKg,
+          runningOrderKg: edData.runningOrderKg,
+          actualMassKg: edData.actualMassKg,
+          maxPermissibleKg: edData.maxMassKg,
         },
-        doors: edMatch.doors,
-        seats: edMatch.seats,
-        topSpeedKmh: edMatch.topSpeedKmh,
+        doors: edData.doors,
+        seats: edData.seats,
+        topSpeedKmh: edData.topSpeedKmh,
         powerKw: rdwDiagConfirmedHybrid ? { iceKw: null, evKw: null, continuousKw: null } : {
-          iceKw: edMatch.powerIceKw,
-          evKw: edMatch.powerEvKw,
-          continuousKw: edMatch.continuousPowerKw,
+          iceKw: edData.powerIceKw,
+          evKw: edData.powerEvKw,
+          continuousKw: edData.continuousPowerKw,
         },
         torqueNm: rdwDiagConfirmedHybrid ? null : (tasStrictMatch?.torqueNm ?? null),
-        frontalAreaM2: edMatch.frontalAreaM2,
+        frontalAreaM2: edData.frontalAreaM2,
         wltp: {
           fuelL100: wltpFuelL100,
           co2Gkm: wltpCo2Gkm,
           elecWhKm: wltpElecWhKm,
           elecRangeKm: wltpElecRangeKm,
-          elecRangeCityKm: rdwDiagConfirmedHybrid ? null : edMatch.wltpElecRangeCityKm,
+          elecRangeCityKm: rdwDiagConfirmedHybrid ? null : edData.wltpElecRangeCityKm,
         },
         towingKg: {
-          braked: edMatch.towingBrakedKg ?? tasStrictMatch?.towingBrakedKg ?? null,
-          unbraked: edMatch.towingUnbrakedKg ?? tasStrictMatch?.towingUnbrakedKg ?? null,
+          braked: edData.towingBrakedKg ?? tasStrictMatch?.towingBrakedKg ?? null,
+          unbraked: edData.towingUnbrakedKg ?? tasStrictMatch?.towingUnbrakedKg ?? null,
         },
-        euroLevel: edMatch.euroLevel ?? tasStrictMatch?.euroLevel ?? null,
-        sourceLastMod: edMatch.latestLastMod,
+        euroLevel: edData.euroLevel ?? tasStrictMatch?.euroLevel ?? null,
+        sourceLastMod: edData.latestLastMod,
       });
     }
   }

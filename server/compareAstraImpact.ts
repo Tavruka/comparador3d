@@ -2,8 +2,8 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { confirmedRdwIdentity } from "./crossCheckAstra.ts";
-import type { CrossCheckRow } from "./crossCheckAstra.ts";
-import { buildCatalogData, loadRdwConfirmed, resolvePaths } from "./publishCatalog.ts";
+import type { CrossCheckRow, RdwRecord } from "./crossCheckAstra.ts";
+import { buildCatalogData, buildPublicCatalogEntries, loadRdwConfirmed, resolvePaths } from "./publishCatalog.ts";
 import type { CatalogEntryJson } from "./publishCatalog.ts";
 
 type Any = Record<string, any>;
@@ -265,11 +265,25 @@ function main() {
   const rdwConfirmed = loadRdwConfirmed(p.rdwDiagnosis) ?? {};
 
   // Próxima publicação calculada em memória (não escreve o catálogo público nem fontes).
+  // A verificação das dimensões só existe no catálogo público (buildPublicCatalogEntries),
+  // por isso o "depois" usa também essa projeção em memória.
   const next = buildCatalogData({ root, now: generatedAt });
+  const rdwList = readJson<RdwRecord[]>(p.rdw);
+  const nextPublic = buildPublicCatalogEntries(next.entries, rdwList, next.report.rows, rdwConfirmed);
   const nextRows = new Map<string, CrossCheckRow>(next.report.rows.map((r) => [r.id, r]));
   const nextById = new Map<string, CatalogEntryJson>(next.entries.map((e) => [e.id, e]));
+  const nextPublicById = new Map<string, CatalogEntryJson>(nextPublic.map((e) => [e.id, e]));
 
   const publishedEntries = readJson<CatalogEntryJson[]>(path.join(root, "data/sources/merged-local.json"));
+  // O catálogo público publicado tem o `verification` efetivamente servido; usar como
+  // baseline quando existe (as restantes colunas coincidem com merged-local).
+  let publishedPublicEntries: CatalogEntryJson[] = [];
+  try {
+    publishedPublicEntries = readJson<CatalogEntryJson[]>(path.join(root, "public/data/veiculos-abertos.json"));
+  } catch {
+    publishedPublicEntries = [];
+  }
+  const baselineEntries = publishedPublicEntries.length > 0 ? publishedPublicEntries : publishedEntries;
   let publishedRows: CrossCheckRow[] = [];
   try {
     publishedRows = readJson<{ rows?: CrossCheckRow[] }>(
@@ -283,10 +297,10 @@ function main() {
 
   const changes: EntryChange[] = [];
   const seen = new Set<string>();
-  for (const pub of publishedEntries) {
+  for (const pub of baselineEntries) {
     const id = pub.id;
     seen.add(id);
-    const afterEntry = nextById.get(id);
+    const afterEntry = nextPublicById.get(id) ?? nextById.get(id);
     const diagnosis = rdwConfirmed[id];
     const change = buildChange({
       id,
@@ -301,6 +315,7 @@ function main() {
   }
   for (const entry of next.entries) {
     if (seen.has(entry.id)) continue;
+    const afterEntry = nextPublicById.get(entry.id) ?? entry;
     const diagnosis = rdwConfirmed[entry.id];
     const change = buildChange({
       id: entry.id,
@@ -309,7 +324,7 @@ function main() {
       diagnosisState: diagnosis?.state ?? null,
       isConfirmed: diagnosis?.state === "confirmado",
       before: snapshot(undefined, undefined),
-      after: snapshot(entry, nextRows.get(entry.id)),
+      after: snapshot(afterEntry, nextRows.get(entry.id)),
     });
     if (change.diffs.length > 0) changes.push(change);
   }
@@ -323,7 +338,7 @@ function main() {
     const identity = confirmedRdwIdentity(diagnosis);
     const existing = changeById.get(id);
     const pub = publishedById.get(id);
-    const afterEntry = nextById.get(id);
+    const afterEntry = nextPublicById.get(id) ?? nextById.get(id);
     const base: EntryChange = existing ?? buildChange({
       id,
       brand: String(pub?.brand ?? afterEntry?.brand ?? ""),
@@ -350,7 +365,9 @@ function main() {
     } else if (outcome === "change") {
       note = "Alteração de dados sem ganho/perda de correspondência.";
     } else if (!sameIdentity) {
-      note = `TA do diagnóstico v2 (${identity.typeApprovalBase ?? "—"}); ASTRA só tem correspondência ${base.after.method} com variante ${base.after.matchedVariant ?? "—"} (diagnóstico indica ${identity.variant ?? "—"}).`;
+      note = base.after.method === "ta_only" && base.after.matchedVariant == null
+        ? `TA do diagnóstico v2 (${identity.typeApprovalBase ?? "—"}); o eDatenblatt só tem outra variante da mesma TA, por isso o match fica ta_only sem herdar dados dessa variante (diagnóstico indica ${identity.variant ?? "—"}).`
+        : `TA do diagnóstico v2 (${identity.typeApprovalBase ?? "—"}); ASTRA só tem correspondência ${base.after.method} com variante ${base.after.matchedVariant ?? "—"} (diagnóstico indica ${identity.variant ?? "—"}).`;
     }
     return {
       ...base,
@@ -363,11 +380,11 @@ function main() {
   const publishedLosses = changes.filter((c) => c.losses.length > 0);
   const summary = {
     generatedAt,
-    baseline: "data/sources/merged-local.json + data/sources/astra-cross-report-public.json (já publicado)",
-    next: "buildCatalogData em memória (sem escrever o catálogo público)",
-    totalCatalog: publishedEntries.length,
+    baseline: "public/data/veiculos-abertos.json + data/sources/merged-local.json + data/sources/astra-cross-report-public.json (já publicado)",
+    next: "buildCatalogData + buildPublicCatalogEntries em memória (sem escrever o catálogo público)",
+    totalCatalog: baselineEntries.length,
     changed: changes.length,
-    unchanged: publishedEntries.length - changes.length,
+    unchanged: baselineEntries.length - changes.length,
     confirmedCount: confirmed.length,
     confirmedWithGains: confirmed.filter((c) => c.gains.length > 0).length,
     confirmedWithLosses: confirmed.filter((c) => c.losses.length > 0).length,
@@ -375,7 +392,7 @@ function main() {
     losingPublishedData: publishedLosses.length,
     note:
       "Comparação entre o catálogo já publicado e a próxima publicação calculada em memória com a Fase 2 corrigida. " +
-      "Não publica nem altera o catálogo público. Confirmados usam TA/variante do diagnóstico v2; não confirmados não usam fallback de nome (ficam unmatched); referências manuais mantêm prioridade.",
+      "Não publica nem altera o catálogo público. Confirmados usam TA/variante do diagnóstico v2; não confirmados não usam fallback de nome (ficam unmatched); referências manuais mantêm prioridade; em ta_only com variante diferente não se herdam dados dependentes dessa variante; a verificação das dimensões usa só confirmedFields do diagnóstico (nunca o rdw.json antigo).",
   };
 
   const report = { summary, confirmed, publishedLosses, changes };
@@ -390,7 +407,7 @@ function main() {
   lines.push("");
   lines.push(`Gerado: ${summary.generatedAt}`);
   lines.push("");
-  lines.push("Comparação entre o catálogo já publicado (`data/sources/merged-local.json`) e a próxima publicação calculada em memória; **não publica** nem altera o catálogo público.");
+  lines.push("Comparação entre o catálogo já publicado (`public/data/veiculos-abertos.json`, `data/sources/merged-local.json` e `data/sources/astra-cross-report-public.json`) e a próxima publicação calculada em memória (`buildCatalogData` + `buildPublicCatalogEntries`); **não publica** nem altera o catálogo público.");
   lines.push("");
   lines.push("## Resumo");
   lines.push("");

@@ -1,6 +1,17 @@
 ﻿import { test } from "node:test";
 import assert from "node:assert/strict";
-import { catalogModelForQuery, evalGroup, decideState, confirmedFieldsFrom, type CatalogCar, type CandidateGroup } from "../server/diagnoseRdwVariants.ts";
+import {
+  catalogModelForQuery,
+  evalGroup,
+  decideState,
+  confirmedFieldsFrom,
+  buildDiagnosisSummary,
+  DIAGNOSIS_SUMMARY_NOTE,
+  type CatalogCar,
+  type CandidateGroup,
+  type CarDiagnosis,
+  type GroupEval,
+} from "../server/diagnoseRdwVariants.ts";
 
 function group(overrides: Partial<CandidateGroup>): CandidateGroup {
   return {
@@ -139,4 +150,71 @@ test("só geração antiga => so_geracao_antiga", () => {
   const evOld = evalGroup(car, oldGen);
   const d = decideState(car, [evOld], { truncated: false, fetchError: null, totalRows: 1 });
   assert.equal(d.state, "so_geracao_antiga");
+});
+
+test("buildDiagnosisSummary compacta carros e só guarda divergências > 10 mm ou em falta", () => {
+  const compatible = {
+    groupKey: "k1",
+    merk: "KIA",
+    handelsbenaming: "SELTOS",
+    typeApproval: "e6*2018/858*00409*00",
+    variant: "C5P12",
+    uitvoering: "D71",
+    dimensionsMm: { lengthMm: 4430, widthMm: 1830, heightMm: 1620, wheelbaseMm: 2690 },
+    count: 1,
+    sampleKenteken: "K1",
+    fuelTypes: ["Benzine"],
+    hybridClass: null,
+    maxPowerKw: 132.4,
+    maxPowerHp: 180,
+    continuousPowerKw: null,
+    checks: { baseModel: true, version: true, fuel: true, power: true, dimensions: "close", recentRegistration: true },
+    compatible: true,
+    rejectReason: null,
+    firstRegMin: "20250101",
+    firstRegMax: "20260101",
+    dimensionDiffs: [
+      { field: "lengthMm", catalog: 4430, rdw: 4430, deltaMm: 0 },
+      { field: "heightMm", catalog: 1615, rdw: 1620, deltaMm: 5 },
+      { field: "widthMm", catalog: 1830, rdw: null, deltaMm: null },
+      { field: "wheelbaseMm", catalog: 2690, rdw: 2700, deltaMm: 10 },
+    ],
+    reasons: [],
+  } as unknown as GroupEval;
+  const incompatible = {
+    ...compatible,
+    groupKey: "k2",
+    variant: "C5P14",
+    compatible: false,
+    rejectReason: "versao_incompativel",
+    checks: { ...compatible.checks, baseModel: false, version: false },
+  } as unknown as GroupEval;
+  const car = {
+    id: "kia-seltos-sport",
+    brand: "KIA",
+    model: "SELTOS SPORT",
+    catalog: { year: 2026, powerHp: 180, fuelType: "Petrol" },
+    query: { where: "x", totalRows: 2, groups: 2, truncated: false, pages: 1 },
+    state: "confirmado",
+    reason: "uma única família",
+    confirmedFields: { variant: { value: "C5P12", evidence: "1 grupo" } },
+    candidates: [compatible, incompatible],
+    notes: ["nota interna"],
+  } as unknown as CarDiagnosis;
+
+  const out = buildDiagnosisSummary({ generatedAt: "2026-01-01T00:00:00.000Z", cars: [car] });
+  assert.equal(out.generatedAt, "2026-01-01T00:00:00.000Z");
+  assert.equal(out.note, DIAGNOSIS_SUMMARY_NOTE);
+  assert.deepEqual(out.summary, { total: 1, byState: { confirmado: 1 }, byBrand: { KIA: { confirmado: 1 } } });
+  const compact = out.cars[0] as Record<string, any>;
+  assert.equal(compact.id, "kia-seltos-sport");
+  assert.equal("candidates" in compact, false);
+  assert.equal("notes" in compact, false);
+  assert.equal(compact.compatibleCandidates.length, 1);
+  assert.equal(compact.compatibleCandidates[0].variant, "C5P12");
+  assert.equal(compact.compatibleCandidates[0].maxPowerHp, 180);
+  assert.deepEqual(compact.compatibleCandidates[0].dimensionDiffs, [
+    { field: "widthMm", catalog: 1830, rdw: null, deltaMm: null },
+  ]);
+  assert.deepEqual(compact.candidateCounts, { total: 2, compatible: 1, baseModel: 1 });
 });

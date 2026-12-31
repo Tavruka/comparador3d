@@ -238,7 +238,9 @@ function dimCorroborated(crawler: unknown, astra: unknown, rdw: unknown): boolea
  *   - dimensões já marcadas `to_confirm` (ex.: `wheelbaseMm` estimado ou intervalo ASTRA fora)
  *     mantêm `to_confirm`;
  *   - `astra` só corrobora quando a entrada tem match ativo (`astraMatch.method !== 'unmatched'`);
- *   - `rdw` só corrobora quando o diagnóstico RDW v2 confirma o registo (`state === 'confirmado'`).
+ *   - com diagnóstico RDW v2, a base aberta só corrobora através dos `confirmedFields` do
+ *     próprio diagnóstico (nunca do `rdw.json` antigo); sem diagnóstico mantém-se o
+ *     comportamento legacy (`rdw.dimensionsMm`).
  */
 export function computeDimVerification(
   entry: CatalogEntryJson,
@@ -251,17 +253,20 @@ export function computeDimVerification(
   const astra = entry.astraMatch?.method === 'unmatched'
     ? undefined
     : (row?.dimensionsMm?.astra as Record<string, unknown> | undefined);
-  const rdwOk = !rdwConfirmed || rdwConfirmed[entry.id]?.state === 'confirmado';
+  const diag = rdwConfirmed?.[entry.id];
   for (const key of DIM_KEYS) {
     if (prev?.[key] === 'to_confirm') {
       verification[key] = 'to_confirm';
       continue;
     }
-    verification[key] = dimCorroborated(
-      entry.dimensions?.[key],
-      astra?.[key],
-      rdwOk ? rdw?.dimensionsMm?.[key] : undefined,
-    )
+    let baseValue: unknown;
+    if (rdwConfirmed) {
+      const confirmed = diag?.confirmedFields?.[key]?.value;
+      baseValue = typeof confirmed === 'number' && Number.isFinite(confirmed) ? confirmed : undefined;
+    } else {
+      baseValue = rdw?.dimensionsMm?.[key];
+    }
+    verification[key] = dimCorroborated(entry.dimensions?.[key], astra?.[key], baseValue)
       ? 'verified'
       : 'to_confirm';
   }

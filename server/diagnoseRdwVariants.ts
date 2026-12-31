@@ -533,6 +533,62 @@ export async function diagnoseCar(car: CatalogCar): Promise<CarDiagnosis> {
   };
 }
 
+export const DIAGNOSIS_SUMMARY_NOTE =
+  "Resumo compacto (sem candidatos completos). O JSON completo é gerado localmente por server/diagnoseRdwVariants.ts e não é versionado.";
+
+/** Campos de um carro do diagnóstico no resumo compacto versionado. */
+export function compactDiagnosisCar(car: CarDiagnosis) {
+  const candidates = Array.isArray(car.candidates) ? car.candidates : [];
+  const compatible = candidates.filter((c) => c.compatible);
+  return {
+    id: car.id,
+    brand: car.brand,
+    model: car.model,
+    catalog: car.catalog,
+    state: car.state,
+    reason: car.reason,
+    confirmedFields: car.confirmedFields,
+    compatibleCandidates: compatible.map((c) => {
+      const out: Record<string, unknown> = {
+        handelsbenaming: c.handelsbenaming,
+        typeApproval: c.typeApproval,
+        variant: c.variant,
+        uitvoering: c.uitvoering,
+        dimensionsMm: c.dimensionsMm,
+        maxPowerHp: c.maxPowerHp,
+        fuelTypes: c.fuelTypes,
+        firstRegMin: c.firstRegMin,
+        firstRegMax: c.firstRegMax,
+      };
+      // Só divergências significativas (> 10 mm ou em falta), como no resumo já versionado.
+      const significant = (c.dimensionDiffs ?? []).filter(
+        (d) => d.catalog != null && (d.rdw == null || d.deltaMm == null || Math.abs(d.deltaMm) > 10),
+      );
+      if (significant.length > 0) out.dimensionDiffs = significant;
+      return out;
+    }),
+    candidateCounts: {
+      total: candidates.length,
+      compatible: compatible.length,
+      baseModel: candidates.filter((c) => c.checks?.baseModel).length,
+    },
+  };
+}
+
+export function buildDiagnosisSummary(report: { generatedAt: string; cars: CarDiagnosis[] }) {
+  const results = report.cars ?? [];
+  const byState: Record<string, number> = {};
+  for (const r of results) byState[r.state] = (byState[r.state] ?? 0) + 1;
+  const byBrand: Record<string, Record<string, number>> = {};
+  for (const r of results) { byBrand[r.brand] ??= {}; byBrand[r.brand][r.state] = (byBrand[r.brand][r.state] ?? 0) + 1; }
+  return {
+    generatedAt: report.generatedAt,
+    summary: { total: results.length, byState, byBrand },
+    note: DIAGNOSIS_SUMMARY_NOTE,
+    cars: results.map(compactDiagnosisCar),
+  };
+}
+
 function toMarkdown(report: { generatedAt: string; summary: any; cars: CarDiagnosis[] }): string {
   const L: string[] = [];
   L.push(`# Diagnóstico RDW v2 (variantes)`);
@@ -601,16 +657,35 @@ async function main() {
     }
   }
 
+  const fullPath = path.join(process.cwd(), "data/sources/rdw-variant-diagnosis-v2.json");
+  const summaryPath = path.join(process.cwd(), "data/sources/rdw-variant-diagnosis-v2-summary.json");
+  const mdPath = path.join(process.cwd(), "docs/rdw-variant-diagnosis-v2.md");
+
+  // Execuções filtradas (--ids/--limit) fazem merge com o diagnóstico completo existente
+  // em vez de o substituir; a ordem segue o catálogo público.
+  let mergedResults = results;
+  if ((ids || limit) && fs.existsSync(fullPath)) {
+    const existing = readJson<{ cars?: CarDiagnosis[] }>(fullPath).cars ?? [];
+    const byId = new Map(existing.map((c) => [c.id, c]));
+    for (const r of results) byId.set(r.id, r);
+    const order = new Map(catalog.map((c, i) => [c.id, i]));
+    mergedResults = [...byId.values()].sort(
+      (a, b) => (order.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.id) ?? Number.MAX_SAFE_INTEGER),
+    );
+  }
+
   const byState: Record<string, number> = {};
-  for (const r of results) byState[r.state] = (byState[r.state] ?? 0) + 1;
+  for (const r of mergedResults) byState[r.state] = (byState[r.state] ?? 0) + 1;
   const byBrand: Record<string, Record<string, number>> = {};
-  for (const r of results) { byBrand[r.brand] ??= {}; byBrand[r.brand][r.state] = (byBrand[r.brand][r.state] ?? 0) + 1; }
-  const summary = { total: results.length, byState, byBrand };
-  const report = { generatedAt: new Date().toISOString(), summary, cars: results };
-  writeJson(path.join(process.cwd(), "data/sources/rdw-variant-diagnosis-v2.json"), report);
-  fs.writeFileSync(path.join(process.cwd(), "docs/rdw-variant-diagnosis-v2.md"), toMarkdown(report), "utf8");
+  for (const r of mergedResults) { byBrand[r.brand] ??= {}; byBrand[r.brand][r.state] = (byBrand[r.brand][r.state] ?? 0) + 1; }
+  const summary = { total: mergedResults.length, byState, byBrand };
+  const report = { generatedAt: new Date().toISOString(), summary, cars: mergedResults };
+  writeJson(fullPath, report);
+  ensureDir(path.dirname(mdPath));
+  fs.writeFileSync(mdPath, toMarkdown(report), "utf8");
+  fs.writeFileSync(summaryPath, JSON.stringify(buildDiagnosisSummary(report)) + "\n", "utf8");
   console.log("\nSUMMARY " + JSON.stringify(summary));
-  console.log("Wrote data/sources/rdw-variant-diagnosis-v2.json and docs/rdw-variant-diagnosis-v2.md");
+  console.log("Wrote data/sources/rdw-variant-diagnosis-v2.json, data/sources/rdw-variant-diagnosis-v2-summary.json and docs/rdw-variant-diagnosis-v2.md");
 }
 
 const isMain = typeof process !== "undefined" && process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

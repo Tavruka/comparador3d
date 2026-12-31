@@ -319,8 +319,8 @@
       "astraNote": "Dims iguais para XM/XM 50e/XM Label; a ficha oficial selecionada é o Label 748 cv."
     },
     "toyota-bz4x": {
-      "source": "ASTRA eDatenblatt (e6*2018/858*00144, variante XEAM10(W)) + ficha Toyota PT (bZ4X Exclusive especificações)",
-      "reason": "O matcher automático por nome escolhe bZ4X Touring (mais recente) porque o nome de loja é o tronco 'BZ4X'; as medidas 4690 mm confirmam o bZ4X (não Touring). Exclusive 167 cv: binário 268,6 Nm e CO₂ 0. Tara 1845-1910 kg — peso não preenchido.",
+      "source": "ASTRA eDatenblatt (e6*2018/858*00144, variante XEAM11(W)) + ficha Toyota PT (bZ4X Exclusive especificações)",
+      "reason": "O matcher automático por nome escolhe bZ4X Touring (mais recente) porque o nome de loja é o tronco 'BZ4X'; as medidas 4690 mm confirmam o bZ4X (não Touring). A referência manual anterior XEAM10(W) estava errada: no eDatenblatt tem 150 kW/204 cv, incompatível com os 167 cv do catálogo; XEAM11(W) tem 124,4–167 kW e o diagnóstico RDW v2 confirma XEAM11(W) em 3 grupos (169,1 cv, 4690×1860×1650 mm, entre-eixos 2850 mm). A TAS só tem XEAM10L-MWD?SW e YEAM15L-MWD?SW (sem XEAM11(W)). Exclusive 167 cv: binário 268,6 Nm e CO₂ 0. Tara 1845-1910 kg — peso não preenchido.",
       "confidence": "high",
       "fields": {
         "versionNote": "catalog matches bZ4X (4690mm), not bZ4X Touring (4830mm)",
@@ -328,13 +328,13 @@
         "co2Gkm": 0
       },
       "astraMatch": {
-        "method": "name_fallback",
+        "method": "ta_and_variant",
         "typeApprovalBase": "e6*2018/858*00144",
         "matchedName": "BZ4X",
-        "matchedVariant": "XEAM10(W)",
+        "matchedVariant": "XEAM11(W)",
         "strictVariant": false,
         "conflicts": 0,
-        "note": "non-Touring; catalog dims match 4690mm"
+        "note": "XEAM11(W) (124,4–167 kW; diagnóstico de variantes 169,1 cv) é a variante do bZ4X de 167 cv; XEAM10(W) tem 150 kW/204 cv. TAS não tem XEAM11(W); bZ4X Touring é outra TA (e6*2018/858*00388)."
       }
     },
     "toyota-gr-yaris": {
@@ -1411,11 +1411,20 @@
       }
     },
     "bmw-ix3-50-xdrive": {
-      "source": "Página oficial BMW PT (iX3 dados técnicos, aviso iX3 50 xDrive)",
-      "reason": "CO₂ WLTP 0 g/km do iX3 50 xDrive, confirmado na ficha oficial (segunda tabela: 469 cv, 645 Nm, mala 520–1750 l).",
-      "confidence": "medium",
+      "source": "Página oficial BMW PT (iX3 dados técnicos, aviso iX3 50 xDrive) + ASTRA eDatenblatt (e1*2018/858*00579, variante 31HR)",
+      "reason": "Referência manual 31HR (iX3 50 xDrive): ASTRA eDatenblatt 345 kW/469 cv, 4782×1895×1635 mm, entre-eixos 2897 mm, tara 2360 kg, peso bruto 2825 kg, 210 km/h, autonomia WLTP 717–804 km; TAS não tem 31HR. O diagnóstico RDW v2 confirma 31HR (16/17 grupos, 469,1 cv, 4780×1900×1640 mm); 11HR é o iX3 40 (235 kW/320 cv). CO₂ WLTP 0 g/km confirmado na ficha oficial (segunda tabela: 469 cv, 645 Nm, mala 520–1750 l).",
+      "confidence": "high",
       "fields": {
         "co2Gkm": 0
+      },
+      "astraMatch": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00579",
+        "matchedName": "iX3 50 xDrive",
+        "matchedVariant": "31HR",
+        "strictVariant": false,
+        "conflicts": 0,
+        "note": "iX3 50 xDrive 345 kW/469 cv (31HR), 4782×1895×1635 mm, entre-eixos 2897 mm, tara 2360 kg, peso bruto 2825 kg; TAS sem variante 31HR. 11HR é o iX3 40 (235 kW/320 cv). Diagnóstico de variantes confirma 31HR (16 grupos, 469,1 cv)."
       }
     },
     "toyota-yaris": {
