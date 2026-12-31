@@ -36,7 +36,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeVehicleRecord } from '../src/lib/mergeVehicleSources.ts';
 import { versionNoteDeclaresWltpInterval } from '../src/lib/pageWltp.ts';
-import { runCrossCheck } from './crossCheckAstra.ts';
+import { confirmedRdwIdentity, runCrossCheck } from './crossCheckAstra.ts';
 import type {
   AstraEdRecord,
   AstraTasRecord,
@@ -44,6 +44,7 @@ import type {
   CrossCheckRow,
   OfficialRecord,
   RdwConfirmedMatch,
+  RdwDiagnosisCandidateRef,
   RdwRecord,
 } from './crossCheckAstra.ts';
 
@@ -627,36 +628,67 @@ function readJson<T>(p: string): T {
   return JSON.parse(fs.readFileSync(p, 'utf8')) as T;
 }
 
-function loadRdwConfirmed(pathFile: string): Record<string, RdwConfirmedMatch> | undefined {
-  if (!fs.existsSync(pathFile)) return undefined;
-  const raw = readJson<{
-    cars?: Array<{
-      id: string;
-      state: string;
-      confirmedFields?: Record<string, unknown>;
-      compatibleCandidates?: Array<{ typeApproval?: string | null; variant?: string | null }>;
-    }>;
-  }>(pathFile);
+export interface RdwDiagnosisCarLike {
+  id?: string;
+  state: string;
+  confirmedFields?: Record<string, unknown>;
+  compatibleCandidates?: RdwDiagnosisCandidateRef[];
+}
+
+/**
+ * Converte um carro do diagnóstico RDW v2 para o formato do cruzamento.
+ * Nunca escolhe a primeira candidata: TA/variante só são herdados quando iguais
+ * em todas as candidatas compatíveis (ou quando o resumo já os traz em confirmedFields
+ * e não há lista de candidatas).
+ */
+export function rdwConfirmedFromDiagnosisCar(car: RdwDiagnosisCarLike): RdwConfirmedMatch {
+  const confirmedFields: NonNullable<RdwConfirmedMatch['confirmedFields']> = {};
+  for (const [key, entry] of Object.entries(car.confirmedFields ?? {})) {
+    if (isPlainObject(entry) && 'value' in entry) {
+      confirmedFields[key] = {
+        value: entry.value,
+        ...(typeof entry.evidence === 'string' ? { evidence: entry.evidence } : {}),
+      };
+    }
+  }
+  const candidates = Array.isArray(car.compatibleCandidates)
+    ? car.compatibleCandidates
+        .filter((c): c is RdwDiagnosisCandidateRef => !!c && typeof c === 'object')
+        .map((c) => ({ typeApproval: c.typeApproval ?? null, variant: c.variant ?? null }))
+    : [];
+  const fallbackTa = typeof confirmedFields.typeApprovalBase?.value === 'string'
+    ? confirmedFields.typeApprovalBase.value
+    : null;
+  const fallbackVariant = typeof confirmedFields.variant?.value === 'string'
+    ? confirmedFields.variant.value
+    : null;
+  const identity = confirmedRdwIdentity({
+    typeApprovalBase: fallbackTa,
+    variant: fallbackVariant,
+    compatibleCandidates: candidates.length ? candidates : undefined,
+  });
+  return {
+    state: car.state,
+    typeApprovalBase: identity.typeApprovalBase,
+    variant: identity.variant,
+    confirmedFields,
+    ...(candidates.length ? { compatibleCandidates: candidates } : {}),
+  };
+}
+
+export function rdwConfirmedFromDiagnosis(raw: { cars?: RdwDiagnosisCarLike[] }): Record<string, RdwConfirmedMatch> {
   const out: Record<string, RdwConfirmedMatch> = {};
   for (const car of raw.cars ?? []) {
-    const rep = car.compatibleCandidates?.[0];
-    const confirmedFields: NonNullable<RdwConfirmedMatch['confirmedFields']> = {};
-    for (const [key, entry] of Object.entries(car.confirmedFields ?? {})) {
-      if (isPlainObject(entry) && 'value' in entry) {
-        confirmedFields[key] = {
-          value: entry.value,
-          ...(typeof entry.evidence === 'string' ? { evidence: entry.evidence } : {}),
-        };
-      }
-    }
-    out[car.id] = {
-      state: car.state,
-      typeApprovalBase: rep?.typeApproval ? rep.typeApproval.replace(/\*\d+$/, '').toLowerCase() : null,
-      variant: rep?.variant ?? null,
-      confirmedFields,
-    };
+    if (!car?.id) continue;
+    out[car.id] = rdwConfirmedFromDiagnosisCar(car);
   }
   return out;
+}
+
+export function loadRdwConfirmed(pathFile: string): Record<string, RdwConfirmedMatch> | undefined {
+  if (!fs.existsSync(pathFile)) return undefined;
+  const raw = readJson<{ cars?: RdwDiagnosisCarLike[] }>(pathFile);
+  return rdwConfirmedFromDiagnosis(raw);
 }
 
 export function resolvePaths(opts: CatalogPaths = {}) {

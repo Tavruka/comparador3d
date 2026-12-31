@@ -1,317 +1,6536 @@
 {
   "summary": {
-    "generatedAt": "2026-12-29T19:04:42.918Z",
-    "total": 153,
-    "changed": 11,
-    "unchanged": 142,
-    "byBeforeMethod": {
-      "ta_and_variant": 11
-    },
-    "byAfterMethod": {
-      "name_fallback": 8,
-      "unmatched": 3
-    },
-    "confidenceChanges": 10,
-    "variantChanges": 6,
-    "note": "Comparação antes/depois da Fase 2. 'Antes' = crossCheckAstra sem gate RDW confirmado. 'Depois' = só TA/variante RDW de ids confirmados no diagnóstico v2; fallback nome sempre low; híbrido confirmado não propaga potência/consumos."
+    "generatedAt": "2026-12-31T08:29:04.435Z",
+    "baseline": "data/sources/merged-local.json + data/sources/astra-cross-report-public.json (já publicado)",
+    "next": "buildCatalogData em memória (sem escrever o catálogo público)",
+    "totalCatalog": 170,
+    "changed": 27,
+    "unchanged": 143,
+    "confirmedCount": 11,
+    "confirmedWithGains": 6,
+    "confirmedWithLosses": 0,
+    "confirmedUnchanged": 5,
+    "losingPublishedData": 21,
+    "note": "Comparação entre o catálogo já publicado e a próxima publicação calculada em memória com a Fase 2 corrigida. Não publica nem altera o catálogo público. Confirmados usam TA/variante do diagnóstico v2; não confirmados não usam fallback de nome (ficam unmatched); referências manuais mantêm prioridade."
   },
-  "changes": [
+  "confirmed": [
+    {
+      "id": "bmw-ix3",
+      "brand": "BMW",
+      "model": "IX3 40",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00579",
+        "matchedVariant": "11HR",
+        "matchedName": "iX3 40",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": true
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00579",
+        "matchedVariant": "11HR",
+        "matchedName": "iX3 40",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": true
+      },
+      "manualReference": true,
+      "diffs": [],
+      "gains": [],
+      "losses": [],
+      "changedFields": [],
+      "diagnosis": {
+        "typeApprovalBase": "e1*2018/858*00579",
+        "variant": "11HR"
+      },
+      "outcome": "unchanged",
+      "note": "Referência manual prevalece (ta_and_variant 11HR); coincide em TA/variante com o diagnóstico v2."
+    },
+    {
+      "id": "polestar-3",
+      "brand": "POLESTAR",
+      "model": "3",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e9*2018/858*11452",
+        "matchedVariant": "YKDD",
+        "matchedName": "3",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4900,
+          "widthMm": 1968,
+          "heightMm": 1614,
+          "wheelbaseMm": 2985
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e9*2018/858*11452",
+        "matchedVariant": "YKDD",
+        "matchedName": "3",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4900,
+          "widthMm": 1968,
+          "heightMm": 1614,
+          "wheelbaseMm": 2985
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [],
+      "gains": [],
+      "losses": [],
+      "changedFields": [],
+      "diagnosis": {
+        "typeApprovalBase": "e9*2018/858*11452",
+        "variant": "YKDD"
+      },
+      "outcome": "unchanged",
+      "note": "Já publicado coincide com o diagnóstico v2."
+    },
+    {
+      "id": "mini-aceman",
+      "brand": "MINI",
+      "model": "ACEMAN E",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00382",
+        "matchedVariant": "31GC",
+        "matchedName": "Aceman E",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": true
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00382",
+        "matchedVariant": "31GC",
+        "matchedName": "Aceman E",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4079,
+          "widthMm": 1754,
+          "heightMm": 1514,
+          "wheelbaseMm": 2606
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": true
+      },
+      "manualReference": true,
+      "diffs": [],
+      "gains": [],
+      "losses": [],
+      "changedFields": [],
+      "diagnosis": {
+        "typeApprovalBase": "e1*2018/858*00382",
+        "variant": "31GC"
+      },
+      "outcome": "unchanged",
+      "note": "Referência manual prevalece (ta_and_variant 31GC); coincide em TA/variante com o diagnóstico v2."
+    },
+    {
+      "id": "xpeng-g9",
+      "brand": "XPENG",
+      "model": "G9",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "ta_only",
+        "typeApprovalBase": "e4*2018/858*00277",
+        "matchedVariant": "A0B0",
+        "matchedName": "G9",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "medium",
+        "dimensions": {
+          "lengthMm": 4891,
+          "widthMm": 1937,
+          "heightMm": 1680,
+          "wheelbaseMm": 2998
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e4*2018/858*00277",
+        "matchedVariant": "A0B0",
+        "matchedName": "G9",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4891,
+          "widthMm": 1937,
+          "heightMm": 1670,
+          "wheelbaseMm": 2998
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: ta_only → ta_and_variant",
+          "before": "ta_only",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: medium → high",
+          "before": "medium",
+          "after": "high",
+          "direction": "gain"
+        },
+        {
+          "field": "dimensions.heightMm",
+          "label": "dimensão altura: 1680 → 1670 mm",
+          "before": 1680,
+          "after": 1670,
+          "direction": "change"
+        }
+      ],
+      "gains": [
+        "método ASTRA: ta_only → ta_and_variant",
+        "confiança: medium → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: ta_only → ta_and_variant",
+        "confiança: medium → high",
+        "dimensão altura: 1680 → 1670 mm"
+      ],
+      "diagnosis": {
+        "typeApprovalBase": "e4*2018/858*00277",
+        "variant": "A0B0"
+      },
+      "outcome": "gain",
+      "note": "Ganho com identidade TA/variante do diagnóstico v2."
+    },
+    {
+      "id": "smart-1",
+      "brand": "SMART",
+      "model": "#1",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00227",
+        "matchedVariant": "0010",
+        "matchedName": "#1",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4270,
+          "widthMm": 1822,
+          "heightMm": 1636,
+          "wheelbaseMm": 2750
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00227",
+        "matchedVariant": "0000",
+        "matchedName": "#1",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4270,
+          "widthMm": 1822,
+          "heightMm": 1636,
+          "wheelbaseMm": 2750
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → ta_and_variant",
+          "before": "name_fallback",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 0010 → 0000",
+          "before": "0010",
+          "after": "0000",
+          "direction": "change"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → high",
+          "before": "low",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "confiança: low → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "variante: 0010 → 0000",
+        "confiança: low → high"
+      ],
+      "diagnosis": {
+        "typeApprovalBase": "e1*2018/858*00227",
+        "variant": "0000"
+      },
+      "outcome": "gain",
+      "note": "Ganho com identidade TA/variante do diagnóstico v2."
+    },
+    {
+      "id": "bmw-x3-m50",
+      "brand": "BMW",
+      "model": "X3 M50",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4755,
+          "widthMm": 1920,
+          "heightMm": 1660,
+          "wheelbaseMm": 2865
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00409",
+        "matchedVariant": "71GP",
+        "matchedName": "X3 M50 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4755,
+          "widthMm": 1920,
+          "heightMm": 1660,
+          "wheelbaseMm": 2865
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: unmatched → ta_and_variant",
+          "before": "unmatched",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: — → e1*2018/858*00409",
+          "before": null,
+          "after": "e1*2018/858*00409",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: — → 71GP",
+          "before": null,
+          "after": "71GP",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: — → X3 M50 xDrive",
+          "before": null,
+          "after": "X3 M50 xDrive",
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: unverified → high",
+          "before": "unverified",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00409",
+        "variante: — → 71GP",
+        "nome ASTRA: — → X3 M50 xDrive",
+        "confiança: unverified → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00409",
+        "variante: — → 71GP",
+        "nome ASTRA: — → X3 M50 xDrive",
+        "confiança: unverified → high"
+      ],
+      "diagnosis": {
+        "typeApprovalBase": "e1*2018/858*00409",
+        "variant": "71GP"
+      },
+      "outcome": "gain",
+      "note": "Ganho com identidade TA/variante do diagnóstico v2."
+    },
+    {
+      "id": "bmw-x2-m35ixdrive",
+      "brand": "BMW",
+      "model": "X2 M35IXDRIVE",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4567,
+          "widthMm": 1845,
+          "heightMm": 1575,
+          "wheelbaseMm": 2692
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00371",
+        "matchedVariant": "81GM",
+        "matchedName": "X2 M35i xDrive",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4567,
+          "widthMm": 1845,
+          "heightMm": 1575,
+          "wheelbaseMm": 2692
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: unmatched → ta_and_variant",
+          "before": "unmatched",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: — → e1*2018/858*00371",
+          "before": null,
+          "after": "e1*2018/858*00371",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: — → 81GM",
+          "before": null,
+          "after": "81GM",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: — → X2 M35i xDrive",
+          "before": null,
+          "after": "X2 M35i xDrive",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: não → sim",
+          "before": false,
+          "after": true,
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: unverified → high",
+          "before": "unverified",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00371",
+        "variante: — → 81GM",
+        "nome ASTRA: — → X2 M35i xDrive",
+        "TAS estrito: não → sim",
+        "confiança: unverified → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00371",
+        "variante: — → 81GM",
+        "nome ASTRA: — → X2 M35i xDrive",
+        "TAS estrito: não → sim",
+        "confiança: unverified → high"
+      ],
+      "diagnosis": {
+        "typeApprovalBase": "e1*2018/858*00371",
+        "variant": "81GM"
+      },
+      "outcome": "gain",
+      "note": "Ganho com identidade TA/variante do diagnóstico v2."
+    },
+    {
+      "id": "bmw-m135",
+      "brand": "BMW",
+      "model": "M135",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00397",
+        "matchedVariant": "21GE",
+        "matchedName": "M135 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00397",
+        "matchedVariant": "21GE",
+        "matchedName": "M135 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → ta_and_variant",
+          "before": "name_fallback",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → high",
+          "before": "low",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "confiança: low → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "confiança: low → high"
+      ],
+      "diagnosis": {
+        "typeApprovalBase": "e1*2018/858*00397",
+        "variant": "21GE"
+      },
+      "outcome": "gain",
+      "note": "Ganho com identidade TA/variante do diagnóstico v2."
+    },
+    {
+      "id": "toyota-bz4x",
+      "brand": "TOYOTA",
+      "model": "BZ4X",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e6*2018/858*00144",
+        "matchedVariant": "XEAM10(W)",
+        "matchedName": "BZ4X",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4690,
+          "widthMm": 1860,
+          "heightMm": 1650,
+          "wheelbaseMm": 2850
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": true
+      },
+      "after": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e6*2018/858*00144",
+        "matchedVariant": "XEAM10(W)",
+        "matchedName": "BZ4X",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4690,
+          "widthMm": 1860,
+          "heightMm": 1650,
+          "wheelbaseMm": 2850
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": true
+      },
+      "manualReference": true,
+      "diffs": [],
+      "gains": [],
+      "losses": [],
+      "changedFields": [],
+      "diagnosis": {
+        "typeApprovalBase": "e6*2018/858*00144",
+        "variant": "XEAM11(W)"
+      },
+      "outcome": "unchanged",
+      "note": "Referência manual prevalece (name_fallback XEAM10(W)); diagnóstico v2 indica e6*2018/858*00144 / XEAM11(W)."
+    },
+    {
+      "id": "mini-cooper-eletrico",
+      "brand": "MINI",
+      "model": "COOPER E",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00347",
+        "matchedVariant": "11GC",
+        "matchedName": "Cooper E",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 3858,
+          "widthMm": 1756,
+          "heightMm": 1460,
+          "wheelbaseMm": 2526
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": true
+      },
+      "after": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00347",
+        "matchedVariant": "11GC",
+        "matchedName": "Cooper E",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 3858,
+          "widthMm": 1756,
+          "heightMm": 1460,
+          "wheelbaseMm": 2526
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": true
+      },
+      "manualReference": true,
+      "diffs": [],
+      "gains": [],
+      "losses": [],
+      "changedFields": [],
+      "diagnosis": {
+        "typeApprovalBase": "e1*2018/858*00347",
+        "variant": "11GC"
+      },
+      "outcome": "unchanged",
+      "note": "Referência manual prevalece (name_fallback 11GC); coincide em TA/variante com o diagnóstico v2."
+    },
+    {
+      "id": "kia-seltos-sport",
+      "brand": "KIA",
+      "model": "SELTOS SPORT",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4430,
+          "widthMm": 1830,
+          "heightMm": 1615,
+          "wheelbaseMm": 2690
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_only",
+        "typeApprovalBase": "e6*2018/858*00409",
+        "matchedVariant": "C5P14",
+        "matchedName": "SELTOS",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "medium",
+        "dimensions": {
+          "lengthMm": 4430,
+          "widthMm": 1830,
+          "heightMm": 1615,
+          "wheelbaseMm": 2690
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: unmatched → ta_only",
+          "before": "unmatched",
+          "after": "ta_only",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: — → e6*2018/858*00409",
+          "before": null,
+          "after": "e6*2018/858*00409",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: — → C5P14",
+          "before": null,
+          "after": "C5P14",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: — → SELTOS",
+          "before": null,
+          "after": "SELTOS",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: não → sim",
+          "before": false,
+          "after": true,
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: unverified → medium",
+          "before": "unverified",
+          "after": "medium",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: unmatched → ta_only",
+        "TA: — → e6*2018/858*00409",
+        "variante: — → C5P14",
+        "nome ASTRA: — → SELTOS",
+        "TAS estrito: não → sim",
+        "confiança: unverified → medium"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: unmatched → ta_only",
+        "TA: — → e6*2018/858*00409",
+        "variante: — → C5P14",
+        "nome ASTRA: — → SELTOS",
+        "TAS estrito: não → sim",
+        "confiança: unverified → medium"
+      ],
+      "diagnosis": {
+        "typeApprovalBase": "e6*2018/858*00409",
+        "variant": "C5P12"
+      },
+      "outcome": "gain",
+      "note": "TA do diagnóstico v2 (e6*2018/858*00409); ASTRA só tem correspondência ta_only com variante C5P14 (diagnóstico indica C5P12)."
+    }
+  ],
+  "publishedLosses": [
     {
       "id": "bmw-ix2",
       "brand": "BMW",
       "model": "IX2",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
       "before": {
-        "method": "ta_and_variant",
-        "ta": "e1*2018/858*00371",
-        "variant": "71GN",
-        "name": "iX2 eDrive20",
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00371",
+        "matchedVariant": "81GN",
+        "matchedName": "iX2 xDrive30",
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "high"
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4554,
+          "widthMm": 1845,
+          "heightMm": 1560,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
       "after": {
-        "method": "name_fallback",
-        "ta": "e1*2018/858*00371",
-        "variant": "81GN",
-        "name": "iX2 xDrive30",
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "low"
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4554,
+          "widthMm": 1845,
+          "heightMm": 1560,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": true,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00371 → —",
+          "before": "e1*2018/858*00371",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 81GN → —",
+          "before": "81GN",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: iX2 xDrive30 → —",
+          "before": "iX2 xDrive30",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00371 → —",
+        "variante: 81GN → —",
+        "nome ASTRA: iX2 xDrive30 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00371 → —",
+        "variante: 81GN → —",
+        "nome ASTRA: iX2 xDrive30 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
     },
     {
       "id": "bmw-ix1",
       "brand": "BMW",
       "model": "IX1",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
       "before": {
-        "method": "ta_and_variant",
-        "ta": "e1*2018/858*00153",
-        "variant": "11HM",
-        "name": "iX1 eDrive20",
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00153",
+        "matchedVariant": "11HM",
+        "matchedName": "iX1 eDrive20",
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "high"
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1616,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
       "after": {
-        "method": "name_fallback",
-        "ta": "e1*2018/858*00153",
-        "variant": "11HM",
-        "name": "iX1 eDrive20",
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "low"
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1616,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": false,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00153 → —",
+          "before": "e1*2018/858*00153",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 11HM → —",
+          "before": "11HM",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: iX1 eDrive20 → —",
+          "before": "iX1 eDrive20",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00153 → —",
+        "variante: 11HM → —",
+        "nome ASTRA: iX1 eDrive20 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00153 → —",
+        "variante: 11HM → —",
+        "nome ASTRA: iX1 eDrive20 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
     },
     {
       "id": "bmw-i5",
       "brand": "BMW",
       "model": "I5",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
       "before": {
-        "method": "ta_and_variant",
-        "ta": "e1*2018/858*00317",
-        "variant": "71HH",
-        "name": "i5 eDrive40",
-        "conflicts": 0,
-        "confidence": "high"
-      },
-      "after": {
         "method": "name_fallback",
-        "ta": "e1*2018/858*00317",
-        "variant": "71HH",
-        "name": "i5 eDrive40",
+        "typeApprovalBase": "e1*2018/858*00317",
+        "matchedVariant": "71HH",
+        "matchedName": "i5 eDrive40",
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "low"
-      },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": false,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
-    },
-    {
-      "id": "toyota-yaris",
-      "brand": "TOYOTA",
-      "model": "YARIS",
-      "before": {
-        "method": "ta_and_variant",
-        "ta": "e6*2007/46*0437",
-        "variant": "MXPH11(H)",
-        "name": "YARIS",
-        "conflicts": 0,
-        "confidence": "high"
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
       "after": {
         "method": "unmatched",
-        "ta": null,
-        "variant": null,
-        "name": null,
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "unverified"
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": true,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
-    },
-    {
-      "id": "toyota-c-hr",
-      "brand": "TOYOTA",
-      "model": "C-HR",
-      "before": {
-        "method": "ta_and_variant",
-        "ta": "e6*2018/858*00294",
-        "variant": "ZYX20(H)",
-        "name": "C-HR",
-        "conflicts": 0,
-        "confidence": "high"
-      },
-      "after": {
-        "method": "unmatched",
-        "ta": null,
-        "variant": null,
-        "name": null,
-        "conflicts": 0,
-        "confidence": "unverified"
-      },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": true,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00317 → —",
+          "before": "e1*2018/858*00317",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 71HH → —",
+          "before": "71HH",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: i5 eDrive40 → —",
+          "before": "i5 eDrive40",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00317 → —",
+        "variante: 71HH → —",
+        "nome ASTRA: i5 eDrive40 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00317 → —",
+        "variante: 71HH → —",
+        "nome ASTRA: i5 eDrive40 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
     },
     {
       "id": "cupra-raval",
       "brand": "CUPRA",
       "model": "RAVAL",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
       "before": {
-        "method": "ta_and_variant",
-        "ta": "e9*2018/858*11812",
-        "variant": "ACEEEFMA1X0",
-        "name": "RAVAL 99kW",
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11812",
+        "matchedVariant": "ACEEEFMA1X0",
+        "matchedName": "RAVAL 99kW",
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "high"
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4046,
+          "widthMm": 1784,
+          "heightMm": 1514,
+          "wheelbaseMm": 2590
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
       },
       "after": {
-        "method": "name_fallback",
-        "ta": "e9*2018/858*11812",
-        "variant": "ACEEEFMA1X0",
-        "name": "RAVAL 99kW",
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "low"
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4046,
+          "widthMm": 1784,
+          "heightMm": 1514,
+          "wheelbaseMm": 2590
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
       },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": false,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11812 → —",
+          "before": "e9*2018/858*11812",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: ACEEEFMA1X0 → —",
+          "before": "ACEEEFMA1X0",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: RAVAL 99kW → —",
+          "before": "RAVAL 99kW",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11812 → —",
+        "variante: ACEEEFMA1X0 → —",
+        "nome ASTRA: RAVAL 99kW → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11812 → —",
+        "variante: ACEEEFMA1X0 → —",
+        "nome ASTRA: RAVAL 99kW → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ]
     },
     {
       "id": "cupra-born",
       "brand": "CUPRA",
       "model": "BORN",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
       "before": {
-        "method": "ta_and_variant",
-        "ta": "e9*2018/858*04001",
-        "variant": "BEEJAD8SX2",
-        "name": "BORN 170 KW 79/84 KWH",
-        "conflicts": 0,
-        "confidence": "high"
-      },
-      "after": {
         "method": "name_fallback",
-        "ta": "e9*2018/858*04001",
-        "variant": "BEEJEM2AX2",
-        "name": "BORN 140 KW 58/61 KWH",
+        "typeApprovalBase": "e9*2018/858*04001",
+        "matchedVariant": "BEEJEM2AX2",
+        "matchedName": "BORN 140 KW 58/61 KWH",
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "low"
-      },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": true,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
-    },
-    {
-      "id": "cupra-formentor",
-      "brand": "CUPRA",
-      "model": "FORMENTOR",
-      "before": {
-        "method": "ta_and_variant",
-        "ta": "e9*2007/46*4008",
-        "variant": "CXDUCAX0",
-        "name": "FORMENTOR E-HYBRID",
-        "conflicts": 1,
-        "confidence": "needs_review"
-      },
-      "after": {
-        "method": "name_fallback",
-        "ta": "e9*2007/46*4008",
-        "variant": "CXDXDBX0",
-        "name": "FORMENTOR",
-        "conflicts": 1,
-        "confidence": "needs_review"
-      },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": true,
-        "confidenceChanged": false,
-        "conflictsChanged": false
-      }
-    },
-    {
-      "id": "lexus-es",
-      "brand": "LEXUS",
-      "model": "ES",
-      "before": {
-        "method": "ta_and_variant",
-        "ta": "e5*2018/858*00527",
-        "variant": "XXZM21(E)",
-        "name": "ES350E",
-        "conflicts": 0,
-        "confidence": "high"
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4336,
+          "widthMm": 1809,
+          "heightMm": 1543,
+          "wheelbaseMm": 2770
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
       },
       "after": {
         "method": "unmatched",
-        "ta": null,
-        "variant": null,
-        "name": null,
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "unverified"
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4336,
+          "widthMm": 1809,
+          "heightMm": 1543,
+          "wheelbaseMm": 2770
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
       },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": true,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*04001 → —",
+          "before": "e9*2018/858*04001",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: BEEJEM2AX2 → —",
+          "before": "BEEJEM2AX2",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: BORN 140 KW 58/61 KWH → —",
+          "before": "BORN 140 KW 58/61 KWH",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04001 → —",
+        "variante: BEEJEM2AX2 → —",
+        "nome ASTRA: BORN 140 KW 58/61 KWH → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04001 → —",
+        "variante: BEEJEM2AX2 → —",
+        "nome ASTRA: BORN 140 KW 58/61 KWH → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ]
     },
     {
       "id": "xpeng-g6",
       "brand": "XPENG",
       "model": "G6",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
       "before": {
-        "method": "ta_and_variant",
-        "ta": "e4*2018/858*00205",
-        "variant": "A0B0",
-        "name": "G6",
+        "method": "name_fallback",
+        "typeApprovalBase": "e4*2018/858*00205",
+        "matchedVariant": "A0B0",
+        "matchedName": "G6",
+        "strictVariant": true,
         "conflicts": 0,
-        "confidence": "high"
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4758,
+          "widthMm": 1920,
+          "heightMm": 1650,
+          "wheelbaseMm": 2890
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
       "after": {
-        "method": "name_fallback",
-        "ta": "e4*2018/858*00205",
-        "variant": "A0B0",
-        "name": "G6",
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "low"
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4758,
+          "widthMm": 1920,
+          "heightMm": 1650,
+          "wheelbaseMm": 2890
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
       },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": false,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e4*2018/858*00205 → —",
+          "before": "e4*2018/858*00205",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: A0B0 → —",
+          "before": "A0B0",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: G6 → —",
+          "before": "G6",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e4*2018/858*00205 → —",
+        "variante: A0B0 → —",
+        "nome ASTRA: G6 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e4*2018/858*00205 → —",
+        "variante: A0B0 → —",
+        "nome ASTRA: G6 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
     },
     {
-      "id": "xpeng-p7",
-      "brand": "XPENG",
-      "model": "P7+",
+      "id": "smart-3",
+      "brand": "SMART",
+      "model": "#3",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
       "before": {
-        "method": "ta_and_variant",
-        "ta": "e5*2018/858*00541",
-        "variant": "A0A0",
-        "name": "P7+",
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00349",
+        "matchedVariant": "0010",
+        "matchedName": "#3",
+        "strictVariant": true,
         "conflicts": 0,
-        "confidence": "high"
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4400,
+          "widthMm": 1844,
+          "heightMm": 1556,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
       },
       "after": {
-        "method": "name_fallback",
-        "ta": "e5*2018/858*00541",
-        "variant": "A0A0",
-        "name": "P7+",
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
         "conflicts": 0,
-        "confidence": "low"
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4400,
+          "widthMm": 1844,
+          "heightMm": 1556,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
       },
-      "impact": {
-        "methodChanged": true,
-        "variantChanged": false,
-        "confidenceChanged": true,
-        "conflictsChanged": false
-      }
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00349 → —",
+          "before": "e1*2018/858*00349",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 0010 → —",
+          "before": "0010",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: #3 → —",
+          "before": "#3",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00349 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #3 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00349 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #3 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "smart-5",
+      "brand": "SMART",
+      "model": "#5",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00532",
+        "matchedVariant": "0010",
+        "matchedName": "#5",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4695,
+          "widthMm": 1920,
+          "heightMm": 1705,
+          "wheelbaseMm": 2900
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4695,
+          "widthMm": 1920,
+          "heightMm": 1705,
+          "wheelbaseMm": 2900
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00532 → —",
+          "before": "e1*2018/858*00532",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 0010 → —",
+          "before": "0010",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: #5 → —",
+          "before": "#5",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00532 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #5 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00532 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #5 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "bmw-xm",
+      "brand": "BMW",
+      "model": "XM",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2007/46*2066",
+        "matchedVariant": "31CS",
+        "matchedName": "XM Label",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 5110,
+          "widthMm": 2005,
+          "heightMm": 1755,
+          "wheelbaseMm": 3105
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 5110,
+          "widthMm": 2005,
+          "heightMm": 1755,
+          "wheelbaseMm": 3105
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2007/46*2066 → —",
+          "before": "e1*2007/46*2066",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 31CS → —",
+          "before": "31CS",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: XM Label → —",
+          "before": "XM Label",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2007/46*2066 → —",
+        "variante: 31CS → —",
+        "nome ASTRA: XM Label → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2007/46*2066 → —",
+        "variante: 31CS → —",
+        "nome ASTRA: XM Label → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "toyota-bz4x-touring",
+      "brand": "TOYOTA",
+      "model": "BZ4X TOURING",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e6*2018/858*00388",
+        "matchedVariant": "XEAM17(W)",
+        "matchedName": "BZ4X TOURING",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4830,
+          "widthMm": 1860,
+          "heightMm": 1675,
+          "wheelbaseMm": 2850
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4830,
+          "widthMm": 1860,
+          "heightMm": 1675,
+          "wheelbaseMm": 2850
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e6*2018/858*00388 → —",
+          "before": "e6*2018/858*00388",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: XEAM17(W) → —",
+          "before": "XEAM17(W)",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: BZ4X TOURING → —",
+          "before": "BZ4X TOURING",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e6*2018/858*00388 → —",
+        "variante: XEAM17(W) → —",
+        "nome ASTRA: BZ4X TOURING → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e6*2018/858*00388 → —",
+        "variante: XEAM17(W) → —",
+        "nome ASTRA: BZ4X TOURING → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "toyota-proace-city",
+      "brand": "TOYOTA",
+      "model": "PROACE CITY",
+      "diagnosisState": "conflito",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e2*2007/46*0685",
+        "matchedVariant": "M",
+        "matchedName": "Proace City Verso Electric",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e2*2007/46*0685 → —",
+          "before": "e2*2007/46*0685",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: M → —",
+          "before": "M",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: Proace City Verso Electric → —",
+          "before": "Proace City Verso Electric",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "toyota-proace-city-verso",
+      "brand": "TOYOTA",
+      "model": "PROACE CITY VERSO",
+      "diagnosisState": "conflito",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e2*2007/46*0685",
+        "matchedVariant": "M",
+        "matchedName": "Proace City Verso Electric",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e2*2007/46*0685 → —",
+          "before": "e2*2007/46*0685",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: M → —",
+          "before": "M",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: Proace City Verso Electric → —",
+          "before": "Proace City Verso Electric",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "toyota-proace",
+      "brand": "TOYOTA",
+      "model": "PROACE",
+      "diagnosisState": "conflito",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e2*2007/46*0537",
+        "matchedVariant": "S",
+        "matchedName": "PROACE",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4980,
+          "widthMm": 1920,
+          "heightMm": 1910,
+          "wheelbaseMm": 3275
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4980,
+          "widthMm": 1920,
+          "heightMm": 1910,
+          "wheelbaseMm": 3275
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e2*2007/46*0537 → —",
+          "before": "e2*2007/46*0537",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: S → —",
+          "before": "S",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: PROACE → —",
+          "before": "PROACE",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0537 → —",
+        "variante: S → —",
+        "nome ASTRA: PROACE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0537 → —",
+        "variante: S → —",
+        "nome ASTRA: PROACE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "cupra-terramar",
+      "brand": "CUPRA",
+      "model": "TERRAMAR",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*04014",
+        "matchedVariant": "XDXDBX0",
+        "matchedName": "TERRAMAR",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4519,
+          "widthMm": 1869,
+          "heightMm": 1586,
+          "wheelbaseMm": 2676
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4519,
+          "widthMm": 1869,
+          "heightMm": 1586,
+          "wheelbaseMm": 2676
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*04014 → —",
+          "before": "e9*2018/858*04014",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: XDXDBX0 → —",
+          "before": "XDXDBX0",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: TERRAMAR → —",
+          "before": "TERRAMAR",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04014 → —",
+        "variante: XDXDBX0 → —",
+        "nome ASTRA: TERRAMAR → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04014 → —",
+        "variante: XDXDBX0 → —",
+        "nome ASTRA: TERRAMAR → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "alfa-romeo-stelvio-quadrifoglio",
+      "brand": "ALFA ROMEO",
+      "model": "STELVIO QUADRIFOGLIO",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e3*2007/46*0435",
+        "matchedVariant": "AXS2A",
+        "matchedName": "STELVIO QUADRIFOGLIO",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4701,
+          "widthMm": 1955,
+          "heightMm": 1689,
+          "wheelbaseMm": 2821
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4701,
+          "widthMm": 1955,
+          "heightMm": 1689,
+          "wheelbaseMm": 2821
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e3*2007/46*0435 → —",
+          "before": "e3*2007/46*0435",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: AXS2A → —",
+          "before": "AXS2A",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: STELVIO QUADRIFOGLIO → —",
+          "before": "STELVIO QUADRIFOGLIO",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0435 → —",
+        "variante: AXS2A → —",
+        "nome ASTRA: STELVIO QUADRIFOGLIO → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0435 → —",
+        "variante: AXS2A → —",
+        "nome ASTRA: STELVIO QUADRIFOGLIO → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "alfa-romeo-giulia-quadrifoglio",
+      "brand": "ALFA ROMEO",
+      "model": "GIULIA QUADRIFOGLIO",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e3*2007/46*0382",
+        "matchedVariant": "AXA2",
+        "matchedName": "GIULIA QUADRIFOGLIO VERDE",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4643,
+          "widthMm": 1860,
+          "heightMm": 1433,
+          "wheelbaseMm": 2820
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4643,
+          "widthMm": 1860,
+          "heightMm": 1433,
+          "wheelbaseMm": 2820
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e3*2007/46*0382 → —",
+          "before": "e3*2007/46*0382",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: AXA2 → —",
+          "before": "AXA2",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: GIULIA QUADRIFOGLIO VERDE → —",
+          "before": "GIULIA QUADRIFOGLIO VERDE",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0382 → —",
+        "variante: AXA2 → —",
+        "nome ASTRA: GIULIA QUADRIFOGLIO VERDE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0382 → —",
+        "variante: AXA2 → —",
+        "nome ASTRA: GIULIA QUADRIFOGLIO VERDE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "bmw-ix3-50-xdrive",
+      "brand": "BMW",
+      "model": "IX3 50 XDRIVE",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00579",
+        "matchedVariant": "31HR",
+        "matchedName": "iX3 50 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00579 → —",
+          "before": "e1*2018/858*00579",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 31HR → —",
+          "before": "31HR",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: iX3 50 xDrive → —",
+          "before": "iX3 50 xDrive",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00579 → —",
+        "variante: 31HR → —",
+        "nome ASTRA: iX3 50 xDrive → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00579 → —",
+        "variante: 31HR → —",
+        "nome ASTRA: iX3 50 xDrive → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "renault-twingo-e-tech",
+      "brand": "RENAULT",
+      "model": "TWINGO E-TECH",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11804",
+        "matchedVariant": "RBE",
+        "matchedName": "TWINGO E-TECH ELECTRIC",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 3789,
+          "widthMm": 1737,
+          "heightMm": 1491,
+          "wheelbaseMm": 2493
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 3789,
+          "widthMm": 1737,
+          "heightMm": 1491,
+          "wheelbaseMm": 2493
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11804 → —",
+          "before": "e9*2018/858*11804",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: RBE → —",
+          "before": "RBE",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: TWINGO E-TECH ELECTRIC → —",
+          "before": "TWINGO E-TECH ELECTRIC",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11804 → —",
+        "variante: RBE → —",
+        "nome ASTRA: TWINGO E-TECH ELECTRIC → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11804 → —",
+        "variante: RBE → —",
+        "nome ASTRA: TWINGO E-TECH ELECTRIC → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "polestar-2",
+      "brand": "POLESTAR",
+      "model": "2",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11085",
+        "matchedVariant": "VSFD",
+        "matchedName": "2",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4606,
+          "widthMm": 1859,
+          "heightMm": 1479,
+          "wheelbaseMm": 2735
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4606,
+          "widthMm": 1859,
+          "heightMm": 1479,
+          "wheelbaseMm": 2735
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11085 → —",
+          "before": "e9*2018/858*11085",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: VSFD → —",
+          "before": "VSFD",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: 2 → —",
+          "before": "2",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11085 → —",
+        "variante: VSFD → —",
+        "nome ASTRA: 2 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11085 → —",
+        "variante: VSFD → —",
+        "nome ASTRA: 2 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "polestar-5",
+      "brand": "POLESTAR",
+      "model": "5",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11792",
+        "matchedVariant": "AGC",
+        "matchedName": "5",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1425,
+          "wheelbaseMm": 3054
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1425,
+          "wheelbaseMm": 3054
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11792 → —",
+          "before": "e9*2018/858*11792",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: AGC → —",
+          "before": "AGC",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: 5 → —",
+          "before": "5",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11792 → —",
+        "variante: AGC → —",
+        "nome ASTRA: 5 → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11792 → —",
+        "variante: AGC → —",
+        "nome ASTRA: 5 → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "mazda-mx-5",
+      "brand": "MAZDA",
+      "model": "MX-5",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e5*2007/46*0069",
+        "matchedVariant": "6EA",
+        "matchedName": "MX-5",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310
+        },
+        "verification": null,
+        "estimated": [],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310
+        },
+        "verification": null,
+        "estimated": [],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e5*2007/46*0069 → —",
+          "before": "e5*2007/46*0069",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 6EA → —",
+          "before": "6EA",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: MX-5 → —",
+          "before": "MX-5",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e5*2007/46*0069 → —",
+        "variante: 6EA → —",
+        "nome ASTRA: MX-5 → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e5*2007/46*0069 → —",
+        "variante: 6EA → —",
+        "nome ASTRA: MX-5 → —",
+        "confiança: low → unverified"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "id": "bmw-ix2",
+      "brand": "BMW",
+      "model": "IX2",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00371",
+        "matchedVariant": "81GN",
+        "matchedName": "iX2 xDrive30",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4554,
+          "widthMm": 1845,
+          "heightMm": 1560,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4554,
+          "widthMm": 1845,
+          "heightMm": 1560,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00371 → —",
+          "before": "e1*2018/858*00371",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 81GN → —",
+          "before": "81GN",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: iX2 xDrive30 → —",
+          "before": "iX2 xDrive30",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00371 → —",
+        "variante: 81GN → —",
+        "nome ASTRA: iX2 xDrive30 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00371 → —",
+        "variante: 81GN → —",
+        "nome ASTRA: iX2 xDrive30 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "bmw-ix1",
+      "brand": "BMW",
+      "model": "IX1",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00153",
+        "matchedVariant": "11HM",
+        "matchedName": "iX1 eDrive20",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1616,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1616,
+          "wheelbaseMm": 2692
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00153 → —",
+          "before": "e1*2018/858*00153",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 11HM → —",
+          "before": "11HM",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: iX1 eDrive20 → —",
+          "before": "iX1 eDrive20",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00153 → —",
+        "variante: 11HM → —",
+        "nome ASTRA: iX1 eDrive20 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00153 → —",
+        "variante: 11HM → —",
+        "nome ASTRA: iX1 eDrive20 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "bmw-i5",
+      "brand": "BMW",
+      "model": "I5",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00317",
+        "matchedVariant": "71HH",
+        "matchedName": "i5 eDrive40",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1515,
+          "wheelbaseMm": 2995
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00317 → —",
+          "before": "e1*2018/858*00317",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 71HH → —",
+          "before": "71HH",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: i5 eDrive40 → —",
+          "before": "i5 eDrive40",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00317 → —",
+        "variante: 71HH → —",
+        "nome ASTRA: i5 eDrive40 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00317 → —",
+        "variante: 71HH → —",
+        "nome ASTRA: i5 eDrive40 → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "cupra-raval",
+      "brand": "CUPRA",
+      "model": "RAVAL",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11812",
+        "matchedVariant": "ACEEEFMA1X0",
+        "matchedName": "RAVAL 99kW",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4046,
+          "widthMm": 1784,
+          "heightMm": 1514,
+          "wheelbaseMm": 2590
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4046,
+          "widthMm": 1784,
+          "heightMm": 1514,
+          "wheelbaseMm": 2590
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11812 → —",
+          "before": "e9*2018/858*11812",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: ACEEEFMA1X0 → —",
+          "before": "ACEEEFMA1X0",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: RAVAL 99kW → —",
+          "before": "RAVAL 99kW",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11812 → —",
+        "variante: ACEEEFMA1X0 → —",
+        "nome ASTRA: RAVAL 99kW → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11812 → —",
+        "variante: ACEEEFMA1X0 → —",
+        "nome ASTRA: RAVAL 99kW → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "cupra-born",
+      "brand": "CUPRA",
+      "model": "BORN",
+      "diagnosisState": "versao_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*04001",
+        "matchedVariant": "BEEJEM2AX2",
+        "matchedName": "BORN 140 KW 58/61 KWH",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4336,
+          "widthMm": 1809,
+          "heightMm": 1543,
+          "wheelbaseMm": 2770
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4336,
+          "widthMm": 1809,
+          "heightMm": 1543,
+          "wheelbaseMm": 2770
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*04001 → —",
+          "before": "e9*2018/858*04001",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: BEEJEM2AX2 → —",
+          "before": "BEEJEM2AX2",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: BORN 140 KW 58/61 KWH → —",
+          "before": "BORN 140 KW 58/61 KWH",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04001 → —",
+        "variante: BEEJEM2AX2 → —",
+        "nome ASTRA: BORN 140 KW 58/61 KWH → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04001 → —",
+        "variante: BEEJEM2AX2 → —",
+        "nome ASTRA: BORN 140 KW 58/61 KWH → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "xpeng-g6",
+      "brand": "XPENG",
+      "model": "G6",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e4*2018/858*00205",
+        "matchedVariant": "A0B0",
+        "matchedName": "G6",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4758,
+          "widthMm": 1920,
+          "heightMm": 1650,
+          "wheelbaseMm": 2890
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4758,
+          "widthMm": 1920,
+          "heightMm": 1650,
+          "wheelbaseMm": 2890
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e4*2018/858*00205 → —",
+          "before": "e4*2018/858*00205",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: A0B0 → —",
+          "before": "A0B0",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: G6 → —",
+          "before": "G6",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e4*2018/858*00205 → —",
+        "variante: A0B0 → —",
+        "nome ASTRA: G6 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e4*2018/858*00205 → —",
+        "variante: A0B0 → —",
+        "nome ASTRA: G6 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "xpeng-g9",
+      "brand": "XPENG",
+      "model": "G9",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "ta_only",
+        "typeApprovalBase": "e4*2018/858*00277",
+        "matchedVariant": "A0B0",
+        "matchedName": "G9",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "medium",
+        "dimensions": {
+          "lengthMm": 4891,
+          "widthMm": 1937,
+          "heightMm": 1680,
+          "wheelbaseMm": 2998
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e4*2018/858*00277",
+        "matchedVariant": "A0B0",
+        "matchedName": "G9",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4891,
+          "widthMm": 1937,
+          "heightMm": 1670,
+          "wheelbaseMm": 2998
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: ta_only → ta_and_variant",
+          "before": "ta_only",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: medium → high",
+          "before": "medium",
+          "after": "high",
+          "direction": "gain"
+        },
+        {
+          "field": "dimensions.heightMm",
+          "label": "dimensão altura: 1680 → 1670 mm",
+          "before": 1680,
+          "after": 1670,
+          "direction": "change"
+        }
+      ],
+      "gains": [
+        "método ASTRA: ta_only → ta_and_variant",
+        "confiança: medium → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: ta_only → ta_and_variant",
+        "confiança: medium → high",
+        "dimensão altura: 1680 → 1670 mm"
+      ]
+    },
+    {
+      "id": "smart-3",
+      "brand": "SMART",
+      "model": "#3",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00349",
+        "matchedVariant": "0010",
+        "matchedName": "#3",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4400,
+          "widthMm": 1844,
+          "heightMm": 1556,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4400,
+          "widthMm": 1844,
+          "heightMm": 1556,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00349 → —",
+          "before": "e1*2018/858*00349",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 0010 → —",
+          "before": "0010",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: #3 → —",
+          "before": "#3",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00349 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #3 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00349 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #3 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "smart-1",
+      "brand": "SMART",
+      "model": "#1",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00227",
+        "matchedVariant": "0010",
+        "matchedName": "#1",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4270,
+          "widthMm": 1822,
+          "heightMm": 1636,
+          "wheelbaseMm": 2750
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00227",
+        "matchedVariant": "0000",
+        "matchedName": "#1",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4270,
+          "widthMm": 1822,
+          "heightMm": 1636,
+          "wheelbaseMm": 2750
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → ta_and_variant",
+          "before": "name_fallback",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 0010 → 0000",
+          "before": "0010",
+          "after": "0000",
+          "direction": "change"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → high",
+          "before": "low",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "confiança: low → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "variante: 0010 → 0000",
+        "confiança: low → high"
+      ]
+    },
+    {
+      "id": "smart-5",
+      "brand": "SMART",
+      "model": "#5",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00532",
+        "matchedVariant": "0010",
+        "matchedName": "#5",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4695,
+          "widthMm": 1920,
+          "heightMm": 1705,
+          "wheelbaseMm": 2900
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4695,
+          "widthMm": 1920,
+          "heightMm": 1705,
+          "wheelbaseMm": 2900
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00532 → —",
+          "before": "e1*2018/858*00532",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 0010 → —",
+          "before": "0010",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: #5 → —",
+          "before": "#5",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00532 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #5 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00532 → —",
+        "variante: 0010 → —",
+        "nome ASTRA: #5 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "bmw-xm",
+      "brand": "BMW",
+      "model": "XM",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2007/46*2066",
+        "matchedVariant": "31CS",
+        "matchedName": "XM Label",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 5110,
+          "widthMm": 2005,
+          "heightMm": 1755,
+          "wheelbaseMm": 3105
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 5110,
+          "widthMm": 2005,
+          "heightMm": 1755,
+          "wheelbaseMm": 3105
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2007/46*2066 → —",
+          "before": "e1*2007/46*2066",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 31CS → —",
+          "before": "31CS",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: XM Label → —",
+          "before": "XM Label",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2007/46*2066 → —",
+        "variante: 31CS → —",
+        "nome ASTRA: XM Label → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2007/46*2066 → —",
+        "variante: 31CS → —",
+        "nome ASTRA: XM Label → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "bmw-x3-m50",
+      "brand": "BMW",
+      "model": "X3 M50",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4755,
+          "widthMm": 1920,
+          "heightMm": 1660,
+          "wheelbaseMm": 2865
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00409",
+        "matchedVariant": "71GP",
+        "matchedName": "X3 M50 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4755,
+          "widthMm": 1920,
+          "heightMm": 1660,
+          "wheelbaseMm": 2865
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: unmatched → ta_and_variant",
+          "before": "unmatched",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: — → e1*2018/858*00409",
+          "before": null,
+          "after": "e1*2018/858*00409",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: — → 71GP",
+          "before": null,
+          "after": "71GP",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: — → X3 M50 xDrive",
+          "before": null,
+          "after": "X3 M50 xDrive",
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: unverified → high",
+          "before": "unverified",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00409",
+        "variante: — → 71GP",
+        "nome ASTRA: — → X3 M50 xDrive",
+        "confiança: unverified → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00409",
+        "variante: — → 71GP",
+        "nome ASTRA: — → X3 M50 xDrive",
+        "confiança: unverified → high"
+      ]
+    },
+    {
+      "id": "bmw-x2-m35ixdrive",
+      "brand": "BMW",
+      "model": "X2 M35IXDRIVE",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4567,
+          "widthMm": 1845,
+          "heightMm": 1575,
+          "wheelbaseMm": 2692
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00371",
+        "matchedVariant": "81GM",
+        "matchedName": "X2 M35i xDrive",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4567,
+          "widthMm": 1845,
+          "heightMm": 1575,
+          "wheelbaseMm": 2692
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: unmatched → ta_and_variant",
+          "before": "unmatched",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: — → e1*2018/858*00371",
+          "before": null,
+          "after": "e1*2018/858*00371",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: — → 81GM",
+          "before": null,
+          "after": "81GM",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: — → X2 M35i xDrive",
+          "before": null,
+          "after": "X2 M35i xDrive",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: não → sim",
+          "before": false,
+          "after": true,
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: unverified → high",
+          "before": "unverified",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00371",
+        "variante: — → 81GM",
+        "nome ASTRA: — → X2 M35i xDrive",
+        "TAS estrito: não → sim",
+        "confiança: unverified → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: unmatched → ta_and_variant",
+        "TA: — → e1*2018/858*00371",
+        "variante: — → 81GM",
+        "nome ASTRA: — → X2 M35i xDrive",
+        "TAS estrito: não → sim",
+        "confiança: unverified → high"
+      ]
+    },
+    {
+      "id": "bmw-m135",
+      "brand": "BMW",
+      "model": "M135",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00397",
+        "matchedVariant": "21GE",
+        "matchedName": "M135 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_and_variant",
+        "typeApprovalBase": "e1*2018/858*00397",
+        "matchedVariant": "21GE",
+        "matchedName": "M135 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "high",
+        "dimensions": {
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → ta_and_variant",
+          "before": "name_fallback",
+          "after": "ta_and_variant",
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → high",
+          "before": "low",
+          "after": "high",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "confiança: low → high"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: name_fallback → ta_and_variant",
+        "confiança: low → high"
+      ]
+    },
+    {
+      "id": "toyota-bz4x-touring",
+      "brand": "TOYOTA",
+      "model": "BZ4X TOURING",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e6*2018/858*00388",
+        "matchedVariant": "XEAM17(W)",
+        "matchedName": "BZ4X TOURING",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4830,
+          "widthMm": 1860,
+          "heightMm": 1675,
+          "wheelbaseMm": 2850
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4830,
+          "widthMm": 1860,
+          "heightMm": 1675,
+          "wheelbaseMm": 2850
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e6*2018/858*00388 → —",
+          "before": "e6*2018/858*00388",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: XEAM17(W) → —",
+          "before": "XEAM17(W)",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: BZ4X TOURING → —",
+          "before": "BZ4X TOURING",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e6*2018/858*00388 → —",
+        "variante: XEAM17(W) → —",
+        "nome ASTRA: BZ4X TOURING → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e6*2018/858*00388 → —",
+        "variante: XEAM17(W) → —",
+        "nome ASTRA: BZ4X TOURING → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "toyota-proace-city",
+      "brand": "TOYOTA",
+      "model": "PROACE CITY",
+      "diagnosisState": "conflito",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e2*2007/46*0685",
+        "matchedVariant": "M",
+        "matchedName": "Proace City Verso Electric",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e2*2007/46*0685 → —",
+          "before": "e2*2007/46*0685",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: M → —",
+          "before": "M",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: Proace City Verso Electric → —",
+          "before": "Proace City Verso Electric",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "toyota-proace-city-verso",
+      "brand": "TOYOTA",
+      "model": "PROACE CITY VERSO",
+      "diagnosisState": "conflito",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e2*2007/46*0685",
+        "matchedVariant": "M",
+        "matchedName": "Proace City Verso Electric",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4403,
+          "widthMm": 1848,
+          "heightMm": 1880,
+          "wheelbaseMm": 2785
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e2*2007/46*0685 → —",
+          "before": "e2*2007/46*0685",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: M → —",
+          "before": "M",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: Proace City Verso Electric → —",
+          "before": "Proace City Verso Electric",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0685 → —",
+        "variante: M → —",
+        "nome ASTRA: Proace City Verso Electric → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "toyota-proace",
+      "brand": "TOYOTA",
+      "model": "PROACE",
+      "diagnosisState": "conflito",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e2*2007/46*0537",
+        "matchedVariant": "S",
+        "matchedName": "PROACE",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4980,
+          "widthMm": 1920,
+          "heightMm": 1910,
+          "wheelbaseMm": 3275
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4980,
+          "widthMm": 1920,
+          "heightMm": 1910,
+          "wheelbaseMm": 3275
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e2*2007/46*0537 → —",
+          "before": "e2*2007/46*0537",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: S → —",
+          "before": "S",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: PROACE → —",
+          "before": "PROACE",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0537 → —",
+        "variante: S → —",
+        "nome ASTRA: PROACE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e2*2007/46*0537 → —",
+        "variante: S → —",
+        "nome ASTRA: PROACE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "cupra-terramar",
+      "brand": "CUPRA",
+      "model": "TERRAMAR",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*04014",
+        "matchedVariant": "XDXDBX0",
+        "matchedName": "TERRAMAR",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4519,
+          "widthMm": 1869,
+          "heightMm": 1586,
+          "wheelbaseMm": 2676
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4519,
+          "widthMm": 1869,
+          "heightMm": 1586,
+          "wheelbaseMm": 2676
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*04014 → —",
+          "before": "e9*2018/858*04014",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: XDXDBX0 → —",
+          "before": "XDXDBX0",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: TERRAMAR → —",
+          "before": "TERRAMAR",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04014 → —",
+        "variante: XDXDBX0 → —",
+        "nome ASTRA: TERRAMAR → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*04014 → —",
+        "variante: XDXDBX0 → —",
+        "nome ASTRA: TERRAMAR → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "alfa-romeo-stelvio-quadrifoglio",
+      "brand": "ALFA ROMEO",
+      "model": "STELVIO QUADRIFOGLIO",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e3*2007/46*0435",
+        "matchedVariant": "AXS2A",
+        "matchedName": "STELVIO QUADRIFOGLIO",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4701,
+          "widthMm": 1955,
+          "heightMm": 1689,
+          "wheelbaseMm": 2821
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4701,
+          "widthMm": 1955,
+          "heightMm": 1689,
+          "wheelbaseMm": 2821
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e3*2007/46*0435 → —",
+          "before": "e3*2007/46*0435",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: AXS2A → —",
+          "before": "AXS2A",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: STELVIO QUADRIFOGLIO → —",
+          "before": "STELVIO QUADRIFOGLIO",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0435 → —",
+        "variante: AXS2A → —",
+        "nome ASTRA: STELVIO QUADRIFOGLIO → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0435 → —",
+        "variante: AXS2A → —",
+        "nome ASTRA: STELVIO QUADRIFOGLIO → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "alfa-romeo-giulia-quadrifoglio",
+      "brand": "ALFA ROMEO",
+      "model": "GIULIA QUADRIFOGLIO",
+      "diagnosisState": "potencia_incompativel",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e3*2007/46*0382",
+        "matchedVariant": "AXA2",
+        "matchedName": "GIULIA QUADRIFOGLIO VERDE",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4643,
+          "widthMm": 1860,
+          "heightMm": 1433,
+          "wheelbaseMm": 2820
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4643,
+          "widthMm": 1860,
+          "heightMm": 1433,
+          "wheelbaseMm": 2820
+        },
+        "verification": null,
+        "estimated": [
+          "year",
+          "fuelType",
+          "wheelbaseMm"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e3*2007/46*0382 → —",
+          "before": "e3*2007/46*0382",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: AXA2 → —",
+          "before": "AXA2",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: GIULIA QUADRIFOGLIO VERDE → —",
+          "before": "GIULIA QUADRIFOGLIO VERDE",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0382 → —",
+        "variante: AXA2 → —",
+        "nome ASTRA: GIULIA QUADRIFOGLIO VERDE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e3*2007/46*0382 → —",
+        "variante: AXA2 → —",
+        "nome ASTRA: GIULIA QUADRIFOGLIO VERDE → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "bmw-ix3-50-xdrive",
+      "brand": "BMW",
+      "model": "IX3 50 XDRIVE",
+      "diagnosisState": "ambiguo",
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e1*2018/858*00579",
+        "matchedVariant": "31HR",
+        "matchedName": "iX3 50 xDrive",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        },
+        "verification": {
+          "lengthMm": "verified",
+          "widthMm": "verified",
+          "heightMm": "verified",
+          "wheelbaseMm": "verified"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1635,
+          "wheelbaseMm": 2897
+        },
+        "verification": {
+          "lengthMm": "to_confirm",
+          "widthMm": "to_confirm",
+          "heightMm": "to_confirm",
+          "wheelbaseMm": "to_confirm"
+        },
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e1*2018/858*00579 → —",
+          "before": "e1*2018/858*00579",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 31HR → —",
+          "before": "31HR",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: iX3 50 xDrive → —",
+          "before": "iX3 50 xDrive",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.lengthMm",
+          "label": "verificação lengthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.widthMm",
+          "label": "verificação widthMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.heightMm",
+          "label": "verificação heightMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        },
+        {
+          "field": "verification.wheelbaseMm",
+          "label": "verificação wheelbaseMm: verified → to_confirm",
+          "before": "verified",
+          "after": "to_confirm",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00579 → —",
+        "variante: 31HR → —",
+        "nome ASTRA: iX3 50 xDrive → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e1*2018/858*00579 → —",
+        "variante: 31HR → —",
+        "nome ASTRA: iX3 50 xDrive → —",
+        "confiança: low → unverified",
+        "verificação lengthMm: verified → to_confirm",
+        "verificação widthMm: verified → to_confirm",
+        "verificação heightMm: verified → to_confirm",
+        "verificação wheelbaseMm: verified → to_confirm"
+      ]
+    },
+    {
+      "id": "kia-seltos-sport",
+      "brand": "KIA",
+      "model": "SELTOS SPORT",
+      "diagnosisState": "confirmado",
+      "isConfirmed": true,
+      "before": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4430,
+          "widthMm": 1830,
+          "heightMm": 1615,
+          "wheelbaseMm": 2690
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "ta_only",
+        "typeApprovalBase": "e6*2018/858*00409",
+        "matchedVariant": "C5P14",
+        "matchedName": "SELTOS",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "medium",
+        "dimensions": {
+          "lengthMm": 4430,
+          "widthMm": 1830,
+          "heightMm": 1615,
+          "wheelbaseMm": 2690
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: unmatched → ta_only",
+          "before": "unmatched",
+          "after": "ta_only",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: — → e6*2018/858*00409",
+          "before": null,
+          "after": "e6*2018/858*00409",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: — → C5P14",
+          "before": null,
+          "after": "C5P14",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: — → SELTOS",
+          "before": null,
+          "after": "SELTOS",
+          "direction": "gain"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: não → sim",
+          "before": false,
+          "after": true,
+          "direction": "gain"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: unverified → medium",
+          "before": "unverified",
+          "after": "medium",
+          "direction": "gain"
+        }
+      ],
+      "gains": [
+        "método ASTRA: unmatched → ta_only",
+        "TA: — → e6*2018/858*00409",
+        "variante: — → C5P14",
+        "nome ASTRA: — → SELTOS",
+        "TAS estrito: não → sim",
+        "confiança: unverified → medium"
+      ],
+      "losses": [],
+      "changedFields": [
+        "método ASTRA: unmatched → ta_only",
+        "TA: — → e6*2018/858*00409",
+        "variante: — → C5P14",
+        "nome ASTRA: — → SELTOS",
+        "TAS estrito: não → sim",
+        "confiança: unverified → medium"
+      ]
+    },
+    {
+      "id": "renault-twingo-e-tech",
+      "brand": "RENAULT",
+      "model": "TWINGO E-TECH",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11804",
+        "matchedVariant": "RBE",
+        "matchedName": "TWINGO E-TECH ELECTRIC",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 3789,
+          "widthMm": 1737,
+          "heightMm": 1491,
+          "wheelbaseMm": 2493
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 3789,
+          "widthMm": 1737,
+          "heightMm": 1491,
+          "wheelbaseMm": 2493
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11804 → —",
+          "before": "e9*2018/858*11804",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: RBE → —",
+          "before": "RBE",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: TWINGO E-TECH ELECTRIC → —",
+          "before": "TWINGO E-TECH ELECTRIC",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11804 → —",
+        "variante: RBE → —",
+        "nome ASTRA: TWINGO E-TECH ELECTRIC → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11804 → —",
+        "variante: RBE → —",
+        "nome ASTRA: TWINGO E-TECH ELECTRIC → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "polestar-2",
+      "brand": "POLESTAR",
+      "model": "2",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11085",
+        "matchedVariant": "VSFD",
+        "matchedName": "2",
+        "strictVariant": true,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 4606,
+          "widthMm": 1859,
+          "heightMm": 1479,
+          "wheelbaseMm": 2735
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 4606,
+          "widthMm": 1859,
+          "heightMm": 1479,
+          "wheelbaseMm": 2735
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11085 → —",
+          "before": "e9*2018/858*11085",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: VSFD → —",
+          "before": "VSFD",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: 2 → —",
+          "before": "2",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.strictVariant",
+          "label": "TAS estrito: sim → não",
+          "before": true,
+          "after": false,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11085 → —",
+        "variante: VSFD → —",
+        "nome ASTRA: 2 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11085 → —",
+        "variante: VSFD → —",
+        "nome ASTRA: 2 → —",
+        "TAS estrito: sim → não",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "polestar-5",
+      "brand": "POLESTAR",
+      "model": "5",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e9*2018/858*11792",
+        "matchedVariant": "AGC",
+        "matchedName": "5",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1425,
+          "wheelbaseMm": 3054
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 5087,
+          "widthMm": 1979,
+          "heightMm": 1425,
+          "wheelbaseMm": 3054
+        },
+        "verification": null,
+        "estimated": [
+          "year"
+        ],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e9*2018/858*11792 → —",
+          "before": "e9*2018/858*11792",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: AGC → —",
+          "before": "AGC",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: 5 → —",
+          "before": "5",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11792 → —",
+        "variante: AGC → —",
+        "nome ASTRA: 5 → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e9*2018/858*11792 → —",
+        "variante: AGC → —",
+        "nome ASTRA: 5 → —",
+        "confiança: low → unverified"
+      ]
+    },
+    {
+      "id": "mazda-mx-5",
+      "brand": "MAZDA",
+      "model": "MX-5",
+      "diagnosisState": null,
+      "isConfirmed": false,
+      "before": {
+        "method": "name_fallback",
+        "typeApprovalBase": "e5*2007/46*0069",
+        "matchedVariant": "6EA",
+        "matchedName": "MX-5",
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "low",
+        "dimensions": {
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310
+        },
+        "verification": null,
+        "estimated": [],
+        "manualReference": false
+      },
+      "after": {
+        "method": "unmatched",
+        "typeApprovalBase": null,
+        "matchedVariant": null,
+        "matchedName": null,
+        "strictVariant": false,
+        "conflicts": 0,
+        "confidence": "unverified",
+        "dimensions": {
+          "lengthMm": 3915,
+          "widthMm": 1735,
+          "heightMm": 1225,
+          "wheelbaseMm": 2310
+        },
+        "verification": null,
+        "estimated": [],
+        "manualReference": false
+      },
+      "manualReference": false,
+      "diffs": [
+        {
+          "field": "astraMatch.method",
+          "label": "método ASTRA: name_fallback → unmatched",
+          "before": "name_fallback",
+          "after": "unmatched",
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.typeApprovalBase",
+          "label": "TA: e5*2007/46*0069 → —",
+          "before": "e5*2007/46*0069",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedVariant",
+          "label": "variante: 6EA → —",
+          "before": "6EA",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "astraMatch.matchedName",
+          "label": "nome ASTRA: MX-5 → —",
+          "before": "MX-5",
+          "after": null,
+          "direction": "loss"
+        },
+        {
+          "field": "dataConfidence",
+          "label": "confiança: low → unverified",
+          "before": "low",
+          "after": "unverified",
+          "direction": "loss"
+        }
+      ],
+      "gains": [],
+      "losses": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e5*2007/46*0069 → —",
+        "variante: 6EA → —",
+        "nome ASTRA: MX-5 → —",
+        "confiança: low → unverified"
+      ],
+      "changedFields": [
+        "método ASTRA: name_fallback → unmatched",
+        "TA: e5*2007/46*0069 → —",
+        "variante: 6EA → —",
+        "nome ASTRA: MX-5 → —",
+        "confiança: low → unverified"
+      ]
     }
   ]
 }

@@ -1,25 +1,58 @@
 # Impacto Fase 2 (ASTRA × diagnóstico RDW v2)
 
-Gerado: 2026-12-29T19:04:42.918Z
+Gerado: 2026-12-31T08:29:04.435Z
 
-- Total: 153
-- Alterados: 11
-- Sem mudança: 142
-- Mudanças de confiança: 10
-- Mudanças de variante/TA: 6
+Comparação entre o catálogo já publicado (`data/sources/merged-local.json`) e a próxima publicação calculada em memória; **não publica** nem altera o catálogo público.
 
-## Alterados
+## Resumo
 
-| id | marca/modelo | antes (método/TA/var/conf) | depois (método/TA/var/conf) |
-|---|---|---|---|
-| bmw-ix2 | BMW IX2 | ta_and_variant / e1*2018/858*00371 / 71GN / conf=high / conflitos=0 | name_fallback / e1*2018/858*00371 / 81GN / conf=low / conflitos=0 |
-| bmw-ix1 | BMW IX1 | ta_and_variant / e1*2018/858*00153 / 11HM / conf=high / conflitos=0 | name_fallback / e1*2018/858*00153 / 11HM / conf=low / conflitos=0 |
-| bmw-i5 | BMW I5 | ta_and_variant / e1*2018/858*00317 / 71HH / conf=high / conflitos=0 | name_fallback / e1*2018/858*00317 / 71HH / conf=low / conflitos=0 |
-| toyota-yaris | TOYOTA YARIS | ta_and_variant / e6*2007/46*0437 / MXPH11(H) / conf=high / conflitos=0 | unmatched / - / - / conf=unverified / conflitos=0 |
-| toyota-c-hr | TOYOTA C-HR | ta_and_variant / e6*2018/858*00294 / ZYX20(H) / conf=high / conflitos=0 | unmatched / - / - / conf=unverified / conflitos=0 |
-| cupra-raval | CUPRA RAVAL | ta_and_variant / e9*2018/858*11812 / ACEEEFMA1X0 / conf=high / conflitos=0 | name_fallback / e9*2018/858*11812 / ACEEEFMA1X0 / conf=low / conflitos=0 |
-| cupra-born | CUPRA BORN | ta_and_variant / e9*2018/858*04001 / BEEJAD8SX2 / conf=high / conflitos=0 | name_fallback / e9*2018/858*04001 / BEEJEM2AX2 / conf=low / conflitos=0 |
-| cupra-formentor | CUPRA FORMENTOR | ta_and_variant / e9*2007/46*4008 / CXDUCAX0 / conf=needs_review / conflitos=1 | name_fallback / e9*2007/46*4008 / CXDXDBX0 / conf=needs_review / conflitos=1 |
-| lexus-es | LEXUS ES | ta_and_variant / e5*2018/858*00527 / XXZM21(E) / conf=high / conflitos=0 | unmatched / - / - / conf=unverified / conflitos=0 |
-| xpeng-g6 | XPENG G6 | ta_and_variant / e4*2018/858*00205 / A0B0 / conf=high / conflitos=0 | name_fallback / e4*2018/858*00205 / A0B0 / conf=low / conflitos=0 |
-| xpeng-p7 | XPENG P7+ | ta_and_variant / e5*2018/858*00541 / A0A0 / conf=high / conflitos=0 | name_fallback / e5*2018/858*00541 / A0A0 / conf=low / conflitos=0 |
+- Total: 170
+- Alterados face ao publicado: 27
+- Sem mudança: 143
+- Confirmados no diagnóstico v2: 11
+- Confirmados com ganhos: 6
+- Confirmados com perdas: 0
+- Confirmados sem alteração: 5
+- Carros que perdem dados já publicados: 21
+
+## Ganhos e perdas dos 11 confirmados
+
+| id | marca/modelo | ref. manual | diagnóstico (TA / variante) | publicado (método / TA / var / conf) | depois (método / TA / var / conf) | ganhos | perdas | nota |
+|---|---|---|---|---|---|---|---|---|
+| bmw-ix3 | BMW IX3 40 | sim | e1*2018/858*00579 / 11HR | ta_and_variant / e1*2018/858*00579 / 11HR / conf=high / conflitos=0 | ta_and_variant / e1*2018/858*00579 / 11HR / conf=high / conflitos=0 | — | — | Referência manual prevalece (ta_and_variant 11HR); coincide em TA/variante com o diagnóstico v2. |
+| polestar-3 | POLESTAR 3 | não | e9*2018/858*11452 / YKDD | ta_and_variant / e9*2018/858*11452 / YKDD / conf=high / conflitos=0 | ta_and_variant / e9*2018/858*11452 / YKDD / conf=high / conflitos=0 | — | — | Já publicado coincide com o diagnóstico v2. |
+| mini-aceman | MINI ACEMAN E | sim | e1*2018/858*00382 / 31GC | ta_and_variant / e1*2018/858*00382 / 31GC / conf=high / conflitos=0 | ta_and_variant / e1*2018/858*00382 / 31GC / conf=high / conflitos=0 | — | — | Referência manual prevalece (ta_and_variant 31GC); coincide em TA/variante com o diagnóstico v2. |
+| xpeng-g9 | XPENG G9 | não | e4*2018/858*00277 / A0B0 | ta_only / e4*2018/858*00277 / A0B0 / conf=medium / conflitos=0 | ta_and_variant / e4*2018/858*00277 / A0B0 / conf=high / conflitos=0 | método ASTRA: ta_only → ta_and_variant; confiança: medium → high | — | Ganho com identidade TA/variante do diagnóstico v2. |
+| smart-1 | SMART #1 | não | e1*2018/858*00227 / 0000 | name_fallback / e1*2018/858*00227 / 0010 / conf=low / conflitos=0 | ta_and_variant / e1*2018/858*00227 / 0000 / conf=high / conflitos=0 | método ASTRA: name_fallback → ta_and_variant; confiança: low → high | — | Ganho com identidade TA/variante do diagnóstico v2. |
+| bmw-x3-m50 | BMW X3 M50 | não | e1*2018/858*00409 / 71GP | unmatched / — / — / conf=unverified / conflitos=0 | ta_and_variant / e1*2018/858*00409 / 71GP / conf=high / conflitos=0 | método ASTRA: unmatched → ta_and_variant; TA: — → e1*2018/858*00409; variante: — → 71GP; nome ASTRA: — → X3 M50 xDrive; confiança: unverified → high | — | Ganho com identidade TA/variante do diagnóstico v2. |
+| bmw-x2-m35ixdrive | BMW X2 M35IXDRIVE | não | e1*2018/858*00371 / 81GM | unmatched / — / — / conf=unverified / conflitos=0 | ta_and_variant / e1*2018/858*00371 / 81GM / conf=high / conflitos=0 | método ASTRA: unmatched → ta_and_variant; TA: — → e1*2018/858*00371; variante: — → 81GM; nome ASTRA: — → X2 M35i xDrive; TAS estrito: não → sim; confiança: unverified → high | — | Ganho com identidade TA/variante do diagnóstico v2. |
+| bmw-m135 | BMW M135 | não | e1*2018/858*00397 / 21GE | name_fallback / e1*2018/858*00397 / 21GE / conf=low / conflitos=0 | ta_and_variant / e1*2018/858*00397 / 21GE / conf=high / conflitos=0 | método ASTRA: name_fallback → ta_and_variant; confiança: low → high | — | Ganho com identidade TA/variante do diagnóstico v2. |
+| toyota-bz4x | TOYOTA BZ4X | sim | e6*2018/858*00144 / XEAM11(W) | name_fallback / e6*2018/858*00144 / XEAM10(W) / conf=low / conflitos=0 | name_fallback / e6*2018/858*00144 / XEAM10(W) / conf=low / conflitos=0 | — | — | Referência manual prevalece (name_fallback XEAM10(W)); diagnóstico v2 indica e6*2018/858*00144 / XEAM11(W). |
+| mini-cooper-eletrico | MINI COOPER E | sim | e1*2018/858*00347 / 11GC | name_fallback / e1*2018/858*00347 / 11GC / conf=low / conflitos=0 | name_fallback / e1*2018/858*00347 / 11GC / conf=low / conflitos=0 | — | — | Referência manual prevalece (name_fallback 11GC); coincide em TA/variante com o diagnóstico v2. |
+| kia-seltos-sport | KIA SELTOS SPORT | não | e6*2018/858*00409 / C5P12 | unmatched / — / — / conf=unverified / conflitos=0 | ta_only / e6*2018/858*00409 / C5P14 / conf=medium / conflitos=0 | método ASTRA: unmatched → ta_only; TA: — → e6*2018/858*00409; variante: — → C5P14; nome ASTRA: — → SELTOS; TAS estrito: não → sim; confiança: unverified → medium | — | TA do diagnóstico v2 (e6*2018/858*00409); ASTRA só tem correspondência ta_only com variante C5P14 (diagnóstico indica C5P12). |
+
+## Carros que perdem dados já publicados
+
+| id | marca/modelo | estado diagnóstico | publicado (método / TA / var / conf) | depois (método / TA / var / conf) | dados perdidos |
+|---|---|---|---|---|---|
+| bmw-ix2 | BMW IX2 | versao_incompativel | name_fallback / e1*2018/858*00371 / 81GN / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e1*2018/858*00371 → —; variante: 81GN → —; nome ASTRA: iX2 xDrive30 → —; confiança: low → unverified; verificação lengthMm: verified → to_confirm; verificação widthMm: verified → to_confirm; verificação heightMm: verified → to_confirm; verificação wheelbaseMm: verified → to_confirm |
+| bmw-ix1 | BMW IX1 | versao_incompativel | name_fallback / e1*2018/858*00153 / 11HM / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e1*2018/858*00153 → —; variante: 11HM → —; nome ASTRA: iX1 eDrive20 → —; confiança: low → unverified; verificação lengthMm: verified → to_confirm; verificação widthMm: verified → to_confirm; verificação heightMm: verified → to_confirm; verificação wheelbaseMm: verified → to_confirm |
+| bmw-i5 | BMW I5 | versao_incompativel | name_fallback / e1*2018/858*00317 / 71HH / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e1*2018/858*00317 → —; variante: 71HH → —; nome ASTRA: i5 eDrive40 → —; confiança: low → unverified; verificação lengthMm: verified → to_confirm; verificação widthMm: verified → to_confirm; verificação heightMm: verified → to_confirm; verificação wheelbaseMm: verified → to_confirm |
+| cupra-raval | CUPRA RAVAL | versao_incompativel | name_fallback / e9*2018/858*11812 / ACEEEFMA1X0 / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e9*2018/858*11812 → —; variante: ACEEEFMA1X0 → —; nome ASTRA: RAVAL 99kW → —; confiança: low → unverified; verificação lengthMm: verified → to_confirm; verificação widthMm: verified → to_confirm; verificação heightMm: verified → to_confirm |
+| cupra-born | CUPRA BORN | versao_incompativel | name_fallback / e9*2018/858*04001 / BEEJEM2AX2 / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e9*2018/858*04001 → —; variante: BEEJEM2AX2 → —; nome ASTRA: BORN 140 KW 58/61 KWH → —; confiança: low → unverified; verificação lengthMm: verified → to_confirm; verificação widthMm: verified → to_confirm; verificação heightMm: verified → to_confirm |
+| xpeng-g6 | XPENG G6 | potencia_incompativel | name_fallback / e4*2018/858*00205 / A0B0 / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e4*2018/858*00205 → —; variante: A0B0 → —; nome ASTRA: G6 → —; TAS estrito: sim → não; confiança: low → unverified; verificação lengthMm: verified → to_confirm; verificação widthMm: verified → to_confirm; verificação heightMm: verified → to_confirm; verificação wheelbaseMm: verified → to_confirm |
+| smart-3 | SMART #3 | ambiguo | name_fallback / e1*2018/858*00349 / 0010 / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e1*2018/858*00349 → —; variante: 0010 → —; nome ASTRA: #3 → —; TAS estrito: sim → não; confiança: low → unverified |
+| smart-5 | SMART #5 | ambiguo | name_fallback / e1*2018/858*00532 / 0010 / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e1*2018/858*00532 → —; variante: 0010 → —; nome ASTRA: #5 → —; TAS estrito: sim → não; confiança: low → unverified |
+| bmw-xm | BMW XM | ambiguo | name_fallback / e1*2007/46*2066 / 31CS / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e1*2007/46*2066 → —; variante: 31CS → —; nome ASTRA: XM Label → —; confiança: low → unverified |
+| toyota-bz4x-touring | TOYOTA BZ4X TOURING | potencia_incompativel | name_fallback / e6*2018/858*00388 / XEAM17(W) / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e6*2018/858*00388 → —; variante: XEAM17(W) → —; nome ASTRA: BZ4X TOURING → —; confiança: low → unverified |
+| toyota-proace-city | TOYOTA PROACE CITY | conflito | name_fallback / e2*2007/46*0685 / M / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e2*2007/46*0685 → —; variante: M → —; nome ASTRA: Proace City Verso Electric → —; TAS estrito: sim → não; confiança: low → unverified |
+| toyota-proace-city-verso | TOYOTA PROACE CITY VERSO | conflito | name_fallback / e2*2007/46*0685 / M / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e2*2007/46*0685 → —; variante: M → —; nome ASTRA: Proace City Verso Electric → —; TAS estrito: sim → não; confiança: low → unverified |
+| toyota-proace | TOYOTA PROACE | conflito | name_fallback / e2*2007/46*0537 / S / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e2*2007/46*0537 → —; variante: S → —; nome ASTRA: PROACE → —; TAS estrito: sim → não; confiança: low → unverified |
+| cupra-terramar | CUPRA TERRAMAR | ambiguo | name_fallback / e9*2018/858*04014 / XDXDBX0 / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e9*2018/858*04014 → —; variante: XDXDBX0 → —; nome ASTRA: TERRAMAR → —; confiança: low → unverified |
+| alfa-romeo-stelvio-quadrifoglio | ALFA ROMEO STELVIO QUADRIFOGLIO | potencia_incompativel | name_fallback / e3*2007/46*0435 / AXS2A / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e3*2007/46*0435 → —; variante: AXS2A → —; nome ASTRA: STELVIO QUADRIFOGLIO → —; TAS estrito: sim → não; confiança: low → unverified |
+| alfa-romeo-giulia-quadrifoglio | ALFA ROMEO GIULIA QUADRIFOGLIO | potencia_incompativel | name_fallback / e3*2007/46*0382 / AXA2 / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e3*2007/46*0382 → —; variante: AXA2 → —; nome ASTRA: GIULIA QUADRIFOGLIO VERDE → —; TAS estrito: sim → não; confiança: low → unverified |
+| bmw-ix3-50-xdrive | BMW IX3 50 XDRIVE | ambiguo | name_fallback / e1*2018/858*00579 / 31HR / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e1*2018/858*00579 → —; variante: 31HR → —; nome ASTRA: iX3 50 xDrive → —; confiança: low → unverified; verificação lengthMm: verified → to_confirm; verificação widthMm: verified → to_confirm; verificação heightMm: verified → to_confirm; verificação wheelbaseMm: verified → to_confirm |
+| renault-twingo-e-tech | RENAULT TWINGO E-TECH | sem diagnóstico | name_fallback / e9*2018/858*11804 / RBE / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e9*2018/858*11804 → —; variante: RBE → —; nome ASTRA: TWINGO E-TECH ELECTRIC → —; TAS estrito: sim → não; confiança: low → unverified |
+| polestar-2 | POLESTAR 2 | sem diagnóstico | name_fallback / e9*2018/858*11085 / VSFD / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e9*2018/858*11085 → —; variante: VSFD → —; nome ASTRA: 2 → —; TAS estrito: sim → não; confiança: low → unverified |
+| polestar-5 | POLESTAR 5 | sem diagnóstico | name_fallback / e9*2018/858*11792 / AGC / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e9*2018/858*11792 → —; variante: AGC → —; nome ASTRA: 5 → —; confiança: low → unverified |
+| mazda-mx-5 | MAZDA MX-5 | sem diagnóstico | name_fallback / e5*2007/46*0069 / 6EA / conf=low / conflitos=0 | unmatched / — / — / conf=unverified / conflitos=0 | método ASTRA: name_fallback → unmatched; TA: e5*2007/46*0069 → —; variante: 6EA → —; nome ASTRA: MX-5 → —; confiança: low → unverified |

@@ -12,9 +12,13 @@
  *   3. PHEVs usam preferencialmente `wltpWeightedFuelL100` / `wltpWeightedCo2Gkm` / `wltpPhevRangeKm`.
  *   4. Quando nao ha `typeApproval` (ex.: carro presente apenas no crawler), tenta match
  *      por `makeNorm` + `commercialNameNorm` (+ filtro opcional de motorizacao), marcado como `name_fallback`.
+ *      Com diagnostico RDW v2 (`rdwConfirmed`), este fallback so e permitido a confirmados;
+ *      os restantes ficam `unmatched` (referencias manuais mantem prioridade).
  *   5. Deteta conflitos de dimensoes com tolerancias explicitas:
  *      - ASTRA vs RDW: > 10 mm (RDW arredonda aos 10 mm)
  *      - ASTRA vs crawler: > 15 mm (pode indicar versao/geracao diferente)
+ *   6. Com diagnostico RDW v2, TA/variante dos confirmados vem so do diagnostico
+ *      (nunca de rdw.json), e so se herdam campos iguais em todas as candidatas compativeis.
  *
  * Uso:
  *   npx tsx server/crossCheckAstra.ts
@@ -333,11 +337,50 @@ export interface CrossCheckManualMatch {
   matchedVariant: string | null;
 }
 
+export interface RdwDiagnosisCandidateRef {
+  typeApproval?: string | null;
+  variant?: string | null;
+}
+
 export interface RdwConfirmedMatch {
   typeApprovalBase: string | null;
   variant: string | null;
   confirmedFields?: Record<string, { value: any; evidence?: string }>;
   state: string;
+  /** Candidatas compatíveis do diagnóstico; quando presentes, só se herdam campos iguais em todas. */
+  compatibleCandidates?: RdwDiagnosisCandidateRef[];
+}
+
+function sameAcrossAll(vals: Array<string | null>): string | null {
+  if (vals.length === 0) return null;
+  const first = vals[0];
+  if (!first) return null;
+  return vals.every((v) => v === first) ? first : null;
+}
+
+/**
+ * Identidade RDW confirmada a partir do diagnóstico v2. Nunca escolhe a primeira
+ * candidata: com várias candidatas compatíveis, só herda campos iguais em todas.
+ */
+export function confirmedRdwIdentity(
+  diag: Pick<RdwConfirmedMatch, 'typeApprovalBase' | 'variant' | 'compatibleCandidates' | 'confirmedFields'>,
+): { typeApprovalBase: string | null; variant: string | null } {
+  const cands = diag.compatibleCandidates;
+  if (Array.isArray(cands) && cands.length > 0) {
+    const ta = sameAcrossAll(
+      cands.map((c) => (c?.typeApproval ? normalizeTypeApprovalBase(c.typeApproval) || null : null)),
+    );
+    const variant = sameAcrossAll(
+      cands.map((c) => {
+        const v = typeof c?.variant === 'string' ? c.variant.trim() : '';
+        return v ? v.toUpperCase() : null;
+      }),
+    );
+    return { typeApprovalBase: ta, variant };
+  }
+  const fieldTa = diag.typeApprovalBase ? normalizeTypeApprovalBase(diag.typeApprovalBase) || null : null;
+  const fieldVariant = diag.variant ? diag.variant.trim() || null : null;
+  return { typeApprovalBase: fieldTa, variant: fieldVariant };
 }
 
 export interface CrossCheckInput {
@@ -402,7 +445,13 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
 
   const rdwById = new Map(rdwList.map((r) => [r.id, r]));
   const offById = new Map(officialList.map((r) => [r.id, r]));
-  const allIds = [...new Set([...rdwList.map((r) => r.id), ...officialList.map((r) => r.id)])];
+  const allIds = [
+    ...new Set([
+      ...rdwList.map((r) => r.id),
+      ...officialList.map((r) => r.id),
+      ...Object.keys(input.rdwConfirmed ?? {}),
+    ]),
+  ];
 
   const reportRows: CrossCheckRow[] = [];
   const astraDbRows: unknown[] = [];
@@ -413,10 +462,18 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
     const brand = off?.brand || rdw?.brand || '';
     const model = off?.model || rdw?.model || '';
     const rdwDiag = input.rdwConfirmed?.[id];
-    // Diagnóstico RDW v2: só usar TA/variante quando confirmado. Ambíguos/outros não herdam.
-    const rdwTrusted = !input.rdwConfirmed || rdwDiag?.state === 'confirmado';
-    const taBase = rdwTrusted ? normalizeTypeApprovalBase(rdw?.typeApproval) : '';
-    const rdwVariantTrusted = rdwTrusted ? (rdw?.variant || null) : null;
+    const rdwDiagnosisActive = input.rdwConfirmed !== undefined;
+    const rdwDiagConfirmed = rdwDiag?.state === 'confirmado';
+    // Fase 2: com diagnóstico v2, TA/variante vêm só do diagnóstico dos ids confirmados
+    // (nunca de rdw.json, mesmo que o id não exista em rdw.json). Ambíguos/outros não herdam.
+    // Sem diagnóstico (CLI/relatório legacy), mantém o comportamento anterior baseado em rdw.json.
+    const rdwIdentity = rdwDiagConfirmed ? confirmedRdwIdentity(rdwDiag!) : null;
+    const taBase = rdwDiagnosisActive
+      ? (rdwIdentity?.typeApprovalBase ?? '')
+      : normalizeTypeApprovalBase(rdw?.typeApproval);
+    const rdwVariantTrusted = rdwDiagnosisActive
+      ? (rdwIdentity?.variant ?? null)
+      : (rdw?.variant || null);
     const targetPt = classifyOfficialPowertrain(off) !== 'UNKNOWN'
       ? classifyOfficialPowertrain(off)
       : classifyRdwPowertrain(rdw);
@@ -453,7 +510,10 @@ export function runCrossCheck(input: CrossCheckInput): CrossCheckResult {
           }
         }
       }
-      if (!edMatch && brand && model) {
+      // Fase 2: com diagnóstico v2, os não confirmados não podem receber variante/TA por
+      // fallback de nome (ficam unmatched). Referências manuais já foram aplicadas acima.
+      const allowNameFallback = !rdwDiagnosisActive || rdwDiagConfirmed;
+      if (!edMatch && brand && model && allowNameFallback) {
         edMatch = findByName(edList, brand, model, classifyEdPowertrain, targetPt);
         if (edMatch) edMethod = 'name_fallback';
       }

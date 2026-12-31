@@ -12,9 +12,11 @@ import {
   DEFAULT_DIMS,
   isDefaultDims,
   isRealCrawlerCandidate,
+  rdwConfirmedFromDiagnosis,
 } from '../server/publishCatalog.ts'
 import type { CatalogEntryJson, Curation } from '../server/publishCatalog.ts'
-import type { CrossCheckRow } from '../server/crossCheckAstra.ts'
+import { runCrossCheck } from '../server/crossCheckAstra.ts'
+import type { AstraEdRecord, CrossCheckRow, OfficialRecord, RdwRecord } from '../server/crossCheckAstra.ts'
 import {
   buildCrawlerValidationReport,
   renderEstadoDados,
@@ -304,6 +306,213 @@ test('attachAstraMetadata deriva do relatório e aplica notas da curadoria', () 
 
   const manual = buildManualMatches(curation)
   assert.deepEqual(manual, { c: { method: 'name_fallback', typeApprovalBase: 'e9*1*2', matchedVariant: 'V' } })
+})
+
+/* ------------------------------------------------------------------ */
+/* Cruzamento ASTRA × diagnóstico RDW v2 (runCrossCheck)               */
+/* ------------------------------------------------------------------ */
+
+function edFixture(overrides: Partial<AstraEdRecord> = {}): AstraEdRecord {
+  return {
+    source: 'astra_edatenblatt',
+    typeApprovalBase: 'e1*2018/858*00579',
+    make: 'BMW',
+    makeNorm: 'bmw',
+    commercialName: 'iX3 40',
+    commercialNameNorm: 'ix3 40',
+    variant: '11HR',
+    pureElectric: true,
+    hybridClass: null,
+    lengthMm: 4780,
+    widthMm: 1900,
+    heightMm: 1640,
+    wheelbaseMm: 2900,
+    rearOverhangMm: null,
+    latestLastMod: '2026-01-01',
+    ...overrides,
+  } as unknown as AstraEdRecord
+}
+
+function rdwFixture(overrides: Partial<RdwRecord> = {}): RdwRecord {
+  return { id: 'bmw-ix3', brand: 'BMW', model: 'ix3', ...overrides }
+}
+
+function officialAsRecord(entry: CatalogEntryJson): OfficialRecord {
+  return entry as unknown as OfficialRecord
+}
+
+test('runCrossCheck: confirmado usa TA/variante do diagnóstico v2, nunca de rdw.json', () => {
+  const ed31 = edFixture({ variant: '31HR', commercialName: 'iX3 50 xDrive', commercialNameNorm: 'ix3 50 xdrive' })
+  const ed11 = edFixture({ variant: '11HR', commercialName: 'iX3 40', commercialNameNorm: 'ix3 40' })
+  const res = runCrossCheck({
+    edList: [ed31, ed11],
+    tasList: [],
+    rdwList: [
+      rdwFixture({
+        id: 'bmw-ix3',
+        typeApproval: 'e1*2018/858*00579*04',
+        variant: '31HR',
+        dimensionsMm: { lengthMm: 4780, widthMm: 1900, heightMm: 1640, wheelbaseMm: 2900 },
+      }),
+    ],
+    catalogList: [officialAsRecord(officialFixture({ id: 'bmw-ix3', brand: 'BMW', model: 'IX3 40', fuelType: 'EV' }))],
+    rdwConfirmed: {
+      'bmw-ix3': { state: 'confirmado', typeApprovalBase: 'e1*2018/858*00579', variant: '11HR' },
+    },
+  })
+  const row = res.rows.find((r) => r.id === 'bmw-ix3')!
+  assert.equal(row.matchMethod, 'ta_and_variant')
+  assert.equal(row.typeApprovalBase, 'e1*2018/858*00579')
+  assert.equal(row.matchedVariant, '11HR')
+  assert.equal(row.matchedName, 'iX3 40')
+})
+
+test('runCrossCheck: confirmado ausente de rdw.json usa o diagnóstico v2', () => {
+  const ed = edFixture({
+    typeApprovalBase: 'e1*2018/858*00409',
+    make: 'BMW',
+    makeNorm: 'bmw',
+    commercialName: 'X3 M50 xDrive',
+    commercialNameNorm: 'x3 m50 xdrive',
+    variant: '71GP',
+    pureElectric: false,
+    lengthMm: 4755,
+    widthMm: 1920,
+    heightMm: 1660,
+    wheelbaseMm: 2865,
+  })
+  const rdwConfirmed = {
+    'bmw-x3-m50': { state: 'confirmado', typeApprovalBase: 'e1*2018/858*00409', variant: '71GP' },
+  }
+  const input = {
+    edList: [ed],
+    tasList: [],
+    rdwList: [] as RdwRecord[],
+    catalogList: [officialAsRecord(officialFixture({ id: 'bmw-x3-m50', brand: 'BMW', model: 'X3 M50', fuelType: 'Petrol' }))],
+    rdwConfirmed,
+  }
+  const res = runCrossCheck(input)
+  const row = res.rows.find((r) => r.id === 'bmw-x3-m50')!
+  assert.equal(row.matchMethod, 'ta_and_variant')
+  assert.equal(row.typeApprovalBase, 'e1*2018/858*00409')
+  assert.equal(row.matchedVariant, '71GP')
+  assert.equal(row.matchedName, 'X3 M50 xDrive')
+
+  // Nem rdw.json nem catalogList: o id do diagnóstico continua a ser cruzado.
+  const onlyDiag = runCrossCheck({ ...input, catalogList: [] })
+  const diagRow = onlyDiag.rows.find((r) => r.id === 'bmw-x3-m50')!
+  assert.equal(diagRow.matchMethod, 'ta_and_variant')
+  assert.equal(diagRow.typeApprovalBase, 'e1*2018/858*00409')
+  assert.equal(diagRow.matchedVariant, '71GP')
+})
+
+test('runCrossCheck: não confirmado não recebe variante/TA por fallback de nome; manual mantém prioridade', () => {
+  const ed = edFixture({
+    typeApprovalBase: 'e1*2018/858*00371',
+    commercialName: 'iX2 xDrive30',
+    commercialNameNorm: 'ix2 xdrive30',
+    variant: '81GN',
+  })
+  const rdw = rdwFixture({
+    id: 'bmw-ix2',
+    model: 'ix2',
+    typeApproval: 'e1*2018/858*00371*06',
+    variant: '71GN',
+  })
+  const base = {
+    edList: [ed],
+    tasList: [],
+    rdwList: [rdw],
+    catalogList: [officialAsRecord(officialFixture({ id: 'bmw-ix2', brand: 'BMW', model: 'IX2', fuelType: 'EV' }))],
+    rdwConfirmed: {
+      'bmw-ix2': { state: 'ambiguo', typeApprovalBase: 'e1*2018/858*00371', variant: '81GN' },
+    },
+  }
+  const res = runCrossCheck(base)
+  const row = res.rows.find((r) => r.id === 'bmw-ix2')!
+  assert.equal(row.matchMethod, 'unmatched')
+  assert.equal(row.typeApprovalBase, null)
+  assert.equal(row.matchedVariant, null)
+  assert.equal(row.matchedName, null)
+
+  const noDiagEntry = runCrossCheck({
+    ...base,
+    rdwList: [],
+    rdwConfirmed: { outro: { state: 'confirmado', typeApprovalBase: 'e1*1', variant: 'X' } },
+  })
+  const absent = noDiagEntry.rows.find((r) => r.id === 'bmw-ix2')!
+  assert.equal(absent.matchMethod, 'unmatched')
+  assert.equal(absent.typeApprovalBase, null)
+  assert.equal(absent.matchedVariant, null)
+
+  const manual = runCrossCheck({
+    ...base,
+    manualMatches: {
+      'bmw-ix2': { method: 'name_fallback', typeApprovalBase: 'e1*2018/858*00371', matchedVariant: '81GN' },
+    },
+  })
+  const manualRow = manual.rows.find((r) => r.id === 'bmw-ix2')!
+  assert.equal(manualRow.matchMethod, 'name_fallback')
+  assert.equal(manualRow.manualReference, true)
+  assert.equal(manualRow.typeApprovalBase, 'e1*2018/858*00371')
+  assert.equal(manualRow.matchedVariant, '81GN')
+  assert.equal(manualRow.matchedName, 'iX2 xDrive30')
+})
+
+test('rdwConfirmedFromDiagnosis só herda TA/variante iguais em todas as candidatas compatíveis', () => {
+  const diag = rdwConfirmedFromDiagnosis({
+    cars: [
+      {
+        id: 'same',
+        state: 'confirmado',
+        compatibleCandidates: [
+          { typeApproval: 'e1*2018/858*00579*03', variant: '11HR' },
+          { typeApproval: 'e1*2018/858*00579*04', variant: '11HR' },
+        ],
+        confirmedFields: { typeApprovalBase: { value: 'e1*2018/858*00579' }, variant: { value: '11HR' } },
+      },
+      {
+        id: 'diffVar',
+        state: 'confirmado',
+        compatibleCandidates: [
+          { typeApproval: 'e1*2018/858*00579*03', variant: '11HR' },
+          { typeApproval: 'e1*2018/858*00579*04', variant: '31HR' },
+        ],
+        confirmedFields: { typeApprovalBase: { value: 'e1*2018/858*00579' }, variant: { value: '11HR' } },
+      },
+      {
+        id: 'diffTa',
+        state: 'confirmado',
+        compatibleCandidates: [
+          { typeApproval: 'e1*2018/858*00579*03', variant: '11HR' },
+          { typeApproval: 'e1*2018/858*00999*01', variant: '11HR' },
+        ],
+      },
+      {
+        id: 'missing',
+        state: 'confirmado',
+        compatibleCandidates: [
+          { typeApproval: 'e1*2018/858*00579*03', variant: '11HR' },
+          { typeApproval: 'e1*2018/858*00579*04', variant: null },
+        ],
+      },
+      {
+        id: 'noCandidates',
+        state: 'confirmado',
+        confirmedFields: { typeApprovalBase: { value: 'e1*2018/858*00579' }, variant: { value: '11HR' } },
+      },
+    ],
+  })
+  assert.equal(diag.same.typeApprovalBase, 'e1*2018/858*00579')
+  assert.equal(diag.same.variant, '11HR')
+  assert.equal(diag.diffVar.typeApprovalBase, 'e1*2018/858*00579')
+  assert.equal(diag.diffVar.variant, null)
+  assert.equal(diag.diffTa.typeApprovalBase, null)
+  assert.equal(diag.diffTa.variant, '11HR')
+  assert.equal(diag.missing.typeApprovalBase, 'e1*2018/858*00579')
+  assert.equal(diag.missing.variant, null)
+  assert.equal(diag.noCandidates.typeApprovalBase, 'e1*2018/858*00579')
+  assert.equal(diag.noCandidates.variant, '11HR')
 })
 
 /* ------------------------------------------------------------------ */
