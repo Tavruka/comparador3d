@@ -1,0 +1,339 @@
+{
+  "last_node_id": 13,
+  "last_link_id": 15,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [60, 160],
+      "size": [310, 314],
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [1] },
+        { "name": "MASK", "type": "MASK", "links": null }
+      ],
+      "widgets_values": ["", "image"],
+      "title": "1 Load Reference Image (Clean Alpha PNG)"
+    },
+    {
+      "id": 13,
+      "type": "PixaromaRemoveBackground",
+      "pos": [420, 160],
+      "size": [280, 130],
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        { "name": "image", "type": "IMAGE", "link": 1 }
+      ],
+      "outputs": [
+        { "name": "image", "type": "IMAGE", "links": [15] },
+        { "name": "mask", "type": "MASK", "links": null },
+        { "name": "inverted_mask", "type": "MASK", "links": null }
+      ],
+      "widgets_values": ["birefnet.safetensors"],
+      "title": "1b Remove Background (BiRefNet MIT)"
+    },
+    {
+      "id": 2,
+      "type": "Trellis2PreProcessImage",
+      "pos": [740, 160],
+      "size": [290, 130],
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        { "name": "image", "type": "IMAGE", "link": 15 }
+      ],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [2, 4, 9, 12] }
+      ],
+      "widgets_values": [32, false, 1024],
+      "title": "2 PreProcess (Pad 32, Keep Alpha, 1024)"
+    },
+    {
+      "id": 10,
+      "type": "ImageColorToMask",
+      "pos": [740, 620],
+      "size": [260, 82],
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        { "name": "image", "type": "IMAGE", "link": 12 }
+      ],
+      "outputs": [
+        { "name": "MASK", "type": "MASK", "links": [13] }
+      ],
+      "widgets_values": [0],
+      "title": "2b Black BG -> Mask"
+    },
+    {
+      "id": 11,
+      "type": "InvertMask",
+      "pos": [1040, 620],
+      "size": [210, 46],
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        { "name": "mask", "type": "MASK", "link": 13 }
+      ],
+      "outputs": [
+        { "name": "MASK", "type": "MASK", "links": [14] }
+      ],
+      "widgets_values": [],
+      "title": "2c Invert -> Foreground Mask"
+    },
+    {
+      "id": 3,
+      "type": "Trellis2LoadModel",
+      "pos": [740, 350],
+      "size": [360, 240],
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        { "name": "pipeline", "type": "TRELLIS2PIPELINE", "links": [3, 8] }
+      ],
+      "widgets_values": [
+        "microsoft/TRELLIS.2-4B",
+        "flash_attn",
+        "cuda",
+        true,
+        false,
+        "flex_gemm",
+        "flash_attn",
+        false,
+        false
+      ],
+      "title": "3 Load TRELLIS.2 (Low VRAM, 12GB)"
+    },
+    {
+      "id": 4,
+      "type": "Trellis2MeshWithVoxelGenerator",
+      "pos": [1140, 160],
+      "size": [390, 410],
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        { "name": "pipeline", "type": "TRELLIS2PIPELINE", "link": 3 },
+        { "name": "image", "type": "IMAGE", "link": 2 }
+      ],
+      "outputs": [
+        { "name": "mesh", "type": "MESHWITHVOXEL", "links": [5] },
+        { "name": "bvh", "type": "BVH", "links": null }
+      ],
+      "widgets_values": [
+        2026,
+        "1024_cascade",
+        20,
+        20,
+        24,
+        49152,
+        1,
+        32,
+        false,
+        true,
+        "euler",
+        true,
+        1,
+        "flood_fill",
+        true
+      ],
+      "title": "4 Coarse Mesh (TRELLIS.2 1024_cascade)"
+    },
+    {
+      "id": 5,
+      "type": "Direct3DRefineConnectedClean",
+      "pos": [1580, 160],
+      "size": [420, 540],
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        { "name": "coarse_mesh", "type": "*", "link": 5 },
+        { "name": "image", "type": "IMAGE", "link": 4 },
+        { "name": "foreground_mask", "type": "MASK", "link": 14 }
+      ],
+      "outputs": [
+        { "name": "mesh_path", "type": "MESH_PATH", "links": null },
+        { "name": "mesh_path_text", "type": "STRING", "links": [6] },
+        { "name": "info", "type": "STRING", "links": null }
+      ],
+      "widgets_values": [
+        1024,
+        12,
+        4.0,
+        80000,
+        "shrink_to_fit",
+        2026,
+        "wushuang98/Direct3D-V3",
+        "fp16",
+        true,
+        true,
+        "AXIS3D_HardSurface_Geo",
+        "glb",
+        "single_stage",
+        "efficient",
+        "lossless",
+        "auto",
+        "cfg",
+        0,
+        0,
+        6,
+        0,
+        "dual_contouring"
+      ],
+      "title": "5 Direct3D-V3 Refine (dual_contouring, 12 steps)"
+    },
+    {
+      "id": 6,
+      "type": "Trellis2LoadMesh",
+      "pos": [2050, 160],
+      "size": [300, 100],
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        { "name": "glb_path", "type": "STRING", "link": 6 }
+      ],
+      "outputs": [
+        { "name": "trimesh", "type": "TRIMESH", "links": [7] }
+      ],
+      "widgets_values": ["", true],
+      "title": "6 Load Refined GLB (Vertices/Faces Only)"
+    },
+    {
+      "id": 7,
+      "type": "Trellis2SimplifyTrimesh",
+      "pos": [2050, 310],
+      "size": [300, 100],
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        { "name": "trimesh", "type": "TRIMESH", "link": 7 }
+      ],
+      "outputs": [
+        { "name": "trimesh", "type": "TRIMESH", "links": [10] }
+      ],
+      "widgets_values": [60000, "Cumesh"],
+      "title": "7 Simplify Pre-UV (CuMesh 60k)"
+    },
+    {
+      "id": 8,
+      "type": "Trellis2MeshTexturing",
+      "pos": [2400, 160],
+      "size": [390, 480],
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        { "name": "pipeline", "type": "TRELLIS2PIPELINE", "link": 8 },
+        { "name": "image", "type": "IMAGE", "link": 9 },
+        { "name": "trimesh", "type": "TRIMESH", "link": 10 }
+      ],
+      "outputs": [
+        { "name": "trimesh", "type": "TRIMESH", "links": [11] },
+        { "name": "color", "type": "IMAGE", "links": null },
+        { "name": "metallic_roughness", "type": "IMAGE", "links": null }
+      ],
+      "widgets_values": [
+        2027,
+        24,
+        3.0,
+        0.2,
+        3.0,
+        1024,
+        2048,
+        "OPAQUE",
+        false,
+        0.0,
+        0.9,
+        4,
+        false,
+        false,
+        60.0,
+        "euler",
+        "telea",
+        false,
+        0.0,
+        4,
+        1.0
+      ],
+      "title": "8 PBR Texturing (24 steps, 2048px, Independent Seed)"
+    },
+    {
+      "id": 9,
+      "type": "Trellis2ExportMesh",
+      "pos": [2840, 160],
+      "size": [320, 110],
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        { "name": "trimesh", "type": "TRIMESH", "link": 11 }
+      ],
+      "outputs": [
+        { "name": "glb_path", "type": "STRING", "links": null },
+        { "name": "filename", "type": "STRING", "links": null },
+        { "name": "file_3d", "type": "FILE_3D", "links": null }
+      ],
+      "widgets_values": ["AXIS3D/HardSurface_PBR", "glb"],
+      "title": "9 Export Textured PBR GLB"
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [60, 520],
+      "size": [310, 260],
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "POLITICA DE LICENCAS COMERCIAIS (Hard-Surface PBR, RTX 3060 12GB)\n\nPERMITIDO:\n- microsoft/TRELLIS.2-4B (MIT)\n- wushuang98/Direct3D-V3 (MIT / comercial)\n- birefnet.safetensors / ZhengPeng7/BiRefNet (MIT)\n- facebook/dinov3-vitl16-pretrain-lvd1689m (DINOv3 License)\n- Z-Image-Turbo / qwen_3_4b / ae (Apache 2.0)\n\nPROIBIDO (nao-comercial / restrito):\n- Qwen-Image 2.1\n- RMBG-2.0 (briaai/RMBG-2.0, bria-rmbg-2.0.onnx)\n- Hunyuan3D\n- FLUX.1-dev\n\nNOTA: remove_background=true no Trellis2PreProcessImage esta PROIBIDO porque rembg 2.0.88 usa bria-rmbg-2.0.onnx por defeito. Usar node 13 PixaromaRemoveBackground (birefnet.safetensors, MIT) ou JoinImageWithAlpha para PNGs com alpha limpo. Em baixo VRAM reduzir texture_size (node 8) de 2048 para 1024."
+      ],
+      "title": "Commercial License Policy"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 13, 0, "IMAGE"],
+    [2, 2, 0, 4, 1, "IMAGE"],
+    [3, 3, 0, 4, 0, "TRELLIS2PIPELINE"],
+    [4, 2, 0, 5, 1, "IMAGE"],
+    [5, 4, 0, 5, 0, "MESHWITHVOXEL"],
+    [6, 5, 1, 6, 0, "STRING"],
+    [7, 6, 0, 7, 0, "TRIMESH"],
+    [8, 3, 0, 8, 0, "TRELLIS2PIPELINE"],
+    [9, 2, 0, 8, 1, "IMAGE"],
+    [10, 7, 0, 8, 2, "TRIMESH"],
+    [11, 8, 0, 9, 0, "TRIMESH"],
+    [12, 2, 0, 10, 0, "IMAGE"],
+    [13, 10, 0, 11, 0, "MASK"],
+    [14, 11, 0, 5, 2, "MASK"],
+    [15, 13, 0, 2, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "hardware_profile": "RTX 3060 12GB (PixelArtistry hard-surface preset)",
+    "license_policy": {
+      "allowed": [
+        "MIT",
+        "Apache 2.0",
+        "DINOv3 License"
+      ],
+      "models_allowed": [
+        "microsoft/TRELLIS.2-4B",
+        "wushuang98/Direct3D-V3",
+        "birefnet.safetensors",
+        "z_image_turbo_bf16.safetensors",
+        "qwen_3_4b.safetensors",
+        "ae.safetensors"
+      ],
+      "models_forbidden": [
+        "Qwen-Image 2.1",
+        "RMBG-2.0",
+        "briaai/RMBG-2.0",
+        "Hunyuan3D",
+        "FLUX.1-dev"
+      ]
+    }
+  },
+  "version": 0.4
+}
