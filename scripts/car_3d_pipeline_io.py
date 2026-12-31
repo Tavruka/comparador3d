@@ -23,6 +23,18 @@ BODY_TARGET_DIMENSIONS_MM: dict[str, dict[str, int]] = {
 _DIM_KEYS = ("length_mm", "width_mm", "height_mm", "wheelbase_mm")
 
 
+def target_dims_cli_args(dims: dict[str, int]) -> list[str]:
+    """Argumentos --*-m para post-geo e vecshape-coarse-sym a partir da identidade."""
+    return [
+        "--width-m",
+        f"{dims['width_mm'] / 1000:.6f}",
+        "--length-m",
+        f"{dims['length_mm'] / 1000:.6f}",
+        "--height-m",
+        f"{dims['height_mm'] / 1000:.6f}",
+    ]
+
+
 def dimensions_from_identity(identity: dict[str, Any]) -> dict[str, int]:
     if "dimensions_mm" in identity and isinstance(identity["dimensions_mm"], dict):
         return {k: int(identity["dimensions_mm"][k]) for k in _DIM_KEYS if k in identity["dimensions_mm"]}
@@ -178,6 +190,7 @@ def build_resume_commands(
             str(paths["vecshape_raw"]),
             "--output",
             str(paths["vecshape_coarse_sym"]),
+            *target_dims_cli_args(dims),
         ],
         "mv-geo-v11": [
             py,
@@ -209,6 +222,7 @@ def build_resume_commands(
             str(paths["mv_geo_v11_raw"]),
             "--out",
             str(paths["post_geo"]),
+            *target_dims_cli_args(dims),
         ],
         "decimate-pre-retexture": [
             blender_exe,

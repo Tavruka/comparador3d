@@ -16,6 +16,7 @@ describe("pyflakes scripts car_3d_*", () => {
       "car_3d_run_manifest.py",
       "car_3d_measure_wheels.py",
       "car_3d_measure_wheels_logic.py",
+      "car_3d_wheel_radius_detect.py",
       "car_3d_forma_wheel_parts.py",
       "car_3d_glb_contract.py",
       "car_3d_paint_views_2511.py",

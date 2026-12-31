@@ -141,7 +141,15 @@ def cmd_plan(_args: argparse.Namespace) -> None:
     )
 
 
+FASE1_BLOCKED_BODIES = frozenset({"sedan", "cabrio"})
+
+
 def cmd_init(args: argparse.Namespace) -> None:
+    if args.body in FASE1_BLOCKED_BODIES:
+        raise SystemExit(
+            f"Fase 1 piloto SUV: carroçaria «{args.body}» bloqueada até post-geo e VecShape "
+            "usarem apenas dimensões da identidade (piloto SUV em curso)."
+        )
     run_dir = assert_clean_run_dir(Path(args.run_dir))
     run_dir.mkdir(parents=True, exist_ok=True)
     identity = enrich_identity(

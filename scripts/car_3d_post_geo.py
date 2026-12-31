@@ -3,7 +3,7 @@
 blender -b --factory-startup --python scripts/car_3d_post_geo.py -- --raw in.glb --out out.glb
 
 Pipeline (all steps keep the topology closed / manifold; NO custom normals, NO edge split):
-  1. import raw, weld by distance (tiny), drop floaters (< 0.5 % faces), normalise to 1.85 x 4.50 x 1.65 m (ground z=0)
+  1. import raw, weld by distance (tiny), drop floaters (< 0.5 % faces), normalise to --width-m x --length-m x --height-m (ground z=0)
   2. fill small holes (loops <= 100 edges and <= 12 cm), pick the cleaner X half (rear-corner ripple metric on the dense mesh)
   3. dense feature map from dihedral angles (shut lines, grille slats, spokes, lamps ...)
   4. bisect at X=0, keep chosen half, quadric (Collapse) decimate the half with boundary preservation
@@ -31,9 +31,6 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPT_DIR))
 import car_3d_mesh_common as C  # noqa: E402
 
-TARGET_W, TARGET_L, TARGET_H = 1.85, 4.50, 1.65
-
-
 def parse():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
@@ -57,6 +54,9 @@ def parse():
     p.add_argument("--seam-iters", type=int, default=6)
     p.add_argument("--seam-protect", type=float, default=0.5, help="feature protection kept inside the seam band (0=ignore features)")
     p.add_argument("--report", default=None, help="JSON de métricas (por defeito: <out>.post_geo.json).")
+    p.add_argument("--width-m", type=float, required=True, help="Largura alvo (m), da identidade do carro.")
+    p.add_argument("--length-m", type=float, required=True, help="Comprimento alvo (m).")
+    p.add_argument("--height-m", type=float, required=True, help="Altura alvo (m).")
     return p.parse_args(argv)
 
 
@@ -186,9 +186,11 @@ def main():
     log(f"floaters {floater['dropped']} comps / {floater['dropped_faces']} faces dropped; kept sizes {floater['kept_sizes']}", t0)
 
     mn, mx = co.min(0), co.max(0)
-    sc = np.array([TARGET_W, TARGET_L, TARGET_H]) / (mx - mn)
+    target = np.array([a.width_m, a.length_m, a.height_m])
+    sc = target / (mx - mn)
     co = (co - np.array([(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, mn[2]])) * sc
     rep["normalise_scale"] = sc.round(5).tolist()
+    rep["target_dims_m"] = target.round(5).tolist()
     log(f"normalised scale {sc.round(4)}", t0)
 
     # ---------------------------------------------------------------- 2. holes + half choice
@@ -341,7 +343,8 @@ def main():
 
     # ---------------------------------------------------------------- 9. normalise + export
     mn, mx = co.min(0), co.max(0)
-    sc = np.array([TARGET_W, TARGET_L, TARGET_H]) / (mx - mn)
+    target = np.array([a.width_m, a.length_m, a.height_m])
+    sc = target / (mx - mn)
     co = (co - np.array([(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, mn[2]])) * sc
     rep["final_scale"] = sc.round(6).tolist()
     ob = C.to_blender_object("SUV_v4b", co, tris)

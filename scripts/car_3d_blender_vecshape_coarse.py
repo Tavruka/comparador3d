@@ -23,9 +23,9 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--input", required=True)
     p.add_argument("--output", required=True)
-    p.add_argument("--width-m", type=float, default=1.85)
-    p.add_argument("--length-m", type=float, default=4.50)
-    p.add_argument("--height-m", type=float, default=1.65)
+    p.add_argument("--width-m", type=float, required=True, help="Largura alvo (m), da identidade.")
+    p.add_argument("--length-m", type=float, required=True, help="Comprimento alvo (m).")
+    p.add_argument("--height-m", type=float, required=True, help="Altura alvo (m).")
     p.add_argument("--target-tris", type=int, default=TARGET_TRIS_DEFAULT)
     return p.parse_args(argv)
 

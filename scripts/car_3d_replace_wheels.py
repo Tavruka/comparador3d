@@ -30,6 +30,11 @@ import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+from car_3d_wheel_radius_detect import Point3, clamp_radius, estimate_corner_tire_radius  # noqa: E402
+
 
 def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
@@ -196,15 +201,11 @@ def detect_wheel_geometry(body: bpy.types.Object, forced_radius: float) -> dict[
         x_outer = max(outer_pts)
         x_min_wheel = min(min_pts)
 
-        tread_pts = [
-            p.z
-            for p in side_pts
-            if abs(p.y - y_axle) < 0.08
-            and (x_min_wheel + 0.02) <= abs(p.x) <= (x_outer - 0.06)
-            and 0.40 <= p.z <= 0.90
-        ]
-        est_r = (max(tread_pts) / 2.0) if tread_pts else 0.34
-        est_r_clamped = max(0.28, min(0.44, est_r))
+        side_tuple = [Point3(p.x, p.y, p.z) for p in side_pts]
+        est_r, radius_meta = estimate_corner_tire_radius(side_tuple, y_axle, x_min_wheel, x_outer)
+        if est_r <= 0.0:
+            est_r = 0.34
+        est_r_clamped = clamp_radius(est_r)
         auto_radii.append(est_r_clamped)
 
         corners_raw[label] = {
@@ -216,6 +217,7 @@ def detect_wheel_geometry(body: bpy.types.Object, forced_radius: float) -> dict[
             "est_radius_clamped": est_r_clamped,
             "contact_count": len(min_pts),
             "outer_count": len(outer_pts),
+            "radius_detect": radius_meta,
         }
 
     # Simetriza x_outer e x_min_wheel por eixo para garantir simetria L/R.

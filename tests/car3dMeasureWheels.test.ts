@@ -20,6 +20,18 @@ print("ok")
     assert.equal(r.status, 0, r.stderr || r.stdout);
   });
 
+  it("malha sintética roda+cava não infere raio da cava", () => {
+    const code = `
+import sys
+sys.path.insert(0, "scripts")
+from car_3d_wheel_radius_detect import self_test_synthetic_wheel_well
+self_test_synthetic_wheel_well()
+print("ok")
+`;
+    const r = spawnSync(py, ["-c", code], { cwd: ROOT, encoding: "utf-8" });
+    assert.equal(r.status, 0, r.stderr || r.stdout);
+  });
+
   it("aceita raio plausível para a mesma altura", () => {
     const code = `
 import sys
