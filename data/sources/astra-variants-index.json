@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T21:19:30.973Z",
+  "generatedAt": "2026-12-31T11:15:01.373Z",
   "total": 170,
   "items": [
     {
@@ -2857,7 +2857,7 @@
       "catalogDims": {
         "lengthMm": 4891,
         "widthMm": 1937,
-        "heightMm": 1680,
+        "heightMm": 1670,
         "wheelbaseMm": 2998
       },
       "edCount": 3,

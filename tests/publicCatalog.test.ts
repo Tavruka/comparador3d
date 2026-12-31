@@ -747,19 +747,7 @@ function loadRealInputs() {
 test('catálogo público publicado: validação sem erros e invariantes de curadoria', () => {
   const base = loadRealInputs()
   const result = validatePublicCatalog(base)
-  // Sem publicar nesta fase: bmw-ix3-50-xdrive e toyota-bz4x têm novas referências manuais
-  // na curadoria, mas o catálogo/relatório publicados ainda refletem a publicação anterior.
-  // Aceitar apenas esse drift até à próxima publicação (validada nos testes unitários).
-  const pendingPublish = new Set(['bmw-ix3-50-xdrive', 'toyota-bz4x'])
-  const allowedDrift = result.errors.filter(
-    (e) =>
-      [...pendingPublish].some((id) => e.includes(id)) &&
-      (e.includes('astraMatch não coincide') ||
-        e.includes('astraMatch manual não coincide') ||
-        e.includes('referência manual não aplicada')),
-  )
-  const unexpected = result.errors.filter((e) => !allowedDrift.includes(e))
-  assert.deepEqual(unexpected, [])
+  assert.deepEqual(result.errors, [])
   assert.notDeepEqual(base.mergedLocal, base.catalog)
   // O público publica o catálogo local completo (oficiais + crawler elegível + adições), sem sourceUrl.
   assert.equal(base.catalog.length, base.mergedLocal.length)
@@ -815,7 +803,7 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
     assert.equal(e.astraMatch.conflicts, 0, `${e.id} publicado tem conflitos ASTRA`)
   }
   for (const [id, ov] of Object.entries(base.curation.overrides)) {
-    if (!ov.astraMatch || pendingPublish.has(id)) continue
+    if (!ov.astraMatch) continue
     const row = (base.report.rows as CrossCheckRow[]).find((r) => r.id === id)
     assert.equal(row?.manualReference, true, `${id} sem manualReference no relatório`)
     assert.equal(row?.matchMethod, ov.astraMatch.method)
@@ -863,8 +851,9 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   assert.equal(localById.get('renault-4-roland-garros')?.bootLitres, 375)
 
   const xpengG9 = byId.get('xpeng-g9')!
-  assert.equal(xpengG9.dimensions.heightMm, 1680, 'ta_only não pode substituir dimensões oficiais')
-  assert.equal(xpengG9.astraMatch.method, 'ta_only')
+  assert.equal(xpengG9.dimensions.heightMm, 1670)
+  assert.equal(xpengG9.astraMatch.method, 'ta_and_variant')
+  assert.equal(xpengG9.astraMatch.matchedVariant, 'A0B0')
 
   // iX3 40 e 50 xDrive são fichas separadas: nenhum campo passa de uma para a outra.
   const ix3 = byId.get('bmw-ix3')!
@@ -928,6 +917,9 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   assert.equal(ix350.torqueNm, 645)
   assert.equal(ix350.bootLitres, 520)
   assert.equal(ix350.sourceUrl, undefined)
+  assert.equal(ix350.astraMatch.method, 'ta_and_variant')
+  assert.equal(ix350.astraMatch.typeApprovalBase, 'e1*2018/858*00579')
+  assert.equal(ix350.astraMatch.matchedVariant, '31HR')
 
   const ds3 = byId.get('ds-3-e-tense')!
   assert.deepEqual([ds3.rangeWltpKm, ds3.batteryKwh, ds3.torqueNm, ds3.bootLitres], [404, 54, 260, 350])
@@ -941,8 +933,8 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
 
   const bz4x = byId.get('toyota-bz4x')!
   assert.equal(bz4x.astraMatch.matchedName, 'BZ4X')
-  // Publicado ainda com a referência manual anterior; a próxima publicação usa XEAM11(W).
-  assert.equal(bz4x.astraMatch.matchedVariant, 'XEAM10(W)')
+  assert.equal(bz4x.astraMatch.method, 'ta_and_variant')
+  assert.equal(bz4x.astraMatch.matchedVariant, 'XEAM11(W)')
   assert.equal(bz4x.astraMatch.conflicts, 0)
 
   const terramar = byId.get('cupra-terramar')!
@@ -993,7 +985,7 @@ test('catálogo público publicado: validação sem erros e invariantes de curad
   assert.ok(md.includes(`**${base.catalog.length} carros**`))
   assert.match(md, /Preços: 0/)
   assert.match(md, /needs_review=0/)
-  assert.match(md, /linhas com conflitos: 4 \(6 deltas\)\./)
+  assert.match(md, /linhas com conflitos: 0 \(0 deltas\)\./)
 })
 
 test('pageWltp deteta intervalos verdadeiros e ignora limites iguais', () => {

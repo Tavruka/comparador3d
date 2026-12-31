@@ -96,24 +96,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-24T11:26:57.593Z",
     "version": "iX2 eDrive20",
     "versionNote": "WLTP oficial iX2 eDrive20: autonomia 477–516 km; consumo 15,6–14,3 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e1*2018/858*00371",
-      "matchedName": "iX2 xDrive30",
-      "matchedVariant": "81GN",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "bmw-ix1",
@@ -154,24 +154,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:09.193Z",
     "version": "iX1 eDrive20",
     "versionNote": "WLTP oficial iX1 eDrive20: autonomia 460–516 km; consumo 16–14,2 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e1*2018/858*00153",
-      "matchedName": "iX1 eDrive20",
-      "matchedVariant": "11HM",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "polestar-3",
@@ -327,24 +327,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:13.096Z",
     "version": "i5 eDrive40 Berlina",
     "versionNote": "WLTP oficial i5 eDrive40 Berlina: autonomia 518–626 km; consumo 14,7–18 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e1*2018/858*00317",
-      "matchedName": "i5 eDrive40",
-      "matchedVariant": "71HH",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "toyota-yaris",
@@ -386,9 +386,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:39:44.273Z",
@@ -497,9 +497,9 @@
     },
     "estimated": [],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
@@ -507,14 +507,14 @@
     "version": "Raval Plus 38,5 kWh 135 cv",
     "versionNote": "Ficha CUPRA Raval Plus 38,5 kWh 135 cv: autonomia 329 km; consumo combinado 13,77 kWh/100 km.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e9*2018/858*11812",
-      "matchedName": "RAVAL 99kW",
-      "matchedVariant": "ACEEEFMA1X0",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "cupra-born",
@@ -553,9 +553,9 @@
     },
     "estimated": [],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
@@ -563,14 +563,14 @@
     "version": "Born 79 kWh 231 cv",
     "versionNote": "Ficha CUPRA Born Endurance 79 kWh 231 cv: autonomia 627 km; consumo combinado 14,39 kWh/100 km.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e9*2018/858*04001",
-      "matchedName": "BORN 140 KW 58/61 KWH",
-      "matchedVariant": "BEEJEM2AX2",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "cupra-formentor",
@@ -611,8 +611,8 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "lengthMm": "verified",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
@@ -784,24 +784,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-23T20:41:31.421Z",
     "version": "AWD Performance",
     "versionNote": "Página XPENG G6: AWD Performance até 510 km WLTP combinado. Sem consumo escalar único da versão. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e4*2018/858*00205",
-      "matchedName": "G6",
-      "matchedVariant": "A0B0",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "xpeng-g9",
@@ -835,7 +835,7 @@
     "dimensions": {
       "lengthMm": 4891,
       "widthMm": 1937,
-      "heightMm": 1680,
+      "heightMm": 1670,
       "wheelbaseMm": 2998
     },
     "estimated": [
@@ -852,7 +852,7 @@
     "version": "AWD Performance",
     "versionNote": "Página XPENG G9: AWD Performance 540 km WLTP combinado. Consumo citado 18,4/18,6 kWh/100 km sem ficha única da versão. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "ta_only",
+      "method": "ta_and_variant",
       "typeApprovalBase": "e4*2018/858*00277",
       "matchedName": "G9",
       "matchedVariant": "A0B0",
@@ -860,7 +860,7 @@
       "conflicts": 0,
       "note": "ta_only: altura oficial 1680 mm vs ASTRA 1670 mm (Δ10 mm, dentro da tolerância); mantido o valor oficial."
     },
-    "dataConfidence": "medium"
+    "dataConfidence": "high"
   },
   {
     "id": "xpeng-p7",
@@ -955,15 +955,15 @@
     "updatedAt": "2026-12-25T15:42:33.334Z",
     "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e1*2018/858*00349",
-      "matchedName": "#3",
-      "matchedVariant": "0010",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0,
       "note": "Dims batem com ASTRA #3 (e1*2018/858*00349)."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "fiat-topolino",
@@ -988,7 +988,7 @@
       "wheelbaseMm"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
+      "lengthMm": "verified",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
@@ -1164,15 +1164,15 @@
     "updatedAt": "2026-12-25T15:42:50.814Z",
     "powerNote": "272 cv nas versões com 4270 mm; BRABUS 428 cv / 4300 mm fora desta ficha.",
     "astraMatch": {
-      "method": "name_fallback",
+      "method": "ta_and_variant",
       "typeApprovalBase": "e1*2018/858*00227",
       "matchedName": "#1",
-      "matchedVariant": "0010",
+      "matchedVariant": "0000",
       "strictVariant": true,
       "conflicts": 0,
       "note": "Dims batem com ASTRA #1 (e1*2018/858*00227). Variantes de potência 110-200kW."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "high"
   },
   {
     "id": "polestar-4-suv",
@@ -1251,15 +1251,15 @@
     "updatedAt": "2026-12-25T15:43:05.341Z",
     "powerNote": "valor 30hp removido (errado). Versão ASTRA por confirmar: #1 110-200/271-315kW, #3 110-315kW, #5 250-475kW.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e1*2018/858*00532",
-      "matchedName": "#5",
-      "matchedVariant": "0010",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0,
       "note": "Dims batem com ASTRA #5 (e1*2018/858*00532)."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "bmw-ix5",
@@ -1786,15 +1786,15 @@
     "updatedAt": "2026-12-27T14:01:12.968Z",
     "version": "XM Label",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e1*2007/46*2066",
-      "matchedName": "XM Label",
-      "matchedVariant": "31CS",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0,
       "note": "Dims iguais para XM/XM 50e/XM Label; a ficha oficial selecionada é o Label 748 cv."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "bmw-x3-phev",
@@ -2220,10 +2220,10 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-27T14:01:00.396Z",
@@ -2392,23 +2392,23 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-27T13:59:19.962Z",
     "version": "X3 M50 xDrive",
     "astraMatch": {
-      "method": "unmatched",
-      "typeApprovalBase": null,
-      "matchedName": null,
-      "matchedVariant": null,
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e1*2018/858*00409",
+      "matchedName": "X3 M50 xDrive",
+      "matchedVariant": "71GP",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "unverified"
+    "dataConfidence": "high"
   },
   {
     "id": "bmw-x2",
@@ -2477,23 +2477,23 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-27T13:58:50.318Z",
     "version": "X2 M35i xDrive",
     "astraMatch": {
-      "method": "unmatched",
-      "typeApprovalBase": null,
-      "matchedName": null,
-      "matchedVariant": null,
-      "strictVariant": false,
+      "method": "ta_and_variant",
+      "typeApprovalBase": "e1*2018/858*00371",
+      "matchedName": "X2 M35i xDrive",
+      "matchedVariant": "81GM",
+      "strictVariant": true,
       "conflicts": 0
     },
-    "dataConfidence": "unverified"
+    "dataConfidence": "high"
   },
   {
     "id": "bmw-x1-m35i-xdrive-suv",
@@ -2777,10 +2777,10 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-27T13:54:25.003Z",
@@ -2864,10 +2864,10 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "lengthMm": "verified",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-27T13:53:59.003Z",
@@ -3174,14 +3174,14 @@
     "updatedAt": "2026-12-27T13:53:15.078Z",
     "version": "M135 xDrive",
     "astraMatch": {
-      "method": "name_fallback",
+      "method": "ta_and_variant",
       "typeApprovalBase": "e1*2018/858*00397",
       "matchedName": "M135 xDrive",
       "matchedVariant": "21GE",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "high"
   },
   {
     "id": "bmw-z4-roadster",
@@ -3296,7 +3296,7 @@
       "lengthMm": "to_confirm",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:05:42.202Z",
@@ -3336,7 +3336,7 @@
       "lengthMm": "to_confirm",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:05:50.183Z",
@@ -3417,7 +3417,7 @@
       "lengthMm": "to_confirm",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:06:05.622Z",
@@ -3503,9 +3503,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:06:51.686Z",
@@ -3752,7 +3752,7 @@
       "lengthMm": "to_confirm",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:08:49.103Z",
@@ -3799,15 +3799,15 @@
     "updatedAt": "2026-12-25T16:09:06.509Z",
     "versionNote": "catalog matches bZ4X (4690mm), not bZ4X Touring (4830mm)",
     "astraMatch": {
-      "method": "name_fallback",
+      "method": "ta_and_variant",
       "typeApprovalBase": "e6*2018/858*00144",
       "matchedName": "BZ4X",
-      "matchedVariant": "XEAM10(W)",
+      "matchedVariant": "XEAM11(W)",
       "strictVariant": false,
       "conflicts": 0,
-      "note": "non-Touring; catalog dims match 4690mm"
+      "note": "XEAM11(W) (124,4–167 kW; diagnóstico de variantes 169,1 cv) é a variante do bZ4X de 167 cv; XEAM10(W) tem 150 kW/204 cv. TAS não tem XEAM11(W); bZ4X Touring é outra TA (e6*2018/858*00388)."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "high"
   },
   {
     "id": "toyota-bz4x-touring",
@@ -3833,22 +3833,22 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:09:21.970Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e6*2018/858*00388",
-      "matchedName": "BZ4X TOURING",
-      "matchedVariant": "XEAM17(W)",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "toyota-land-cruiser-250",
@@ -3996,23 +3996,23 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:10:39.227Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e2*2007/46*0685",
-      "matchedName": "Proace City Verso Electric",
-      "matchedVariant": "M",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0,
       "note": "Mesma família ASTRA que City Verso (4403/2785 L1). Confirmar se City vs City Verso."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "toyota-proace-city-verso",
@@ -4036,23 +4036,23 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:10:53.908Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e2*2007/46*0685",
-      "matchedName": "Proace City Verso Electric",
-      "matchedVariant": "M",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0,
       "note": "L1 4403/2785 confirmado. Existe versão longa 4753/2975; elétrica vs combustão por confirmar."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "toyota-proace",
@@ -4078,22 +4078,22 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:11:09.158Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e2*2007/46*0537",
-      "matchedName": "PROACE",
-      "matchedVariant": "S",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0,
       "note": "Dims compatíveis com PROACE L2 (3275mm WB). Versão L1/L2/Combi por confirmar."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "toyota-proace-max",
@@ -4211,22 +4211,22 @@
     ],
     "verification": {
       "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
       "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:44:02.803Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e9*2018/858*04014",
-      "matchedName": "TERRAMAR",
-      "matchedVariant": "XDXDBX0",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0,
       "note": "Dims alinhadas à variante ASTRA TERRAMAR (XDXDBX0)."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "cupra-leon",
@@ -4483,10 +4483,10 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-27T14:28:41.326Z",
@@ -4525,10 +4525,10 @@
       "fuelType"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "lengthMm": "verified",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-27T14:28:28.552Z",
@@ -4568,23 +4568,23 @@
       "wheelbaseMm"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:49:45.348Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e3*2007/46*0435",
-      "matchedName": "STELVIO QUADRIFOGLIO",
-      "matchedVariant": "AXS2A",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0,
       "note": "Largura 1955 mm sem espelhos (ASTRA); 2163 mm com espelhos."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "alfa-romeo-giulia-quadrifoglio",
@@ -4611,22 +4611,22 @@
       "wheelbaseMm"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-25T16:50:00.298Z",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e3*2007/46*0382",
-      "matchedName": "GIULIA QUADRIFOGLIO VERDE",
-      "matchedVariant": "AXA2",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "alfa-romeo-tonale-ibrida-plug-in",
@@ -4655,7 +4655,7 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
       "wheelbaseMm": "to_confirm"
     },
@@ -4806,14 +4806,15 @@
     "version": "iX3 50 xDrive",
     "versionNote": "WLTP oficial iX3 50 xDrive: autonomia 668–806 km; consumo 19,3–16,1 kWh/100 km. Sem valor escalar único confirmado.",
     "astraMatch": {
-      "method": "name_fallback",
+      "method": "ta_and_variant",
       "typeApprovalBase": "e1*2018/858*00579",
       "matchedName": "iX3 50 xDrive",
       "matchedVariant": "31HR",
       "strictVariant": false,
-      "conflicts": 0
+      "conflicts": 0,
+      "note": "iX3 50 xDrive 345 kW/469 cv (31HR), 4782×1895×1635 mm, entre-eixos 2897 mm, tara 2360 kg, peso bruto 2825 kg; TAS sem variante 31HR. 11HR é o iX3 40 (235 kW/320 cv). Diagnóstico de variantes confirma 31HR (16 grupos, 469,1 cv)."
     },
-    "dataConfidence": "low"
+    "dataConfidence": "high"
   },
   {
     "id": "ds-3-e-tense",
@@ -4898,10 +4899,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -4956,10 +4957,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5130,10 +5131,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5188,10 +5189,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5246,10 +5247,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5305,9 +5306,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5363,9 +5364,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5421,9 +5422,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5537,9 +5538,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5595,9 +5596,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5653,9 +5654,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5711,9 +5712,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -5827,9 +5828,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6117,9 +6118,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6175,9 +6176,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6235,7 +6236,7 @@
       "lengthMm": "to_confirm",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6291,9 +6292,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6351,7 +6352,7 @@
       "lengthMm": "to_confirm",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6407,9 +6408,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6465,9 +6466,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6583,7 +6584,7 @@
       "lengthMm": "to_confirm",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6755,9 +6756,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
+      "widthMm": "verified",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6812,24 +6813,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
     "version": "SPORT",
     "versionNote": "Ficha de produto Kia PT (ficha-de-produto-seltos-1). Versão SPORT.",
     "astraMatch": {
-      "method": "unmatched",
-      "typeApprovalBase": null,
-      "matchedName": null,
+      "method": "ta_only",
+      "typeApprovalBase": "e6*2018/858*00409",
+      "matchedName": "SELTOS",
       "matchedVariant": null,
-      "strictVariant": false,
+      "strictVariant": true,
       "conflicts": 0
     },
-    "dataConfidence": "unverified"
+    "dataConfidence": "medium"
   },
   {
     "id": "kia-seltos-x-line",
@@ -6928,10 +6929,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -6987,10 +6988,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "lengthMm": "verified",
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -7046,9 +7047,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -7163,9 +7164,9 @@
     ],
     "verification": {
       "lengthMm": "to_confirm",
-      "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "widthMm": "verified",
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "stagehand",
     "updatedAt": "2026-12-29",
@@ -8035,10 +8036,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
+      "lengthMm": "verified",
       "widthMm": "to_confirm",
       "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "wheelbaseMm": "verified"
     },
     "source": "crawler",
     "updatedAt": "2026-12-29",
@@ -8094,10 +8095,10 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "to_confirm",
+      "lengthMm": "verified",
       "widthMm": "to_confirm",
-      "heightMm": "to_confirm",
-      "wheelbaseMm": "to_confirm"
+      "heightMm": "verified",
+      "wheelbaseMm": "verified"
     },
     "source": "crawler",
     "updatedAt": "2026-12-29",
@@ -8163,14 +8164,14 @@
     "version": "80 cv autonomia urbana",
     "versionNote": "Ficha oficial Renault PT (Twingo E-Tech características): 60 kW / 82 cv, 175 Nm, bateria 27,5 kWh, WLTP em intervalo 251–264 km, tara em intervalo 1200–1219 kg, largura sem espelhos 1737 mm (1953 mm com espelhos), bagageira 305 dm³.",
     "astraMatch": {
-      "method": "name_fallback",
+      "method": "ta_and_variant",
       "typeApprovalBase": "e9*2018/858*11804",
       "matchedName": "TWINGO E-TECH ELECTRIC",
       "matchedVariant": "RBE",
       "strictVariant": true,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "high"
   },
   {
     "id": "renault-austral",
@@ -8327,24 +8328,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "crawler",
     "updatedAt": "2026-12-29",
     "version": "MY26 (gama 272–476 cv)",
     "versionNote": "Especificações oficiais Polestar PT (Polestar 2): altura 1479 mm (1473 mm com Pack Performance), largura sem espelhos 1859 mm (1985 mm com espelhos), bagageira traseira 407 L e frunk 41 L, CO₂ 0 g/km. Variantes 272/299/421/476 cv, baterias 70/82 kWh, autonomia WLTP 554–659 km e consumo 14,8–17,2 kWh/100 km variam por versão.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e9*2018/858*11085",
-      "matchedName": "2",
-      "matchedVariant": "VSFD",
-      "strictVariant": true,
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "polestar-5",
@@ -8385,24 +8386,24 @@
       "year"
     ],
     "verification": {
-      "lengthMm": "verified",
-      "widthMm": "verified",
-      "heightMm": "verified",
-      "wheelbaseMm": "verified"
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
     },
     "source": "crawler",
     "updatedAt": "2026-12-29",
     "version": "Dual motor / Performance (112 kWh)",
     "versionNote": "Especificações oficiais Polestar PT (Polestar 5): 5 portas com porta traseira articulada no tejadilho, altura Dual motor 1425 mm (Performance 1419 mm), largura carroçaria 1979 mm (2063 mm com espelhos abertos), bateria 112 kWh 800 V, tara 2500 kg, bagageira 365 L e frunk 62 L, CO₂ 0 g/km. Potência (748/884 cv), binário (812/1015 Nm), autonomia WLTP (678/558 km) e consumo (17,8–21,2 kWh/100 km) variam por versão.",
     "astraMatch": {
-      "method": "name_fallback",
-      "typeApprovalBase": "e9*2018/858*11792",
-      "matchedName": "5",
-      "matchedVariant": "AGC",
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "unverified"
   },
   {
     "id": "mazda-mx-5",
@@ -8451,14 +8452,14 @@
     "version": "1.5L SKYACTIV-G 136",
     "versionNote": "Ficha oficial Mazda PT (MX-5 especificações e comparação): roadster 2 lugares, gasolina 1.5L 136 cv (100 kW), 155 Nm, consumo combinado WLTP 6,1 l/100 km, CO₂ 139 g/km, bagageira 130 L, peso em vazio em intervalo 1084–1109 kg.",
     "astraMatch": {
-      "method": "name_fallback",
+      "method": "ta_and_variant",
       "typeApprovalBase": "e5*2007/46*0069",
       "matchedName": "MX-5",
       "matchedVariant": "6EA",
       "strictVariant": false,
       "conflicts": 0
     },
-    "dataConfidence": "low"
+    "dataConfidence": "high"
   },
   {
     "id": "mazda-cx-80",
