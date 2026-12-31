@@ -1,6 +1,7 @@
 """Caminhos de artefactos e comandos resume partilhados por verify-offline e resume-help."""
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -146,9 +147,26 @@ def build_resume_commands(
     paths = artifact_paths(run_dir, prefix)
     forma_dir = forma_parts_dir or FORMA_WHEEL_PARTS_DIR
     L, W, H = dims["length_mm"], dims["width_mm"], dims["height_mm"]
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from car_3d_pbr import build_fase1_suv_concept_prompt, build_neutral_concept_prompt
+
+    concept_prompt = build_fase1_suv_concept_prompt() if body == "suv" else build_neutral_concept_prompt(body)
 
     cmds: dict[str, Any] = {
-        "concept": [py, str(pbr), "concept", "--body", body, "--prompt", "<PROMPT_EXPLICITO>", "--out", str(paths["carro_png"]), "--seed", str(seed)],
+        "concept": [
+            py,
+            str(pbr),
+            "concept",
+            "--body",
+            body,
+            "--prompt",
+            concept_prompt,
+            "--out",
+            str(paths["carro_png"]),
+            "--seed",
+            str(seed),
+        ],
         "views-gate0": [
             py,
             str(pbr),

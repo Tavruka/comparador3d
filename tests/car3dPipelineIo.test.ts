@@ -41,6 +41,12 @@ pc = {x["producer"]: x for x in rep["producer_consumer"]}
 assert pc["mv-geo-v11"]["ok"], pc["mv-geo-v11"]
 assert pc["retexture"]["ok"], pc["retexture"]
 assert identity["dimensions_source"] == "cli"
+assert "--prompt" in cmds["concept"]
+prompt = cmds["concept"][cmds["concept"].index("--prompt") + 1]
+assert "no plate recess" in prompt
+assert "smooth roof without antenna" in prompt
+assert "without slats" in prompt
+assert "shallow side vents" in prompt
 print("ok")
 `;
     const r = spawnSync(py, ["-c", code], { cwd: ROOT, encoding: "utf-8" });

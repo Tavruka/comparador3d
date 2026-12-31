@@ -202,6 +202,13 @@ def _build_bg_node(bg_mode: str, birefnet_model: str) -> dict[str, dict[str, Any
     raise ValueError(f"bg_mode inválido: '{bg_mode}'. Usa 'birefnet' ou 'alpha'.")
 
 
+# Restrições extra do piloto (Tiago): sem matrícula, cava, emblema, antena; admissão rasa sem ripas.
+CONCEPT_SURFACE_CONSTRAINTS = (
+    "no number plate, no plate recess, no badge or emblem, smooth roof without antenna, "
+    "simple smooth shallow lower air intake without slats, shallow side vents"
+)
+
+
 def build_neutral_concept_prompt(body: str, view: str = "front three-quarter view") -> str:
     """Prompt neutro de estúdio para conceito comercializável sem marcas nem logótipos."""
     if body not in BODY_DESCRIPTIONS:
@@ -214,7 +221,27 @@ def build_neutral_concept_prompt(body: str, view: str = "front three-quarter vie
         "crisp hard-surface body creases, distinct wheel arches, neutral generic front bumper with plain flat fascia, "
         "NO brand logo, NO emblem, NO badge, NO text, NO license plate, NO signature brand grille, NO kidney grille, "
         "NO watermark, soft even diffused studio lighting, isolated on pure solid #FFFFFF white background, "
-        "zero ground shadow, zero contact shadow, clean orthographic-like proportions, single vehicle centered"
+        "zero ground shadow, zero contact shadow, clean orthographic-like proportions, single vehicle centered, "
+        f"{CONCEPT_SURFACE_CONSTRAINTS}"
+    )
+
+
+def build_fase1_suv_concept_prompt() -> str:
+    """Prompt explícito do piloto SUV (premissas §2 + restrições de superfície)."""
+    return (
+        "Full-size automotive design study of one original unbranded five-door family SUV, upright cabin, "
+        "gently rising beltline, short front overhang, clearly defined rear hatch volume, subtle integrated roof spoiler, "
+        "smooth uninterrupted roof without rails. Balanced road-going proportions, moderately sized wheels, "
+        "realistic tire sidewalls, two distinct round wheel openings on the visible side. Front three-quarter view, "
+        "nose pointing left, camera about 40 degrees off the front axis and 12 degrees above horizontal, "
+        "long-lens product photography with minimal perspective, level horizon. Full vehicle including mirrors and tires, "
+        "centered with generous clear margins. Both visible wheels pointing straight, resting on the same level plane. "
+        "All doors and hatch closed. Continuous smooth panels with fine door shut lines, distinct pillars, "
+        "clearly outlined opaque medium-grey glazing, slim headlamp housings, simple unmarked fascia. "
+        "Light neutral grey satin clay body, plain grey wheel discs, charcoal tires. Broad soft studio lighting "
+        "revealing curvature, seamless white background, clean separation around the tires, shadow-free floor, "
+        "no reflections on the ground. No branding, lettering, number plates, people or props. "
+        f"{CONCEPT_SURFACE_CONSTRAINTS}."
     )
 
 
@@ -418,8 +445,9 @@ def build_gate0_prompts(body: str) -> tuple[str, str, str]:
         "greenhouse shape, curved rear overhang, subtle rear roof spoiler, and clean lower bumper of image 1. "
         "Very soft, even, shadowless diffuse studio lighting from all directions so all panels read cleanly "
         "without harsh highlights or dark shadows. "
-        "NO shark-fin antenna, NO roof rails, NO rear window wiper, NO brand logos, NO emblems, NO text, "
-        "NO door handle recesses or distracting badges. "
+        "NO shark-fin antenna, NO roof antenna, NO roof rails, NO rear window wiper, NO brand logos, NO emblems, "
+        "NO badge, NO text, NO number plate, NO plate recess, NO door handle recesses or distracting badges. "
+        "Smooth roof without antenna. Shallow side vents only, no deep scoops. "
         "Centered with comfortable margin, completely isolated on a pure solid #FFFFFF white background "
         "with NO ground shadow or floor line."
     )
@@ -430,7 +458,9 @@ def build_gate0_prompts(body: str) -> tuple[str, str, str]:
         "hood leading-edge height, beltline height, headlight height, bumper height, ground clearance, and tire bottom ground line. "
         "Zero perspective distortion: front wheels straight ahead and perfectly parallel, symmetric left-to-right. "
         "Smooth uniform neutral matte-grey automotive clay surface, very soft even shadowless diffuse studio lighting. "
-        "NO shark-fin antenna, NO brand logos, NO emblems, NO license plate, NO text, NO harsh shadows or glossy reflections. "
+        "NO shark-fin antenna, NO roof antenna, NO brand logos, NO emblems, NO badge, NO license plate, "
+        "NO number plate, NO plate recess, NO text, NO harsh shadows or glossy reflections. "
+        "Simple smooth shallow lower air intake without slats. Smooth roof without antenna. "
         "Centered at matching scale with comfortable margin, completely isolated on a pure solid #FFFFFF white background "
         "with NO ground shadow or floor line."
     )
@@ -440,7 +470,8 @@ def build_gate0_prompts(body: str) -> tuple[str, str, str]:
         "sleek horizontal taillight band height, rear fender width, ground clearance, and tire bottom ground line of image 2. "
         "Keep the lower rear bumper completely smooth, clean, and symmetric left-to-right: "
         "NO corner bumper cutouts or vents, NO asymmetric exhaust pipe, NO exhaust tips, NO rear window wiper, "
-        "NO shark-fin antenna, NO brand logos, NO emblems, NO license plate, NO text. "
+        "NO shark-fin antenna, NO roof antenna, NO brand logos, NO emblems, NO badge, NO license plate, "
+        "NO number plate, NO plate recess, NO text. Smooth roof without antenna. "
         "Zero perspective distortion: rear wheels straight ahead and perfectly parallel, symmetric left-to-right. "
         "Smooth uniform neutral matte-grey automotive clay surface, very soft even shadowless diffuse studio lighting. "
         "Centered at matching scale with comfortable margin, completely isolated on a pure solid #FFFFFF white background "
@@ -2505,6 +2536,17 @@ def run_self_test() -> None:
         assert g_concept["3"]["inputs"]["vae_name"] == "ae.safetensors"
         assert "#FFFFFF" in prompt
         assert "NO brand logo" in prompt
+        assert "no plate recess" in prompt
+        assert "smooth roof without antenna" in prompt
+        assert "without slats" in prompt
+    suv_prompt = build_fase1_suv_concept_prompt()
+    assert "no number plate" in suv_prompt
+    assert "shallow side vents" in suv_prompt
+    left_p, front_p, back_p = build_gate0_prompts("suv")
+    assert "NO plate recess" in front_p
+    assert "without slats" in front_p
+    assert "Smooth roof without antenna" in left_p
+    assert "NO plate recess" in back_p
 
     # 2) Grafo to3d-pbr completo (birefnet e alpha)
     g_pbr = build_hard_surface_pbr_graph(
