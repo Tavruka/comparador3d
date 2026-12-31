@@ -4,16 +4,75 @@
 Gerar modelos 3D (GLB) por veículo para usar no comparador, com fallback para a silhueta paramétrica (`src/three/silhouette.ts`) quando não houver GLB.
 
 ## O que existe (validado)
-- GLBs em `public/models/` (todos convertidos para Draco nível 6, sem materiais; `POSITION`+`NORMAL` e, nos modelos com textura de linhas, também `TEXCOORD_0`):
-  - `bmw/ix3_real_car.glb` — a partir de foto real (3/4), normalizado, 40,7 KB (2,27 MB antes; só em dev: `devOnly` no manifesto).
-  - `generic/suv_concept_45.glb` — conceito SUV genérico (fallback de todos os SUVs), 155 KB.
-  - `generic/sedan_concept_45.glb` (312 KB) + `generic/sedan_concept_45_linhas.webp` — via da textura de linhas (ver abaixo).
-  - As texturas PBR originais não são usadas: o holograma e o clay substituem sempre os materiais; a textura de linhas é um canal de dados (`r`), não cor.
+- GLBs em `public/models/` (convertidos para Draco nível 6; `POSITION`+`NORMAL`+`TEXCOORD_0`; materiais PBR opcionais via `--keep-materials` com WEBP q=88):
+  - `bmw/ix3_real_car.glb` — a partir de foto real (3/4), normalizado, só em dev (`devOnly` no manifesto).
+  - 7 conceitos genéricos em `public/models/generic/`:
+    - `cabrio_concept_45.glb` — `188 000 B`
+    - `coupe_concept_45.glb` — `183 052 B`
+    - `estate_concept_45.glb` — `158 096 B`
+    - `hatchback_concept_45.glb` — `193 720 B`
+    - `sedan_concept_45.glb` — `653 036 B`, `130 285 tri` (com `sedan_concept_45_linhas.webp`, `1 440 090 B`, carregada **apenas** no modo *Wireframe*/holograma).
+    - `suv_concept_45.glb` — `155 200 B`
+    - `van_concept_45.glb` — `103 788 B`
+  - **Aparência na app Three.js (`src/three/materials.ts`, `src/components/CarModel.tsx`, `src/components/Scene3D.tsx`)**:
+    - Modo padrão: usa o **PBR embutido** do GLB quando existir (`hasEmbeddedPbrMaterial`: texturas `map`/`normalMap`/`roughnessMap`/`metalnessMap` ou múltiplos materiais distintos); caso contrário aplica **Maquete Mate de Estúdio** (veículo A branco cerâmico `#e2e6ec`, veículo B âmbar mate `#cf8b4e`, `clearcoat: 0.16`). No modo *Sobreposição* (`overlay`), o veículo B fica translúcido (`overlayGhost`, `depthWrite: false`).
+    - **`N8AO` ativo** por defeito (desligado apenas quando `wireframe` está ativo, pois `allHologram = props.wireframe`).
+    - `sedan_concept_45_linhas.webp` **não é carregada por defeito** (poupa 1,44 MB em rede + ~85 MB de VRAM); só carrega quando `wireframe || look === 'hologram'`.
+    - O **holograma** é preservado no modo *Wireframe*.
+    - `src/three/fitGltf.ts` preserva as normais **analiticamente** durante o *wheelbase warp* (`n.z /= dzScale` no espaço do mundo, sem `computeVertexNormals()` quando a malha já traz `normal`).
 - Scripts:
-  - `scripts/car_3d_pipeline.py` - wrapper carro (concept/clean/prepare/to3d/combo). A imagem de entrada é limpa com Qwen Edit e, salvo `--single-view`, o Qwen gera frente/trás/esquerda/direita. TRELLIS corre em multiview, com remesh e `--faces` default 90000, `--resolution` default `1024`, `--sparse-resolution` default 32. Sem textura: o site só usa posição e normais. Qwen/Z-Image e TRELLIS correm em série, com trava em `.cache/locks/comfy-gpu.lock`; o Unity tem de estar fechado. `1024_cascade` / sparse 64 voltou a falhar no decode da 3060, mesmo com a GPU livre.
-  - `scripts/car_3d_blender_post.py` - pós-processamento carro (limpeza, orientação, escala mm, deteção automática frente/traseira, `EDGE_SPLIT` 30° + `WEIGHTED_NORMAL`, export GLB Draco sem materiais, mantendo UVs com `export_texcoords=True` para a textura de linhas).
-  - `scripts/car_3d_blender_merge.py` - merge exterior+interior, mantendo os objetos `Exterior` e `Interior` separados (o Three.js oculta `Interior` no holograma).
+  - `scripts/car_3d_pbr.py` — nova pipeline *hard-surface* PBR comercializável baseada em `scripts/workflows/car_hard_surface_pbr.json` (ver secção abaixo).
+  - `scripts/car_3d_pipeline.py` — wrapper carro legado (concept/clean/prepare/to3d/combo) sem textura. Qwen/Z-Image e TRELLIS correm em série, com trava em `.cache/locks/comfy-gpu.lock`; o Unity tem de estar fechado.
+  - `scripts/car_3d_blender_post.py` — pós-processamento carro (limpeza, orientação, escala mm, deteção automática frente/traseira, `--keep-materials`, `--symmetrize-x`, `--flatten-bottom`, `--smooth-iters`, `--drop-small`, `EDGE_SPLIT` default 60° + `WEIGHTED_NORMAL`, export GLB Draco mantendo UVs).
+  - `scripts/car_3d_blender_merge.py` — merge exterior+interior, mantendo os objetos `Exterior` e `Interior` separados (o Three.js oculta `Interior`).
 - Base técnica: ComfyUI (`http://127.0.0.1:8188`) + `scripts/car_3d_trellis.py` (conceito 2D e imagem → TRELLIS.2 → GLB). Cópia local da pipeline; `D:\codex\export\tools` fica intacto.
+
+## Licenças comerciais verificadas
+
+| Estado | Modelo / Componente | Licença | Notas |
+| --- | --- | --- | --- |
+| Permitido | `microsoft/TRELLIS.2-4B` | MIT | Geometria *coarse* (`1024_cascade`) e *texturing* PBR |
+| Permitido | `wushuang98/Direct3D-V3` (incl. 1.1 `int8_convrot`) | MIT | Refinamento *hard-surface* com `dual_contouring` |
+| Permitido | `Tongyi-MAI/Z-Image-Turbo` + `qwen_3_4b` | Apache 2.0 | Conceito 2D de estúdio neutro (`unet` + `clip`) |
+| Permitido | `ae.safetensors` de `FLUX.1-schnell` | Apache 2.0 | VAE usado com Z-Image-Turbo |
+| Permitido | `Qwen/Qwen-Image-Edit-2509` | Apache 2.0 | Opcional (limpeza/edição de vistas) |
+| Permitido | `ZhengPeng7/BiRefNet` | MIT | Remoção de fundo comercializável |
+| Permitido | `Meta DINOv3` | DINOv3 License | Uso comercial permitido; *gated* no HF; proíbe militar/nuclear/espionagem/armas |
+| **Bloqueado** | `Qwen-Image 2.1` | Não comercial / restrita | Rejeitado por `assert_commercial_model_allowed` |
+| **Bloqueado** | `briaai/RMBG-2.0` | Não comercial / restrita | Rejeitado por `assert_commercial_model_allowed` |
+| **Bloqueado** | `Hunyuan3D` | Não comercial / restrita | Rejeitado por `assert_commercial_model_allowed` |
+| **Bloqueado** | `FLUX.1-dev` | Não comercial / restrita | Rejeitado por `assert_commercial_model_allowed` |
+
+## Pipeline hard-surface PBR (`car_3d_pbr.py` + `car_hard_surface_pbr.json`)
+Workflow ComfyUI: `scripts/workflows/car_hard_surface_pbr.json` (`LoadImage` → `PixaromaRemoveBackground` → `Trellis2PreProcessImage` → `Trellis2MeshWithVoxelGenerator` → `Direct3DRefineConnectedClean` → `Trellis2LoadMesh` → `Trellis2SimplifyTrimesh` → `Trellis2MeshTexturing` → `Trellis2ExportMesh`).
+
+Parâmetros padrão da *Cheat Sheet* PixelArtistry para **RTX 3060 12 GB**:
+- `sparse_structure_steps` / `shape_steps`: `20` (`--coarse-steps`)
+- `Direct3DRefineConnectedClean`: `steps=12` (`--refine-steps`), `resolution=1024`, `surface_extraction="dual_contouring"`, `dtype="fp16"`, `max_tokens=80000`
+- `Trellis2SimplifyTrimesh`: `target_face_num=60000` (`--faces`), método `Cumesh`
+- `Trellis2MeshTexturing`: `texture_steps=24` (`--tex-steps`), `resolution=1024` (`--tex-res`), `texture_size=2048` (`--tex-size`, aceitar `2048` ou `1024` em VRAM apertada)
+- `seed` (geometria) e `tex_seed` (textura) **independentes** para permitir re-texturizar a mesma malha sem regenerar geometria
+- Remoção de fundo / alpha (`--bg-mode`, `--birefnet-model`, `remove_background` **sempre `False`** em `Trellis2PreProcessImage`, `padding=32`, `max_size=1024`):
+  - `--bg-mode birefnet` *(por defeito)*: insere os nodes nativos do ComfyUI `LoadBackgroundRemovalModel` + `RemoveBackground` (+ `InvertMask` + `JoinImageWithAlpha`, pois `RemoveBackground` devolve `1.0 = foreground` e `JoinImageWithAlpha` faz `1.0 - mask`) com `birefnet.safetensors` (`ZhengPeng7/BiRefNet`, licença MIT), em vez de `PixaromaRemoveBackground`, devolvendo imagem **RGBA de 4 canais**.
+  - `--bg-mode alpha`: insere `JoinImageWithAlpha` ligando `image` e `alpha` do `LoadImage`, para PNGs já recortados com canal alpha existente.
+  - **Descoberta de licença:** `Trellis2PreProcessImage(remove_background=True)` está **bloqueado** em `validate_graph_licenses()` porque `rembg 2.0.88` usa `bria-rmbg-2.0.onnx` (BRIA RMBG-2.0, não-comercial) por defeito.
+- Guarda de licenças obrigatória: `assert_commercial_model_allowed` (e `validate_graph_licenses` recursivo sobre todo o grafo antes de submeter)
+
+Subcomandos e flags úteis:
+```bash
+# Conceito neutro de estúdio via Z-Image-Turbo (Apache 2.0)
+python scripts/car_3d_pbr.py concept --body sedan --out .cache/car3d_pbr/sedan.png
+
+# Malha refinada Direct3D-V3 + PBR + pós-processamento Blender (--keep-materials)
+python scripts/car_3d_pbr.py to3d-pbr --image .cache/car3d_pbr/sedan.png --name sedan --length-mm 4720 --width-mm 1850 --height-mm 1440
+
+# Re-texturizar um GLB existente mantendo a geometria (seed independente)
+python scripts/car_3d_pbr.py retexture --mesh .cache/car3d_pbr/sedan_geo.glb --image .cache/car3d_pbr/sedan.png --name sedan --tex-seed 3030 --tex-size 2048
+
+# Inspecionar grafo JSON sem abrir rede / testar guarda de licenças offline
+python scripts/car_3d_pbr.py to3d-pbr --image dummy.png --name test --dry-run-graph
+python scripts/car_3d_pbr.py --self-test
+```
 
 ## Comandos
 Conceito (3/4 40°/15°, clay model):
@@ -61,6 +120,17 @@ Converter/reprocessar um GLB existente para Draco (sem `--length-mm/--width-mm/-
 blender -b --factory-startup --python scripts/car_3d_blender_post.py -- --input public/models/generic/suv_concept_45.glb --output <out.glb>
 ```
 
+Flags de `scripts/car_3d_blender_post.py`:
+- `--keep-materials` — mantém materiais e texturas no GLB (`export_materials="EXPORT"`, `export_image_format="WEBP"`, `export_image_quality=88`). Sem esta flag exporta sem materiais (`NONE`).
+- `--symmetrize-x` — corta a metade `-X` com `bisect_plane` e aplica `Mirror` em X (`merge_threshold=0.0005`).
+- `--flatten-bottom <m>` — nivela vértices sob a embaleira (`|y| < 0.24 * length` e `z < value`) para `z = value`.
+- `--smooth-iters <n>` — iterações de *Corrective Smooth* (`LENGTH_WEIGHTED`, `factor=0.4`) antes de `EdgeSplit` + `WeightedNormal` (recomendado `2..4`; `0` desliga).
+- `--drop-small <fração>` — remove ilhas desconectadas menores que essa fração do total de faces (ex.: `0.01`; `0` desliga).
+- `--planar-angle <graus>` — *Decimate* planar opcional antes do shading (`0` desliga).
+- `--edge-split-angle <graus>` — ângulo do `EdgeSplit` (default `60.0`; `0` desliga).
+
+> **Nota prática (smoke test):** em GLBs já passados por `EdgeSplit` + Draco (passo ~`0.00029 m`), `--drop-small` vê arestas partidas como ilhas desconectadas e pode eliminar partes válidas da carroçaria. Nesses ficheiros usar **`--drop-small 0`** (ou soldar vértices previamente com limiar `>= 0.001 m`).
+
 ## Via da textura de linhas
 Para modelos com malha pesada (ex.: sedan Direct3D), as linhas do holograma podem vir de uma textura cozida nos UVs em vez de `EdgesGeometry` (que na malha pesada deixava pontinhos). O holograma (`src/three/holograma.ts`) só usa esta via em modelos cujo manifesto tenha `linhas`; os restantes continuam com arestas pré-calculadas.
 
@@ -74,7 +144,7 @@ O `register --linhas` recusa GLBs sem `TEXCOORD_0` e copia a textura para `publi
 
 Valores do holograma com textura em `HOLO` (`src/three/holograma.ts`): `texBase` 0,015, `texRim` 0,45, `texLines` 0,85, `hiddenStrength` 0,35 (lado escondido; só com `occlude`). A textura é carregada com `flipY=false` e `NoColorSpace`.
 
-Estado: `generic-sedan-concept-45` já usa a via (`sedan_concept_45.glb` 1 056 952 B, 240 000 tri / 170 315 vértices) + `sedan_concept_45_linhas.webp` 1 632 444 B (4096×4096, limpa). A malha pesada original (8 641 640 B, 6 537 204 tri) ficou fora de `public/`, em `.cache/generic/sedan_pesado_public/sedan_concept_45.glb`. Os restantes genéricos e o iX3 continuam sem textura de linhas.
+Estado: `generic-sedan-concept-45` já usa a via (`sedan_concept_45.glb` `653 036 B`, `130 285 tri`) + `sedan_concept_45_linhas.webp` (`1 440 090 B`, carregada **apenas** no modo *Wireframe*/holograma, poupando 1,44 MB em rede e ~85 MB VRAM no modo padrão). A malha pesada original (`8 641 640 B`, `6 537 204 tri`) ficou fora de `public/`, em `.cache/generic/sedan_pesado_public/sedan_concept_45.glb`. Os restantes genéricos e o iX3 continuam sem textura de linhas.
 
 
 ## Mapeamento para “todos os carros” (plano)
@@ -136,9 +206,10 @@ Os modelos reais por carro ficam para depois de os genéricos estarem afinados, 
 - Um genérico por carroçaria deforma-se para caber em carros muito diferentes (ex.: Topolino vs Smart #3); o envelope e o entre-eixos seguem o catálogo, o desenho continua genérico.
 
 ## Versões do sedan (comparação)
-- **Antes do Claude (pesado, na app antes do patch):** public/models/generic/sedan_antes_claude_pesado.glb — 8 641 640 B, 6 537 204 tri, sem UVs/sem textura (arestas/EdgesGeometry; pontinhos).
-- **Claude (patch textura 2048):** public/models/generic/sedan_claude_2048.glb (312 216 B, 80k tri) + sedan_claude_2048_linhas.webp (525 150 B, 2048×2048).
-- **Atual/refinado (o que está na app):** public/models/generic/sedan_concept_45.glb (1 056 952 B, 240k tri, UVs) + sedan_concept_45_linhas.webp (1 632 444 B, 4096×4096). Cópia nomeada: sedan_atual_4096.*.
-O manifesto (data/models.json, entrada generic-sedan-concept-45) aponta para a versão atual.
+- **Antes do Claude (pesado, na app antes do patch):** `.cache/generic/sedan_pesado_public/sedan_concept_45.glb` — `8 641 640 B`, `6 537 204 tri`, sem UVs/sem textura (arestas/`EdgesGeometry`; pontinhos).
+- **Claude (patch textura 2048):** `312 216 B`, 80k tri + textura `525 150 B` (2048×2048).
+- **Intermédia (4096 refinada):** `1 056 952 B`, 240k tri, UVs + textura `1 632 444 B` (4096×4096).
+- **Atual (na app):** `public/models/generic/sedan_concept_45.glb` (`653 036 B`, `130 285 tri`, UVs) + `sedan_concept_45_linhas.webp` (`1 440 090 B`, carregada só no modo *Wireframe*/holograma).
+O manifesto (`data/models.json`, entrada `generic-sedan-concept-45`) aponta para a versão atual.
 
 

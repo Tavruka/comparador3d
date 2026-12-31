@@ -60,11 +60,12 @@ function Obsidian({ lowQuality }: { lowQuality: boolean }) {
   return (
     <>
       <Fog color={ATMOSPHERES.obsidian.background} near={2} far={22} />
-      <ambientLight intensity={0.2} />
-      <spotLight position={[0, 9, 0]} angle={0.7} penumbra={1} intensity={220} />
+      <ambientLight intensity={0.18} />
+      <directionalLight position={[5, 8, 6]} intensity={1.35} color="#f5f7fb" />
+      <directionalLight position={[-6, 4, -5]} intensity={0.55} color="#b8cde8" />
 
       <Suspense fallback={null}>
-        <Environment files={`${import.meta.env.BASE_URL}hdri/studio_small_03_1k.hdr`} environmentIntensity={0.55} />
+        <Environment files={`${import.meta.env.BASE_URL}hdri/studio_small_03_1k.hdr`} environmentIntensity={0.42} />
       </Suspense>
 
       <mesh rotation-x={-Math.PI / 2} position-y={-0.004}>

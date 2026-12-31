@@ -3,7 +3,7 @@ import { Edges, useGLTF } from '@react-three/drei'
 import { useLoader } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { FitMode } from '../lib/normalize'
-import { createClayMaterial } from '../three/materials'
+import { applyStudioAppearance, createClayMaterial } from '../three/materials'
 import { silhouetteType } from '../three/silhouette'
 import { applyHologram } from '../three/holograma'
 import { fittedSceneClone, modelFitKey } from '../three/modelCache'
@@ -21,6 +21,7 @@ export interface ModelReport {
 
 interface CarModelProps {
   car: Car
+  slot?: 'A' | 'B'
   fit?: FitMode
   color: string
   look: Look
@@ -65,21 +66,22 @@ function BoxCar({ status = 'ready', car, color, lightBackground, onReport }: Car
 const SEM_LINHAS = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 function GltfCar(props: CarModelProps & ModelAsset) {
-  const { car, color, look, showBox, lightBackground, onReport, url, larguraCorpo, linhas, opacity = 1, overlay = false, wireframe } = props
+  const { car, slot = 'A', color, look, showBox, lightBackground, onReport, url, larguraCorpo, linhas, opacity = 1, overlay = false, wireframe } = props
   // Decoder Draco servido localmente (public/draco) em vez do CDN.
   const gltf = useGLTF(url, `${import.meta.env.BASE_URL}draco/`)
   const { comprimento, largura, altura, distancia_eixos } = car.dimensoes_mm
 
-  const texture = useLoader(THREE.TextureLoader, linhas ?? SEM_LINHAS)
+  const activeLinhas = wireframe || look === 'hologram' ? (linhas ?? SEM_LINHAS) : SEM_LINHAS
+  const texture = useLoader(THREE.TextureLoader, activeLinhas)
   const lineMap = useMemo(() => {
-    if (!linhas) return null
+    if (!linhas || !(wireframe || look === 'hologram')) return null
     // Convenção dos UVs do glTF: sem inverter na vertical. São dados, não cor.
     texture.flipY = false
     texture.colorSpace = THREE.NoColorSpace
     texture.anisotropy = 4
     texture.needsUpdate = true
     return texture
-  }, [texture, linhas])
+  }, [texture, linhas, wireframe, look])
 
   const dims = { comprimento, largura, altura, distancia_eixos }
   const fitKey = modelFitKey(url, dims, larguraCorpo)
@@ -103,9 +105,15 @@ function GltfCar(props: CarModelProps & ModelAsset) {
         clay.dispose()
       }
     }
-    // 'outline' e opacidade < 1 só acontecem na sobreposição: sem máscara de profundidade.
-    return applyHologram(root, color, { opacity, occlude: !overlay, ghost: look === 'outline', wireframe, cacheKey: fitKey, lineMap })
-  }, [root, color, look, opacity, overlay, wireframe, fitKey, lineMap])
+    if (look === 'hologram') {
+      // 'hologram' preserva o modo Wireframe; na sobreposição desliga máscara de profundidade.
+      return applyHologram(root, color, { opacity, occlude: !overlay, ghost: false, wireframe, cacheKey: fitKey, lineMap })
+    }
+    if (look === 'outline') {
+      return applyStudioAppearance(root, { slot, overlayGhost: true, opacity })
+    }
+    return applyStudioAppearance(root, { slot, overlayGhost: false, opacity: 1 })
+  }, [root, slot, color, look, opacity, overlay, wireframe, fitKey, lineMap])
 
   useEffect(() => {
     onReport(car.id, { status: 'ready', origem: 'glb' })

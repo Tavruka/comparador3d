@@ -208,6 +208,7 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
   const car = (slot: Slot, config: SlotConfig) => (
     <CarModel
       car={config.car}
+      slot={slot}
       color={SLOT_COLORS[slot]}
       look={settings.wireframe ? 'hologram' : overlay && slot === 'B' ? 'outline' : 'original'}
       lightBackground={light}
@@ -329,9 +330,8 @@ export default function Scene3D(props: Scene3DProps) {
   const [forced] = useState(() => new URLSearchParams(location.search).get('qualidade') === 'alta')
   const [lowQuality, setLowQuality] = useState(false)
   const animate = !useReducedMotion()
-  // A oclusão ambiente põe grão no holograma: só fica quando há silhuetas mates em cena.
-  const onScreen = props.mode === 'single' ? [props.a] : [props.a, props.b]
-  const allHologram = onScreen.every((slot) => props.reports[slot.car.id]?.origem === 'glb')
+  // A oclusão ambiente põe grão no holograma: desliga apenas no modo wireframe/holograma.
+  const allHologram = props.wireframe
 
   return (
     <Canvas

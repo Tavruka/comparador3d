@@ -102,9 +102,29 @@ export function estimateWheelbase(root: THREE.Object3D) {
   return { wheelbase, frontAxle: axles.frontAxle, rearAxle: axles.rearAxle, zMin: box.min.z, zMax: box.max.z, height: size.y }
 }
 
+function wheelbaseWarpScaleZ(z: number, warp: WheelbaseWarp) {
+  const { zMin, zMax, rearAxle, frontAxle, targetWheelbase } = warp
+  const half = targetWheelbase / 2
+  const targetRear = -half
+  const targetFront = half
+  if (z <= rearAxle) {
+    const span = rearAxle - zMin
+    return span > 1e-6 ? (targetRear - zMin) / span : 1
+  }
+  if (z >= frontAxle) {
+    const span = zMax - frontAxle
+    return span > 1e-6 ? (zMax - targetFront) / span : 1
+  }
+  const span = frontAxle - rearAxle
+  return span > 1e-6 ? targetWheelbase / span : 1
+}
+
 function applyWheelbaseWarp(root: THREE.Object3D, warp: WheelbaseWarp, height: number, groundY: number) {
   const inv = new THREE.Matrix4()
+  const normalMat = new THREE.Matrix3()
+  const invNormalMat = new THREE.Matrix3()
   const v = new THREE.Vector3()
+  const n = new THREE.Vector3()
   const wheelRadius = Math.max(0.18, height * 0.22)
   const wheelTop = groundY + height * 0.48
   const rearDelta = -warp.targetWheelbase / 2 - warp.rearAxle
@@ -115,19 +135,45 @@ function applyWheelbaseWarp(root: THREE.Object3D, warp: WheelbaseWarp, height: n
     if (!mesh.isMesh) return
     const pos = mesh.geometry.getAttribute('position')
     if (!pos) return
+    const normalAttr = mesh.geometry.getAttribute('normal')
+    let normalsUpdated = false
     inv.copy(mesh.matrixWorld).invert()
+    if (normalAttr) {
+      normalMat.getNormalMatrix(mesh.matrixWorld)
+      invNormalMat.setFromMatrix4(mesh.matrixWorld).transpose()
+    }
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld)
       const nearRear = v.y <= wheelTop && Math.abs(v.z - warp.rearAxle) <= wheelRadius
       const nearFront = v.y <= wheelTop && Math.abs(v.z - warp.frontAxle) <= wheelRadius
-      if (nearRear) v.z += rearDelta
-      else if (nearFront) v.z += frontDelta
-      else v.z = warpWheelbaseZ(v.z, warp)
+      let dzScale = 1
+      if (nearRear) {
+        v.z += rearDelta
+      } else if (nearFront) {
+        v.z += frontDelta
+      } else {
+        dzScale = wheelbaseWarpScaleZ(v.z, warp)
+        v.z = warpWheelbaseZ(v.z, warp)
+      }
       v.applyMatrix4(inv)
       pos.setXYZ(i, v.x, v.y, v.z)
+      if (normalAttr && dzScale !== 1 && Math.abs(dzScale) > 1e-6) {
+        n.fromBufferAttribute(normalAttr, i).applyMatrix3(normalMat)
+        n.z /= dzScale
+        n.applyMatrix3(invNormalMat)
+        if (n.lengthSq() > 1e-12) {
+          n.normalize()
+          normalAttr.setXYZ(i, n.x, n.y, n.z)
+          normalsUpdated = true
+        }
+      }
     }
     pos.needsUpdate = true
-    mesh.geometry.computeVertexNormals()
+    if (normalAttr) {
+      if (normalsUpdated) normalAttr.needsUpdate = true
+    } else {
+      mesh.geometry.computeVertexNormals()
+    }
   })
 }
 
