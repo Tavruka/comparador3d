@@ -210,7 +210,15 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
       car={config.car}
       slot={slot}
       color={SLOT_COLORS[slot]}
-      look={settings.wireframe ? 'hologram' : overlay && slot === 'B' ? 'outline' : 'original'}
+      look={
+        settings.atmosphere === 'clay'
+          ? 'clay'
+          : settings.wireframe
+            ? 'hologram'
+            : overlay && slot === 'B'
+              ? 'outline'
+              : 'original'
+      }
       lightBackground={light}
       wireframe={settings.wireframe}
       fit={settings.fit}

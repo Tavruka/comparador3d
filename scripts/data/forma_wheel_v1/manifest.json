@@ -1,0 +1,10 @@
+{
+  "version": "forma_wheel_v1",
+  "generator": "scripts/car_3d_forma_wheel_parts.py",
+  "parts": [
+    "rim_face.glb",
+    "brake_disc.glb",
+    "brake_caliper.glb"
+  ],
+  "rim_two_tone": true
+}

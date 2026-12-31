@@ -91,7 +91,7 @@ def drop_floaters(co, tris, frac):
     ul, inv, fc = np.unique(fl, return_inverse=True, return_counts=True)
     keep_comp = fc >= frac * len(tris)
     keep_f = keep_comp[inv]
-    dropped = [(int(c), co[np.unique(tris[fl == u])].mean(0).round(3).tolist()) for u, c, k in zip(ul, fc, keep_comp) if not k]
+    _ = [(int(c), co[np.unique(tris[fl == u])].mean(0).round(3).tolist()) for u, c, k in zip(ul, fc, keep_comp) if not k]
     return keep_f, dict(components=int(len(ul)), kept=int(keep_comp.sum()), dropped=int((~keep_comp).sum()), dropped_faces=int((~keep_f).sum()), kept_sizes=fc[keep_comp].tolist())
 
 

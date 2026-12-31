@@ -229,7 +229,7 @@ def validate_artifact_chain(run_dir: Path, prefix: str = "car") -> dict[str, Any
     check("vecshape_coarse_sym", geo / f"{prefix}_vecshape_coarse_sym.glb", texcoord=False)
     check("post_geo", geo / f"{prefix}_post.glb", texcoord=False)
     check("decimated_pre_retex", geo / f"{prefix}_decimated.glb", texcoord=False)
-    check("retexture_pbr", geo / f"{prefix}_retex_pbr.glb", texcoord=True)
+    check("retexture_pbr_raw", geo / f"{prefix}_retex_pbr_raw.glb", texcoord=True)
     check("base_pbr_norm", geo / f"{prefix}_base_pbr.glb", texcoord=True)
     check("final_wheels", geo / f"{prefix}_final.glb", texcoord=None)
 

@@ -261,7 +261,6 @@ def remove_old_wheels(body: bpy.types.Object, corners: dict[str, dict[str, float
     bm.edges.ensure_lookup_table()
     bm.verts.ensure_lookup_table()
 
-    r_cut = radius * 1.028
     z_max_cut = radius * 2.02
     initial_faces = len(bm.faces)
     removed_per_corner: dict[str, int] = {}

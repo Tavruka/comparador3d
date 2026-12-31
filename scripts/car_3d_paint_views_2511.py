@@ -173,8 +173,15 @@ def main() -> None:
     if args.dry_run_graph:
         for label, (src, pr, neg) in views.items():
             logs[label] = run_view(label, src, out_dir / f"{label}_edited.png", pr, neg, seed, dry_run=True)
+        from PIL import Image, ImageOps
+
+        left_edited = out_dir / "left_edited.png"
+        right_dst = out_dir / "right_edited.png"
+        if left_edited.is_file():
+            ImageOps.mirror(Image.open(left_edited).convert("RGBA")).save(right_dst)
+            logs["right"] = {"ok": True, "mirrored_from_left": str(right_dst)}
         write_run_json(run_step, step="paint-views-2511", status="dry_run", command=cmd, extra=logs)
-        print(json.dumps({"ok": True, "dry_run": True, "views": list(views.keys())}, ensure_ascii=False))
+        print(json.dumps({"ok": True, "dry_run": True, "views": list(views.keys()) + ["right"]}, ensure_ascii=False))
         return
 
     with exclusive_gpu_job():
@@ -183,12 +190,15 @@ def main() -> None:
                 raise FileNotFoundError(src)
             dst = out_dir / f"{label}_edited.png"
             logs[label] = run_view(label, src, dst, pr, neg, seed, dry_run=False)
-        right_src = render_dir / "right.png"
-        if right_src.is_file():
-            import shutil
+        from PIL import Image, ImageOps
 
-            shutil.copy2(right_src, out_dir / "right_edited.png")
-            logs["right"] = {"ok": True, "copied": str(out_dir / "right_edited.png")}
+        left_edited = out_dir / "left_edited.png"
+        right_dst = out_dir / "right_edited.png"
+        if left_edited.is_file():
+            ImageOps.mirror(Image.open(left_edited).convert("RGBA")).save(right_dst)
+            logs["right"] = {"ok": True, "mirrored_from_left": str(right_dst)}
+        else:
+            raise FileNotFoundError(f"Falta {left_edited} para espelhar right_edited")
 
     write_run_json(run_step, step="paint-views-2511", status="ok", command=cmd, extra=logs)
     print(json.dumps({"ok": True, "out_dir": str(out_dir), "log": logs}, ensure_ascii=False))
