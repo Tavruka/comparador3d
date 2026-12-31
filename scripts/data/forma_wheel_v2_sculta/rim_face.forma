@@ -1,0 +1,164 @@
+# Two-tone machined-face split-5-spoke (10-spoke) sport alloy wheel rim (meters, Z-up, axis = Z, outer face = +Z)
+# R_rim = 0.244 m (sleeker low-profile sport stance for R_wheel = 0.338 m), width = 0.206 m (z = -0.103..+0.103, fits tire_width = 0.232 m)
+# Smooth recessed central hub (NO logo), 5x114.3 mm lug bolt pockets (PCD r = 0.05715 m, k*72 + 36 deg)
+# Multi-material scene export (--scene):
+#   - rim_barrel   : satin dark graphite (#262b33, metallic 0.65, roughness 0.34) — barrel, hub, spoke backs & flanks
+#   - rim_machined : bright diamond-cut silver (#dce1e8, metallic 0.90, roughness 0.18) — outer lip ring & tapered front spoke faces
+
+r_rim = 0.244
+pcd_r = 0.05715
+
+# =====================================================================
+# 1. DARK GRAPHITE BARREL + HUB + SCULPTED SPOKE BACKINGS
+# =====================================================================
+
+_barrel_outer = revolve([
+  (0, -0.103),
+  (r_rim - 0.004, -0.103),
+  (r_rim, -0.099),
+  (r_rim, -0.089),
+  (0.235, -0.084),
+  (0.231, -0.060),
+  (0.223, -0.040),
+  (0.223, 0.044),
+  (0.231, 0.064),
+  (0.235, 0.083),
+  (r_rim, 0.086),
+  (r_rim, 0.094),
+  (0, 0.094)
+], segs=96)
+
+# Inner hollow barrel cavity (leaves >= 0.215 m ID -> >18 mm clearance over brake_caliper)
+_barrel_cavity = revolve([
+  (0, -0.125),
+  (0.232, -0.125),
+  (0.232, -0.095),
+  (0.225, -0.084),
+  (0.222, -0.058),
+  (0.215, -0.038),
+  (0.215, 0.042),
+  (0.222, 0.062),
+  (0.226, 0.082),
+  (0.233, 0.092),
+  (0.233, 0.125),
+  (0, 0.125)
+], segs=96)
+
+_barrel_dark = _barrel_outer | cut(_barrel_cavity)
+
+# Central hub solid (smooth recessed face, mounting pad back at z = +0.012, top rim at z = +0.072)
+_hub_outer = revolve([
+  (0, 0.012),
+  (0.092, 0.012),
+  (0.094, 0.026),
+  (0.088, 0.062),
+  (0.082, 0.072),
+  (0, 0.072)
+], segs=72)
+
+# Sculpted bolder twin-spoke backing (dark graphite), slightly wider near outer barrel
+# Clipped cleanly at r = 0.229 so ZERO spoke corners protrude outside the barrel cylinder!
+_spoke_dark_pos = extrude2d([
+  (-0.086, 0.006),
+  ( 0.086, 0.017),
+  ( 0.086, 0.060),
+  ( 0.005, 0.048),
+  (-0.086, 0.035)
+], -0.014, 0.0085) | bevel(sharp, 0.0024, segs=1) | rot(0, -6.5, 0) | move(0.152, 0, 0.074)
+
+_spoke_dark_neg = extrude2d([
+  (-0.086, -0.035),
+  ( 0.005, -0.048),
+  ( 0.086, -0.060),
+  ( 0.086, -0.017),
+  (-0.086, -0.006)
+], -0.014, 0.0085) | bevel(sharp, 0.0024, segs=1) | rot(0, -6.5, 0) | move(0.152, 0, 0.074)
+
+# Structural dark web bridge near the hub between each twin pair
+_hub_web = box(0.040, 0.040, 0.019, at=(0.084, 0, 0.058)) | bevel(sharp, 0.002, segs=1)
+
+# Clean cylindrical outer boundary cutter (keeps spoke backs inside r = 0.229)
+_trim_dark_outer = cyl(0.320, 0.200, segs=96, at=(0, 0, 0.075)) | cut(cyl(0.229, 0.240, segs=96, at=(0, 0, 0.075)))
+
+_spokes_dark_a = _spoke_dark_pos | radial(5, axis=z) | cut(_trim_dark_outer)
+_spokes_dark_b = _spoke_dark_neg | radial(5, axis=z) | cut(_trim_dark_outer)
+_webs_dark = _hub_web | radial(5, axis=z)
+
+# Cutouts: center cap recess (NO logo!), hub back bore, and 5x114.3 lug pockets
+_cap_recess = cyl(0.031, 0.024, segs=48, at=(0, 0, 0.072))
+_hub_back_bore = cyl(0.033, 0.030, segs=48, at=(0, 0, 0.012))
+_lug_pos = [(pcd_r * cos((k * 72 + 36) * pi / 180), pcd_r * sin((k * 72 + 36) * pi / 180), 0.068) for k in range(5)]
+_lug_bore_pos = [(pcd_r * cos((k * 72 + 36) * pi / 180), pcd_r * sin((k * 72 + 36) * pi / 180), 0.035) for k in range(5)]
+_lug_pocket_cyl = cyl(0.0135, 0.044, segs=24)
+_lug_bore_cyl = cyl(0.0078, 0.090, segs=24)
+
+rim_barrel = _barrel_dark
+  | add(_hub_outer)
+  | add(_spokes_dark_a)
+  | add(_spokes_dark_b)
+  | add(_webs_dark)
+  | cut(_cap_recess)
+  | cut(_hub_back_bore)
+  | cut(_lug_pocket_cyl, at=_lug_pos)
+  | cut(_lug_bore_cyl, at=_lug_bore_pos)
+  | smooth(angle=35)
+  | mat("alloy_graphite", color=(0.15, 0.17, 0.20), metallic=0.65, roughness=0.34)
+
+# =====================================================================
+# 2. BRIGHT MACHINED DIAMOND-CUT OUTER LIP & SPOKE FRONT FACES
+# =====================================================================
+
+# Sleek diamond-cut outer flange lip ring (r = 0.234..0.244, z = 0.092..0.103)
+_lip_outer = revolve([
+  (0, 0.092),
+  (r_rim, 0.092),
+  (r_rim, 0.0995),
+  (r_rim - 0.003, 0.103),
+  (0.236, 0.103),
+  (0.234, 0.099),
+  (0, 0.099)
+], segs=96)
+_lip_cavity = cyl(0.234, 0.040, segs=96, at=(0, 0, 0.098))
+_lip_machined = _lip_outer | cut(_lip_cavity)
+
+# Bolder sculpted diamond-cut front faces (inset ~2.8 mm inside graphite flanks)
+# Clipped cleanly at r = 0.239 so tips merge seamlessly inside the machined lip ring!
+_spoke_face_pos = extrude2d([
+  (-0.079, 0.0110),
+  ( 0.090, 0.0225),
+  ( 0.090, 0.0550),
+  ( 0.005, 0.0435),
+  (-0.079, 0.0305)
+], 0.0050, 0.0114) | bevel(top_rim, 0.0012, segs=1) | rot(0, -6.5, 0) | move(0.152, 0, 0.074)
+
+_spoke_face_neg = extrude2d([
+  (-0.079, -0.0305),
+  ( 0.005, -0.0435),
+  ( 0.090, -0.0550),
+  ( 0.090, -0.0225),
+  (-0.079, -0.0110)
+], 0.0050, 0.0114) | bevel(top_rim, 0.0012, segs=1) | rot(0, -6.5, 0) | move(0.152, 0, 0.074)
+
+_trim_face_outer = cyl(0.320, 0.200, segs=96, at=(0, 0, 0.085)) | cut(cyl(0.239, 0.240, segs=96, at=(0, 0, 0.085)))
+
+_faces_a = _spoke_face_pos | radial(5, axis=z) | cut(_trim_face_outer)
+_faces_b = _spoke_face_neg | radial(5, axis=z) | cut(_trim_face_outer)
+
+# Subtle machined accent ring connecting the 5 twin-spoke roots around the dark hub well
+_hub_ring_outer = revolve([
+  (0, 0.068),
+  (0.083, 0.068),
+  (0.081, 0.0758),
+  (0.073, 0.0758),
+  (0, 0.073)
+], segs=72)
+_hub_ring_inner = cyl(0.073, 0.030, segs=72, at=(0, 0, 0.072))
+_hub_ring_machined = _hub_ring_outer | cut(_hub_ring_inner)
+
+rim_machined = _lip_machined
+  | add(_faces_a)
+  | add(_faces_b)
+  | add(_hub_ring_machined)
+  | cut(_lug_pocket_cyl, at=_lug_pos)
+  | smooth(angle=35)
+  | mat("alloy_machined", color=(0.86, 0.88, 0.91), metallic=0.90, roughness=0.18)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BarChart3, CarFront, Columns2, Layers, MessageCircle, MoreHorizontal, RotateCw, Ruler, Search, Spline, Square } from 'lucide-react'
+import { BarChart3, CarFront, Columns2, Layers, MessageCircle, MoreHorizontal, RotateCw, Ruler, Search, Spline, Square, SunMedium } from 'lucide-react'
 import type { SceneSettings } from '../Scene3D'
 import type { CameraView } from '../../lib/theme'
 import type { MeasureKey } from '../../data/cars'
@@ -69,7 +69,20 @@ export default function Dock({ settings: s, update, onOpenSpecs, specsOpen, onTo
     ...(s.mode !== 'overlay' && !s.garage
       ? [{ title: 'Rodar cada carro (arrasta sobre o carro)', active: s.turntable, onClick: () => update({ turntable: !s.turntable }), icon: <RotateCw size={14} />, label: 'Rodar carros' }]
       : []),
-    { title: 'Wireframe', active: s.wireframe, onClick: () => update({ wireframe: !s.wireframe }), icon: <Spline size={14} />, label: 'Wireframe' },
+    {
+      title: 'Maquete argila',
+      active: s.look === 'clay',
+      onClick: () => update({ look: s.look === 'clay' ? 'original' : 'clay', wireframe: false }),
+      icon: <SunMedium size={14} />,
+      label: 'Argila',
+    },
+    {
+      title: 'Wireframe',
+      active: s.wireframe,
+      onClick: () => update(s.wireframe ? { wireframe: false } : { wireframe: true, look: 'original' }),
+      icon: <Spline size={14} />,
+      label: 'Wireframe',
+    },
     { title: 'Pesquisar veículos', onClick: onOpenSearch, icon: <Search size={14} />, label: 'Pesquisar' },
   ]
   // Topo só aparece quando faz sentido (garagem) ou quando o consultor o pediu.

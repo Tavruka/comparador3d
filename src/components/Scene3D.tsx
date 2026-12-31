@@ -4,7 +4,7 @@ import { Html, Line, PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
-import CarModel, { type ModelReport } from './CarModel'
+import CarModel, { type Look, type ModelReport } from './CarModel'
 import Atmosphere from '../three/Atmospheres'
 import CameraDirector from '../three/CameraDirector'
 import WindStreams from '../three/WindStreams'
@@ -27,6 +27,8 @@ export interface SceneSettings {
   atmosphere: AtmosphereId
   fit: FitMode
   wireframe: boolean
+  /** Maquete argila (independente da atmosfera). */
+  look: Look
   showDimensions: boolean
   /** null = cotas automáticas por vista; lista = escolha do utilizador. */
   dimensions: MeasureKey[] | null
@@ -211,7 +213,7 @@ function Content({ a, b, onReport, tags, animate, lowQuality, ...settings }: Sce
       slot={slot}
       color={SLOT_COLORS[slot]}
       look={
-        settings.atmosphere === 'clay'
+        settings.look === 'clay'
           ? 'clay'
           : settings.wireframe
             ? 'hologram'

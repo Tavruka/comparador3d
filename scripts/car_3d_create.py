@@ -144,7 +144,16 @@ def cmd_plan(_args: argparse.Namespace) -> None:
 def cmd_init(args: argparse.Namespace) -> None:
     run_dir = assert_clean_run_dir(Path(args.run_dir))
     run_dir.mkdir(parents=True, exist_ok=True)
-    identity = enrich_identity(args.body, seed=args.seed, run_id=run_dir.name, mode=args.mode)
+    identity = enrich_identity(
+        args.body,
+        seed=args.seed,
+        run_id=run_dir.name,
+        mode=args.mode,
+        length_mm=args.length_mm,
+        width_mm=args.width_mm,
+        height_mm=args.height_mm,
+        wheelbase_mm=args.wheelbase_mm,
+    )
     subprocess.run([sys.executable, str(FORMA_PARTS), "--ensure"], cwd=ROOT, check=True)
     (run_dir / "identity.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
     step_dir = run_dir / "steps" / "00_init"
@@ -557,7 +566,7 @@ def cmd_verify_offline(args: argparse.Namespace) -> None:
         glb_contract=GLB_CONTRACT,
         blender_exe=str(BLENDER_EXE),
     )
-    io_chain = validate_resume_io_chain(resume_cmds, artifact_paths(run_dir, prefix))
+    io_chain = validate_resume_io_chain(resume_cmds, artifact_paths(run_dir, prefix), prefix)
     io_resume_dir = run_dir / "steps" / "14b_resume_io_chain"
     write_run_json(io_resume_dir, step="resume-io-chain", status="ok" if io_chain["ok"] else "error", extra=io_chain)
     steps_log.append(
@@ -649,6 +658,10 @@ def build_parser() -> argparse.ArgumentParser:
     i.add_argument("--body", default="suv", choices=["sedan", "suv", "hatchback", "estate", "coupe", "cabrio", "van"])
     i.add_argument("--seed", type=int, default=9001)
     i.add_argument("--mode", default="generic", choices=["generic", "reference"])
+    i.add_argument("--length-mm", type=int, default=None, help="Comprimento (mm); omissão = fallback tabela body.")
+    i.add_argument("--width-mm", type=int, default=None)
+    i.add_argument("--height-mm", type=int, default=None)
+    i.add_argument("--wheelbase-mm", type=int, default=None)
     i.set_defaults(func=cmd_init)
     ps = sub.add_parser("prove-start", help="Verifica scripts sem literais da cache histórica.")
     ps.add_argument("--run-dir", default=".cache/runs/_prove_scan")

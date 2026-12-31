@@ -35,6 +35,7 @@ const INITIAL: SceneSettings = {
   atmosphere: 'obsidian',
   fit: 'uniform',
   wireframe: false,
+  look: 'original',
   showDimensions: true,
   dimensions: null,
   overlayAlign: 'center',

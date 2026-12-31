@@ -7,7 +7,7 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 DECIMATE_TARGET_TRIS = 250_000
 RETEX_TEX_SIZE = 2048
-FORMA_WHEEL_PARTS_V1 = SCRIPT_DIR / "data" / "forma_wheel_v1"
+FORMA_WHEEL_PARTS_DIR = SCRIPT_DIR / "data" / "forma_wheel_v2_sculta"
 
 BODY_TARGET_DIMENSIONS_MM: dict[str, dict[str, int]] = {
     "suv": {"length_mm": 4500, "width_mm": 1850, "height_mm": 1650, "wheelbase_mm": 2700},
@@ -20,22 +20,71 @@ BODY_TARGET_DIMENSIONS_MM: dict[str, dict[str, int]] = {
 }
 
 
+_DIM_KEYS = ("length_mm", "width_mm", "height_mm", "wheelbase_mm")
+
+
 def dimensions_from_identity(identity: dict[str, Any]) -> dict[str, int]:
     if "dimensions_mm" in identity and isinstance(identity["dimensions_mm"], dict):
-        return {k: int(v) for k, v in identity["dimensions_mm"].items()}
+        return {k: int(identity["dimensions_mm"][k]) for k in _DIM_KEYS if k in identity["dimensions_mm"]}
     body = str(identity.get("body", "suv"))
     return dict(BODY_TARGET_DIMENSIONS_MM.get(body, BODY_TARGET_DIMENSIONS_MM["suv"]))
 
 
-def enrich_identity(body: str, *, seed: int, run_id: str, mode: str) -> dict[str, Any]:
-    return {
+def enrich_identity(
+    body: str,
+    *,
+    seed: int,
+    run_id: str,
+    mode: str,
+    length_mm: int | None = None,
+    width_mm: int | None = None,
+    height_mm: int | None = None,
+    wheelbase_mm: int | None = None,
+) -> dict[str, Any]:
+    defaults = BODY_TARGET_DIMENSIONS_MM.get(body, BODY_TARGET_DIMENSIONS_MM["suv"])
+    cli = {
+        "length_mm": length_mm,
+        "width_mm": width_mm,
+        "height_mm": height_mm,
+        "wheelbase_mm": wheelbase_mm,
+    }
+    dimensions_mm: dict[str, int] = {}
+    fallback_from_body: list[str] = []
+    for key in _DIM_KEYS:
+        if cli[key] is not None:
+            dimensions_mm[key] = int(cli[key])
+        else:
+            dimensions_mm[key] = int(defaults[key])
+            fallback_from_body.append(key)
+    identity: dict[str, Any] = {
         "body": body,
         "seed": seed,
         "run_id": run_id,
         "mode": mode,
         "coarse_base": "vecshape",
-        "dimensions_mm": dict(BODY_TARGET_DIMENSIONS_MM.get(body, BODY_TARGET_DIMENSIONS_MM["suv"])),
+        "dimensions_mm": dimensions_mm,
     }
+    if fallback_from_body:
+        identity["dimensions_fallback"] = fallback_from_body
+        identity["dimensions_source"] = "mixed" if len(fallback_from_body) < len(_DIM_KEYS) else "body_table_fallback"
+    else:
+        identity["dimensions_source"] = "cli"
+    return identity
+
+
+def mv_geo_v11_output_path(run_dir: Path, asset_name: str) -> Path:
+    return (run_dir / "geo_mv" / f"{asset_name}_d3dv3_1_1_raw.glb").resolve()
+
+
+def retexture_output_path(geo_dir: Path, asset_name: str) -> Path:
+    return (geo_dir / f"{asset_name}_retex_pbr_raw.glb").resolve()
+
+
+def cmd_flag(cmd: list[str], flag: str) -> str | None:
+    for i, tok in enumerate(cmd):
+        if tok == flag and i + 1 < len(cmd):
+            return cmd[i + 1]
+    return None
 
 
 def artifact_paths(run_dir: Path, prefix: str) -> dict[str, Path]:
@@ -83,7 +132,7 @@ def build_resume_commands(
     seed = int(identity.get("seed", 9001))
     dims = dimensions_from_identity(identity)
     paths = artifact_paths(run_dir, prefix)
-    forma_dir = forma_parts_dir or FORMA_WHEEL_PARTS_V1
+    forma_dir = forma_parts_dir or FORMA_WHEEL_PARTS_DIR
     L, W, H = dims["length_mm"], dims["width_mm"], dims["height_mm"]
 
     cmds: dict[str, Any] = {
@@ -332,7 +381,7 @@ STEP_OUTPUT_KEYS: dict[str, str] = {
 }
 
 
-def validate_resume_io_chain(cmds: dict[str, Any], paths: dict[str, Path]) -> dict[str, Any]:
+def validate_resume_io_chain(cmds: dict[str, Any], paths: dict[str, Path], prefix: str = "car") -> dict[str, Any]:
     """Confirma que cada --input/--mesh/--raw aponta ao artefacto do passo anterior."""
     checks: list[dict[str, Any]] = []
 
@@ -384,6 +433,42 @@ def validate_resume_io_chain(cmds: dict[str, Any], paths: dict[str, Path]) -> di
             }
         )
 
+    producer_consumer: list[dict[str, Any]] = []
+    run_resolved = paths["mv_geo_v11_raw"].parent.parent
+
+    mv_cmd = cmds.get("mv-geo-v11")
+    post_cmd = cmds.get("post-geo")
+    if isinstance(mv_cmd, list) and isinstance(post_cmd, list):
+        mv_name = cmd_flag(mv_cmd, "--name") or prefix
+        producer_file = mv_geo_v11_output_path(run_resolved, mv_name)
+        consumer_file = Path(cmd_flag(post_cmd, "--raw") or "").resolve()
+        producer_consumer.append(
+            {
+                "producer": "mv-geo-v11",
+                "consumer": "post-geo",
+                "producer_writes": str(producer_file),
+                "consumer_reads": str(consumer_file),
+                "ok": producer_file == consumer_file == paths["mv_geo_v11_raw"].resolve(),
+            }
+        )
+
+    rt_cmd = cmds.get("retexture")
+    pn_cmd = cmds.get("post-retexture-normalize")
+    if isinstance(rt_cmd, list) and isinstance(pn_cmd, list):
+        rt_name = cmd_flag(rt_cmd, "--name") or prefix
+        rt_out_dir = Path(cmd_flag(rt_cmd, "--out-dir") or paths["retexture_out"].parent)
+        producer_file = retexture_output_path(rt_out_dir, rt_name)
+        consumer_file = Path(cmd_flag(pn_cmd, "--input") or "").resolve()
+        producer_consumer.append(
+            {
+                "producer": "retexture",
+                "consumer": "post-retexture-normalize",
+                "producer_writes": str(producer_file),
+                "consumer_reads": str(consumer_file),
+                "ok": producer_file == consumer_file == paths["retexture_out"].resolve(),
+            }
+        )
+
     out_checks: list[dict[str, Any]] = []
     for step, key in STEP_OUTPUT_KEYS.items():
         cmd = cmds.get(step)
@@ -391,14 +476,23 @@ def validate_resume_io_chain(cmds: dict[str, Any], paths: dict[str, Path]) -> di
             continue
         expected_out = paths[key]
         ps = path_strs(cmd)
-        ok = str(expected_out.resolve()) in ps or any(Path(p).name == expected_out.name for p in ps)
+        ok = str(expected_out.resolve()) in ps or any(Path(p).resolve() == expected_out.resolve() for p in ps)
         if step == "mv-geo-v11":
-            od = out_dir_from_cmd(cmd)
-            ok = od is not None and od == expected_out.parent.resolve() and expected_out.name.endswith("_d3dv3_1_1_raw.glb")
+            mv_name = cmd_flag(cmd, "--name") or prefix
+            computed = mv_geo_v11_output_path(run_resolved, mv_name)
+            ok = computed == expected_out.resolve()
         if step == "retexture":
-            od = out_dir_from_cmd(cmd)
-            ok = od is not None and od == expected_out.parent.resolve() and expected_out.name.endswith("_retex_pbr_raw.glb")
+            rt_name = cmd_flag(cmd, "--name") or prefix
+            rt_out_dir = Path(cmd_flag(cmd, "--out-dir") or expected_out.parent)
+            computed = retexture_output_path(rt_out_dir, rt_name)
+            ok = computed == expected_out.resolve()
         out_checks.append({"step": step, "output_key": key, "ok": ok, "expected": str(expected_out)})
 
     ok = all(c.get("ok") for c in checks) and all(c.get("ok") for c in out_checks)
-    return {"ok": ok, "input_chain": checks, "outputs": out_checks}
+    ok = ok and all(c.get("ok") for c in producer_consumer)
+    return {
+        "ok": ok,
+        "input_chain": checks,
+        "outputs": out_checks,
+        "producer_consumer": producer_consumer,
+    }

@@ -1,0 +1,19 @@
+{
+  "version": "forma_wheel_v2_sculta",
+  "source": "sedan_curved_v11/forma_v2 (forma-3d 0.4.6 → GLB build-time)",
+  "generator": "scripts/car_3d_forma_wheel_parts.py",
+  "parts": [
+    "rim_face.glb",
+    "brake_disc.glb",
+    "brake_caliper.glb"
+  ],
+  "forma_source": "rim_face.forma",
+  "sha256": {
+    "rim_face.glb": "b0673e16876ea739aa1aabfc53d0a4a44e93298f6f3871829f011300bd1d6da4",
+    "brake_disc.glb": "1c3458b858cf3ee622d81fe968f09cb044da8811d43adc589e5efe85205b8afc",
+    "brake_caliper.glb": "e71e9a5e1ba7cb7b49904692fbfa341e7722fb3a630602663d10578e280f0986",
+    "rim_face.forma": "f233a90f02bd8edc6f8679959de80b17cf434058a7818c143e6a32db4915464c"
+  },
+  "rim_two_tone": true,
+  "reference_wheel_radius_m": 0.244
+}
