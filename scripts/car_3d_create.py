@@ -539,7 +539,7 @@ def cmd_verify_offline(args: argparse.Namespace) -> None:
         raise SystemExit(f"Cadeia de artefactos inválida: {chain}")
 
     tex_seed = seed + 1
-    write_example_run_manifest(
+    example_path = write_example_run_manifest(
         run_dir,
         identity=identity,
         seed=seed,
@@ -550,8 +550,9 @@ def cmd_verify_offline(args: argparse.Namespace) -> None:
             "body": body,
             "prefix": prefix,
         },
+        artifact_chain=chain,
     )
-    steps_log.append({"step": "example-run-manifest", "status": "ok", "dir": str(run_dir)})
+    steps_log.append({"step": "example-run-manifest", "status": "ok", "dir": str(example_path)})
 
     write_run_root_manifest(run_dir, identity, steps_log)
     print(

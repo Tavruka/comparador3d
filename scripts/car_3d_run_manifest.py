@@ -244,8 +244,9 @@ def write_example_run_manifest(
     seed: int,
     tex_seed: int,
     parameters: dict[str, Any],
+    artifact_chain: dict[str, Any] | None = None,
 ) -> Path:
-    """run.json de exemplo com seeds, hashes e commit (para documentação / verify-offline)."""
+    """run.example.json com seeds, hashes e commit (não sobrescreve run.json da corrida)."""
     run_dir.mkdir(parents=True, exist_ok=True)
     carro = run_dir / "carro.png"
     sha_carro = file_sha256(carro) if carro.is_file() else None
@@ -274,6 +275,8 @@ def write_example_run_manifest(
         },
         "gpu_path_proven": False,
     }
-    path = run_dir / "run.json"
+    if artifact_chain is not None:
+        doc["artifact_chain"] = artifact_chain
+    path = run_dir / "run.example.json"
     path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
