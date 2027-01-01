@@ -212,36 +212,26 @@ Detalhes, cache, deteção de mudanças e qualidade dos dados:
 ## Recolha diária automática
 
 ```bash
-npm run recolher                              # catálogo → fichas → análise → dividir → imagens
+npm run recolher                              # catálogo → fichas → análise
 npm run recolher -- --dry-run                 # só mostra o plano, não altera ficheiros
-npm run recolher -- --brands=BMW --limit=2 --no-images
+npm run recolher -- --brands=BMW,Kia --limit=2
 npm run recolher -- --refresh-data            # volta a abrir todas as fichas (ignora cache)
-npm run recolher -- --images-limit=5 --diagnose --extract
-npm run recolher -- --cpu                      # força a segmentação no CPU (omissão: CUDA)
 ```
 
 - **Passos** (todos por omissão): `catalogo` (refresh das 38 marcas — ou `--brands=`;
-  corridas parciais são integradas em `.cache/catalog-all.json` sem perder as outras
-  marcas), `dados` (`LIMIT=5` por marca, `CONCURRENCY=2`, `DELAY_MS=1200`,
+  atualizações com links válidos são integradas em `.cache/catalog-all.json`),
+  `dados` (`LIMIT=5` por marca, `CONCURRENCY=2`, `DELAY_MS=3500`,
   `CACHE_TTL_DAYS=7`; prioriza URLs já seguidas antes de gastar vagas em modelos novos;
-  `COLLECT_IMAGES` desligado por omissão), `analise` (texto arquivado →
-  `.cache/text-analysis.json`), `dividir` (`public/data/catalogo`) e `imagens` (até
-  `--images-limit=3` veículos por execução, para o pipeline antigo de silhuetas; usa
-  `rank_views.py` com CUDA se disponível — `--cpu` força o CPU). `--extract` extrai a
-  silhueta; `--fit` corre o Blender. Estes passos de imagem **já não alimentam a cena 3D**;
-  servem só para testes do pipeline antigo.
+  `--collect-images` é opcional), `analise` (texto arquivado →
+  `.cache/text-analysis.json`).
 - **Segurança**: trava de instância única em `.cache/locks/collect.lock` (PID + idade
-  máxima de 12 h), `CI` removida do ambiente dos filhos, timeout por veículo nas imagens
-  (20 min), passos independentes. `chromiumSandbox: true` mantém-se nos três `launch` do
-  crawler.
+  máxima de 12 h), `CI` removida do ambiente dos filhos e sandbox do Chromium ativa.
+  Uma marca que falhe ou devolva zero links mantém o último catálogo utilizável.
 - **Registo**: log em `.cache/logs/collect-AAAA-MM-DD.log`, resumo em
   `.cache/logs/collect-AAAA-MM-DD.json` + `collect-latest.json`.
 - **Agendar no Windows** (Task Scheduler): `scripts/register-daily-task.ps1` cria a
   tarefa `AXIS3D-RecolhaDiaria` às 03:30. **A tarefa não foi registada**; validou-se
   apenas `-DryRun`.
-- **Custos medidos** (recolha parcial real de 24/12, BMW `--limit=2 --refresh-data
-  --diagnose --extract`): 244 s no total — catálogo 7,0 s, dados 19,0 s, análise 1,8 s,
-  dividir 0,2 s, imagens 216,2 s. A recolha completa ao vivo (38 marcas) não foi corrida.
 - **Não altera** `veiculos-abertos.json`: depois de uma recolha, correr
   `npm run dados:publicar` (gera o catálogo público + relatórios a partir das fontes e da
   curadoria) e `npm run dados:validar` (valida e atualiza `docs/estado-dados.md`).

@@ -16,7 +16,7 @@
  * diretamente pelo `llmClient`, e não pelo `stagehand.extract`.
  */
 
-import { localBrowser, Stagehand, type Page } from '@browserbasehq/stagehand'
+import { localBrowser, Stagehand } from '@browserbasehq/stagehand'
 import { z } from 'zod'
 import { extractJsonWithLlm, type LlmOptions } from './llmClient'
 import { inferFuelType, normalizeVehicleData } from './normalizer'
@@ -129,7 +129,7 @@ export function parseSourceUrl(raw: string | undefined): string {
  * Remove navegação, rodapés e elementos interativos, deixando só o conteúdo
  * principal. Reduz o snapshot enviado ao modelo.
  */
-export async function trimPageContent(page: Page): Promise<void> {
+export async function trimPageContent(page: { evaluate(expression: () => void): Promise<unknown> }): Promise<void> {
   await page.evaluate(() => {
     const main: Element =
       document.querySelector('main') ??
@@ -155,6 +155,7 @@ Regras obrigatórias:
 - powerHp é a potência em cavalos (cv). Se a página indicar kW, converte com kW x 1.35962 e arredonda.
 - priceEur é o preço de referência em Portugal em euros, IVA incluído. Se não houver preço claro, devolve null.
 - fuelType: apenas EV, PHEV, HEV, Petrol ou Diesel.
+- Classifica apenas a versão pedida. Ignora menus, campanhas e outras motorizações da gama. Usa PHEV só com prova de carregamento externo na versão, HEV para híbrido completo e Petrol para um MHEV a gasolina. Sem prova da motorização, devolve null.
 - bodyStyle: apenas Sedan, SUV, Hatchback, Estate ou Coupe.
 - weightKg em quilogramas.
 - Não inventes valores: se um campo não estiver na página, devolve null (exceto lengthMm, que é obrigatório).`
@@ -194,6 +195,7 @@ export async function scrapeVehicleDetails(
     trimPage ? 'trim' : 'full',
     extractor,
     llm.model ?? '',
+    'fuel-v2',
   ].join('|')
 
   if (cacheTtlMs > 0) {

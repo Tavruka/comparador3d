@@ -1785,6 +1785,40 @@
   },
   "additions": [
     {
+      "id": "bmw-x1-xdrive30e",
+      "brand": "BMW",
+      "model": "X1 XDRIVE30E",
+      "year": 2027,
+      "priceEur": null,
+      "powerHp": 326,
+      "fuelType": "PHEV",
+      "bodyStyle": "SUV",
+      "topSpeedKmh": 205,
+      "accel0to100S": 5.6,
+      "torqueNm": 477,
+      "maxPermissibleKg": 2435,
+      "widthWithMirrorsMm": 2104,
+      "bootLitres": 490,
+      "batteryKwh": 14.2,
+      "rangeWltpKm": null,
+      "consumptionValue": null,
+      "consumptionUnit": null,
+      "chargeAcKw": 11,
+      "co2Gkm": null,
+      "dimensions": {
+        "lengthMm": 4500,
+        "widthMm": 1845,
+        "heightMm": 1630,
+        "wheelbaseMm": 2692
+      },
+      "estimated": ["year"],
+      "source": "stagehand",
+      "sourceUrl": "https://www.bmw.pt/pt/all-models/x-series/x1/bmw-x1-dados-tecnicos.html/bmw-x1-xdrive30e.bmw",
+      "updatedAt": "2027-01-01T22:26:00Z",
+      "version": "xDrive30e",
+      "versionNote": "Ficha BMW Portugal xDrive30e: WLTP combinado 2,4–2,8 l/100 km, 55–64 g/km de CO₂ e 13,3–13,8 kWh/100 km. Autonomia elétrica WLTP 76–83 km. Bagageira 490–1 495 l."
+    },
+    {
       "id": "bmw-ix3-50-xdrive",
       "brand": "BMW",
       "model": "IX3 50 XDRIVE",
@@ -4019,7 +4053,7 @@
       "sourceUrl": "https://kia.pt/modelos/kia-xceed",
       "updatedAt": "2026-12-29",
       "version": "TECH",
-      "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-XCEED-MY27). Versão TECH."
+      "versionNote": "Ficha de produto Kia PT (Ficha-de-Produto-XCEED-MY27). Versão TECH com motor 1.0 T-GDi MHEV a gasolina (híbrido ligeiro) e caixa 7 DCT."
     },
     {
       "id": "ds-7-diesel",

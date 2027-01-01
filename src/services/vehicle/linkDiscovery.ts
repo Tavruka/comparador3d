@@ -198,7 +198,7 @@ export function isModelDetailLink(link: DiscoveredLink, basePath?: string): bool
 }
 
 const NAME_GENERIC =
-  /^(saber mais|conhecer|descobrir|ver mais|ver modelo|mais informacoes|modelo|modelos|modelos e precos|configurar|configurador|explorar|detalhes|learn more|dados tecnicos|ofertas?|offers?|produto|visao geral|precos?|comprar|promocoes|campanhas|stock|usados|servicos|gama|index|design|desempenho|performance|comparar(?: modelos)?|comparador(?: de viaturas)?|versoes(?: versao e preco)?|experiencia digital|heranca|historia)$/i
+  /^(saiba mais|saber mais|descubra(?: mais)?|conhecer|descobrir|ver mais|ver modelo|mais informacoes|modelo|modelos|modelos e precos|configurar|configurador|explorar|detalhes|learn more|dados tecnicos|ofertas?|offers?|produto|visao geral|precos?|comprar|promocoes|campanhas?|stock|usados|servicos|gama|index|design|desempenho|performance|comparar(?: modelos)?|comparador(?: de viaturas)?|versoes(?: versao e preco)?|experiencia digital|heranca|historia)$/i
 const NAME_CTA = /^(descobrir|conhecer|explorar|explore|ver|configurar|comprar|reservar)\s+(o\s+|a\s+|os\s+|as\s+)?/i
 const NAME_SLUG_NOISE = /\s+(visao geral|overview|configurador|modelos?|gama|range)$/i
 /** Segmentos que são páginas do modelo, não o modelo em si. */
@@ -221,14 +221,10 @@ function foldName(value: string): string {
     .trim()
 }
 
-/**
- * Nome do modelo a partir do texto do link ou, se for genérico, do slug.
- * Páginas auxiliares ("dados-tecnicos", "ofertas", "modelos-precos") herdam o
- * modelo do segmento pai, em vez de virarem um "modelo" sem sentido.
- */
-export function modelNameFromLink(brand: string, link: { url: string; text: string }): string {
+/** Um rótulo genérico pode guiar a navegação, mas não confirma um nome. */
+export function modelNameFromLabel(brand: string, label: string): string {
   const brandWords = new RegExp(`\\b${escapeRegExp(brand)}\\b`, 'gi')
-  const text = link.text
+  const text = label
     .replace(/\s+/g, ' ')
     .trim()
     .replace(NAME_CTA, '')
@@ -236,7 +232,16 @@ export function modelNameFromLink(brand: string, link: { url: string; text: stri
     .replace(/^\s*(novo|nova)\s+/i, '')
     .replace(/\s+/g, ' ')
     .trim()
-  if (text && !NAME_GENERIC.test(foldName(text))) return text
+  return text && !NAME_GENERIC.test(foldName(text)) ? text : ''
+}
+
+/**
+ * Nome de trabalho para a descoberta: usa o rótulo ou tenta o slug quando o
+ * link é genérico. O resultado de um slug não comprova o nome comercial.
+ */
+export function modelNameFromLink(brand: string, link: { url: string; text: string }): string {
+  const name = modelNameFromLabel(brand, link.text)
+  if (name) return name
 
   const segments = new URL(link.url).pathname.split('/').filter(Boolean)
   const cleanSegment = (segment: string) =>

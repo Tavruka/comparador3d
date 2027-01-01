@@ -34,10 +34,32 @@ export function splitBrandModel(query: string): { brand: string; model: string }
   return { brand: first, model: rest.join(' ') || first }
 }
 
-/** Combustível a partir da pesquisa, do título e do início do texto da página. */
+/** Aceita pistas da versão pedida ou um campo de combustível inequívoco. */
 export function fuelFromContext(query: string, title: string, text: string): FuelType {
-  const direct = inferFuelType(`${query} ${title}`)
-  return direct !== 'Petrol' ? direct : inferFuelType(text.slice(0, 4000))
+  const identityFuel = (identity: string): FuelType | undefined => {
+    const folded = foldText(identity)
+    if (/\b(?:phev|plug[ -]?in)\b/.test(folded)) return 'PHEV'
+    if (/\b(?:mhev|mild[ -]hybrid|hibrido ligeiro)\b/.test(folded)) return 'Petrol'
+    if (/\b(?:hev|full[ -]hybrid|hibrido completo)\b/.test(folded) || /\bhybrid$/.test(folded)) return 'HEV'
+    if (/\b(?:ev|bev|eletric[oa]|electric)\b/.test(folded)
+      || /^kia ev[2-9]\b/.test(folded)
+      || /^bmw (?:ix[1-5]?|i[34578])\b/.test(folded)) return 'EV'
+    if (/\b(?:diesel|gasoleo|tdi|hdi|dci|cdi|bluehdi)\b/.test(folded)) return 'Diesel'
+    if (/\b(?:gasolina|petrol)\b/.test(folded)) return 'Petrol'
+  }
+
+  const direct = identityFuel(query) ?? identityFuel(title.split(/\||\s+[-–—]\s+/)[0])
+  if (direct) return direct
+
+  const fuels = new Set<FuelType>()
+  const lines = text.split(/\r?\n/).map(foldText).join('\n')
+  for (const match of lines.matchAll(/^(?:tipo de )?combustivel *(?:: *|\n)([^\n]+)$/gm)) {
+    const label = match[1].trim()
+    if (!/^(?:gasolina|petrol|gasoleo|diesel|eletricidade|eletrico|electric|ev|hev|phev|hibrido completo|hibrido plug[ -]?in|mhev)$/.test(label)) continue
+    const fuel = label === 'eletricidade' ? 'EV' : identityFuel(label)
+    if (fuel) fuels.add(fuel)
+  }
+  return fuels.size === 1 ? [...fuels][0] : 'Petrol'
 }
 
 export interface VehicleTextOptions {

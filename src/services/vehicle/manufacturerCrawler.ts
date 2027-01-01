@@ -10,7 +10,7 @@
  *  5. guardar cada ficha em cache persistente para não repetir browser/LLM.
  */
 
-import { localBrowser, Stagehand, type Page } from '@browserbasehq/stagehand'
+import { openCrawlerBrowser, type CrawlerPage } from './crawlerBrowser'
 import {
   catalogBasePath,
   dedupeLinks,
@@ -39,7 +39,8 @@ import { imageCandidates } from './imageCandidates'
 import { readPageImages } from './readPageImages'
 import { extractJsonWithLlm, type LlmOptions } from './llmClient'
 import { mergeVehicleData } from './mergeVehicleData'
-import { foldText, inferFuelType, normalizeVehicleData } from './normalizer'
+import { isSameManufacturerSite } from './manufacturerSources'
+import { foldText, hasMeasuredDimensions, inferFuelType, normalizeVehicleData } from './normalizer'
 import { cacheGet, cacheSet, cacheSetText } from './persistentCache'
 import {
   DEFAULT_BACKOFF_BASE_MS,
@@ -142,7 +143,7 @@ interface NetworkSnapshot {
 
 /** Observa respostas JSON e PDFs enquanto a página navega. */
 async function captureNetwork(
-  page: Page,
+  page: CrawlerPage,
   maxJson = 12,
 ): Promise<{ snapshot: () => NetworkSnapshot; stop: () => Promise<void> }> {
   const jsonTexts: string[] = []
@@ -232,13 +233,13 @@ interface ReadOptions {
 const MAX_IMAGES = 200
 
 /** Galeria da página, incluindo imagens lazy-load e pistas da vista no alt/URL. */
-async function collectImageUrls(page: Page): Promise<string[]> {
+async function collectImageUrls(page: CrawlerPage): Promise<string[]> {
   const images = await readPageImages(page)
   return imageCandidates(images, await page.url()).map((image) => image.url).slice(0, MAX_IMAGES)
 }
 
 /** Recolhe os anchors da página como links absolutos e únicos. */
-async function collectLinks(page: Page): Promise<DiscoveredLink[]> {
+async function collectLinks(page: CrawlerPage): Promise<DiscoveredLink[]> {
   const pageUrl = await page.url()
   const raw = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLAnchorElement>('a[href]')].map((anchor) => ({
@@ -252,7 +253,7 @@ async function collectLinks(page: Page): Promise<DiscoveredLink[]> {
 }
 
 /** Selectores, separadores e links de versão visíveis na ficha técnica. */
-async function collectVersionHints(page: Page): Promise<HtmlVersionHint[]> {
+async function collectVersionHints(page: CrawlerPage): Promise<HtmlVersionHint[]> {
   return page.evaluate(() => {
     const hints: Array<{ name: string; url?: string; value?: string }> = []
     for (const select of document.querySelectorAll('select')) {
@@ -301,7 +302,7 @@ function findSpecificationsLink(links: DiscoveredLink[], currentUrl: string): Di
 
 /** Lê a página atual com o modo de extração pedido. */
 async function readVehicle(
-  page: Page,
+  page: CrawlerPage,
   term: string,
   options: ReadOptions,
   hiddenText = '',
@@ -479,25 +480,32 @@ export interface CrawlerNavigationOptions {
  * recuo quando o site bloqueia (Akamai, Cloudflare, captcha, 403/429/503).
  */
 export interface CrawlerSession {
-  readonly page: Page
+  readonly page: CrawlerPage
   navigate(url: string, options?: CrawlerNavigationOptions): Promise<void>
   close(): Promise<void>
+}
+
+export class CrawlerStartupError extends VehicleServiceError {
+  constructor(cause: unknown) {
+    const detail = cause instanceof Error ? cause.message : String(cause)
+    super(`Não foi possível iniciar o Chromium (${process.env.CRAWLER_BROWSER ?? 'stagehand'}): ${detail}`, {
+      provider: 'manufacturer', cause,
+    })
+    this.name = 'CrawlerStartupError'
+  }
 }
 
 export async function openCrawlerSession(options: CrawlerSessionOptions = {}): Promise<CrawlerSession> {
   const { headless = true, signal, onProgress, ...pacingOptions } = options
   const pacing = resolvePacing(pacingOptions)
 
-  const browser = await localBrowser.launch({ headless, chromiumSandbox: true })
-  let stagehand: Stagehand
+  let browser: Awaited<ReturnType<typeof openCrawlerBrowser>>
   try {
-    // Sem modelo: o Stagehand serve só de browser.
-    stagehand = await Stagehand.create({ browser })
+    browser = await openCrawlerBrowser(headless)
   } catch (error) {
-    await browser.close().catch(() => undefined)
-    throw error
+    throw new CrawlerStartupError(error)
   }
-  const page = (await browser.context.activePage()) ?? (await browser.context.newPage())
+  const { page, close } = browser
   let navigations = 0
 
   const navigate = async (url: string, navOptions: CrawlerNavigationOptions = {}): Promise<void> => {
@@ -593,11 +601,6 @@ export async function openCrawlerSession(options: CrawlerSessionOptions = {}): P
     )
   }
 
-  const close = async (): Promise<void> => {
-    await stagehand.close().catch(() => undefined)
-    await browser.close().catch(() => undefined)
-  }
-
   return { page, navigate, close }
 }
 
@@ -632,8 +635,9 @@ export async function discoverCatalogLinks(
 
   const cacheKey = `catalog|${start}|p${maxListingPages}`
   if (!refresh && cacheTtlMs > 0) {
-    const cached = await cacheGet<CatalogLink[]>(cacheKey, cacheTtlMs)
-    if (cached) {
+    const cached = (await cacheGet<CatalogLink[]>(cacheKey, cacheTtlMs))
+      ?.filter((link) => isSameManufacturerSite(link.url, start))
+    if (cached?.length) {
       onProgress?.(`Catálogo em cache: ${cached.length} links.`)
       return { startUrl: start, links: cached, fromCache: true, errors: [], diff: null }
     }
@@ -655,22 +659,26 @@ export async function discoverCatalogLinks(
       onProgress,
     })
     const page = session.page
-    const navigate = (url: string) => session!.navigate(url, { timeoutMs })
+    const navigate = async (url: string): Promise<void> => {
+      await session!.navigate(url, { timeoutMs })
+      if (!isSameManufacturerSite(await page.url(), start)) {
+        throw new VehicleServiceError('A página da gama redirecionou para fora do site da marca.', { provider: 'manufacturer' })
+      }
+    }
+    const officialLinks = async () => (await collectLinks(page)).filter((link) => isSameManufacturerSite(link.url, start))
 
     onProgress?.(`A abrir a página principal ${start}…`)
     await navigate(start)
     const allLinks: DiscoveredLink[] = []
-    let pageLinks = await collectLinks(page)
+    let pageLinks = await officialLinks()
     allLinks.push(...pageLinks)
 
     if (signal?.aborted) throw new VehicleServiceError('Catálogo cancelado.', { provider: 'manufacturer' })
 
-    const startOrigin = new URL(start).origin
     const startNormalized = normalizeLinkUrl(start, start)
     const entries = pageLinks.filter(
       (link) =>
         isAllModelsEntry(link) &&
-        new URL(link.url).origin === startOrigin &&
         link.url !== startNormalized, // ignora entradas que são a própria página (#models)
     )
     const entry = entries.find((link) => isListingUrl(link.url)) ?? entries[0]
@@ -683,7 +691,7 @@ export async function discoverCatalogLinks(
       await navigate(entry.url)
       visited.add(entry.url)
       currentUrl = entry.url
-      pageLinks = await collectLinks(page)
+      pageLinks = await officialLinks()
       allLinks.push(...pageLinks)
     }
 
@@ -696,7 +704,7 @@ export async function discoverCatalogLinks(
       await navigate(next.url)
       visited.add(next.url)
       currentUrl = next.url
-      pageLinks = await collectLinks(page)
+      pageLinks = await officialLinks()
       allLinks.push(...pageLinks)
     }
 
@@ -706,6 +714,10 @@ export async function discoverCatalogLinks(
       // Alguns sites têm os modelos fora do caminho da listagem (ex: /polo/...).
       onProgress?.('Nenhum modelo sob a entrada de gama; a tentar sem prefixo…')
       links = dropListingPages(discovered.filter((link) => isModelDetailLink(link)))
+    }
+
+    if (!links.length) {
+      return { startUrl: start, links, fromCache: false, errors, diff: null }
     }
 
     let diff: CatalogDiff | null = null
@@ -757,7 +769,8 @@ export async function discoverCatalogLinks(
     return { startUrl: start, links, fromCache: false, errors, diff }
   } catch (error) {
     if (error instanceof VehicleServiceError) throw error
-    throw new VehicleServiceError('Falha ao percorrer o catálogo do fabricante.', {
+    const detail = error instanceof Error ? error.message : String(error)
+    throw new VehicleServiceError(`Falha ao percorrer o catálogo do fabricante: ${detail}`, {
       provider: 'manufacturer',
       cause: error,
     })
@@ -816,18 +829,7 @@ function visitOptionsFor(options: CrawlVehicleOptions): VisitOptions {
 }
 
 function modelCacheKey(url: string, options: VisitOptions): string {
-  return `crawl|${url}|${options.extractor}|${options.llm.model ?? ''}|${options.trimPage ? 'trim' : 'full'}`
-}
-
-function cachedHasRealSize(cached: CachedVehicle): boolean {
-  const dims = cached.vehicle.dimensions
-  const estimated = cached.vehicle.estimated ?? []
-  return (
-    dims.lengthMm != null &&
-    dims.widthMm != null &&
-    dims.heightMm != null &&
-    !['lengthMm', 'widthMm', 'heightMm'].some((key) => estimated.includes(key))
-  )
+  return `crawl|${url}|${options.extractor}|${options.llm.model ?? ''}|${options.trimPage ? 'trim' : 'full'}|fuel-v2`
 }
 
 /**
@@ -843,7 +845,7 @@ async function readCachedVehicle(url: string, options: VisitOptions): Promise<Cr
   const hasText = !wantsText || Boolean(cached.rawTextFile || cached.rawText)
   const hasImages = options.collectImages === false || Boolean(cached.imageUrls?.length)
   if (!hasText || !hasImages) return undefined
-  if (options.refreshIncomplete && !cachedHasRealSize(cached)) return undefined
+  if (options.refreshIncomplete && !hasMeasuredDimensions(cached.vehicle)) return undefined
   if (!cached.specsVisited) return undefined
   options.onProgress?.(`A usar cache para ${url}`)
   return {
@@ -874,7 +876,7 @@ async function visitModel(
     const hasText = !wantsText || cached.rawTextFile || cached.rawText
     const wantsImages = options.collectImages !== false
     const hasImages = !wantsImages || Boolean(cached.imageUrls?.length)
-    const usable = !options.refreshIncomplete || cachedHasRealSize(cached)
+    const usable = !options.refreshIncomplete || hasMeasuredDimensions(cached.vehicle)
     if (hasText && hasImages && usable && cached.specsVisited) {
       options.onProgress?.(`A usar cache para ${url}`)
       return cached
@@ -888,41 +890,51 @@ async function visitModel(
   let result: CachedVehicle
   let detailLinks: DiscoveredLink[]
   let overviewText = ''
+  let actualOverviewUrl = url
   try {
     await session.navigate(url, { timeoutMs: options.timeoutMs, onProgress: options.onProgress })
+    actualOverviewUrl = await page.url()
+    if (!isSameManufacturerSite(actualOverviewUrl, url)) {
+      throw new VehicleServiceError('A página do modelo redirecionou para fora do site da marca.', { provider: 'manufacturer' })
+    }
     const hidden = await hiddenContext(capture.snapshot(), options.timeoutMs)
 
     // Recolher antes de reduzir a página (o trim remove os links).
-    detailLinks = await collectLinks(page)
+    detailLinks = (await collectLinks(page)).filter((link) => isSameManufacturerSite(link.url, url))
     overviewText = await page.evaluate(() => document.body?.innerText ?? '').catch(() => '')
     result = await readVehicle(page, term, options, hidden)
     result.parentUrl = url
-    result.sourceUrl = url
+    result.sourceUrl = actualOverviewUrl
     result.pages = pagesFromLinks(detailLinks, url)
   } finally {
     await capture.stop()
   }
 
-  const specsEntry = findSpecificationsLink(detailLinks, url)
-  const inferredSpecs = !specsEntry && !isSpecificationsEntry({ url, text: '' }) ? inferSpecificationsUrl(url) : null
+  const overviewUrl = normalizeLinkUrl(actualOverviewUrl, url) ?? actualOverviewUrl
+  const onSpecifications = isSpecificationsEntry({ url: overviewUrl, text: '' })
+  const specsEntry = findSpecificationsLink(detailLinks, overviewUrl)
+  const inferredSpecs = !specsEntry && !onSpecifications ? inferSpecificationsUrl(overviewUrl) : null
   const specsUrl = specsEntry?.url ?? inferredSpecs
   let versions: SiteTreeVersion[] = detectVersionsFromText(overviewText, {
-    pageUrl: url,
+    pageUrl: actualOverviewUrl,
     specificationsUrl: specsUrl,
   })
 
   // A ficha técnica é visitada mesmo quando a visão geral já tem medidas.
-  if (specsUrl && specsUrl !== url) {
+  if (specsUrl && specsUrl !== overviewUrl) {
     options.onProgress?.(`A abrir a ficha técnica: ${specsUrl}`)
     const specsCapture = await captureNetwork(page)
     try {
       await session.navigate(specsUrl, { timeoutMs: options.timeoutMs, onProgress: options.onProgress })
+      const actualSpecsUrl = await page.url()
+      if (!isSameManufacturerSite(actualSpecsUrl, url)) {
+        throw new VehicleServiceError('Os dados técnicos redirecionaram para fora do site da marca.', { provider: 'manufacturer' })
+      }
       const hidden = await hiddenContext(specsCapture.snapshot(), options.timeoutMs)
       const specsLinks = await collectLinks(page)
       const hints = await collectVersionHints(page)
       const specsText = await page.evaluate(() => document.body?.innerText ?? '').catch(() => '')
       const detailed = await readVehicle(page, term, options, hidden)
-      const actualSpecsUrl = (await page.url().catch(() => specsUrl)) || specsUrl
       versions = [
         ...versions,
         ...detectVersionsFromHints(hints, actualSpecsUrl),
@@ -955,17 +967,14 @@ async function visitModel(
     } finally {
       await specsCapture.stop()
     }
-  } else if (isSpecificationsEntry({ url, text: '' })) {
+  } else if (onSpecifications) {
     const hints = await collectVersionHints(page).catch(() => [])
-    const actual = (await page.url().catch(() => url)) || url
     versions = [
       ...versions,
-      ...detectVersionsFromHints(hints, actual),
-      ...detectVersionsFromText(overviewText, { pageUrl: actual, specificationsUrl: url }),
+      ...detectVersionsFromHints(hints, actualOverviewUrl),
+      ...detectVersionsFromText(overviewText, { pageUrl: actualOverviewUrl, specificationsUrl: actualOverviewUrl }),
     ]
-    result.sourceUrl = actual
-    result.parentUrl = url
-    result.specificationsUrl = url
+    result.specificationsUrl = actualOverviewUrl
     result.specsVisited = true
   } else {
     result.specsVisited = Boolean(!specsUrl)

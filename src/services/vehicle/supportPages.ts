@@ -13,6 +13,7 @@
 const SUPPORT_STEMS = [
   'configur',
   'oferta',
+  'oportunidad',
   'campanh',
   'promoc',
   'servic',

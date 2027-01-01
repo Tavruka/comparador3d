@@ -17,10 +17,13 @@
  * fica na árvore local (`.cache/site-tree.json`). O texto completo fica
  * arquivado em `.cache/vehicle-text/`.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { hasRealSize, type CatalogEntry } from '../src/lib/catalog'
+import { readFile } from 'node:fs/promises'
+import type { CatalogEntry } from '../src/lib/catalog'
+import type { BrandCatalogEntry } from '../src/services/vehicle/brandStructure'
 import { modelNameFromLink } from '../src/services/vehicle/linkDiscovery'
+import { isOfficialManufacturerUrl } from '../src/services/vehicle/manufacturerSources'
 import {
+  CrawlerStartupError,
   openCrawlerSession,
   scrapeModelDetails,
   type CrawlerSession,
@@ -31,7 +34,7 @@ import {
   DEFAULT_RETRIES,
   DEFAULT_SETTLE_MS,
 } from '../src/services/vehicle/crawlPacing'
-import { slugify } from '../src/services/vehicle/normalizer'
+import { hasMeasuredDimensions, slugify } from '../src/services/vehicle/normalizer'
 import {
   groupCatalogIntoTree,
   mergeModelVisit,
@@ -39,7 +42,8 @@ import {
   type SiteTreeFile,
 } from '../src/services/vehicle/siteTree'
 import { isSupportPageUrl } from '../src/services/vehicle/supportPages'
-import { writeBrandStructure, writeSiteTree } from './brandStructure'
+import { readKnownCatalog, writeBrandStructure } from './brandStructure'
+import { reportCrawlStep, writeCrawlJson } from './crawlRun'
 
 const envNumber = (name: string, fallback: number): number => {
   const raw = process.env[name]
@@ -49,7 +53,7 @@ const envNumber = (name: string, fallback: number): number => {
 }
 
 const OUT = 'data/sources/veiculos.json'
-const INPUT = process.env.INPUT ?? '.cache/catalog-all.json'
+const INPUT = process.env.INPUT
 const LIMIT = Number(process.env.LIMIT ?? 5) // modelos por marca; 0 = todos
 const ALL_MODELS = process.env.ALL_MODELS === '1' || LIMIT === 0
 const DELAY_MS = envNumber('DELAY_MS', DEFAULT_PAGE_DELAY_MS) // pausa base entre páginas da mesma marca
@@ -60,27 +64,32 @@ const CONCURRENCY = Math.max(1, Number(process.env.CONCURRENCY ?? 2)) // marcas 
 const ARCHIVE_ONLY = process.env.ARCHIVE_ONLY === '1' // só arquiva texto, não mexe no catálogo
 const COLLECT_IMAGES = process.env.COLLECT_IMAGES === '1' // desligado por omissão (direitos de autor)
 const REFRESH = process.env.REFRESH === '1' // ignora a cache das fichas (recolha diária forçada)
-const REFRESH_INCOMPLETE = process.env.REFRESH_INCOMPLETE === '1' // reabre fichas em cache sem medidas reais
+const REFRESH_INCOMPLETE = process.env.REFRESH_INCOMPLETE !== '0' && !ARCHIVE_ONLY
 const SAVE_INCOMPLETE = process.env.SAVE_INCOMPLETE === '1' // grava ficha mesmo sem medidas completas
 const CACHE_TTL_DAYS = Number(process.env.CACHE_TTL_DAYS ?? 7)
 const CACHE_TTL_MS = Math.max(0, CACHE_TTL_DAYS) * 24 * 60 * 60 * 1000
 const brands = process.env.BRANDS?.split(',').map((brand) => brand.trim())
 
-interface CatalogBrand {
-  brand: string
-  links: { url: string; text: string }[]
-}
+type CatalogLink = NonNullable<BrandCatalogEntry['links']>[number]
 
-const catalog: CatalogBrand[] = JSON.parse(await readFile(INPUT, 'utf8'))
+const catalog: BrandCatalogEntry[] = INPUT ? JSON.parse(await readFile(INPUT, 'utf8')) : await readKnownCatalog()
 const previous: CatalogEntry[] = await readFile(OUT, 'utf8')
   .then(JSON.parse)
-  .catch(() => [])
+  .catch((error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT') return []
+    throw error
+  })
 const found = new Map(previous.map((vehicle) => [vehicle.id, vehicle]))
-await mkdir('public/data', { recursive: true })
 
-const tree: SiteTreeFile = await readFile('.cache/site-tree.json', 'utf8')
-  .then((raw) => JSON.parse(raw) as SiteTreeFile)
-  .catch(() => groupCatalogIntoTree(catalog))
+const tree: SiteTreeFile = INPUT ? groupCatalogIntoTree(catalog) : await readFile('.cache/site-tree.json', 'utf8')
+  .then((raw) => {
+    const stored = JSON.parse(raw) as SiteTreeFile
+    return stored.brands.some((brand) => brand.models.length) ? stored : groupCatalogIntoTree(catalog)
+  })
+  .catch((error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT') return groupCatalogIntoTree(catalog)
+    throw error
+  })
 
 // URLs já seguidas por marca: são visitadas primeiro para atualizar os dados
 // existentes; as restantes (novas) ocupam as vagas que sobrarem até LIMIT.
@@ -92,7 +101,7 @@ for (const vehicle of previous) {
   trackedByBrand.set(vehicle.brand, set)
 }
 
-function modelCandidateScore(brand: string, link: CatalogBrand['links'][number]): number {
+function modelCandidateScore(brand: string, link: CatalogLink): number {
   const url = link.url
   const text = `${link.text ?? ''}`.trim()
   const lower = url.toLowerCase()
@@ -116,11 +125,11 @@ function modelCandidateScore(brand: string, link: CatalogBrand['links'][number])
   // páginas "overview" de gama sem modelo específico
   if (/\/(overview|models|modelos|gama)\.html?$|\/models\/?$|\/modelos\/?$/i.test(lower)) score -= 5
   // evitar âncoras vazias/externas irrelevantes
-  if (!modelNameFromLink(brand, link)) score -= 6
+  if (!modelNameFromLink(brand, { url, text })) score -= 6
   return score
 }
 
-function linksToVisit(brand: string, links: CatalogBrand['links']): CatalogBrand['links'] {
+function linksToVisit(brand: string, links: readonly CatalogLink[]): CatalogLink[] {
   const tracked = trackedByBrand.get(brand) ?? new Set<string>()
   const fromTree = modelVisitTargets(tree, brand)
   const pool = fromTree.length
@@ -130,7 +139,7 @@ function linksToVisit(brand: string, links: CatalogBrand['links']): CatalogBrand
   // O filtro também se aplica ao que já está gravado: entradas antigas de
   // páginas de apoio (serviços, notícias, configurador…) não voltam a ser visitadas.
   const unique = pool.filter((link) => {
-    if (!link?.url || seen.has(link.url)) return false
+    if (!link?.url || seen.has(link.url) || !isOfficialManufacturerUrl(brand, link.url)) return false
     seen.add(link.url)
     return !isSupportPageUrl(link.url)
   })
@@ -163,21 +172,13 @@ function linksToVisit(brand: string, links: CatalogBrand['links']): CatalogBrand
   return ALL_MODELS ? ordered : ordered.slice(0, LIMIT)
 }
 
-// Escritas do ficheiro final em fila: vários workers não se pisam.
-let writeQueue: Promise<void> = Promise.resolve()
-function save(): Promise<void> {
-  writeQueue = writeQueue
-    .then(() => writeFile(OUT, JSON.stringify([...found.values()], null, 2)))
-    .catch(() => undefined)
-  return writeQueue
-}
-
-let visited = 0
+const counts = { tentadas: 0, lidas: 0, gravadas: 0, incompletas: 0, falhas: 0 }
+let startupFailure: CrawlerStartupError | undefined
 
 /** Uma marca de cada vez: um único browser para todas as páginas da marca. */
-async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
+async function processBrand({ brand, links = [] }: BrandCatalogEntry): Promise<void> {
   const targets = linksToVisit(brand, links)
-    .map((link) => ({ link, model: modelNameFromLink(brand, link) }))
+    .map((link) => ({ link, model: modelNameFromLink(brand, { url: link.url, text: link.text ?? '' }) }))
     .filter((target): target is { link: (typeof links)[number]; model: string } => Boolean(target.model))
   if (!targets.length) return
 
@@ -201,7 +202,8 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
 
   try {
     for (const { link, model } of targets) {
-      visited++
+      if (startupFailure) break
+      counts.tentadas++
 
       try {
         const scraped = await scrapeModelDetails(`${brand} ${model}`, link.url, {
@@ -212,18 +214,26 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
           createSession: getSession,
         })
         const { imageUrls, sourceUrl, parentUrl, specificationsUrl, versions, ...vehicle } = scraped
+        if (!sourceUrl || !isOfficialManufacturerUrl(brand, sourceUrl)) {
+          throw new Error('A ficha não tem uma página de origem no site oficial da marca.')
+        }
+        counts.lidas++
         mergeModelVisit(tree, brand, {
           overviewUrl: parentUrl ?? link.url,
           specificationsUrl: specificationsUrl ?? sourceUrl,
-          versions,
+          versions: versions?.filter((version) =>
+            isOfficialManufacturerUrl(brand, version.parent) &&
+            (!version.url || isOfficialManufacturerUrl(brand, version.url)),
+          ),
         })
 
         if (ARCHIVE_ONLY) {
           console.log(`· ${brand} ${model}`)
         } else {
-          const realSize = hasRealSize(vehicle)
+          const realSize = hasMeasuredDimensions(vehicle)
+          if (!realSize) counts.incompletas++
           if (!realSize && !SAVE_INCOMPLETE) {
-            console.log(`- ${brand} ${model}: sem medidas completas`)
+            console.log(`- ${brand} ${model}: uma ou mais das quatro medidas continuam por confirmar`)
             continue
           }
 
@@ -238,6 +248,7 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
             id,
             brand,
             model: displayModel,
+            year: vehicle.estimated?.includes('year') && existing?.year != null ? existing.year : vehicle.year,
             // A recolha de fichas técnicas não recolhe fotos nem modelos 3D.
             // Mantém estes caminhos quando atualiza os restantes dados do veículo.
             // bodyStyle preservado: correções manuais (ex.: SUV vs Sedan) não devem
@@ -249,10 +260,12 @@ async function processBrand({ brand, links }: CatalogBrand): Promise<void> {
             sourceUrl: sourceUrl ?? specificationsUrl ?? link.url,
             updatedAt: new Date().toISOString(),
           })
-          await save()
+          counts.gravadas++
           console.log(`${realSize ? '+' : '~'} ${brand} ${model}${realSize ? '' : ' (incompleto, guardado)'}`)
         }
       } catch (error) {
+        counts.falhas++
+        if (error instanceof CrawlerStartupError) startupFailure ??= error
         console.log(`! ${brand} ${model}: ${(error as Error).message}`)
       }
       // A pausa entre páginas é feita pelo `session.navigate` (com jitter).
@@ -270,7 +283,7 @@ const workers = Math.min(CONCURRENCY, queue.length)
 
 await Promise.all(
   Array.from({ length: workers }, async () => {
-    while (queue.length) {
+    while (queue.length && !startupFailure) {
       const entry = queue.shift()
       if (!entry) break
       await processBrand(entry)
@@ -278,12 +291,13 @@ await Promise.all(
   }),
 )
 
-await save()
-await writeFile('.cache/site-tree.json', JSON.stringify(tree, null, 2) + '\n', 'utf8').catch(() => undefined)
-await writeBrandStructure()
-await writeSiteTree().catch(() => undefined)
-console.log(
-  ARCHIVE_ONLY
-    ? `${visited} páginas visitadas, texto arquivado (${workers} marcas em paralelo)`
-    : `${found.size} fichas em ${OUT} (${workers} marcas em paralelo)`,
-)
+if (counts.gravadas) await writeCrawlJson(OUT, [...found.values()])
+if (counts.lidas) await writeBrandStructure(tree)
+
+const written = ARCHIVE_ONLY ? counts.lidas : counts.gravadas
+const detail = `${counts.tentadas} fichas tentadas, ${counts.lidas} lidas, ${counts.gravadas} gravadas, ${counts.incompletas} incompletas e ${counts.falhas} falhas`
+reportCrawlStep({
+  status: !counts.lidas ? 'falhou' : !written || counts.falhas || counts.incompletas ? 'parcial' : 'ok',
+  detail: startupFailure ? `${detail}. ${startupFailure.message}` : detail,
+  counts,
+})

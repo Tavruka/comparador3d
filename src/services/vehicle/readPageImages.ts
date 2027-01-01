@@ -1,8 +1,8 @@
-import type { Page } from '@browserbasehq/stagehand'
+import type { CrawlerPage } from './crawlerBrowser'
 import type { RawImage } from './imageCandidates'
 
 /** Desce a página para acordar o lazy-load e lê img, source e meta tags. */
-export async function readPageImages(page: Page): Promise<RawImage[]> {
+export async function readPageImages(page: Pick<CrawlerPage, 'evaluate' | 'waitForTimeout'>): Promise<RawImage[]> {
   for (let step = 1; step <= 8; step++) {
     await page.evaluate(`window.scrollTo(0, document.body.scrollHeight * ${step} / 8)`)
     await page.waitForTimeout(250)

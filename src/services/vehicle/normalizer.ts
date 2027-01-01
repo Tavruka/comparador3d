@@ -362,3 +362,14 @@ export function normalizeVehicleData(
     source,
   }
 }
+
+/** As quatro medidas foram lidas da fonte e a distância entre eixos é coerente. */
+export function hasMeasuredDimensions(vehicle: Pick<VehicleData, 'dimensions' | 'estimated'>): boolean {
+  const { dimensions, estimated } = vehicle
+  const keys = ['lengthMm', 'widthMm', 'heightMm', 'wheelbaseMm'] as const
+  return keys.every((key) => {
+    const value = dimensions?.[key]
+    const [min, max] = VEHICLE_LIMITS[key]
+    return Number.isFinite(value) && value >= min && value <= max && !estimated?.includes(key)
+  }) && dimensions.wheelbaseMm < dimensions.lengthMm
+}

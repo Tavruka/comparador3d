@@ -7,7 +7,7 @@
  * resultado agrupado por marca. Não altera `veiculos.json` nem o catálogo.
  * A árvore com URLs oficiais fica só em `.cache/` (não entra no site público).
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import type { CatalogEntry } from '../src/lib/catalog'
 import {
@@ -15,12 +15,13 @@ import {
   type BrandCatalogEntry,
   type BrandStructureFile,
 } from '../src/services/vehicle/brandStructure'
-import { MANUFACTURER_SOURCES } from '../src/services/vehicle/manufacturerSources'
+import { isOfficialManufacturerUrl, MANUFACTURER_SOURCES } from '../src/services/vehicle/manufacturerSources'
 import {
   groupCatalogIntoTree,
   type ArchivedPageText,
   type SiteTreeFile,
 } from '../src/services/vehicle/siteTree'
+import { writeCrawlJson } from './crawlRun'
 
 const VEHICLES = 'data/sources/veiculos.json'
 const CATALOG = '.cache/catalog-all.json'
@@ -32,9 +33,37 @@ const TREE_OUT = process.env.SITE_TREE_OUT ?? '.cache/site-tree.json'
 async function readJson<T>(file: string, fallback: T): Promise<T> {
   try {
     return JSON.parse(await readFile(file, 'utf8')) as T
-  } catch {
-    return fallback
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return fallback
+    throw error
   }
+}
+
+/** A estrutura no Git serve de base quando a cache ainda não existe ou falhou. */
+export async function readKnownCatalog(): Promise<BrandCatalogEntry[]> {
+  const [snapshot, catalog] = await Promise.all([
+    readJson<BrandStructureFile | null>(OUT, null),
+    readJson<Array<BrandCatalogEntry & { error?: string | null }>>(CATALOG, []),
+  ])
+  const known = new Map<string, BrandCatalogEntry>()
+  const add = (entry: BrandCatalogEntry): void => {
+    const links = entry.links?.filter((link) => isOfficialManufacturerUrl(entry.brand, link.url))
+    if (!links?.length) return
+    known.set(entry.brand, {
+      ...entry,
+      startUrl: entry.startUrl && isOfficialManufacturerUrl(entry.brand, entry.startUrl) ? entry.startUrl : undefined,
+      links,
+    })
+  }
+  for (const brand of snapshot?.brands ?? []) {
+    if (brand.catalog.length) {
+      add({ brand: brand.brand, startUrl: brand.sourceUrl ?? undefined, links: brand.catalog })
+    }
+  }
+  for (const entry of catalog) {
+    if (!entry.error) add(entry)
+  }
+  return [...known.values()]
 }
 
 async function readArchivedPages(): Promise<ArchivedPageText[]> {
@@ -84,26 +113,35 @@ async function readArchivedPages(): Promise<ArchivedPageText[]> {
   return archives
 }
 
-export async function writeSiteTree(
+export async function buildKnownSiteTree(
   catalog?: readonly BrandCatalogEntry[],
 ): Promise<SiteTreeFile> {
-  const links = catalog ?? (await readJson<BrandCatalogEntry[]>(CATALOG, []))
+  const links = catalog ?? (await readKnownCatalog())
   const archives = await readArchivedPages()
-  const tree = groupCatalogIntoTree(links, { archives })
+  return groupCatalogIntoTree(links, { archives })
+}
+
+export async function writeSiteTree(catalog?: readonly BrandCatalogEntry[]): Promise<SiteTreeFile> {
+  const tree = await buildKnownSiteTree(catalog)
   await mkdir(dirname(TREE_OUT), { recursive: true })
-  await writeFile(TREE_OUT, JSON.stringify(tree, null, 2) + '\n', 'utf8')
+  await writeCrawlJson(TREE_OUT, tree)
   return tree
 }
 
-export async function writeBrandStructure(): Promise<BrandStructureFile> {
+export async function writeBrandStructure(tree?: SiteTreeFile): Promise<BrandStructureFile> {
   const [vehicles, catalog] = await Promise.all([
     readJson<CatalogEntry[]>(VEHICLES, []),
-    readJson<BrandCatalogEntry[]>(CATALOG, []),
+    readKnownCatalog(),
   ])
   const file = buildBrandStructure({ vehicles, catalog, sources: MANUFACTURER_SOURCES })
   await mkdir(dirname(OUT), { recursive: true })
-  await writeFile(OUT, JSON.stringify(file, null, 2) + '\n', 'utf8')
-  await writeSiteTree(catalog)
+  await writeCrawlJson(OUT, file)
+  if (tree) {
+    await mkdir(dirname(TREE_OUT), { recursive: true })
+    await writeCrawlJson(TREE_OUT, tree)
+  } else {
+    await writeSiteTree(catalog)
+  }
   return file
 }
 

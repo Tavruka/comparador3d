@@ -176,6 +176,16 @@ Entradas completas para versões que não existem nas fontes em bruto (ex.: `bmw
 
 ---
 
+### 3.5 Revisão visual de variantes
+
+1. Abrir a página oficial renderizada e selecionar a motorização e a versão. Guardar o URL completo, incluindo o fragmento quando este leva ao painel com os valores, e uma captura que mostre o nome da versão e a tabela ou o cartão.
+2. Conferir os rótulos e as unidades no ecrã. Em fichas com várias colunas, associar cada valor à coluna da versão. Se as medidas estiverem num desenho ou PDF digitalizado, usar OCR para localizar a informação e conferir os números na imagem.
+3. Registar o que cada fonte confirma. Manter intervalos WLTP na nota da versão e deixar os campos escalares correspondentes vazios. Se as dimensões existirem só numa brochura genérica sem atribuição clara à variante, manter a ficha pendente.
+
+**BMW X1 xDrive30e.** O [painel do híbrido plug-in](https://www.bmw.pt/pt/all-models/x-series/x1/bmw-x1.html#plug-in-hybrid) e a [ficha da variante](https://www.bmw.pt/pt/all-models/x-series/x1/bmw-x1-dados-tecnicos.html/bmw-x1-xdrive30e.bmw) coincidem em 326 cv, 2,4–2,8 l/100 km, 55–64 g/km de CO₂, 13,3–13,8 kWh/100 km e 76–83 km WLTP elétricos. O bloco dos mesmos valores na ficha técnica indica 4 500 × 1 845 × 1 630 mm e 2 692 mm entre eixos. A largura com espelhos é 2 104 mm.
+
+**Kia Seltos HEV Sport.** O [cartão da versão na Kia Portugal](https://kia.pt/modelos/kia-seltos-hev/) confirma 1.6 T-GDi HEV 2WD com 6DCT, bagageira de 536 l, reboque até 910 kg e 0–100 km/h em 10,4 s. A [brochura ligada](https://kia.pt/wp-content/uploads/2026/06/202607_CATALOGO_KIA_SELTOS-1.pdf) tem um desenho cotado na página 15, sem identificação da configuração HEV Sport. A ficha técnica ligada descreve o Seltos a gasolina. As quatro dimensões do HEV Sport ficam pendentes de atribuição à versão.
+
 ## 4. O que `npm run dados:validar` verifica
 
 ### Erros (bloqueiam)

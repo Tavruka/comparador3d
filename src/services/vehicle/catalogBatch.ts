@@ -4,6 +4,7 @@
  */
 
 import {
+  CrawlerStartupError,
   discoverCatalogLinks,
   type CatalogDiff,
   type CatalogLink,
@@ -78,6 +79,7 @@ export async function discoverAllCatalogLinks(
   const results = new Array<BrandCatalogResult>(total)
   let next = 0
   let completed = 0
+  let startupFailure: CrawlerStartupError | undefined
 
   const runOne = async (index: number): Promise<void> => {
     if (catalogOptions.signal?.aborted) return
@@ -101,6 +103,7 @@ export async function discoverAllCatalogLinks(
         tree: grouped,
       }
     } catch (error) {
+      if (error instanceof CrawlerStartupError) startupFailure ??= error
       result = {
         brand: source.brand,
         group: source.group,
@@ -125,10 +128,10 @@ export async function discoverAllCatalogLinks(
 
   await Promise.all(
     Array.from({ length: workers }, async () => {
-      while (next < total && !catalogOptions.signal?.aborted) {
+      while (next < total && !startupFailure && !catalogOptions.signal?.aborted) {
         const index = next++
         await runOne(index)
-        if (next < total && brandDelayMs > 0 && !catalogOptions.signal?.aborted) {
+        if (next < total && !startupFailure && brandDelayMs > 0 && !catalogOptions.signal?.aborted) {
           const waitMs = jitteredDelay(brandDelayMs, { jitterRatio: catalogOptions.jitterRatio })
           await sleep(waitMs, catalogOptions.signal).catch(() => undefined)
         }
@@ -136,5 +139,6 @@ export async function discoverAllCatalogLinks(
     }),
   )
 
+  if (startupFailure) throw startupFailure
   return results.filter(Boolean)
 }

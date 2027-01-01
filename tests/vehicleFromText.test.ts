@@ -101,6 +101,20 @@ test('vehicleFromText: combustível sem pista no texto fica estimado (Petrol por
   assert.ok(vehicle.estimated?.includes('fuelType'))
 })
 
+test('vehicleFromText: não atribui ao XCeed a motorização de outros modelos do menu', () => {
+  const text = 'Kia XCeed\nCombustível\nGasolina\nSportage PHEV\nSorento Híbrido Plug-in'
+  const { vehicle } = vehicleFromText('Kia XCeed', text, 'Kia XCeed | Modelos Plug-in')
+  assert.equal(vehicle.fuelType, 'Petrol')
+  assert.ok(vehicle.estimated?.includes('fuelType'))
+})
+
+test('vehicleFromText: distingue o híbrido ligeiro do completo e do plug-in', () => {
+  assert.equal(vehicleFromText('Kia XCeed 1.0 T-GDi MHEV', '').vehicle.fuelType, 'Petrol')
+  assert.equal(vehicleFromText('Kia Seltos HEV', 'Combustível: Gasolina').vehicle.fuelType, 'HEV')
+  assert.equal(vehicleFromText('BMW X1 xDrive30e Plug-in', 'Combustível: Gasolina').vehicle.fuelType, 'PHEV')
+  assert.equal(vehicleFromText('Kia EV4', 'Sportage PHEV').vehicle.fuelType, 'EV')
+})
+
 test('splitBrandModel: marcas com várias palavras', () => {
   assert.deepEqual(splitBrandModel('BMW i4 eDrive40'), { brand: 'BMW', model: 'i4 eDrive40' })
   assert.deepEqual(splitBrandModel('Mercedes-Benz CLA 250'), {

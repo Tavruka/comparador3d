@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -20,7 +21,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAR_TRELLIS = ROOT / "scripts" / "car_3d_trellis.py"
-BLENDER_EXE = Path(r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe")
+BLENDER_EXE = (
+    os.environ.get("BLENDER_EXE")
+    or shutil.which("blender")
+    or r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
+)
 CAR_POST = ROOT / "scripts" / "car_3d_blender_post.py"
 
 

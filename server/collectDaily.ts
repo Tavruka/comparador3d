@@ -16,6 +16,7 @@ import { appendFileSync, existsSync, mkdirSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { CRAWL_REPORT_PREFIX, type CrawlReport } from './crawlRun'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE = join(ROOT, '.cache')
@@ -205,6 +206,7 @@ interface RunResult {
   ms: number
   timedOut: boolean
   error?: string
+  report?: CrawlReport
 }
 
 function run(
@@ -231,16 +233,26 @@ function run(
       : null
     if (timer) timer.unref()
 
+    let report: CrawlReport | undefined
+    const logLine = (stream: 'stdout' | 'stderr', line: string): void => {
+      if (!line.trim()) return
+      if (stream === 'stdout' && line.startsWith(CRAWL_REPORT_PREFIX)) {
+        try {
+          report = JSON.parse(line.slice(CRAWL_REPORT_PREFIX.length)) as CrawlReport
+          return
+        } catch {
+          // Mantém a linha no log se o processo tiver emitido um resumo inválido.
+        }
+      }
+      log(`  ${stream === 'stderr' ? '! ' : ''}${line}`)
+    }
+
     const buffers: Record<'stdout' | 'stderr', string> = { stdout: '', stderr: '' }
     const flush = (stream: 'stdout' | 'stderr', chunk: Buffer): void => {
       buffers[stream] += chunk.toString('utf8')
       const lines = buffers[stream].split(/\r?\n/)
       buffers[stream] = lines.pop() ?? ''
-      for (const line of lines) {
-        if (!line.trim()) continue
-        if (stream === 'stderr') log(`  ! ${line}`)
-        else log(`  ${line}`)
-      }
+      for (const line of lines) logLine(stream, line)
     }
     child.stdout.on('data', (chunk: Buffer) => flush('stdout', chunk))
     child.stderr.on('data', (chunk: Buffer) => flush('stderr', chunk))
@@ -248,17 +260,25 @@ function run(
       if (timer) clearTimeout(timer)
       for (const stream of ['stdout', 'stderr'] as const) {
         const rest = buffers[stream].trim()
-        if (rest) log(`  ${stream === 'stderr' ? '! ' : ''}${rest}`)
+        logLine(stream, rest)
       }
-      resolvePromise({ ...result, ms: Date.now() - begin, timedOut })
+      resolvePromise({ ...result, ms: Date.now() - begin, timedOut, report })
     }
     child.on('error', (error) => finish({ code: null, signal: null, error: error.message }))
     child.on('close', (code, signal) => finish({ code, signal }))
   })
 }
 
-function nodeScript(script: string, args: string[] = [], env: Record<string, string | undefined> = {}, timeoutMs?: number): Promise<RunResult> {
-  return run(process.execPath, ['--import', 'tsx', script, ...args], { env, timeoutMs })
+async function nodeScript(script: string, env: Record<string, string | undefined> = {}): Promise<CrawlReport> {
+  const result = await run(process.execPath, ['--import', 'tsx', script], { env: { ...env, CRAWL_REPORT: '1' } })
+  if (result.report && !result.timedOut && result.code != null) {
+    const success = result.report.status === 'ok' || result.report.status === 'ignorado'
+    if (success === (result.code === 0)) return result.report
+  }
+  return {
+    status: 'falhou',
+    detail: `Processo sem resumo válido (código ${result.code ?? result.signal ?? result.error ?? '?'}).`,
+  }
 }
 
 // ---------------------------------------------------------------- estado / passos
@@ -270,11 +290,9 @@ interface VehicleSummary {
   modelUrl?: string
 }
 
-interface StepSummary {
+interface StepSummary extends CrawlReport {
   name: string
-  status: 'ok' | 'falhou' | 'ignorado'
   ms: number
-  detail: string
 }
 
 async function loadVehicles(): Promise<VehicleSummary[]> {
@@ -306,14 +324,14 @@ function envForCatalog(opts: Options): Record<string, string | undefined> {
     SETTLE_MS: String(opts.settleMs),
     RETRIES: String(opts.retries),
     BACKOFF_MS: String(opts.backoffMs),
-    ...(opts.refreshCatalog ? { REFRESH: '1' } : {}),
+    REFRESH: opts.refreshCatalog ? '1' : '0',
     ...(opts.brands?.length ? { BRANDS: opts.brands.join(',') } : {}),
   }
 }
 
 function envForData(opts: Options): Record<string, string | undefined> {
   return {
-    INPUT: '.cache/catalog-all.json',
+    INPUT: undefined,
     LIMIT: String(opts.allModels ? 0 : opts.limit),
     ...(opts.allModels ? { ALL_MODELS: '1' } : {}),
     CONCURRENCY: String(opts.concurrency),
@@ -322,8 +340,8 @@ function envForData(opts: Options): Record<string, string | undefined> {
     RETRIES: String(opts.retries),
     BACKOFF_MS: String(opts.backoffMs),
     CACHE_TTL_DAYS: String(opts.cacheTtlDays),
-    ...(opts.refreshData ? { REFRESH: '1' } : {}),
-    ...(opts.collectImages ? {} : { COLLECT_IMAGES: '0' }),
+    REFRESH: opts.refreshData ? '1' : '0',
+    COLLECT_IMAGES: opts.collectImages ? '1' : '0',
     ...(opts.brands?.length ? { BRANDS: opts.brands.join(',') } : {}),
   }
 }
@@ -370,49 +388,33 @@ async function main(): Promise<number> {
   log(`Recolha iniciada: ${planLines(opts, catalogBrands).join(' ; ')}`)
   const steps: StepSummary[] = []
 
-  const step = async (name: string, runStep: () => Promise<{ status: StepSummary['status']; detail: string; ms?: number }>): Promise<void> => {
+  const step = async (name: string, runStep: () => Promise<CrawlReport>): Promise<StepSummary> => {
     const began = Date.now()
+    let report: CrawlReport
     try {
-      const result = await runStep()
-      const entry: StepSummary = { name, status: result.status, ms: result.ms ?? Date.now() - began, detail: result.detail }
-      steps.push(entry)
-      log(`${name}: ${entry.status} — ${entry.detail} (${(entry.ms / 1000).toFixed(1)} s)`)
+      report = await runStep()
     } catch (error) {
-      const entry: StepSummary = { name, status: 'falhou', ms: Date.now() - began, detail: (error as Error).message }
-      steps.push(entry)
-      log(`${name}: falhou — ${entry.detail}`)
+      report = { status: 'falhou', detail: (error as Error).message }
     }
+    const entry = { name, ms: Date.now() - began, ...report }
+    steps.push(entry)
+    log(`${name}: ${entry.status} — ${entry.detail} (${(entry.ms / 1000).toFixed(1)} s)`)
+    return entry
   }
 
   try {
-    if (opts.catalog) {
-      await step('catalogo', async () => {
-        const result = await nodeScript('server/buildCatalog.example.ts', [], envForCatalog(opts))
-        return {
-          status: result.code === 0 ? 'ok' : 'falhou',
-          detail: result.code === 0 ? 'links atualizados' : `código ${result.code ?? result.error ?? '?'}${result.timedOut ? ' (timeout)' : ''}`,
-        }
-      })
-    }
+    const catalog = opts.catalog
+      ? await step('catalogo', () => nodeScript('server/buildCatalog.example.ts', envForCatalog(opts)))
+      : undefined
 
     if (opts.data) {
-      await step('dados', async () => {
-        const result = await nodeScript('server/buildVehicleData.ts', [], envForData(opts))
-        return {
-          status: result.code === 0 ? 'ok' : 'falhou',
-          detail: result.code === 0 ? 'fichas atualizadas' : `código ${result.code ?? result.error ?? '?'}${result.timedOut ? ' (timeout)' : ''}`,
-        }
-      })
+      await step('dados', async () => catalog?.status === 'falhou'
+        ? { status: 'ignorado', detail: 'A descoberta do catálogo falhou. Usa --no-catalog para trabalhar com os links guardados.' }
+        : nodeScript('server/buildVehicleData.ts', envForData(opts)))
     }
 
     if (opts.analyze) {
-      await step('analise', async () => {
-        const result = await nodeScript('server/analyzeTextArchive.ts', [])
-        return {
-          status: result.code === 0 ? 'ok' : 'falhou',
-          detail: result.code === 0 ? 'texto analisado' : `código ${result.code ?? result.error ?? '?'}`,
-        }
-      })
+      await step('analise', () => nodeScript('server/analyzeTextArchive.ts'))
     }
 
   } finally {
@@ -428,7 +430,9 @@ async function main(): Promise<number> {
       before,
       after,
       steps,
-      result: failed.length ? 'falhou' : 'ok',
+      result: failed.length ? 'falhou'
+        : steps.some((entry) => entry.status === 'parcial') ? 'parcial'
+          : steps.some((entry) => entry.status === 'ok') ? 'ok' : 'ignorado',
     }
     try {
       await mkdir(LOG_DIR, { recursive: true })
@@ -446,7 +450,7 @@ async function main(): Promise<number> {
     await release?.()
   }
 
-  return steps.some((entry) => entry.status === 'falhou') ? 1 : 0
+  return steps.some((entry) => entry.status === 'falhou' || entry.status === 'parcial') ? 1 : 0
 }
 
 if (!existsSync(join(ROOT, 'package.json'))) {

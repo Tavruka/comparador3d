@@ -11,10 +11,12 @@
  * - Escreve `.cache/text-analysis.json` com tudo o que encontrou, para depois
  *   se promoverem mais páginas a veículos.
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import type { CatalogEntry } from '../src/lib/catalog'
 import { parseSpecs, type ParsedSpecs } from '../src/lib/parseSpecs'
+import { isSupportPageUrl } from '../src/services/vehicle/supportPages'
 import { writeBrandStructure } from './brandStructure'
+import { reportCrawlStep, writeCrawlJson } from './crawlRun'
 
 const CACHE = '.cache/vehicle-data.json'
 const OUT = '.cache/text-analysis.json'
@@ -34,10 +36,10 @@ interface TextAnalysis {
 
 const cache: Record<string, CacheEntry> = await readFile(CACHE, 'utf8')
   .then(JSON.parse)
-  .catch(() => ({}))
-const vehicles: CatalogEntry[] = await readFile(VEHICLES, 'utf8')
-  .then(JSON.parse)
-  .catch(() => [])
+  .catch((error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT') return {}
+    throw error
+  })
 
 const analyses: TextAnalysis[] = []
 const byUrl = new Map<string, TextAnalysis>()
@@ -60,39 +62,52 @@ for (const [key, entry] of Object.entries(cache)) {
   }
 }
 
-await writeFile(OUT, JSON.stringify(analyses, null, 2), 'utf8')
-
-let updated = 0
-for (const vehicle of vehicles) {
-  if (!vehicle.sourceUrl) continue
-  const specs = byUrl.get(vehicle.sourceUrl)?.specs
-  if (!specs) continue
-
-  if (vehicle.priceEur == null && specs.preco_eur != null) {
-    vehicle.priceEur = specs.preco_eur
-    updated++
-  }
-  if (vehicle.powerHp == null && specs.potencia_cv != null) {
-    vehicle.powerHp = specs.potencia_cv
-    updated++
-  }
-  if (vehicle.weightKg == null && specs.peso_kg != null) {
-    vehicle.weightKg = specs.peso_kg
-    updated++
-  }
+if (!analyses.length) {
+  reportCrawlStep({ status: 'ignorado', detail: 'Sem páginas arquivadas para analisar.', counts: { paginas: 0 } })
+} else {
+  await analyze()
 }
 
-if (updated) await writeFile(VEHICLES, JSON.stringify(vehicles, null, 2), 'utf8')
-await writeBrandStructure()
+async function analyze(): Promise<void> {
+  const vehicles: CatalogEntry[] = JSON.parse(await readFile(VEHICLES, 'utf8'))
+  let updated = 0
+  for (const vehicle of vehicles) {
+    if (!vehicle.sourceUrl || isSupportPageUrl(vehicle.sourceUrl)) continue
+    const specs = byUrl.get(vehicle.sourceUrl)?.specs
+    if (!specs) continue
 
-const withPrice = analyses.filter((analysis) => analysis.specs.preco_eur != null).length
-const withSize = analyses.filter(
-  (analysis) =>
-    analysis.specs.comprimento != null &&
-    analysis.specs.largura != null &&
-    analysis.specs.altura != null,
-).length
+    if (vehicle.priceEur == null && specs.preco_eur != null) {
+      vehicle.priceEur = specs.preco_eur
+      updated++
+    }
+    if (vehicle.powerHp == null && specs.potencia_cv != null) {
+      vehicle.powerHp = specs.potencia_cv
+      updated++
+    }
+    if (vehicle.weightKg == null && specs.peso_kg != null) {
+      vehicle.weightKg = specs.peso_kg
+      updated++
+    }
+  }
 
-console.log(
-  `${analyses.length} páginas analisadas · ${withSize} com medidas · ${withPrice} com preço · ${updated} campos completados em ${VEHICLES}`,
-)
+  await writeCrawlJson(OUT, analyses)
+  if (updated) {
+    await writeCrawlJson(VEHICLES, vehicles)
+    await writeBrandStructure()
+  }
+
+  const withPrice = analyses.filter((analysis) => analysis.specs.preco_eur != null).length
+  const withSize = analyses.filter(
+    (analysis) =>
+      analysis.specs.comprimento != null &&
+      analysis.specs.largura != null &&
+      analysis.specs.altura != null &&
+      analysis.specs.distancia_eixos != null,
+  ).length
+
+  reportCrawlStep({
+    status: 'ok',
+    detail: `${analyses.length} páginas analisadas, ${withSize} com as quatro medidas, ${withPrice} com preço e ${updated} campos completados`,
+    counts: { paginas: analyses.length, comMedidas: withSize, comPreco: withPrice, camposCompletados: updated },
+  })
+}

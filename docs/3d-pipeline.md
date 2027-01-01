@@ -16,6 +16,23 @@ Gerar modelos 3D (GLB) por veículo para usar no comparador, com fallback para a
 - Base técnica: ComfyUI (`http://127.0.0.1:8188`) + `scripts/car_3d_trellis.py` (conceito 2D e imagem → TRELLIS.2 → GLB). Cópia local da pipeline; `D:\codex\export\tools` fica intacto.
 
 ## Comandos
+
+O workflow TRELLIS.2 precisa de um host com GPU NVIDIA e CUDA, do ComfyUI com
+os nós TRELLIS.2 GGUF e dos pesos usados pelo workflow. Para a limpeza e a
+geração das quatro vistas, também são necessários os modelos Qwen Edit.
+
+Em Linux, configura o endereço do ComfyUI e a pasta `output` da instalação:
+
+```bash
+export COMFYUI_URL=http://127.0.0.1:8188
+export COMFYUI_OUTPUT_DIR=/caminho/para/ComfyUI/output
+```
+
+Para um ComfyUI remoto, a pasta de saída tem de estar acessível ao processo
+que corre os scripts, por exemplo através de uma montagem partilhada. O
+wrapper procura o Blender no `PATH`. Usa `BLENDER_EXE` se precisares de
+especificar o executável.
+
 Conceito (3/4 40°/15°, clay model):
 ```bash
 python scripts/car_3d_pipeline.py concept --out .cache/<id>_concept.png --body "compact SUV"

@@ -83,8 +83,16 @@ const vehicle = await scrapeVehicleDetails('BMW i4 eDrive40', {
 - `llm`: o texto é enviado ao modelo configurado em `llm`.
 - `auto`: tenta o texto e só chama o modelo se faltarem medidas.
 
-O browser é o Chromium local (`localBrowser.launch`), sem Browserbase; todas as
-sessões usam `chromiumSandbox: true`. `openCrawlerSession()` abre **um único browser
+O crawler usa o Chromium local com Stagehand por omissão. Se o ambiente impedir o
+carregamento da extensão do Stagehand, define `CRAWLER_BROWSER=playwright`. Este
+modo usa `CHROME_PATH` ou o Chromium do sistema em `/usr/bin/chromium` e mantém a
+sandbox do Chromium ativa. Para reutilizar os links guardados no piloto:
+
+```bash
+CRAWLER_BROWSER=playwright npm run recolher -- --no-catalog --brands=BMW,Kia --limit=2
+```
+
+`openCrawlerSession()` abre **um único browser
 por marca** e reutiliza-o em todas as páginas dessa marca (catálogo e fichas); sem
 sessão partilhada, cada função abre e fecha o seu browser. O Stagehand v4.5 não aceita
 `baseURL` no modelo, por isso o LLM é chamado diretamente pelo `llmClient`.
@@ -232,16 +240,14 @@ total ≈ 30,7 MB (427 ficheiros); `.cache/vehicle-data.json` 781 KB;
 `server/collectDaily.ts` orquestra a recolha completa, pensada para correr 1×/dia:
 
 ```
-catálogo → dados (fichas) → análise de texto → catálogo dividido → imagens
+catálogo → dados (fichas) → análise de texto
 ```
 
 ```bash
 npm run recolher                     # recolha incremental normal
 npm run recolher -- --dry-run        # imprime o plano e sai sem alterar nada
-npm run recolher -- --brands=BMW --limit=2 --no-images
+npm run recolher -- --brands=BMW,Kia --limit=2
 npm run recolher -- --refresh-data   # ignora a cache das fichas (REFRESH=1)
-npm run recolher -- --images-limit=5 --diagnose --extract
-npm run recolher -- --extract --fit  # extrai e ajusta no Blender (se existir)
 npm run recolher -- --help
 ```
 
@@ -249,21 +255,13 @@ npm run recolher -- --help
 |---|---|---|
 | `--no-catalog` / `--no-refresh-catalog` | catálogo com refresh | salta o passo ou usa a cache do catálogo |
 | `--no-data` / `--refresh-data` | dados com cache | salta fichas ou força `REFRESH=1` |
-| `--no-analyze` / `--no-split` | ambos ligados | salta a análise de texto ou o catálogo dividido |
-| `--no-images` / `--images-limit=N` | imagens ligadas, `N=3` | classifica no máximo N veículos por execução |
-| `--images-force` | desligado | volta a classificar mesmo com `candidatas.json` existente |
-| `--images-timeout-min=N` | 20 | tempo máximo por veículo no `rank_views` |
-| `--diagnose` | desligado | corre `diagnoseLive.ts <id>` antes do ranking |
-| `--extract` / `--fit` | desligados | extrai a silhueta da melhor lateral; `--fit` corre `run.py` (Blender) |
-| `--gpu` | ligado (CUDA) | compatibilidade: usa CUDA se disponível (já é a omissão) |
-| `--cpu` | desligado | força a segmentação no CPU no passo das imagens |
+| `--no-analyze` | análise ligada | salta a análise de texto |
 | `--brands=BMW,Kia` | todas | limita catálogo e fichas a essas marcas (`REFRESH` do catálogo é parcial) |
 | `--limit=N` / `--concurrency=N` | 5 / 2 | modelos por marca, marcas em paralelo |
 | `--delay-ms=N` / `--settle-ms=N` | 3500 / 2000 | pausa base entre páginas (com jitter) e espera após carregar |
 | `--retries=N` / `--backoff-ms=N` | 2 / 8000 | repetições após bloqueio anti-bot e base do recuo exponencial |
 | `--cache-ttl-days=N` | 7 | validade da cache das fichas (`CACHE_TTL_DAYS`) |
-| `--no-collect-images` | recolhe imagens | `COLLECT_IMAGES=0` nas fichas |
-| `--python=CAMINHO` | `scripts\mesh-fitter\.venv\Scripts\python.exe` | interpretador do mesh-fitter |
+| `--collect-images` / `--no-collect-images` | desligado | recolhe ou ignora URLs de imagens das fichas |
 
 Garantias e registo:
 
@@ -273,10 +271,14 @@ Garantias e registo:
 - **logs**: `.cache/logs/collect-AAAA-MM-DD.log` (uma linha por evento, com saída dos
   filhos) e resumo `.cache/logs/collect-AAAA-MM-DD.json` + `collect-latest.json` com
   `before`/`after` (veículos, veículos com imagens, `imageUrls`, com modelo, marcas e
-  links do catálogo, análises, trabalhos de imagem), `steps[]` (nome, estado `ok`/
-  `falhou`, ms, detalhe), duração e resultado;
-- **exit code**: 0 se todos os passos correram, 1 se algum falhou (os restantes passos
-  continuam), 2 em erro de argumentos;
+  links do catálogo, análises) e `steps[]` com estado (`ok`, `parcial`, `falhou`
+  ou `ignorado`), duração, detalhe e contagens quando disponíveis;
+- **catálogo**: a última tentativa fica em `.cache/catalog-refresh.json` quando
+  há resultados por marca. A cache agregada mantém as últimas entradas com
+  links utilizáveis. Num checkout sem cache, os links de `data/sources/marcas.json`
+  servem de base. Uma falha total de descoberta faz saltar o passo de fichas;
+- **exit code**: 0 se os passos terminaram ou foram explicitamente ignorados, 1
+  se algum falhou ou produziu resultados parciais, 2 em erro de argumentos;
 - **agendamento**: `scripts/run-daily.cmd` (faz `cd` à raiz, cria `.cache\logs`, corre
   `npm.cmd run recolher -- %*` e acrescenta a `.cache\logs\task.log`);
   `scripts/register-daily-task.ps1` registra a tarefa `AXIS3D-RecolhaDiaria` às 03:30
@@ -284,17 +286,12 @@ Garantias e registo:
   `Register-ScheduledTask` com `StartWhenAvailable`, `MultipleInstances IgnoreNew` e
   limite de 6 h). **A tarefa não foi registada**; validou-se só `-DryRun`.
 
-Custos: catálogo 38 marcas ≈ 3,5 min (medidos numa corrida de refresh: 3m28s entre a
-primeira e a última marca); fichas até 175 páginas em corrida fria (≈ 10–20 min
-estimados; com TTL de 7 dias a maioria vem da cache diariamente); imagens medidas na
-recolha parcial de 24/12 (BMW): 216 s para 72 URLs de um veículo no CPU — com CUDA a
-segmentação desce de ~1,5 s para ~0,3 s por imagem e os descarregamentos passam a
-dominar. Limitadas a 3 veículos por execução. A recolha completa ao vivo ainda não foi
-corrida.
+O tempo depende da disponibilidade dos sites, do número de fichas e do uso da cache.
+Para verificar uma instalação, começa com BMW e Kia e limita a duas fichas por marca.
 
 ### Passo `dados` (`server/buildVehicleData.ts`)
 
-- Lê `INPUT` (`.cache/catalog-all.json`), filtra opcionalmente por `BRANDS`, e para
+- Lê `INPUT` quando indicado ou usa os links guardados, filtra opcionalmente por `BRANDS`, e para
   cada marca visita no máximo `LIMIT` links (5): **primeiro os URLs já presentes em
   `veiculos.json`** (`sourceUrl`), para atualizar fichas existentes; os novos ocupam as
   vagas restantes.
@@ -304,10 +301,13 @@ corrida.
   (2000), `RETRIES` (2) e `BACKOFF_MS` (8000); ver *Ritmo e anti-bot*.
 - `CACHE_TTL_DAYS` (7) define a validade da cache (`cacheTtlMs`); `REFRESH=1` ignora-a.
 - `COLLECT_IMAGES=0` não recolhe URLs de imagens; `ARCHIVE_ONLY=1` só arquiva texto.
-- Só grava veículos com `hasRealSize` (dimensões completas); preserva `modelUrl`,
-  `images` e `imageUrls` existentes quando a nova leitura não os traz.
-- Escrita final em fila (`found` → `data/sources/veiculos.json`), com `sourceUrl` e
-  `updatedAt` por veículo; no fim regenera `data/sources/marcas.json`.
+- A recolha normal exige comprimento, largura, altura e distância entre eixos
+  lidos da fonte. Por omissão, tenta recolher novamente entradas incompletas em
+  cache. `REFRESH_INCOMPLETE=0` permite reusar essas entradas e `SAVE_INCOMPLETE=1`
+  permite gravá-las deliberadamente.
+- Guarda o texto à medida que visita as páginas. No fim, grava as fichas
+  atualizadas de forma atómica em `data/sources/veiculos.json` e atualiza a
+  estrutura de marcas.
 
 ### Passo `analise` (`server/analyzeTextArchive.ts`)
 
@@ -317,7 +317,7 @@ sobre o texto completo e escreve `.cache/text-analysis.json`
 em falta (`priceEur`, `powerHp`, `weightKg`) quando o URL coincide com `sourceUrl`.
 Última análise: **305 páginas**, 60 com medidas completas, 95 com preço.
 
-### Passo `dividir` (`server/splitCatalog.ts`)
+### Divisão manual do catálogo (`server/splitCatalog.ts`)
 
 Divide `public/data/veiculos.json` em `public/data/catalogo/`:
 

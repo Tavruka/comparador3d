@@ -59,3 +59,24 @@ export const MANUFACTURER_SOURCES: ManufacturerSource[] = [
   { brand: 'VOYAH', group: 'novas-marcas', url: 'https://www.voyah.pt/' },
   { brand: 'KGM', group: 'novas-marcas', url: 'https://www.kgm.pt/' },
 ]
+
+function officialHost(value: string): string | null {
+  try {
+    const url = new URL(value)
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null
+    return url.hostname.replace(/^www\./, '')
+  } catch {
+    return null
+  }
+}
+
+export function isSameManufacturerSite(url: string, officialUrl: string): boolean {
+  const host = officialHost(officialUrl)
+  return host !== null && officialHost(url) === host
+}
+
+export function isOfficialManufacturerUrl(brand: string, url: string): boolean {
+  return MANUFACTURER_SOURCES.some((source) =>
+    source.brand.toLowerCase() === brand.trim().toLowerCase() && isSameManufacturerSite(url, source.url),
+  )
+}

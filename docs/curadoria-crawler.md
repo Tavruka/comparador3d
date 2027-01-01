@@ -14,7 +14,8 @@ A cache do Playwright / Stagehand fica. Não se volta a descobrir páginas só p
 | `.cache/vehicle-data.json` | Cache das fichas visitadas |
 | `data/sources/veiculos.json` | Fichas extraídas, em bruto |
 | `.cache/crawler-inventory.json` | Inventário local: modelo no site vs informação na cache |
-| `.cache/standvirtual-novos.json` | Checklist local de modelos à venda como novos. Não cura fichas |
+| `.cache/checklist-fabricantes.json` | Nomes encontrados nos links oficiais guardados e versões observadas no arquivo da marca |
+| `.cache/auditoria-cobertura.{json,md}` | Cruzamento dos nomes recolhidos com o catálogo público e classificação das fichas brutas por marca |
 
 Os URLs oficiais ficam só nestes ficheiros locais. O catálogo público não os publica.
 
@@ -24,12 +25,18 @@ Os URLs oficiais ficam só nestes ficheiros locais. O catálogo público não os
 2. Regenerar a árvore a partir do catálogo e do texto arquivado: `npm run dados:estrutura`.
 3. Reanalisar o texto arquivado, sem browser: `npm run analisar`.
 4. Inventariar: `npm run dados:inventario`.
-5. Guardar o checklist de mercado: `npm run dados:checklist`. Serve só para ver se falta algum modelo na recolha oficial.
+5. Gerar o checklist dos fabricantes com `npm run dados:checklist`. O relatório usa os links e páginas oficiais já guardados, com a origem de cada nome. Para atualizar a recolha, correr primeiro `npm run catalogo`.
 6. Estruturar as versões a partir do texto já arquivado: `npm run dados:versoes`. O resultado fica em `.cache/version-specs.json`.
 7. Curar o catálogo local por versão, nos sites oficiais: identidade, motorização, potência e medidas de cada versão.
 8. Só então estruturar a ASTRA e cruzar.
 
-Os portais de terceiros atrasam-se e são revistos por várias pessoas. Não entram na cura das fichas.
+Usa a denominação mostrada na gama portuguesa, na ficha ou no configurador oficial da marca. Um slug, uma âncora ou uma versão inferida são pistas para abrir a página. Confirma o nome e a versão no painel renderizado antes de os curar. A lista em cache pode incluir páginas antigas; não comprova que a versão esteja hoje à venda.
+
+`npm run dados:cobertura` atualiza o checklist a partir do arquivo e gera o relatório.
+As lacunas confirmadas vêm da revisão direta de páginas oficiais, registada em
+`.cache/visual-review/cobertura-modelos.json` como lista de objetos com
+`brand`, `name` e `url`. As coincidências textuais de família e os links ainda
+por classificar apontam o que rever; não equivalem a modelos confirmados em falta.
 
 Uma visita nova ao site só entra quando o inventário mostrar um modelo com link e sem página arquivada, ou uma ficha técnica em falta. Aí reutiliza-se a cache da ficha e só se abre o que falta.
 

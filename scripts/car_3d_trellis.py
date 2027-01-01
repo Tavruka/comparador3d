@@ -19,7 +19,10 @@ from contextlib import contextmanager
 from pathlib import Path
 
 COMFY_URL = os.environ.get("COMFYUI_URL", "http://127.0.0.1:8188").rstrip("/")
-COMFY_OUTPUT_DIR = Path(r"C:\Ai\ComfyUI-Easy-Install-Windows\ComfyUI-Easy-Install\ComfyUI\output")
+COMFY_OUTPUT_DIR = Path(os.environ.get(
+    "COMFYUI_OUTPUT_DIR",
+    r"C:\Ai\ComfyUI-Easy-Install-Windows\ComfyUI-Easy-Install\ComfyUI\output",
+))
 ROOT = Path(__file__).resolve().parents[1]
 GPU_LOCK = ROOT / ".cache" / "locks" / "comfy-gpu.lock"
 

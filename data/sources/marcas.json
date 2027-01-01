@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T21:10:56.871Z",
+  "generatedAt": "2027-01-01T22:01:38.650Z",
   "brands": [
     {
       "brand": "Tesla",
@@ -3126,7 +3126,7 @@
       "slug": "bmw",
       "group": "compra-online",
       "sourceUrl": "https://www.bmw.pt/",
-      "updatedAt": "2026-12-27T14:01:36.256Z",
+      "updatedAt": "2027-01-01T21:59:40.959Z",
       "vehicles": [
         {
           "estimated": [
@@ -3404,7 +3404,7 @@
           },
           "source": "stagehand",
           "sourceUrl": "https://www.bmw.pt/pt/all-models/3-series/berlina/bmw-i3-berlina-dados-tecnicos.html/bmw-i3-50-xdrive-berlina.bmw",
-          "updatedAt": "2026-12-27T13:50:01.742Z",
+          "updatedAt": "2027-01-01T21:59:40.958Z",
           "astraMatch": {
             "method": "unmatched",
             "typeApprovalBase": null,
@@ -3670,7 +3670,7 @@
           },
           "source": "stagehand",
           "sourceUrl": "https://www.bmw.pt/pt/all-models/serie-7/berlina/bmw-i7-berlina-dados-tecnicos.html/bmw-i7-60-xdrive.bmw",
-          "updatedAt": "2026-12-27T13:51:26.071Z",
+          "updatedAt": "2027-01-01T21:59:40.959Z",
           "astraMatch": {
             "method": "unmatched",
             "typeApprovalBase": null,
@@ -16329,11 +16329,11 @@
           "key": "carros-c-hr-plus",
           "name": "C-HR+",
           "parent": "Toyota",
-          "overviewUrl": null,
+          "overviewUrl": "https://www.toyota.pt/carros/c-hr-plus",
           "specificationsUrl": null,
           "pages": [
             {
-              "role": "performance",
+              "role": "overview",
               "url": "https://www.toyota.pt/carros/c-hr-plus",
               "text": "Toyota C-HR+",
               "parent": "Toyota"

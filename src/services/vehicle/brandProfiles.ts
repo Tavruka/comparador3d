@@ -48,7 +48,6 @@ export const KIA_PROFILE: BrandProfile = {
     { canonical: 'picanto', aliases: ['picanto'], standvirtual: ['picanto'] },
     { canonical: 'stonic', aliases: ['stonic'], standvirtual: ['stonic'] },
     { canonical: 'xceed', aliases: ['xceed'], standvirtual: ['xceed'] },
-    { canonical: 'xceed-phev', aliases: ['xceed-phev'], standvirtual: ['xceed'], note: 'Variante PHEV; SV lista XCeed genérico.' },
     { canonical: 'k4', aliases: ['k4'], standvirtual: ['k4'] },
     { canonical: 'k4-sw', aliases: ['k4-sw', 'k4-sportswagon'], standvirtual: ['k4-sportswagon'] },
     { canonical: 'seltos', aliases: ['seltos'], standvirtual: ['seltos'] },
