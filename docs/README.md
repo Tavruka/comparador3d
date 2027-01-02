@@ -2,6 +2,7 @@
 
 ## Estado e regras
 
+- [Estado do branch `sol`](handoffs/handoff-sol.md) — trabalho concluído, cobertura e passos para retomar.
 - [`estado-dados.md`](estado-dados.md) — estado gerado do catálogo público (não editar à mão; regenerado por `npm run dados:validar`).
 - [`propriedade-dados.md`](propriedade-dados.md) — quem manda em cada campo / o que pode ser publicado.
 - [`curadoria-catalogo.md`](curadoria-catalogo.md) — curadoria, exclusões e overrides.
