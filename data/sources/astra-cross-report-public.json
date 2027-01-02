@@ -1,11 +1,11 @@
 {
   "summary": {
-    "generatedAt": "2026-12-31T11:15:01.373Z",
-    "totalCatalogIds": 170,
+    "generatedAt": "2027-01-02T17:55:03.591Z",
+    "totalCatalogIds": 213,
     "matchedTaAndVariant": 13,
     "matchedTaOnly": 1,
     "matchedNameFallback": 5,
-    "unmatched": 151,
+    "unmatched": 194,
     "tasStrictVariantMatched": 6,
     "rowsWithConflicts": 0,
     "totalConflicts": 0
@@ -785,7 +785,7 @@
           "lengthMm": 2558,
           "widthMm": 1400,
           "heightMm": 1400,
-          "wheelbaseMm": 1535
+          "wheelbaseMm": null
         }
       },
       "conflicts": [],
@@ -3945,7 +3945,7 @@
           "lengthMm": 4701,
           "widthMm": 1955,
           "heightMm": 1689,
-          "wheelbaseMm": 2821
+          "wheelbaseMm": null
         }
       },
       "conflicts": [],
@@ -4017,7 +4017,7 @@
           "lengthMm": 4522,
           "widthMm": 1841,
           "heightMm": 1614,
-          "wheelbaseMm": 2713
+          "wheelbaseMm": null
         }
       },
       "conflicts": [],
@@ -4109,6 +4109,1554 @@
       }
     },
     {
+      "id": "leapmotor-b03-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B03 PRO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4175,
+          "widthMm": 1790,
+          "heightMm": 1550,
+          "wheelbaseMm": 2605
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b03-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B03 PROMAX",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4175,
+          "widthMm": 1790,
+          "heightMm": 1550,
+          "wheelbaseMm": 2605
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b03x-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B03X PRO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4270,
+          "widthMm": 1810,
+          "heightMm": 1635,
+          "wheelbaseMm": 2605
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b03x-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B03X PROMAX",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4270,
+          "widthMm": 1810,
+          "heightMm": 1635,
+          "wheelbaseMm": 2605
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b05-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B05 PRO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1880,
+          "heightMm": 1520,
+          "wheelbaseMm": 2735
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b05-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B05 PROMAX",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1880,
+          "heightMm": 1520,
+          "wheelbaseMm": 2735
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b10-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B10 PRO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4515,
+          "widthMm": 1885,
+          "heightMm": 1655,
+          "wheelbaseMm": 2735
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b10-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B10 PROMAX",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4515,
+          "widthMm": 1885,
+          "heightMm": 1655,
+          "wheelbaseMm": 2735
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-b10-reev-hybrid",
+      "brand": "LEAPMOTOR",
+      "model": "B10 REEV HYBRID",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4515,
+          "widthMm": 1885,
+          "heightMm": 1655,
+          "wheelbaseMm": 2735
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-c10-pro",
+      "brand": "LEAPMOTOR",
+      "model": "C10 PRO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4739,
+          "widthMm": 1900,
+          "heightMm": 1680,
+          "wheelbaseMm": 2825
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-c10-promax",
+      "brand": "LEAPMOTOR",
+      "model": "C10 PROMAX",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4739,
+          "widthMm": 1900,
+          "heightMm": 1680,
+          "wheelbaseMm": 2825
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-c10-promax-awd",
+      "brand": "LEAPMOTOR",
+      "model": "C10 PROMAX AWD",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4739,
+          "widthMm": 1900,
+          "heightMm": 1680,
+          "wheelbaseMm": 2825
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-c10-reev-hybrid",
+      "brand": "LEAPMOTOR",
+      "model": "C10 REEV HYBRID",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4739,
+          "widthMm": 1900,
+          "heightMm": 1680,
+          "wheelbaseMm": 2825
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "leapmotor-t03",
+      "brand": "LEAPMOTOR",
+      "model": "T03",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 3620,
+          "widthMm": 1652,
+          "heightMm": 1577,
+          "wheelbaseMm": 2400
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "ford-explorer-ev-style-rwd-58",
+      "brand": "FORD",
+      "model": "EXPLORER EV STYLE 58 KWH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4468,
+          "widthMm": 1872,
+          "heightMm": 1632,
+          "wheelbaseMm": 2767
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "ford-mustang-mach-e-base-rwd-73",
+      "brand": "FORD",
+      "model": "MUSTANG MACH-E BASE 73 KWH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4713,
+          "widthMm": 1881,
+          "heightMm": 1624,
+          "wheelbaseMm": 2984
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "porsche-macan-gts-electric",
+      "brand": "PORSCHE",
+      "model": "MACAN GTS",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4784,
+          "widthMm": 1952,
+          "heightMm": 1613,
+          "wheelbaseMm": 2893
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-120",
+      "brand": "BMW",
+      "model": "120",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "hyundai-i20-comfort-6mt",
+      "brand": "HYUNDAI",
+      "model": "I20 COMFORT 1.0 T-GDI 6MT",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4065,
+          "widthMm": 1775,
+          "heightMm": 1450,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "hyundai-i20-premium-7dct",
+      "brand": "HYUNDAI",
+      "model": "I20 PREMIUM 1.0 T-GDI 7DCT",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4065,
+          "widthMm": 1775,
+          "heightMm": 1450,
+          "wheelbaseMm": 2580
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "hyundai-kauai-hev-premium",
+      "brand": "HYUNDAI",
+      "model": "KAUAI HÍBRIDO PREMIUM",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4350,
+          "widthMm": 1825,
+          "heightMm": 1585,
+          "wheelbaseMm": 2660
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "hyundai-kauai-hev-n-line",
+      "brand": "HYUNDAI",
+      "model": "KAUAI HÍBRIDO N LINE",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4385,
+          "widthMm": 1825,
+          "heightMm": 1585,
+          "wheelbaseMm": 2660
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "nissan-qashqai-e-power-205",
+      "brand": "NISSAN",
+      "model": "QASHQAI E-POWER 205",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4425,
+          "widthMm": 1835,
+          "heightMm": 1625,
+          "wheelbaseMm": 2665
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "renault-grand-kangoo-e-tech-eletrico",
+      "brand": "RENAULT",
+      "model": "GRAND KANGOO E-TECH ELÉTRICO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4910,
+          "widthMm": 1860,
+          "heightMm": 1815,
+          "wheelbaseMm": 3100
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "mercedes-benz-classe-a-180-d-hatchback",
+      "brand": "MERCEDES-BENZ",
+      "model": "CLASSE A LIMOUSINE COMPACTA A 180 D",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4428,
+          "widthMm": 1796,
+          "heightMm": 1423,
+          "wheelbaseMm": null
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "dongfeng-mage-phrev",
+      "brand": "DONGFENG",
+      "model": "MAGE PHREV",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4685,
+          "widthMm": 1900,
+          "heightMm": 1615,
+          "wheelbaseMm": 2775
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kgm-tivoli-k3-6mt",
+      "brand": "KGM",
+      "model": "TIVOLI K3 6MT",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4225,
+          "widthMm": 1810,
+          "heightMm": 1621,
+          "wheelbaseMm": 2600
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kgm-torres-k4-6mt",
+      "brand": "KGM",
+      "model": "TORRES K4 6MT",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4705,
+          "widthMm": 1890,
+          "heightMm": 1720,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kgm-torres-hev",
+      "brand": "KGM",
+      "model": "TORRES HEV",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4705,
+          "widthMm": 1890,
+          "heightMm": 1720,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kgm-torres-evx-k3",
+      "brand": "KGM",
+      "model": "TORRES EVX K3",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4715,
+          "widthMm": 1890,
+          "heightMm": 1725,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kgm-actyon-hev-k3",
+      "brand": "KGM",
+      "model": "ACTYON HEV K3",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4740,
+          "widthMm": 1910,
+          "heightMm": 1680,
+          "wheelbaseMm": 2680
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kgm-rexton-k5",
+      "brand": "KGM",
+      "model": "REXTON K5",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4850,
+          "widthMm": 1960,
+          "heightMm": 1825,
+          "wheelbaseMm": 2865
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volvo-ex30-p5-eletrico",
+      "brand": "VOLVO",
+      "model": "EX30 P5 ELÉTRICO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4233,
+          "widthMm": 1838,
+          "heightMm": 1550,
+          "wheelbaseMm": 2650
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volvo-ex40-p5-eletrico",
+      "brand": "VOLVO",
+      "model": "EX40 P5 ELÉTRICO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4440,
+          "widthMm": 1873,
+          "heightMm": 1647,
+          "wheelbaseMm": 2702
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volvo-ec40-p5-eletrico",
+      "brand": "VOLVO",
+      "model": "EC40 P5 ELÉTRICO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4440,
+          "widthMm": 1873,
+          "heightMm": 1591,
+          "wheelbaseMm": 2702
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volvo-ex60-p6-eletrico",
+      "brand": "VOLVO",
+      "model": "EX60 P6 ELÉTRICO",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4803,
+          "widthMm": 1908,
+          "heightMm": 1635,
+          "wheelbaseMm": 2970
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volvo-ex90-single-motor",
+      "brand": "VOLVO",
+      "model": "EX90 SINGLE MOTOR",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5037,
+          "widthMm": 1964,
+          "heightMm": 1744,
+          "wheelbaseMm": 2985
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volvo-es90-single-motor-extended-range",
+      "brand": "VOLVO",
+      "model": "ES90 SINGLE MOTOR EXTENDED RANGE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5000,
+          "widthMm": 1942,
+          "heightMm": 1549,
+          "wheelbaseMm": 3102
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-i5-m60-xdrive-berlina",
+      "brand": "BMW",
+      "model": "I5 M60 XDRIVE BERLINA",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5060,
+          "widthMm": 1900,
+          "heightMm": 1505,
+          "wheelbaseMm": 2995
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "peugeot-e-308-eletrico-156",
+      "brand": "PEUGEOT",
+      "model": "E-308 ELÉTRICO 156",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4360,
+          "widthMm": 1850,
+          "heightMm": 1460,
+          "wheelbaseMm": 2670
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "tesla-model-3-tracao-traseira",
+      "brand": "TESLA",
+      "model": "MODEL 3 TRAÇÃO TRASEIRA",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4720,
+          "widthMm": 1850,
+          "heightMm": 1440,
+          "wheelbaseMm": 2875
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "tesla-model-3-performance",
+      "brand": "TESLA",
+      "model": "MODEL 3 PERFORMANCE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4724,
+          "widthMm": 1850,
+          "heightMm": 1431,
+          "wheelbaseMm": 2875
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "bmw-x1-xdrive30e",
+      "brand": "BMW",
+      "model": "X1 XDRIVE30E",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1630,
+          "wheelbaseMm": 2692
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
       "id": "bmw-ix3-50-xdrive",
       "brand": "BMW",
       "model": "IX3 50 XDRIVE",
@@ -4145,15 +5693,15 @@
         "wltpCo2Gkm": null,
         "wltpElecWhKm": [
           152,
-          171
+          181
         ],
         "wltpElecRangeKm": [
-          717,
+          716,
           804
         ],
         "wltpElecRangeCityKm": [
           910,
-          1011
+          1025
         ],
         "euroLevel": "AX",
         "towingBrakedKg": 2000,

@@ -1,16 +1,16 @@
 # Estado da base de dados
 
-> Gerado automaticamente por `npm run dados:validar` em 2026-12-29T21:19:55.245Z.
+> Gerado automaticamente por `npm run dados:validar` em 2027-01-02T17:56:19.935Z.
 > Não editar à mão: alterar fontes/curadoria (`data/curation/catalog-overrides.json`) e voltar a correr `npm run dados:publicar` e `npm run dados:validar`.
 
 ## Catálogo público — `public/data/veiculos-abertos.json`
 
-- **170 carros** = 16 oficiais (`official.json`) + 89 crawler (`veiculos.json` com medidas reais) + 65 adições de curadoria.
+- **213 carros** = 16 oficiais (`official.json`) + 89 crawler (`veiculos.json` com medidas reais) + 108 adições de curadoria.
 - Público = catálogo local curado, sem `sourceUrl`, preços nem campos internos; intervalos WLTP ficam sem escalar. ASTRA/base aberta são selo de qualidade (`verification`, `astraMatch`, `dataConfidence`), não condição de publicação.
 - **36 exclusões** de curadoria: non_vehicle_page=19, invalid_name=6, duplicate_entry=4, unverified_dims=7.
 - **Preços: 0** (`priceEur: null` em todas as entradas).
 - Nomes de marca/modelo em MAIÚSCULAS, nomes de loja em PT; referências ASTRA apenas em `astraMatch`.
-- Confiança: high=4, medium=1, low=29, needs_review=0, unverified=136.
+- Confiança: high=13, medium=1, low=5, needs_review=0, unverified=194.
 - Candidatos crawler com medidas reais: 122; excluídos: 33; publicados: 89.
 
 ### Exclusões de curadoria
@@ -56,14 +56,10 @@
 
 ## Cruzamento ASTRA — `data/sources/astra-cross-report-public.json`
 
-- `ta_and_variant`: 4 · `ta_only`: 1 · `name_fallback`: 34 · `unmatched`: 131
-- `tasStrictVariantMatched`: 15 · linhas com conflitos: 4 (6 deltas).
-- O relatório usa o matcher automático **e** as referências manuais da curadoria (`override.astraMatch`, aplicadas quando `typeApprovalBase` + `matchedVariant` existem no eDatenblatt): `bmw-i7`, `bmw-ix3`, `cupra-leon`, `mini-aceman`, `mini-cooper-3-portas`, `mini-cooper-5-portas`, `mini-cooper-cabrio`, `mini-cooper-eletrico`, `toyota-bz4x`.
-- Linhas com conflitos:
-  - `cupra-formentor`: heightMm +17 mm (astra_vs_official)
-  - `mazda-6e`: lengthMm -71 mm (astra_vs_official); widthMm +45 mm (astra_vs_official); heightMm +135 mm (astra_vs_official)
-  - `renault-megane-e-tech`: heightMm -22 mm (astra_vs_official)
-  - `renault-scenic-e-tech`: widthMm -44 mm (astra_vs_official)
+- `ta_and_variant`: 13 · `ta_only`: 1 · `name_fallback`: 5 · `unmatched`: 194
+- `tasStrictVariantMatched`: 6 · linhas com conflitos: 0 (0 deltas).
+- O relatório usa o matcher automático **e** as referências manuais da curadoria (`override.astraMatch`, aplicadas quando `typeApprovalBase` + `matchedVariant` existem no eDatenblatt): `bmw-i7`, `bmw-ix3`, `bmw-ix3-50-xdrive`, `cupra-leon`, `mini-aceman`, `mini-cooper-3-portas`, `mini-cooper-5-portas`, `mini-cooper-cabrio`, `mini-cooper-eletrico`, `toyota-bz4x`.
+- Linhas com conflitos: nenhuma.
 - Regras: ASTRA eDatenblatt (1 mm) aplicada aos oficiais com `ta_and_variant` (intervalos mantêm o valor se dentro); `ta_only`/`name_fallback` não alteram dimensões; tolerâncias de alerta ASTRA vs RDW > 10 mm e ASTRA vs oficial > 15 mm.
 
 ## Confiança dos dados (`dataConfidence`)
@@ -74,7 +70,7 @@
 - `needs_review`: conflitos > 0.
 - `unverified`: sem correspondência ASTRA.
 
-Distribuição: high=4, medium=1, low=29, needs_review=0, unverified=136.
+Distribuição: high=13, medium=1, low=5, needs_review=0, unverified=194.
 
 ## RDW (interno — nunca exposto na UI)
 
@@ -85,7 +81,7 @@ Distribuição: high=4, medium=1, low=29, needs_review=0, unverified=136.
 ## Crawler em bruto — `data/sources/veiculos.json` + `data/sources/validation-report.json`
 
 - Total: 817 entradas; `junkCandidate` marcados: 65.
-- Validação automática: junkName=103, defaultDims=611, dupIds=0, dupName=0, badDims=11, missingBrand=0, badYear=0, inconsistent=1.
+- Validação automática: junkName=103, defaultDims=0, dupIds=0, dupName=0, badDims=8, missingBrand=0, badYear=0, inconsistent=1.
 - `veiculos.json` é lido em só-leitura pelo publicador; correções manuais vivem na curadoria.
 
 ## Curadoria — overrides ativos
@@ -96,7 +92,7 @@ Distribuição: high=4, medium=1, low=29, needs_review=0, unverified=136.
 - `smart-3` [high] — fields: powerHp, bootLitres, co2Gkm, powerNote, batteryKwh · astraNote: Dims batem com ASTRA #3 (e1*2018/858*00349). (Página oficial SMART PT (#3 especificações) + ASTRA eDatenblatt (e1*2018/858*00349))
 - `smart-5` [high] — fields: powerHp, bootLitres, co2Gkm, powerNote, batteryKwh · astraNote: Dims batem com ASTRA #5 (e1*2018/858*00532). (Página oficial SMART PT (#5 especificações) + ASTRA eDatenblatt (e1*2018/858*00532))
 - `bmw-xm` [high] — fields: version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm · astraNote: Dims iguais para XM/XM 50e/XM Label; a ficha oficial selecionada é o Label 748 cv. (Página oficial BMW PT (XM Label) + ASTRA eDatenblatt (e1*2007/46*2066, variante 31CS))
-- `toyota-bz4x` [high] — fields: versionNote, torqueNm, co2Gkm · astraMatch manual (name_fallback — non-Touring; catalog dims match 4690mm) (ASTRA eDatenblatt (e6*2018/858*00144, variante XEAM10(W)) + ficha Toyota PT (bZ4X Exclusive especificações))
+- `toyota-bz4x` [high] — fields: versionNote, torqueNm, co2Gkm · astraMatch manual (ta_and_variant — XEAM11(W) (124,4–167 kW; diagnóstico de variantes 169,1 cv) é a variante do bZ4X de 167 cv; XEAM10(W) tem 150 kW/204 cv. TAS não tem XEAM11(W); bZ4X Touring é outra TA (e6*2018/858*00388).) (ASTRA eDatenblatt (e6*2018/858*00144, variante XEAM11(W)) + ficha Toyota PT (bZ4X Exclusive especificações))
 - `toyota-gr-yaris` [medium] — fields: torqueNm, co2Gkm · astraNote: Dims batem com ASTRA GR YARIS (e6*2007/46*0454). (ASTRA eDatenblatt (e6*2007/46*0454, variante GXPA16(G)) + ficha Toyota PT (GR Yaris especificações))
 - `toyota-proace-city` [medium] — fields: bodyStyle · astraNote: Mesma família ASTRA que City Verso (4403/2785 L1). Confirmar se City vs City Verso. (Página oficial Toyota PT (Proace City) + cache local)
 - `toyota-proace-city-verso` [medium] — fields: bodyStyle · astraNote: L1 4403/2785 confirmado. Existe versão longa 4753/2975; elétrica vs combustão por confirmar. (Página oficial Toyota PT (Proace City Verso) + cache local)
@@ -167,7 +163,7 @@ Distribuição: high=4, medium=1, low=29, needs_review=0, unverified=136.
 - `bmw-x2` [high] — fields: version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm (Página oficial BMW PT (X2 sDrive20i))
 - `bmw-5-series-touring` [high] — fields: fuelType, version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm (Página oficial BMW PT (520d Touring))
 - `bmw-2-series-gran-coupe` [high] — fields: version, weightKg, maxPermissibleKg, bootLitres, torqueNm, co2Gkm (Página oficial BMW PT (220 Gran Coupé))
-- `bmw-ix3-50-xdrive` [medium] — fields: co2Gkm (Página oficial BMW PT (iX3 dados técnicos, aviso iX3 50 xDrive))
+- `bmw-ix3-50-xdrive` [high] — fields: co2Gkm · astraMatch manual (ta_and_variant — iX3 50 xDrive 345 kW/469 cv (31HR), 4782×1895×1635 mm, entre-eixos 2897 mm, tara 2360 kg, peso bruto 2825 kg; TAS sem variante 31HR. 11HR é o iX3 40 (235 kW/320 cv). Diagnóstico de variantes confirma 31HR (16 grupos, 469,1 cv).) (Página oficial BMW PT (iX3 dados técnicos, aviso iX3 50 xDrive) + ASTRA eDatenblatt (e1*2018/858*00579, variante 31HR))
 - `toyota-yaris` [high] — fields: co2Gkm, weightKg, maxPermissibleKg, versionNote (Página oficial Toyota PT (Yaris especificações))
 - `toyota-yaris-cross` [high] — fields: bootLitres, co2Gkm (Página oficial Toyota PT (Yaris Cross especificações))
 - `toyota-c-hr` [high] — fields: bootLitres, co2Gkm, weightKg, maxPermissibleKg, versionNote (Página oficial Toyota PT (C-HR especificações))
@@ -206,19 +202,21 @@ Distribuição: high=4, medium=1, low=29, needs_review=0, unverified=136.
 - Medidas repetidas em 7 entradas (5060/1900/1515/2995): bmw-i5, bmw-serie-5-berlina-phev, bmw-serie-5-berlina, bmw-i5-touring, bmw-i5-touring-m60-xdrive, bmw-5-series-touring-phev, bmw-5-series-touring
 - Medidas repetidas em 6 entradas (4695/1895/1899/2995): kia-pv5-cargo-l2h1-medium-range, kia-pv5-cargo-l2h1-long-range, kia-pv5-passenger-l2h1-medium-range, kia-pv5-passenger-passenger-5l, kia-pv5-passenger-passenger-7l-long-range, kia-pv5-passenger-passenger-wav
 - Medidas repetidas em 4 entradas (4060/1800/1575/2565): kia-ev2-urban, kia-ev2-dynamic, kia-ev2-drive-42-2-kwh, kia-ev2-drive-61-kwh
+- Medidas repetidas em 4 entradas (4739/1900/1680/2825): leapmotor-c10-pro, leapmotor-c10-promax, leapmotor-c10-promax-awd, leapmotor-c10-reev-hybrid
 - Medidas repetidas em 3 entradas (4165/1760/1500/2580): kia-stonic-active-6-mt-fwd, kia-stonic-drive-6-mt-fwd, kia-stonic-drive-7-dct-fwd
 - Medidas repetidas em 3 entradas (4165/1760/1520/2580): kia-stonic-active-7-dct-fwd, kia-stonic-tech-6-mt-fwd, kia-stonic-tech-7-dct-fwd
 - Medidas repetidas em 3 entradas (4400/1830/1490/2675): ds-automobiles-hybrid, ds-automobiles-descubra, ds-n4-plug-in-hybrid
 - Medidas repetidas em 3 entradas (4430/1860/1485/2820): kia-ev4-drive, kia-ev4-tech, kia-ev4-gt-line
+- Medidas repetidas em 3 entradas (4515/1885/1655/2735): leapmotor-b10-pro, leapmotor-b10-promax, leapmotor-b10-reev-hybrid
 - Medidas repetidas em 3 entradas (4540/1865/1650/2680): kia-sportage-drive, kia-sportage-hev-drive, kia-sportage-phev-tech
 - Medidas repetidas em 3 entradas (4755/1920/1660/2865): bmw-x3-phev, bmw-x3, bmw-x3-m50
-- 136 entradas sem correspondência ASTRA (dataConfidence=unverified)
-- 29 entradas com correspondência ASTRA fraca (dataConfidence=low)
-- 165 entradas com ano estimado
+- 194 entradas sem correspondência ASTRA (dataConfidence=unverified)
+- 5 entradas com correspondência ASTRA fraca (dataConfidence=low)
+- 201 entradas com ano estimado
 - 86 entradas com fuelType estimado
 - RDW vs catálogo: toyota-yaris.lengthMm Δ -20 mm (catálogo 3940, RDW 3960)
 - RDW vs catálogo: cupra-formentor.heightMm Δ -20 mm (catálogo 1520, RDW 1540)
-- Especificações em falta (null): powerHp=13, weightKg=53, rangeWltpKm=118, consumptionValue=111, emptyKg=156, maxPermissibleKg=48, doors=144, seats=96, topSpeedKmh=87, torqueNm=20, batteryKwh=99, bootLitres=33, accel0to100S=112, co2Gkm=8
+- Especificações em falta (null): powerHp=15, weightKg=69, rangeWltpKm=143, consumptionValue=125, emptyKg=196, maxPermissibleKg=70, doors=180, seats=124, topSpeedKmh=90, torqueNm=27, batteryKwh=110, bootLitres=48, accel0to100S=122, co2Gkm=13
 
 ## Pendências conhecidas (P1/P2)
 

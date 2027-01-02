@@ -4,20 +4,20 @@ Guia operacional para cruzar os dados oficiais suíços de homologação (**ASTR
 
 ---
 
-## 1. O que já está pronto localmente (gitignored)
+## 1. Fontes locais
 
-Em `.cache/astra/`:
-- `eDatenblatt.csv` (858,5 MB, atualizado `2026-12-08`) — formato tipo eCOC, 257 colunas, **sem BOM**.
-- `TAS_Automobil.csv` (338,8 MB, atualizado `2026-12-02`) — 170 colunas, **BOM UTF-8**, campos multilinha entre aspas.
-- `TAS_Emission.csv` (88,3 MB, atualizado `2026-12-02`) — 92 colunas, **BOM UTF-8**.
-- `Testdatensatz_eDatenblatt_mit_Beschreibung.xlsx`, `TypeApproval_Schema.xlsx`, `govServices_TypeApproval_Schema.json`, `manifest.json`.
-- `docs/`: `Dokumentation_TARGA_Daten_f.pdf`, `Dokumentation_TARGA_Daten_de.pdf`, `Newsletter_Fahrzeugdaten_2026-3_E-20261008.pdf`.
+Guarda os três CSV oficiais em `.cache/astra/`. A publicação de 2 de janeiro
+de 2027 usou estas edições:
 
-Em `.cache/astra/prepared/` (gerado por `server/prepareAstra.mjs`, **0 linhas ignoradas**, sem VIN nem moradas):
-- `edatenblatt-m1.json` (3,7 MB) — 608 744 linhas `M1`/`M1G` agrupadas em **3 724 variantes** / 577 `typeApprovalBase`.
-- `tas-m1-active.json` (37,8 MB) — 128 672 `M1`/`M1G` ativos (+ join com `TAS_Emission.csv`) agrupados em **33 455 variantes** / 2 868 `typeApprovalBase`.
-- `rdw-cross-preview.json` (17 KB) — pré-visualização só-leitura contra `data/sources/rdw.json` (16/16 correspondidos no `eDatenblatt`, 15/16 com `variant` exata).
-- `stats.json`.
+- `eDatenblatt.csv`, de 29 de dezembro de 2026.
+  [Índice eDatenblatt](https://opendata.astra.admin.ch/ivzod/3000-eDatenblatt/)
+- `TAS_Automobil.csv` e `TAS_Emission.csv`, de 30 de dezembro de 2026.
+  [Índice TAS](https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/)
+
+`node server/prepareAstra.mjs` gera `edatenblatt-m1.json`,
+`tas-m1-active.json` e `stats.json` em `.cache/astra/prepared/`. Na edição
+acima foram preparadas 3 803 variantes eDatenblatt e 33 476 TAS, com zero
+linhas ignoradas. Os agregados excluem VIN e moradas e ficam na cache local.
 
 ---
 

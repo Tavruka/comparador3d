@@ -111,6 +111,12 @@
   },
   {
     "brand": "Ford",
+    "name": "Explorer EV Style 58 kWh",
+    "url": "https://www.ford.pt/passageiros/explorer-eletrico",
+    "variant": true
+  },
+  {
+    "brand": "Ford",
     "name": "Kuga",
     "url": "https://www.ford.pt/passageiros/kuga"
   },
@@ -123,6 +129,12 @@
     "brand": "Ford",
     "name": "Mustang Mach-E",
     "url": "https://www.ford.pt/passageiros/mustang-mach-e-suv-eletrico"
+  },
+  {
+    "brand": "Ford",
+    "name": "Mustang Mach-E Base 73 kWh",
+    "url": "https://www.ford.pt/passageiros/mustang-mach-e-suv-eletrico",
+    "variant": true
   },
   {
     "brand": "Ford",
@@ -370,8 +382,32 @@
   },
   {
     "brand": "Leapmotor",
+    "name": "B03 Pro",
+    "url": "https://www.leapmotor.net/docs/default-source/b03-documents/leapmotor_b03-_brochure_international.pdf?sfvrsn=7e1d7f93_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B03 ProMax",
+    "url": "https://www.leapmotor.net/docs/default-source/b03-documents/leapmotor_b03-_brochure_international.pdf?sfvrsn=7e1d7f93_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
     "name": "B03X",
     "url": "https://www.leapmotor.net/pt-pt/modelos/b03x"
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B03X Pro",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-b03x/1784288194509pt_leapmotorbrochureb03x.pdf?sfvrsn=c4ff119b_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B03X ProMax",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-b03x/1784288194509pt_leapmotorbrochureb03x.pdf?sfvrsn=c4ff119b_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
   },
   {
     "brand": "Leapmotor",
@@ -380,13 +416,37 @@
   },
   {
     "brand": "Leapmotor",
+    "name": "B05 Pro",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-b05/1777539919491leapmotor_brochure_b05pt.pdf?sfvrsn=4739345f_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B05 ProMax",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-b05/1777539919491leapmotor_brochure_b05pt.pdf?sfvrsn=4739345f_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
     "name": "B10",
     "url": "https://www.leapmotor.net/pt-pt/modelos/b10"
   },
   {
     "brand": "Leapmotor",
+    "name": "B10 Pro",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documento-b10/5750-25_leapmotor_brochure_b10ptv3.pdf?sfvrsn=7b8c2ed7_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B10 ProMax",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documento-b10/5750-25_leapmotor_brochure_b10ptv3.pdf?sfvrsn=7b8c2ed7_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
     "name": "B10 REEV HYBRID",
-    "url": "https://www.leapmotor.net/pt-pt/modelos/b10-hybrid",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-b10-reev-hybrid/5750-25_leapmotor_brochure_b10ptv3.pdf?sfvrsn=c876f6dd_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
     "variant": true
   },
   {
@@ -402,14 +462,32 @@
   },
   {
     "brand": "Leapmotor",
+    "name": "C10 Pro",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-c10/5750-25_leapmotor_brochure_c10ptv3.pdf?sfvrsn=23f68cac_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "C10 ProMax",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-c10/5750-25_leapmotor_brochure_c10ptv3.pdf?sfvrsn=23f68cac_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "C10 ProMax AWD",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-c10/5750-25_leapmotor_brochure_c10ptv3.pdf?sfvrsn=23f68cac_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
     "name": "C10 REEV HYBRID",
-    "url": "https://www.leapmotor.net/pt-pt/modelos/c10-hybrid",
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-c10-reev-hybrid/5750-25_leapmotor_brochure_c10ptv3.pdf?sfvrsn=c34654f5_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40",
     "variant": true
   },
   {
     "brand": "Leapmotor",
     "name": "T03",
-    "url": "https://www.leapmotor.net/pt-pt/modelos/t03"
+    "url": "https://www.leapmotor.net/docs/lpmiwebsiteptptlibraries/documentos-t03/5750-25_leapmotor_brochure_t03ptv3.pdf?sfvrsn=7eab5210_1&sf_site_temp=true&sf_site=27fef130-3c3a-41a4-b257-f89f1b05df40"
   },
   {
     "brand": "Lexus",

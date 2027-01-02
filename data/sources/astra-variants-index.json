@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T11:15:01.373Z",
-  "total": 170,
+  "generatedAt": "2027-01-02T17:55:03.591Z",
+  "total": 213,
   "items": [
     {
       "catalogId": "bmw-ix3",
@@ -597,7 +597,7 @@
         "heightMm": 1500,
         "wheelbaseMm": 2560
       },
-      "edCount": 8,
+      "edCount": 9,
       "tasCount": 80,
       "edVariants": [
         {
@@ -704,6 +704,18 @@
           "heightMm": 1455,
           "wheelbaseMm": 2560,
           "seats": 4
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "TOYOTA",
+          "commercialName": "YARIS",
+          "typeApprovalBase": "e6*2007/46*0344",
+          "variant": "KSP13(MH)",
+          "lengthMm": 3945,
+          "widthMm": 1695,
+          "heightMm": 1510,
+          "wheelbaseMm": 2510,
+          "seats": 5
         },
         {
           "source": "eDatenblatt",
@@ -3194,7 +3206,7 @@
         "lengthMm": 2558,
         "widthMm": 1400,
         "heightMm": 1400,
-        "wheelbaseMm": 1535
+        "wheelbaseMm": null
       },
       "edCount": 0,
       "tasCount": 0,
@@ -4498,9 +4510,22 @@
         "heightMm": 1595,
         "wheelbaseMm": 2897
       },
-      "edCount": 0,
+      "edCount": 1,
       "tasCount": 0,
-      "edVariants": [],
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "BMW",
+          "commercialName": "iX4 50 xDrive",
+          "typeApprovalBase": "e1*2018/858*00579",
+          "variant": "21HU",
+          "lengthMm": 4782,
+          "widthMm": 1895,
+          "heightMm": 1595,
+          "wheelbaseMm": 2897,
+          "seats": 5
+        }
+      ],
       "tasVariants": []
     },
     {
@@ -4648,6 +4673,18 @@
         {
           "source": "eDatenblatt",
           "make": "BMW",
+          "commercialName": "X5 40 xDrive",
+          "typeApprovalBase": "e1*2018/858*00667",
+          "variant": "61JF",
+          "lengthMm": 4994,
+          "widthMm": 2000,
+          "heightMm": 1751,
+          "wheelbaseMm": 3035,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "BMW",
           "commercialName": "X5 xDrive40i",
           "typeApprovalBase": "e1*2007/46*1918",
           "variant": "CR61",
@@ -4666,18 +4703,6 @@
           "commercialName": "X5 40d xDrive",
           "typeApprovalBase": "e1*2018/858*00667",
           "variant": "81HV",
-          "lengthMm": 4994,
-          "widthMm": 2000,
-          "heightMm": 1751,
-          "wheelbaseMm": 3035,
-          "seats": 5
-        },
-        {
-          "source": "eDatenblatt",
-          "make": "BMW",
-          "commercialName": "X5 40 xDrive",
-          "typeApprovalBase": "e1*2018/858*00667",
-          "variant": "61JF",
           "lengthMm": 4994,
           "widthMm": 2000,
           "heightMm": 1751,
@@ -15649,7 +15674,10 @@
           "variant": "11HP",
           "lengthMm": 4445,
           "widthMm": 1843,
-          "heightMm": 1635,
+          "heightMm": [
+            1635,
+            1654
+          ],
           "wheelbaseMm": 2692,
           "seats": 5
         },
@@ -16284,7 +16312,10 @@
           "variant": "11HP",
           "lengthMm": 4445,
           "widthMm": 1843,
-          "heightMm": 1635,
+          "heightMm": [
+            1635,
+            1654
+          ],
           "wheelbaseMm": 2692,
           "seats": 5
         },
@@ -16810,7 +16841,7 @@
         "lengthMm": 4701,
         "widthMm": 1955,
         "heightMm": 1689,
-        "wheelbaseMm": 2821
+        "wheelbaseMm": null
       },
       "edCount": 2,
       "tasCount": 0,
@@ -16878,7 +16909,7 @@
         "lengthMm": 4522,
         "widthMm": 1841,
         "heightMm": 1614,
-        "wheelbaseMm": 2713
+        "wheelbaseMm": null
       },
       "edCount": 0,
       "tasCount": 0,
@@ -16914,6 +16945,837 @@
       "tasCount": 0,
       "edVariants": [],
       "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b03-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B03 PRO",
+      "catalogDims": {
+        "lengthMm": 4175,
+        "widthMm": 1790,
+        "heightMm": 1550,
+        "wheelbaseMm": 2605
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b03-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B03 PROMAX",
+      "catalogDims": {
+        "lengthMm": 4175,
+        "widthMm": 1790,
+        "heightMm": 1550,
+        "wheelbaseMm": 2605
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b03x-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B03X PRO",
+      "catalogDims": {
+        "lengthMm": 4270,
+        "widthMm": 1810,
+        "heightMm": 1635,
+        "wheelbaseMm": 2605
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b03x-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B03X PROMAX",
+      "catalogDims": {
+        "lengthMm": 4270,
+        "widthMm": 1810,
+        "heightMm": 1635,
+        "wheelbaseMm": 2605
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b05-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B05 PRO",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1880,
+        "heightMm": 1520,
+        "wheelbaseMm": 2735
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b05-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B05 PROMAX",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1880,
+        "heightMm": 1520,
+        "wheelbaseMm": 2735
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b10-pro",
+      "brand": "LEAPMOTOR",
+      "model": "B10 PRO",
+      "catalogDims": {
+        "lengthMm": 4515,
+        "widthMm": 1885,
+        "heightMm": 1655,
+        "wheelbaseMm": 2735
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b10-promax",
+      "brand": "LEAPMOTOR",
+      "model": "B10 PROMAX",
+      "catalogDims": {
+        "lengthMm": 4515,
+        "widthMm": 1885,
+        "heightMm": 1655,
+        "wheelbaseMm": 2735
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-b10-reev-hybrid",
+      "brand": "LEAPMOTOR",
+      "model": "B10 REEV HYBRID",
+      "catalogDims": {
+        "lengthMm": 4515,
+        "widthMm": 1885,
+        "heightMm": 1655,
+        "wheelbaseMm": 2735
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-c10-pro",
+      "brand": "LEAPMOTOR",
+      "model": "C10 PRO",
+      "catalogDims": {
+        "lengthMm": 4739,
+        "widthMm": 1900,
+        "heightMm": 1680,
+        "wheelbaseMm": 2825
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-c10-promax",
+      "brand": "LEAPMOTOR",
+      "model": "C10 PROMAX",
+      "catalogDims": {
+        "lengthMm": 4739,
+        "widthMm": 1900,
+        "heightMm": 1680,
+        "wheelbaseMm": 2825
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-c10-promax-awd",
+      "brand": "LEAPMOTOR",
+      "model": "C10 PROMAX AWD",
+      "catalogDims": {
+        "lengthMm": 4739,
+        "widthMm": 1900,
+        "heightMm": 1680,
+        "wheelbaseMm": 2825
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-c10-reev-hybrid",
+      "brand": "LEAPMOTOR",
+      "model": "C10 REEV HYBRID",
+      "catalogDims": {
+        "lengthMm": 4739,
+        "widthMm": 1900,
+        "heightMm": 1680,
+        "wheelbaseMm": 2825
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "leapmotor-t03",
+      "brand": "LEAPMOTOR",
+      "model": "T03",
+      "catalogDims": {
+        "lengthMm": 3620,
+        "widthMm": 1652,
+        "heightMm": 1577,
+        "wheelbaseMm": 2400
+      },
+      "edCount": 1,
+      "tasCount": 1,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "LEAPMOTOR",
+          "commercialName": "T03",
+          "typeApprovalBase": "e13*2018/858*00811",
+          "variant": "0010",
+          "lengthMm": 3620,
+          "widthMm": 1652,
+          "heightMm": 1577,
+          "wheelbaseMm": 2400,
+          "seats": 4
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "LEAPMOTOR",
+          "commercialName": "T03",
+          "typeApprovalBase": "e13*2018/858*00811",
+          "variant": "0010",
+          "lengthMm": 3620,
+          "widthMm": 1652,
+          "heightMm": 1577,
+          "wheelbaseMm": 2400,
+          "seats": 4,
+          "powerKw": 70,
+          "torqueNm": 158,
+          "topSpeedKmh": 130,
+          "wltpElecRangeKm": [
+            265,
+            275
+          ]
+        }
+      ]
+    },
+    {
+      "catalogId": "ford-explorer-ev-style-rwd-58",
+      "brand": "FORD",
+      "model": "EXPLORER EV STYLE 58 KWH",
+      "catalogDims": {
+        "lengthMm": 4468,
+        "widthMm": 1872,
+        "heightMm": 1632,
+        "wheelbaseMm": 2767
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "ford-mustang-mach-e-base-rwd-73",
+      "brand": "FORD",
+      "model": "MUSTANG MACH-E BASE 73 KWH",
+      "catalogDims": {
+        "lengthMm": 4713,
+        "widthMm": 1881,
+        "heightMm": 1624,
+        "wheelbaseMm": 2984
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "porsche-macan-gts-electric",
+      "brand": "PORSCHE",
+      "model": "MACAN GTS",
+      "catalogDims": {
+        "lengthMm": 4784,
+        "widthMm": 1952,
+        "heightMm": 1613,
+        "wheelbaseMm": 2893
+      },
+      "edCount": 3,
+      "tasCount": 3,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "Porsche",
+          "commercialName": "Macan GTS",
+          "typeApprovalBase": "e13*2007/46*1165",
+          "variant": "JV22",
+          "lengthMm": 4726,
+          "widthMm": 1927,
+          "heightMm": 1596,
+          "wheelbaseMm": 2807,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "Porsche",
+          "commercialName": "Macan GTS",
+          "typeApprovalBase": "e13*2018/858*00462",
+          "variant": "HD22",
+          "lengthMm": 4784,
+          "widthMm": 1952,
+          "heightMm": 1593,
+          "wheelbaseMm": 2893,
+          "seats": 5
+        },
+        {
+          "source": "eDatenblatt",
+          "make": "Porsche",
+          "commercialName": "Macan GTS",
+          "typeApprovalBase": "e13*2007/46*1165",
+          "variant": "JS22",
+          "lengthMm": 4686,
+          "widthMm": 1923,
+          "heightMm": 1579,
+          "wheelbaseMm": 2807,
+          "seats": 5
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "PORSCHE",
+          "commercialName": "Macan GTS",
+          "typeApprovalBase": "e13*2007/46*1165",
+          "variant": "JI22",
+          "lengthMm": [
+            4692,
+            4699
+          ],
+          "widthMm": [
+            1923,
+            1947
+          ],
+          "heightMm": [
+            1599,
+            1645
+          ],
+          "wheelbaseMm": 2807,
+          "seats": 5,
+          "powerKw": 265,
+          "torqueNm": 500,
+          "topSpeedKmh": 256,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "PORSCHE",
+          "commercialName": "Macan GTS",
+          "typeApprovalBase": "e13*2007/46*1165",
+          "variant": "JS22",
+          "lengthMm": 4686,
+          "widthMm": [
+            1923,
+            1947
+          ],
+          "heightMm": [
+            1579,
+            1645
+          ],
+          "wheelbaseMm": 2807,
+          "seats": 5,
+          "powerKw": 280,
+          "torqueNm": 520,
+          "topSpeedKmh": 261,
+          "wltpElecRangeKm": null
+        },
+        {
+          "source": "TAS",
+          "make": "PORSCHE",
+          "commercialName": "Macan GTS",
+          "typeApprovalBase": "e13*2007/46*1165",
+          "variant": "JV22",
+          "lengthMm": 4726,
+          "widthMm": [
+            1927,
+            1943
+          ],
+          "heightMm": [
+            1596,
+            1612
+          ],
+          "wheelbaseMm": 2807,
+          "seats": 5,
+          "powerKw": 324,
+          "torqueNm": 550,
+          "topSpeedKmh": 272,
+          "wltpElecRangeKm": null
+        }
+      ]
+    },
+    {
+      "catalogId": "bmw-120",
+      "brand": "BMW",
+      "model": "120",
+      "catalogDims": {
+        "lengthMm": 4361,
+        "widthMm": 1800,
+        "heightMm": 1459,
+        "wheelbaseMm": 2670
+      },
+      "edCount": 1,
+      "tasCount": 0,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "BMW",
+          "commercialName": "120",
+          "typeApprovalBase": "e1*2018/858*00397",
+          "variant": "81GE",
+          "lengthMm": 4361,
+          "widthMm": 1800,
+          "heightMm": 1459,
+          "wheelbaseMm": 2670,
+          "seats": 5
+        }
+      ],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "hyundai-i20-comfort-6mt",
+      "brand": "HYUNDAI",
+      "model": "I20 COMFORT 1.0 T-GDI 6MT",
+      "catalogDims": {
+        "lengthMm": 4065,
+        "widthMm": 1775,
+        "heightMm": 1450,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "hyundai-i20-premium-7dct",
+      "brand": "HYUNDAI",
+      "model": "I20 PREMIUM 1.0 T-GDI 7DCT",
+      "catalogDims": {
+        "lengthMm": 4065,
+        "widthMm": 1775,
+        "heightMm": 1450,
+        "wheelbaseMm": 2580
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "hyundai-kauai-hev-premium",
+      "brand": "HYUNDAI",
+      "model": "KAUAI HÍBRIDO PREMIUM",
+      "catalogDims": {
+        "lengthMm": 4350,
+        "widthMm": 1825,
+        "heightMm": 1585,
+        "wheelbaseMm": 2660
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "hyundai-kauai-hev-n-line",
+      "brand": "HYUNDAI",
+      "model": "KAUAI HÍBRIDO N LINE",
+      "catalogDims": {
+        "lengthMm": 4385,
+        "widthMm": 1825,
+        "heightMm": 1585,
+        "wheelbaseMm": 2660
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "nissan-qashqai-e-power-205",
+      "brand": "NISSAN",
+      "model": "QASHQAI E-POWER 205",
+      "catalogDims": {
+        "lengthMm": 4425,
+        "widthMm": 1835,
+        "heightMm": 1625,
+        "wheelbaseMm": 2665
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "renault-grand-kangoo-e-tech-eletrico",
+      "brand": "RENAULT",
+      "model": "GRAND KANGOO E-TECH ELÉTRICO",
+      "catalogDims": {
+        "lengthMm": 4910,
+        "widthMm": 1860,
+        "heightMm": 1815,
+        "wheelbaseMm": 3100
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "mercedes-benz-classe-a-180-d-hatchback",
+      "brand": "MERCEDES-BENZ",
+      "model": "CLASSE A LIMOUSINE COMPACTA A 180 D",
+      "catalogDims": {
+        "lengthMm": 4428,
+        "widthMm": 1796,
+        "heightMm": 1423,
+        "wheelbaseMm": null
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "dongfeng-mage-phrev",
+      "brand": "DONGFENG",
+      "model": "MAGE PHREV",
+      "catalogDims": {
+        "lengthMm": 4685,
+        "widthMm": 1900,
+        "heightMm": 1615,
+        "wheelbaseMm": 2775
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kgm-tivoli-k3-6mt",
+      "brand": "KGM",
+      "model": "TIVOLI K3 6MT",
+      "catalogDims": {
+        "lengthMm": 4225,
+        "widthMm": 1810,
+        "heightMm": 1621,
+        "wheelbaseMm": 2600
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kgm-torres-k4-6mt",
+      "brand": "KGM",
+      "model": "TORRES K4 6MT",
+      "catalogDims": {
+        "lengthMm": 4705,
+        "widthMm": 1890,
+        "heightMm": 1720,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kgm-torres-hev",
+      "brand": "KGM",
+      "model": "TORRES HEV",
+      "catalogDims": {
+        "lengthMm": 4705,
+        "widthMm": 1890,
+        "heightMm": 1720,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kgm-torres-evx-k3",
+      "brand": "KGM",
+      "model": "TORRES EVX K3",
+      "catalogDims": {
+        "lengthMm": 4715,
+        "widthMm": 1890,
+        "heightMm": 1725,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kgm-actyon-hev-k3",
+      "brand": "KGM",
+      "model": "ACTYON HEV K3",
+      "catalogDims": {
+        "lengthMm": 4740,
+        "widthMm": 1910,
+        "heightMm": 1680,
+        "wheelbaseMm": 2680
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kgm-rexton-k5",
+      "brand": "KGM",
+      "model": "REXTON K5",
+      "catalogDims": {
+        "lengthMm": 4850,
+        "widthMm": 1960,
+        "heightMm": 1825,
+        "wheelbaseMm": 2865
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volvo-ex30-p5-eletrico",
+      "brand": "VOLVO",
+      "model": "EX30 P5 ELÉTRICO",
+      "catalogDims": {
+        "lengthMm": 4233,
+        "widthMm": 1838,
+        "heightMm": 1550,
+        "wheelbaseMm": 2650
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volvo-ex40-p5-eletrico",
+      "brand": "VOLVO",
+      "model": "EX40 P5 ELÉTRICO",
+      "catalogDims": {
+        "lengthMm": 4440,
+        "widthMm": 1873,
+        "heightMm": 1647,
+        "wheelbaseMm": 2702
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volvo-ec40-p5-eletrico",
+      "brand": "VOLVO",
+      "model": "EC40 P5 ELÉTRICO",
+      "catalogDims": {
+        "lengthMm": 4440,
+        "widthMm": 1873,
+        "heightMm": 1591,
+        "wheelbaseMm": 2702
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volvo-ex60-p6-eletrico",
+      "brand": "VOLVO",
+      "model": "EX60 P6 ELÉTRICO",
+      "catalogDims": {
+        "lengthMm": 4803,
+        "widthMm": 1908,
+        "heightMm": 1635,
+        "wheelbaseMm": 2970
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volvo-ex90-single-motor",
+      "brand": "VOLVO",
+      "model": "EX90 SINGLE MOTOR",
+      "catalogDims": {
+        "lengthMm": 5037,
+        "widthMm": 1964,
+        "heightMm": 1744,
+        "wheelbaseMm": 2985
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volvo-es90-single-motor-extended-range",
+      "brand": "VOLVO",
+      "model": "ES90 SINGLE MOTOR EXTENDED RANGE",
+      "catalogDims": {
+        "lengthMm": 5000,
+        "widthMm": 1942,
+        "heightMm": 1549,
+        "wheelbaseMm": 3102
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "bmw-i5-m60-xdrive-berlina",
+      "brand": "BMW",
+      "model": "I5 M60 XDRIVE BERLINA",
+      "catalogDims": {
+        "lengthMm": 5060,
+        "widthMm": 1900,
+        "heightMm": 1505,
+        "wheelbaseMm": 2995
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "peugeot-e-308-eletrico-156",
+      "brand": "PEUGEOT",
+      "model": "E-308 ELÉTRICO 156",
+      "catalogDims": {
+        "lengthMm": 4360,
+        "widthMm": 1850,
+        "heightMm": 1460,
+        "wheelbaseMm": 2670
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "tesla-model-3-tracao-traseira",
+      "brand": "TESLA",
+      "model": "MODEL 3 TRAÇÃO TRASEIRA",
+      "catalogDims": {
+        "lengthMm": 4720,
+        "widthMm": 1850,
+        "heightMm": 1440,
+        "wheelbaseMm": 2875
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "tesla-model-3-performance",
+      "brand": "TESLA",
+      "model": "MODEL 3 PERFORMANCE",
+      "catalogDims": {
+        "lengthMm": 4724,
+        "widthMm": 1850,
+        "heightMm": 1431,
+        "wheelbaseMm": 2875
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "bmw-x1-xdrive30e",
+      "brand": "BMW",
+      "model": "X1 XDRIVE30E",
+      "catalogDims": {
+        "lengthMm": 4500,
+        "widthMm": 1845,
+        "heightMm": 1630,
+        "wheelbaseMm": 2692
+      },
+      "edCount": 1,
+      "tasCount": 1,
+      "edVariants": [
+        {
+          "source": "eDatenblatt",
+          "make": "BMW",
+          "commercialName": "X1 xDrive30e",
+          "typeApprovalBase": "e1*2018/858*00153",
+          "variant": "31EF",
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1630,
+          "wheelbaseMm": 2692,
+          "seats": 5
+        }
+      ],
+      "tasVariants": [
+        {
+          "source": "TAS",
+          "make": "BMW",
+          "commercialName": "X1 xDrive30e",
+          "typeApprovalBase": "e1*2018/858*00153",
+          "variant": "31EF",
+          "lengthMm": 4500,
+          "widthMm": 1845,
+          "heightMm": 1630,
+          "wheelbaseMm": 2692,
+          "seats": 5,
+          "powerKw": 110,
+          "torqueNm": 230,
+          "topSpeedKmh": 205,
+          "wltpElecRangeKm": [
+            69,
+            88
+          ]
+        }
+      ]
     },
     {
       "catalogId": "bmw-ix3-50-xdrive",
@@ -17789,7 +18651,10 @@
           "variant": "BE2",
           "lengthMm": 4200,
           "widthMm": 1768,
-          "heightMm": 1500,
+          "heightMm": [
+            1500,
+            1519
+          ],
           "wheelbaseMm": 2685,
           "seats": 5
         }
