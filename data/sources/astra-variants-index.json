@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T17:55:03.591Z",
-  "total": 213,
+  "generatedAt": "2027-01-02T18:33:03.169Z",
+  "total": 217,
   "items": [
     {
       "catalogId": "bmw-ix3",
@@ -16940,6 +16940,66 @@
         "widthMm": 1830,
         "heightMm": 1490,
         "wheelbaseMm": 2675
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volkswagen-tiguan-trend-etsi-131",
+      "brand": "VOLKSWAGEN",
+      "model": "TIGUAN TREND 1.5 ETSI 131 DSG",
+      "catalogDims": {
+        "lengthMm": 4539,
+        "widthMm": 1842,
+        "heightMm": 1645,
+        "wheelbaseMm": 2677
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "volkswagen-golf-life-ehybrid-204",
+      "brand": "VOLKSWAGEN",
+      "model": "GOLF LIFE 1.5 TSI EHYBRID 204",
+      "catalogDims": {
+        "lengthMm": 4282,
+        "widthMm": 1789,
+        "heightMm": 1467,
+        "wheelbaseMm": 2629
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "skoda-elroq-go-60",
+      "brand": "ŠKODA",
+      "model": "ELROQ GO 60",
+      "catalogDims": {
+        "lengthMm": 4488,
+        "widthMm": 1884,
+        "heightMm": 1632,
+        "wheelbaseMm": 2770
+      },
+      "edCount": 0,
+      "tasCount": 0,
+      "edVariants": [],
+      "tasVariants": []
+    },
+    {
+      "catalogId": "kia-seltos-hev-sport",
+      "brand": "KIA",
+      "model": "SELTOS HEV SPORT",
+      "catalogDims": {
+        "lengthMm": 4430,
+        "widthMm": 1830,
+        "heightMm": 1615,
+        "wheelbaseMm": 2690
       },
       "edCount": 0,
       "tasCount": 0,

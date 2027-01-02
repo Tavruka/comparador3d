@@ -4754,6 +4754,194 @@
     "dataConfidence": "unverified"
   },
   {
+    "id": "volkswagen-tiguan-trend-etsi-131",
+    "brand": "VOLKSWAGEN",
+    "model": "TIGUAN TREND 1.5 ETSI 131 DSG",
+    "year": 2027,
+    "priceEur": null,
+    "powerHp": 131,
+    "fuelType": "Petrol",
+    "bodyStyle": "SUV",
+    "weightKg": 1615,
+    "maxPermissibleKg": 2010,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 199,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "co2Gkm": null,
+    "dimensions": {
+      "lengthMm": 4539,
+      "widthMm": 1842,
+      "heightMm": 1645,
+      "wheelbaseMm": 2677
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2027-01-02T18:28:00Z",
+    "version": "Trend 1.5 eTSI 131 cv DSG7",
+    "versionNote": "Configurador Volkswagen Portugal, Dados técnicos do Tiguan Trend eTSI DSG7. Gasolina mild hybrid de tração dianteira. Consumo combinado 5,8–6,1 l/100 km e emissões de 133–138 g/km de CO₂.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "volkswagen-golf-life-ehybrid-204",
+    "brand": "VOLKSWAGEN",
+    "model": "GOLF LIFE 1.5 TSI EHYBRID 204",
+    "year": 2027,
+    "priceEur": null,
+    "powerHp": 204,
+    "fuelType": "PHEV",
+    "bodyStyle": "Hatchback",
+    "weightKg": 1659,
+    "maxPermissibleKg": 2080,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 220,
+    "rangeWltpKm": 144,
+    "consumptionValue": 1.1,
+    "consumptionUnit": "l/100 km",
+    "co2Gkm": null,
+    "dimensions": {
+      "lengthMm": 4282,
+      "widthMm": 1789,
+      "heightMm": 1467,
+      "wheelbaseMm": 2629
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2027-01-02T18:28:00Z",
+    "version": "Life 1.5 TSI 204 cv eHybrid DSG6",
+    "versionNote": "Configurador Volkswagen Portugal, Dados técnicos do Golf Life eHybrid DSG6. Consumo elétrico ponderado 12,1 kWh/100 km e emissões de 24–25 g/km de CO₂.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "skoda-elroq-go-60",
+    "brand": "ŠKODA",
+    "model": "ELROQ GO 60",
+    "year": 2027,
+    "priceEur": null,
+    "powerHp": 190,
+    "fuelType": "EV",
+    "bodyStyle": "SUV",
+    "weightKg": 2037,
+    "maxPermissibleKg": 2585,
+    "doors": 5,
+    "seats": 5,
+    "topSpeedKmh": 160,
+    "frunkLitres": 21,
+    "batteryKwh": 61,
+    "rangeWltpKm": 453,
+    "consumptionValue": 15.1,
+    "consumptionUnit": "kWh/100 km",
+    "co2Gkm": 0,
+    "dimensions": {
+      "lengthMm": 4488,
+      "widthMm": 1884,
+      "heightMm": 1632,
+      "wheelbaseMm": 2770
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2027-01-02T18:28:00Z",
+    "version": "Go 60 61 kWh 140 kW",
+    "versionNote": "Configurador Škoda Portugal, Detalhes do veículo, Elroq Go 60 61 kWh 140 kW. Medidas da versão selecionada sem espelhos, barras de tejadilho e gancho de reboque.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
+    "id": "kia-seltos-hev-sport",
+    "brand": "KIA",
+    "model": "SELTOS HEV SPORT",
+    "year": 2027,
+    "priceEur": null,
+    "powerHp": null,
+    "fuelType": "HEV",
+    "bodyStyle": "SUV",
+    "weightKg": null,
+    "accel0to100S": 10.4,
+    "bootLitres": 536,
+    "rangeWltpKm": null,
+    "consumptionValue": null,
+    "consumptionUnit": null,
+    "co2Gkm": null,
+    "dimensions": {
+      "lengthMm": 4430,
+      "widthMm": 1830,
+      "heightMm": 1615,
+      "wheelbaseMm": 2690
+    },
+    "estimated": [
+      "year"
+    ],
+    "verification": {
+      "lengthMm": "to_confirm",
+      "widthMm": "to_confirm",
+      "heightMm": "to_confirm",
+      "wheelbaseMm": "to_confirm"
+    },
+    "source": "stagehand",
+    "updatedAt": "2027-01-02T18:28:00Z",
+    "version": "HEV Sport 6DCT 2WD",
+    "versionNote": "Dimensões do desenho com jantes de 18” na brochura Kia Portugal, p. 15. As cotas coincidem com as da ficha oficial Kia do Seltos HEV Sport MY27. Bagageira e aceleração do cartão português HEV Sport 6DCT 2WD.",
+    "astraMatch": {
+      "method": "unmatched",
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "strictVariant": false,
+      "conflicts": 0
+    },
+    "dataConfidence": "unverified"
+  },
+  {
     "id": "leapmotor-b03-pro",
     "brand": "LEAPMOTOR",
     "model": "B03 PRO",

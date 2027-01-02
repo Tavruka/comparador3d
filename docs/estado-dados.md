@@ -1,16 +1,16 @@
 # Estado da base de dados
 
-> Gerado automaticamente por `npm run dados:validar` em 2027-01-02T17:56:19.935Z.
+> Gerado automaticamente por `npm run dados:validar` em 2027-01-02T18:33:09.724Z.
 > Não editar à mão: alterar fontes/curadoria (`data/curation/catalog-overrides.json`) e voltar a correr `npm run dados:publicar` e `npm run dados:validar`.
 
 ## Catálogo público — `public/data/veiculos-abertos.json`
 
-- **213 carros** = 16 oficiais (`official.json`) + 89 crawler (`veiculos.json` com medidas reais) + 108 adições de curadoria.
+- **217 carros** = 16 oficiais (`official.json`) + 89 crawler (`veiculos.json` com medidas reais) + 112 adições de curadoria.
 - Público = catálogo local curado, sem `sourceUrl`, preços nem campos internos; intervalos WLTP ficam sem escalar. ASTRA/base aberta são selo de qualidade (`verification`, `astraMatch`, `dataConfidence`), não condição de publicação.
 - **36 exclusões** de curadoria: non_vehicle_page=19, invalid_name=6, duplicate_entry=4, unverified_dims=7.
 - **Preços: 0** (`priceEur: null` em todas as entradas).
 - Nomes de marca/modelo em MAIÚSCULAS, nomes de loja em PT; referências ASTRA apenas em `astraMatch`.
-- Confiança: high=13, medium=1, low=5, needs_review=0, unverified=194.
+- Confiança: high=13, medium=1, low=5, needs_review=0, unverified=198.
 - Candidatos crawler com medidas reais: 122; excluídos: 33; publicados: 89.
 
 ### Exclusões de curadoria
@@ -56,7 +56,7 @@
 
 ## Cruzamento ASTRA — `data/sources/astra-cross-report-public.json`
 
-- `ta_and_variant`: 13 · `ta_only`: 1 · `name_fallback`: 5 · `unmatched`: 194
+- `ta_and_variant`: 13 · `ta_only`: 1 · `name_fallback`: 5 · `unmatched`: 198
 - `tasStrictVariantMatched`: 6 · linhas com conflitos: 0 (0 deltas).
 - O relatório usa o matcher automático **e** as referências manuais da curadoria (`override.astraMatch`, aplicadas quando `typeApprovalBase` + `matchedVariant` existem no eDatenblatt): `bmw-i7`, `bmw-ix3`, `bmw-ix3-50-xdrive`, `cupra-leon`, `mini-aceman`, `mini-cooper-3-portas`, `mini-cooper-5-portas`, `mini-cooper-cabrio`, `mini-cooper-eletrico`, `toyota-bz4x`.
 - Linhas com conflitos: nenhuma.
@@ -70,7 +70,7 @@
 - `needs_review`: conflitos > 0.
 - `unverified`: sem correspondência ASTRA.
 
-Distribuição: high=13, medium=1, low=5, needs_review=0, unverified=194.
+Distribuição: high=13, medium=1, low=5, needs_review=0, unverified=198.
 
 ## RDW (interno — nunca exposto na UI)
 
@@ -210,13 +210,13 @@ Distribuição: high=13, medium=1, low=5, needs_review=0, unverified=194.
 - Medidas repetidas em 3 entradas (4515/1885/1655/2735): leapmotor-b10-pro, leapmotor-b10-promax, leapmotor-b10-reev-hybrid
 - Medidas repetidas em 3 entradas (4540/1865/1650/2680): kia-sportage-drive, kia-sportage-hev-drive, kia-sportage-phev-tech
 - Medidas repetidas em 3 entradas (4755/1920/1660/2865): bmw-x3-phev, bmw-x3, bmw-x3-m50
-- 194 entradas sem correspondência ASTRA (dataConfidence=unverified)
+- 198 entradas sem correspondência ASTRA (dataConfidence=unverified)
 - 5 entradas com correspondência ASTRA fraca (dataConfidence=low)
-- 201 entradas com ano estimado
+- 205 entradas com ano estimado
 - 86 entradas com fuelType estimado
 - RDW vs catálogo: toyota-yaris.lengthMm Δ -20 mm (catálogo 3940, RDW 3960)
 - RDW vs catálogo: cupra-formentor.heightMm Δ -20 mm (catálogo 1520, RDW 1540)
-- Especificações em falta (null): powerHp=15, weightKg=69, rangeWltpKm=143, consumptionValue=125, emptyKg=196, maxPermissibleKg=70, doors=180, seats=124, topSpeedKmh=90, torqueNm=27, batteryKwh=110, bootLitres=48, accel0to100S=122, co2Gkm=13
+- Especificações em falta (null): powerHp=16, weightKg=70, rangeWltpKm=145, consumptionValue=127, emptyKg=200, maxPermissibleKg=71, doors=181, seats=125, topSpeedKmh=91, torqueNm=31, batteryKwh=113, bootLitres=51, accel0to100S=125, co2Gkm=16
 
 ## Pendências conhecidas (P1/P2)
 

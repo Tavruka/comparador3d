@@ -696,6 +696,12 @@
     "url": "https://www.skoda.pt/skoda-elroq/elroq-go"
   },
   {
+    "brand": "Škoda",
+    "name": "Elroq Go 60",
+    "url": "https://configurador.skoda.pt/cc-pt/pt_PT_SKODA23/C/auv/EL1?variant=Elroq&fuel=El%C3%A9trico",
+    "variant": true
+  },
+  {
     "brand": "Tesla",
     "name": "Model 3",
     "url": "https://www.tesla.com/pt_pt/model3"
@@ -724,8 +730,20 @@
   },
   {
     "brand": "Volkswagen",
+    "name": "Golf Life 1.5 TSI eHybrid 204",
+    "url": "https://configurador.volkswagen.pt/cc-pt/pt_PT_VW22/V/detail/D05/DA1CHYA1/5K5K/BD/@/@?variant=LIFE",
+    "variant": true
+  },
+  {
+    "brand": "Volkswagen",
     "name": "Tiguan",
     "url": "https://www.volkswagen.pt/tiguan/tiguan"
+  },
+  {
+    "brand": "Volkswagen",
+    "name": "Tiguan Trend 1.5 eTSI 131 DSG",
+    "url": "https://configurador.volkswagen.pt/cc-pt/pt_PT_VW22/V/model-selection/TI1/CT1BAMA2/5K5K/AO/@/@?variant=TREND",
+    "variant": true
   },
   {
     "brand": "Volvo",

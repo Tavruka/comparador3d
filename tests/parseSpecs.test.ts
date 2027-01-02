@@ -124,6 +124,21 @@ test('metros, larguras com e sem espelhos na mesma linha', () => {
   assert.equal(specs.altura, 1520)
 })
 
+test('a largura Ford com retrovisores recolhíveis não preenche as outras larguras', () => {
+  const { specs } = parseSpecs(`
+    Comprimento total
+    4214 mm
+    Largura total com retrovisores recolhíveis
+    1805 mm
+    Largura total incluindo retrovisores
+    1930 mm
+    Altura total
+    1555 mm
+  `)
+  assert.equal(specs.largura, undefined)
+  assert.equal(specs.largura_com_espelhos, 1930)
+})
+
 test('texto sem dados não inventa nada', () => {
   assert.deepEqual(parseSpecs('Um carro fantástico, desde 199 €/mês.').specs, {})
 })

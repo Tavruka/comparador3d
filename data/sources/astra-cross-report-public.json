@@ -1,11 +1,11 @@
 {
   "summary": {
-    "generatedAt": "2027-01-02T17:55:03.591Z",
-    "totalCatalogIds": 213,
+    "generatedAt": "2027-01-02T18:33:03.169Z",
+    "totalCatalogIds": 217,
     "matchedTaAndVariant": 13,
     "matchedTaOnly": 1,
     "matchedNameFallback": 5,
-    "unmatched": 194,
+    "unmatched": 198,
     "tasStrictVariantMatched": 6,
     "rowsWithConflicts": 0,
     "totalConflicts": 0
@@ -4090,6 +4090,150 @@
           "widthMm": 1830,
           "heightMm": 1490,
           "wheelbaseMm": 2675
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volkswagen-tiguan-trend-etsi-131",
+      "brand": "VOLKSWAGEN",
+      "model": "TIGUAN TREND 1.5 ETSI 131 DSG",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4539,
+          "widthMm": 1842,
+          "heightMm": 1645,
+          "wheelbaseMm": 2677
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "volkswagen-golf-life-ehybrid-204",
+      "brand": "VOLKSWAGEN",
+      "model": "GOLF LIFE 1.5 TSI EHYBRID 204",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4282,
+          "widthMm": 1789,
+          "heightMm": 1467,
+          "wheelbaseMm": 2629
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "skoda-elroq-go-60",
+      "brand": "ŠKODA",
+      "model": "ELROQ GO 60",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4488,
+          "widthMm": 1884,
+          "heightMm": 1632,
+          "wheelbaseMm": 2770
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "kia-seltos-hev-sport",
+      "brand": "KIA",
+      "model": "SELTOS HEV SPORT",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4430,
+          "widthMm": 1830,
+          "heightMm": 1615,
+          "wheelbaseMm": 2690
         }
       },
       "conflicts": [],

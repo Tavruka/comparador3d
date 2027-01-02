@@ -10,6 +10,8 @@ export interface ManufacturerSource {
   group: ManufacturerGroup
   /** Página inicial do site oficial ou do importador português. */
   url: string
+  /** Configurador português quando o fabricante o serve noutro hostname. */
+  configuratorUrl?: string
 }
 
 export const MANUFACTURER_SOURCES: ManufacturerSource[] = [
@@ -24,7 +26,10 @@ export const MANUFACTURER_SOURCES: ManufacturerSource[] = [
   { brand: 'Citroën', group: 'compra-online', url: 'https://www.citroen.pt/' },
 
   // 2. Generalistas (configurador e concessionários)
-  { brand: 'Volkswagen', group: 'generalistas', url: 'https://www.volkswagen.pt/' },
+  {
+    brand: 'Volkswagen', group: 'generalistas', url: 'https://www.volkswagen.pt/',
+    configuratorUrl: 'https://configurador.volkswagen.pt/',
+  },
   { brand: 'Renault', group: 'generalistas', url: 'https://www.renault.pt/' },
   { brand: 'Dacia', group: 'generalistas', url: 'https://www.dacia.pt/' },
   { brand: 'Toyota', group: 'generalistas', url: 'https://www.toyota.pt/' },
@@ -34,7 +39,10 @@ export const MANUFACTURER_SOURCES: ManufacturerSource[] = [
   { brand: 'Fiat', group: 'generalistas', url: 'https://www.fiat.pt/' },
   { brand: 'Ford', group: 'generalistas', url: 'https://www.ford.pt/passageiros' },
   { brand: 'SEAT', group: 'generalistas', url: 'https://www.seat.pt/' },
-  { brand: 'Škoda', group: 'generalistas', url: 'https://www.skoda.pt/' },
+  {
+    brand: 'Škoda', group: 'generalistas', url: 'https://www.skoda.pt/',
+    configuratorUrl: 'https://configurador.skoda.pt/',
+  },
   { brand: 'Nissan', group: 'generalistas', url: 'https://www.nissan.pt/' },
   { brand: 'Mazda', group: 'generalistas', url: 'https://www.mazda.pt/' },
   { brand: 'Honda', group: 'generalistas', url: 'https://www.honda.pt/' },
@@ -76,7 +84,9 @@ export function isSameManufacturerSite(url: string, officialUrl: string): boolea
 }
 
 export function isOfficialManufacturerUrl(brand: string, url: string): boolean {
-  return MANUFACTURER_SOURCES.some((source) =>
-    source.brand.toLowerCase() === brand.trim().toLowerCase() && isSameManufacturerSite(url, source.url),
+  const brandName = brand.trim().toLowerCase()
+  return MANUFACTURER_SOURCES.some(({ brand, url: homeUrl, configuratorUrl }) =>
+    brand.toLowerCase() === brandName &&
+    (isSameManufacturerSite(url, homeUrl) || (configuratorUrl && isSameManufacturerSite(url, configuratorUrl))),
   )
 }

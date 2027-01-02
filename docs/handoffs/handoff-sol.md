@@ -1,6 +1,31 @@
 # Estado do catálogo no branch `sol`
 
-## Revisão de 2 de janeiro de 2027
+## Revisão das dimensões de 2 de janeiro de 2027
+
+O catálogo público passou de **213 para 217 entradas**. As fichas do Elroq,
+Golf e Tiguan estão em **Detalhes do veículo → Dados técnicos**, no
+configurador português da versão. A página de apresentação do Elroq mostra
+um desenho com entre-eixos de 2 765 mm. A ficha do Go 60 indica **2 770 mm**.
+
+| Versão | Comprimento × largura sem espelhos × altura | Entre-eixos | Fonte |
+| --- | ---: | ---: | --- |
+| Kia Seltos HEV Sport 6DCT 2WD | 4 430 × 1 830 × 1 615 mm | 2 690 mm | [Kia Portugal, brochura p. 15](https://kia.pt/wp-content/uploads/2026/06/202607_CATALOGO_KIA_SELTOS-1.pdf) · [Kia, ficha HEV Sport MY27](https://www.kia.com/content/dam/kwcms/au/en/images/pdf/seltos/kia-seltos-hybrid-brochure.pdf) |
+| Škoda Elroq Go 60, 140 kW | 4 488 × 1 884 × 1 632 mm | 2 770 mm | [Configurador Škoda](https://configurador.skoda.pt/cc-pt/pt_PT_SKODA23/C/auv/EL1?variant=Elroq&fuel=El%C3%A9trico) |
+| Volkswagen Golf Life eHybrid 204 cv | 4 282 × 1 789 × 1 467 mm | 2 629 mm | [Configuração Golf Life](https://configurador.volkswagen.pt/cc-pt/pt_PT_VW22/V/detail/D05/DA1CHYA1/5K5K/BD/@/@?variant=LIFE) |
+| Volkswagen Tiguan Trend eTSI 131 cv | 4 539 × 1 842 × 1 645 mm | 2 677 mm | [Configuração Tiguan Trend](https://configurador.volkswagen.pt/cc-pt/pt_PT_VW22/V/model-selection/TI1/CT1BAMA2/5K5K/AO/@/@?variant=TREND) |
+
+O botão de especificações do Seltos HEV em Portugal continua a descarregar
+a ficha da versão a gasolina. As quatro cotas do desenho português foram
+confirmadas na ficha Kia do HEV Sport. A aceleração e a bagageira vêm do
+cartão português. [Seltos HEV Sport](https://kia.pt/modelos/kia-seltos-hev/)
+
+Os dois configuradores portugueses passaram a contar como fontes oficiais
+na auditoria. O parser também passou a tratar «retrovisores recolhíveis»
+como largura com retrovisores dobrados nas fichas Ford.
+A validação integral deu zero erros e 17 avisos. Passaram os 281 testes,
+a verificação de tipos e o build. [Relatório de dados](../estado-dados.md)
+
+## Revisão anterior de 2 de janeiro de 2027
 
 O catálogo público passou de **170 para 213 entradas**, com as 27 fichas
 preparadas na revisão anterior e 16 novas fichas nesta passagem. A
@@ -63,21 +88,13 @@ local da revisão está em `.cache/visual-review/followup/`.
 
 ## Pendente
 
-- **Kia Seltos HEV Sport.** O cartão da versão identifica 1.6 T-GDi 6DCT.
-  A página de especificações mostra 6MT Sport e continua a ligar às fichas
-  do Seltos a gasolina. Falta a ficha da versão HEV Sport com dimensões.
-  [Ficha Kia Portugal](https://kia.pt/modelos/kia-seltos-hev/especificacoes/)
-- **Škoda Elroq Go 60, 140 kW.** O desenho lateral na página portuguesa
-  confirma 4 488 mm de comprimento e 2 765 mm entre eixos. Faltam a largura
-  sem espelhos e a altura para publicar esta ficha.
-  [Elroq Go](https://www.skoda.pt/skoda-elroq/elroq-go)
-- **Volkswagen Golf e Tiguan.** As páginas portuguesas confirmam os modelos.
-  Falta ligar as medidas a uma versão escolhida na gama portuguesa.
-  [Golf](https://www.volkswagen.pt/golf/golf) · [Tiguan](https://www.volkswagen.pt/tiguan/tiguan)
-- **Ford Puma Gen-E.** A ficha portuguesa da versão de 168 cv confirma
-  comprimento, altura e distância entre eixos. Indica a largura com
-  espelhos abertos e recolhidos. A largura da carroçaria ainda está por
-  confirmar. [Puma Gen-E](https://www.ford.pt/passageiros/puma-gen-e)
+- **Ford Puma Gen-E.** As fichas portuguesas da versão de 168 cv e da
+  Premium indicam 4 214 mm de comprimento, 1 555 mm de altura e 2 588 mm
+  entre eixos. Indicam 1 805 mm com os retrovisores recolhidos e 1 930 mm com
+  os retrovisores abertos. A ficha britânica publica outras dimensões
+  exteriores. A largura sem espelhos da configuração portuguesa continua
+  por confirmar.
+  [Ford Portugal](https://www.ford.pt/passageiros/puma-gen-e) · [Ford Reino Unido](https://www.ford.co.uk/cars/puma-gen-e)
 - **Smart e MG.** A Smart devolveu 403 na entrada portuguesa e a MG
   redirecionou os links portugueses testados para França.
 - **Geração 3D.** Os caminhos para Blender e ComfyUI estão configuráveis

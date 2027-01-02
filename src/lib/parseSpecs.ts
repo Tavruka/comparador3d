@@ -231,6 +231,8 @@ function parseDimension(lines: string[], key: keyof typeof FIELDS, specs: Parsed
     }
 
     if (key === 'largura' && /espelho|retrovisor|mirror/.test(line)) {
+      // Na tabela Ford, «retrovisores recolhíveis» identifica a medida com os retrovisores recolhidos.
+      if (/rebatid|folded|recolhid|recolhiv/.test(line)) continue
       const lineHasMeters = /\b(?:m|metros?)\b/i.test(line)
       const values = [...rest.matchAll(new RegExp(NUMBER, 'g'))]
         .map((m) => parseNumber(m[0]))
@@ -243,13 +245,11 @@ function parseDimension(lines: string[], key: keyof typeof FIELDS, specs: Parsed
         foundStructured = true
         continue
       }
-      const withoutMirrors = /\b(sem|without|excl|excluding|sin|sans)\b|rebatid|folded|recolhid/.test(line)
+      const withoutMirrors = /\b(sem|without|excl|excluding|sin|sans)\b/.test(line)
       if (!withoutMirrors) {
         specs.largura_com_espelhos ??= lengthAfter('largura_com_espelhos', rest, line)
         continue
       }
-      // Espelhos rebatidos não são a largura sem espelhos.
-      if (/rebatid|folded|recolhid/.test(line)) continue
     }
 
     if (foundStructured) continue
