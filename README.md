@@ -1,29 +1,40 @@
 # AXIS // 3D — Comparador de Carros 3D
 
-> **Estado atual**: ver [`docs/estado-dados.md`](docs/estado-dados.md) (gerado por `npm run dados:validar`) e [`docs/handoff-2026-12-28.md`](docs/handoff-2026-12-28.md). O catálogo público é gerado por `npm run dados:publicar` a partir de `data/curation/catalog-overrides.json`; preços não são publicados (`priceEur: null`). Documentação: [`docs/README.md`](docs/README.md).
+AXIS // 3D compara carros do mercado português à escala. A app (React, Vite e
+Three.js) lê o catálogo em `public/data/veiculos-abertos.json` e usa as medidas
+para desenhar os veículos e mostrar as diferenças no comparador e na garagem.
 
-Plataforma **AXIS // 3D** para comparar carros reais vendidos em Portugal à escala real:
-Início, Explorar Catálogo, Comparador 3D com Consultor IA, Rankings, pesquisa rápida
-(`Ctrl/⌘ + K`) e Minha Garagem.
+## Guia rápido
 
-React 19 + TypeScript (Vite 8), @react-three/fiber, drei, @react-three/postprocessing,
-Tailwind CSS 4 e Lucide. No comparador 3D, cada carro é uma **silhueta paramétrica
-genérica** (sem réplicas, fotos ou logótipos de marcas), gerada a partir das medidas do
-catálogo.
+### Correr a aplicação
 
-## Arrancar
-
-Requer Node.js 22.12 ou superior e Python 3.11 só para as ferramentas de recolha
-(opcional).
+Com Node.js 22.12 ou superior, o catálogo incluído no repositório permite
+arrancar a app sem correr o crawler.
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:5173
 npm run server   # opcional: pesquisa de fichas oficiais local em 127.0.0.1:3001
 npm run build    # verificação de tipos + build de produção
-npm test         # 82 testes (unitários + golden de fichas reais)
-npm run recolher -- --dry-run   # plano da recolha automática, sem alterar nada
+npm test
 ```
+
+### Da recolha ao catálogo
+
+1. `npm run recolher -- --dry-run` mostra o plano. A recolha percorre os sites
+   oficiais registados em `src/services/vehicle/manufacturerSources.ts` e
+   guarda as fichas brutas em `data/sources/veiculos.json`.
+2. Confirma o nome e as medidas da versão na fonte oficial. Regista as
+   correções em `data/curation/catalog-overrides.json`. As medidas em falta
+   ficam a `null`. A publicação exige comprimento, largura sem espelhos e
+   altura confirmados.
+3. Com as fontes locais e os dados ASTRA preparados, corre `npm run dados:publicar`,
+   `npm run dados:validar` e `npm run dados:cobertura`. Os comandos geram o
+   catálogo público, o relatório de validação e a auditoria de cobertura.
+
+[Estado do branch `sol`](docs/handoffs/handoff-sol.md) · [Relatório de dados](docs/estado-dados.md) · [Documentação](docs/README.md)
+
+### Pesquisa de fichas
 
 A pesquisa por presets e Wikidata não precisa de chave paga. A extração de páginas
 oficiais usa o browser local; se o texto da página não chegar para completar as
@@ -37,12 +48,10 @@ a resolução e desliga o Ambient Occlusion se detetar que o desempenho caiu.
 ## Dados públicos e autorização de marcas
 
 - Por omissão a aplicação lê `public/data/veiculos-abertos.json`, gerado por
-  `npm run dados:publicar` (`server/publishCatalog.ts`). O catálogo público publica o
-  catálogo local curado: os 16 registos oficiais (`official.json`), os candidatos do
-  crawler com medidas reais (86) e as adições de curadoria (51, incluindo 49 versões Kia
-  extraídas de fichas de produto), depois de aplicar
-  `data/curation/catalog-overrides.json` — **153 carros**, **sem preços**
-  (`priceEur: null`), **sem `sourceUrl`**, sem imagens e sem menção à entidade de origem.
+  `npm run dados:publicar` (`server/publishCatalog.ts`). O catálogo junta os
+  registos de `official.json`, as fichas elegíveis do crawler e as adições de
+  curadoria. O total atual está no [relatório de dados](docs/estado-dados.md).
+  A versão pública omite `sourceUrl` e imagens e mantém `priceEur` a `null`.
   Os campos vêm da entrada local curada; ASTRA e a base aberta ficam como selo de
   qualidade (`verification`, `astraMatch`, `dataConfidence`), não como condição de
   publicação. A atribuição de fonte é genérica nos termos (páginas/fichas oficiais dos
@@ -69,7 +78,7 @@ Detalhes: [`docs/curadoria-catalogo.md`](docs/curadoria-catalogo.md),
 
 ## Plataforma AXIS // 3D
 
-- **Início** (`/`): hero, seletores A/B com os 104 carros públicos, “Iniciar Duelo 3D” e
+- **Início** (`/`): hero, seletores A/B com os carros do catálogo, “Iniciar Duelo 3D” e
   3 duelos em destaque.
 - **Explorar Catálogo** (`/?view=catalog`): pesquisa sem acentos, filtros de marca e
   motorização, ordenação (preço, autonomia, potência), grelha `md:grid-cols-3`, favorito,
@@ -137,17 +146,13 @@ docs/
 └── feed-parceiro.md         contrato de feed de parceiros (JSON + Zod)
 ```
 
-## Modelo 3D: silhuetas genéricas
+## Modelos 3D
 
-- `src/three/silhouette.ts` gera 4 perfis (citadino, berlina, SUV, carrinha) a partir de
-  comprimento, largura, altura, entre-eixos e rodas. `Coupe` usa o perfil de berlina.
-  Materiais mate, sem faróis, grelhas, jantes nem logótipos.
-- `CarModel.tsx` só desenha essa silhueta. Já não carrega `modelUrl`, `.glb` nem moldes.
-  Por isso `public/models/` só tem `LEIA-ME.txt` e uma pasta `generated` vazia, e
-  `public/draco/` deixou de ser usado pela cena.
+- `CarModel.tsx` usa o GLB registado para o veículo ou o modelo genérico da
+  carroçaria. Se a malha estiver indisponível, apresenta uma caixa à escala
+  das cotas do carro. [Pipeline 3D](docs/3d-pipeline.md)
 - Cotas no estúdio: usam as medidas do catálogo e marcam o estado (verificada,
   por confirmar, estimada ou em falta). `SizeDelta` mostra diferenças em cm.
-- Decisão e histórico: [`docs/direcao-silhuetas.md`](docs/direcao-silhuetas.md).
 
 ## Garagem
 
