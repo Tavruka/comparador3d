@@ -1,16 +1,16 @@
 # Estado da base de dados
 
-> Gerado automaticamente por `npm run dados:validar` em 2027-01-02T18:33:09.724Z.
+> Gerado automaticamente por `npm run dados:validar` em 2027-01-02T18:49:53.562Z.
 > Não editar à mão: alterar fontes/curadoria (`data/curation/catalog-overrides.json`) e voltar a correr `npm run dados:publicar` e `npm run dados:validar`.
 
 ## Catálogo público — `public/data/veiculos-abertos.json`
 
-- **217 carros** = 16 oficiais (`official.json`) + 89 crawler (`veiculos.json` com medidas reais) + 112 adições de curadoria.
+- **253 carros** = 16 oficiais (`official.json`) + 89 crawler (`veiculos.json` com medidas reais) + 148 adições de curadoria.
 - Público = catálogo local curado, sem `sourceUrl`, preços nem campos internos; intervalos WLTP ficam sem escalar. ASTRA/base aberta são selo de qualidade (`verification`, `astraMatch`, `dataConfidence`), não condição de publicação.
 - **36 exclusões** de curadoria: non_vehicle_page=19, invalid_name=6, duplicate_entry=4, unverified_dims=7.
 - **Preços: 0** (`priceEur: null` em todas as entradas).
 - Nomes de marca/modelo em MAIÚSCULAS, nomes de loja em PT; referências ASTRA apenas em `astraMatch`.
-- Confiança: high=13, medium=1, low=5, needs_review=0, unverified=198.
+- Confiança: high=13, medium=1, low=5, needs_review=0, unverified=234.
 - Candidatos crawler com medidas reais: 122; excluídos: 33; publicados: 89.
 
 ### Exclusões de curadoria
@@ -56,7 +56,7 @@
 
 ## Cruzamento ASTRA — `data/sources/astra-cross-report-public.json`
 
-- `ta_and_variant`: 13 · `ta_only`: 1 · `name_fallback`: 5 · `unmatched`: 198
+- `ta_and_variant`: 13 · `ta_only`: 1 · `name_fallback`: 5 · `unmatched`: 234
 - `tasStrictVariantMatched`: 6 · linhas com conflitos: 0 (0 deltas).
 - O relatório usa o matcher automático **e** as referências manuais da curadoria (`override.astraMatch`, aplicadas quando `typeApprovalBase` + `matchedVariant` existem no eDatenblatt): `bmw-i7`, `bmw-ix3`, `bmw-ix3-50-xdrive`, `cupra-leon`, `mini-aceman`, `mini-cooper-3-portas`, `mini-cooper-5-portas`, `mini-cooper-cabrio`, `mini-cooper-eletrico`, `toyota-bz4x`.
 - Linhas com conflitos: nenhuma.
@@ -70,7 +70,7 @@
 - `needs_review`: conflitos > 0.
 - `unverified`: sem correspondência ASTRA.
 
-Distribuição: high=13, medium=1, low=5, needs_review=0, unverified=198.
+Distribuição: high=13, medium=1, low=5, needs_review=0, unverified=234.
 
 ## RDW (interno — nunca exposto na UI)
 
@@ -203,20 +203,23 @@ Distribuição: high=13, medium=1, low=5, needs_review=0, unverified=198.
 - Medidas repetidas em 6 entradas (4695/1895/1899/2995): kia-pv5-cargo-l2h1-medium-range, kia-pv5-cargo-l2h1-long-range, kia-pv5-passenger-l2h1-medium-range, kia-pv5-passenger-passenger-5l, kia-pv5-passenger-passenger-7l-long-range, kia-pv5-passenger-passenger-wav
 - Medidas repetidas em 4 entradas (4060/1800/1575/2565): kia-ev2-urban, kia-ev2-dynamic, kia-ev2-drive-42-2-kwh, kia-ev2-drive-61-kwh
 - Medidas repetidas em 4 entradas (4739/1900/1680/2825): leapmotor-c10-pro, leapmotor-c10-promax, leapmotor-c10-promax-awd, leapmotor-c10-reev-hybrid
+- Medidas repetidas em 3 entradas (3990/1720/1590/2500): byd-dolphin-surf-comfort, byd-dolphin-surf-boost, byd-dolphin-surf-active
 - Medidas repetidas em 3 entradas (4165/1760/1500/2580): kia-stonic-active-6-mt-fwd, kia-stonic-drive-6-mt-fwd, kia-stonic-drive-7-dct-fwd
 - Medidas repetidas em 3 entradas (4165/1760/1520/2580): kia-stonic-active-7-dct-fwd, kia-stonic-tech-6-mt-fwd, kia-stonic-tech-7-dct-fwd
+- Medidas repetidas em 3 entradas (4310/1830/1675/2620): byd-atto-2-comfort, byd-atto-2-boost, byd-atto-2-active
 - Medidas repetidas em 3 entradas (4400/1830/1490/2675): ds-automobiles-hybrid, ds-automobiles-descubra, ds-n4-plug-in-hybrid
 - Medidas repetidas em 3 entradas (4430/1860/1485/2820): kia-ev4-drive, kia-ev4-tech, kia-ev4-gt-line
 - Medidas repetidas em 3 entradas (4515/1885/1655/2735): leapmotor-b10-pro, leapmotor-b10-promax, leapmotor-b10-reev-hybrid
 - Medidas repetidas em 3 entradas (4540/1865/1650/2680): kia-sportage-drive, kia-sportage-hev-drive, kia-sportage-phev-tech
 - Medidas repetidas em 3 entradas (4755/1920/1660/2865): bmw-x3-phev, bmw-x3, bmw-x3-m50
-- 198 entradas sem correspondência ASTRA (dataConfidence=unverified)
+- Medidas repetidas em 3 entradas (4775/1890/1670/2765): byd-seal-u-dm-i-design, byd-seal-u-dm-i-comfort, byd-seal-u-dm-i-boost
+- 234 entradas sem correspondência ASTRA (dataConfidence=unverified)
 - 5 entradas com correspondência ASTRA fraca (dataConfidence=low)
-- 205 entradas com ano estimado
+- 241 entradas com ano estimado
 - 86 entradas com fuelType estimado
 - RDW vs catálogo: toyota-yaris.lengthMm Δ -20 mm (catálogo 3940, RDW 3960)
 - RDW vs catálogo: cupra-formentor.heightMm Δ -20 mm (catálogo 1520, RDW 1540)
-- Especificações em falta (null): powerHp=16, weightKg=70, rangeWltpKm=145, consumptionValue=127, emptyKg=200, maxPermissibleKg=71, doors=181, seats=125, topSpeedKmh=91, torqueNm=31, batteryKwh=113, bootLitres=51, accel0to100S=125, co2Gkm=16
+- Especificações em falta (null): powerHp=16, weightKg=101, rangeWltpKm=152, consumptionValue=136, emptyKg=236, maxPermissibleKg=100, doors=211, seats=151, topSpeedKmh=96, torqueNm=65, batteryKwh=123, bootLitres=82, accel0to100S=133, co2Gkm=23
 
 ## Pendências conhecidas (P1/P2)
 

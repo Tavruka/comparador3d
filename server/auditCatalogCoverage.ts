@@ -173,6 +173,8 @@ const summary = {
   brandsWithConfirmations: brands.filter((brand) => brand.observations.some(({ confirmed }) => confirmed)).length,
   confirmed: brands.flatMap((brand) => brand.observations).filter(({ confirmed }) => confirmed).length,
   published: published.length,
+  brandsWithPublished: brands.filter((brand) => brand.published > 0).length,
+  brandsWithoutPublished: brands.filter((brand) => brand.published === 0).map(({ brand }) => brand),
   raw: countBy(rawStatuses, brands.flatMap((brand) => brand.rawRows.map((row) => row.status))),
   rawOutsideRegistry: raw.filter((row) => !brands.some((brand) => foldBrand(brand.brand) === foldBrand(row.brand))).length,
   coverage: countBy(coverageStatuses, brands.flatMap((brand) => brand.observations.map((row) => row.status))),
@@ -182,6 +184,8 @@ await mkdir('.cache', { recursive: true })
 await writeCrawlJson(`${base}.json`, { inputs: { officialFile, publicFile, confirmedFile }, summary, brands })
 const lines = [
   '# Auditoria da cobertura do catálogo', '',
+  `**${summary.brandsWithPublished}/${summary.brands} marcas** têm pelo menos uma ficha publicada.`, '',
+  `Marcas sem ficha publicada · ${summary.brandsWithoutPublished.join(', ') || 'Nenhuma'}.`, '',
   'Os nomes e as versões vêm da recolha oficial guardada. Um candidato sem coincidência de nome pode ser um alias, uma página histórica ou uma ficha em falta. A presença atual na gama deve ser confirmada na página oficial.', '',
   'A correspondência por família é textual e serve só para rever a variante. As fichas brutas são classificadas em separado.', '',
   '| Marca | Publicados | Nome publicado | Em curadoria | Família semelhante | Lacunas confirmadas | Candidatos | Links a classificar | Fichas com medidas | Fichas incompletas | Apoio/descartadas | Sem fonte PT |',

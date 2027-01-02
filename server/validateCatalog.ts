@@ -405,7 +405,8 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
       ['emptyKg', 400, 4500],
       ['maxPermissibleKg', 600, 6000],
       ['rangeWltpKm', 50, 1500],
-      ['consumptionValue', 0.5, 100],
+      // O consumo de gasolina ponderado de um plug-in pode arredondar a zero.
+      ['consumptionValue', e.fuelType === 'PHEV' && e.consumptionUnit === 'l/100 km' ? 0 : 0.5, 100],
       ['topSpeedKmh', 50, 450],
       ['torqueNm', 50, 2500],
       ['batteryKwh', 0.5, 300],

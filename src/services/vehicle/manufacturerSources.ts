@@ -38,17 +38,23 @@ export const MANUFACTURER_SOURCES: ManufacturerSource[] = [
   { brand: 'Opel', group: 'generalistas', url: 'https://www.opel.pt/' },
   { brand: 'Fiat', group: 'generalistas', url: 'https://www.fiat.pt/' },
   { brand: 'Ford', group: 'generalistas', url: 'https://www.ford.pt/passageiros' },
-  { brand: 'SEAT', group: 'generalistas', url: 'https://www.seat.pt/' },
+  {
+    brand: 'SEAT', group: 'generalistas', url: 'https://www.seat.pt/',
+    configuratorUrl: 'https://configurador.seat.pt/',
+  },
   {
     brand: 'Škoda', group: 'generalistas', url: 'https://www.skoda.pt/',
     configuratorUrl: 'https://configurador.skoda.pt/',
   },
   { brand: 'Nissan', group: 'generalistas', url: 'https://www.nissan.pt/' },
   { brand: 'Mazda', group: 'generalistas', url: 'https://www.mazda.pt/' },
-  { brand: 'Honda', group: 'generalistas', url: 'https://www.honda.pt/' },
+  { brand: 'Honda', group: 'generalistas', url: 'https://honda-automoveis.pt/' },
 
   // 3. Premium e desportivas
-  { brand: 'Audi', group: 'premium', url: 'https://www.audi.pt/' },
+  {
+    brand: 'Audi', group: 'premium', url: 'https://www.audi.pt/',
+    configuratorUrl: 'https://configurador.audi.pt/',
+  },
   { brand: 'CUPRA', group: 'premium', url: 'https://www.cupraofficial.pt/' },
   { brand: 'Lexus', group: 'premium', url: 'https://www.lexus.pt/' },
   { brand: 'MINI', group: 'premium', url: 'https://www.mini.pt/' },
@@ -59,7 +65,7 @@ export const MANUFACTURER_SOURCES: ManufacturerSource[] = [
   { brand: 'Porsche', group: 'premium', url: 'https://www.porsche.com/portugal/models/' },
 
   // 4. Novas marcas (elétricas e asiáticas)
-  { brand: 'BYD', group: 'novas-marcas', url: 'https://www.byd.com/pt' },
+  { brand: 'BYD', group: 'novas-marcas', url: 'https://www.byd-auto.pt/' },
   { brand: 'MG', group: 'novas-marcas', url: 'https://www.mgmotor.pt/' },
   { brand: 'XPENG', group: 'novas-marcas', url: 'https://www.xpeng-auto.pt/' },
   { brand: 'Leapmotor', group: 'novas-marcas', url: 'https://www.leapmotor.net/pt-PT' },

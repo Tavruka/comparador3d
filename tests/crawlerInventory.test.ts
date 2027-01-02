@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildCrawlerInventory, vehicleHasRealMeasures } from '../src/services/vehicle/crawlerInventory.ts'
+import { buildCrawlerInventory, foldBrand, vehicleHasRealMeasures } from '../src/services/vehicle/crawlerInventory.ts'
 import type { SiteTreeFile } from '../src/services/vehicle/siteTree.ts'
 
 const tree: SiteTreeFile = {
@@ -97,4 +97,8 @@ test('inventário: medidas placeholder não contam como ficha real', () => {
     }),
     false,
   )
+})
+
+test('inventário: DS e DS Automobiles contam como a mesma marca', () => {
+  assert.equal(foldBrand('DS'), foldBrand('DS Automobiles'))
 })

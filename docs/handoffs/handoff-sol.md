@@ -1,5 +1,41 @@
 # Estado do catálogo no branch `sol`
 
+## Cobertura por fabricante de 2 de janeiro de 2027
+
+O catálogo passou de **217 para 253 fichas**, com pelo menos uma ficha em
+**35 das 38 marcas**. A auditoria passou a contar `DS` e `DS Automobiles`
+como uma marca. A lista de marcas sem fichas é gerada por `npm run dados:cobertura`.
+
+| Marca | Novas fichas | Fonte das medidas |
+| --- | ---: | --- |
+| BYD | 24 | Fichas técnicas dos 12 modelos da gama portuguesa. O SEAL U elétrico foi confirmado na [gama portuguesa](https://www.byd-auto.pt/modelos/byd-seal-u) e na [brochura europeia oficial](https://www.byd.com/material/byd-site/eu/pdfs/seal-u/Seal%20U-0225-BPS-EN-V5.pdf). |
+| Citroën | 2 | Desenhos da carroçaria na [página portuguesa do ë-C3](https://www.citroen.pt/modelos/e-c3.html), versões de 30 e 44 kWh. |
+| SEAT | 3 | Ibiza Style, Arona Style e Leon Sportstourer Style. [Configurador SEAT Portugal](https://configurador.seat.pt/) |
+| Audi | 2 | A3 Sportback TFSI 85 kW e A5 Avant e-hybrid quattro 220 kW. [Configurador Audi Portugal](https://configurador.audi.pt/) |
+| Honda | 2 | Civic Hybrid Sport e HR-V Hybrid Elegance. [Brochura Civic](https://honda-automoveis.pt/www/uploads/catalogo/honda-catalogo-digital-civic-hybrid.pdf) · [Brochura HR-V](https://honda-automoveis.pt/www/uploads/catalogo/honda-catalogo-hr-v.pdf) |
+| Opel | 1 | Corsa Edition 1.2 Turbo 100. [Opel Portugal](https://www.opel.pt/carros/gama-corsa/novo-corsa/vista-geral.html) |
+| VOYAH | 2 | Courage AWD Luxury e Dream EV AWD. [Courage](https://www.voyah.pt/modelos/voyah-courage) · [Dream](https://www.voyah.pt/modelos/voyah-dream) |
+
+O entre-eixos dos dois ë-C3, do Corsa e do Dream continua a `null`.
+O validador passou a aceitar valores abaixo de 0,5 l/100 km para o consumo
+ponderado dos híbridos plug-in. A ficha do BYD SEAL U DM-i Comfort indica
+0,4 l/100 km. Foram encontrados zero erros, 20 avisos e zero conflitos ASTRA.
+O ano ficou marcado como estimado quando a ficha oficial não o identificava.
+
+As três marcas sem fichas publicadas continuam em revisão:
+
+- **Jaguar.** A página portuguesa apresenta o Type 01. As cotas da
+  carroçaria continuam por confirmar. [Jaguar Portugal](https://www.jaguar.com/pt-pt/type-01.html)
+- **Land Rover.** O Defender 110 e o Discovery Sport estão identificados.
+  A página técnica e o comparador consultados ficaram sem uma ficha
+  de medidas associada à versão. [Especificações Defender](https://www.landrover.pt/defender/defender/tech-specs.html)
+- **MG.** Os endereços portugueses consultados redirecionaram para a gama
+  francesa. A gama portuguesa e as fichas correspondentes continuam por
+  confirmar. [Entrada MG Portugal](https://www.mgmotor.pt/)
+
+Há ainda 86 nomes ou versões confirmados sem ficha correspondente na
+auditoria. Os registos de família e de versão podem referir-se à mesma gama.
+
 ## Revisão das dimensões de 2 de janeiro de 2027
 
 O catálogo público passou de **213 para 217 entradas**. As fichas do Elroq,
@@ -95,8 +131,8 @@ local da revisão está em `.cache/visual-review/followup/`.
   exteriores. A largura sem espelhos da configuração portuguesa continua
   por confirmar.
   [Ford Portugal](https://www.ford.pt/passageiros/puma-gen-e) · [Ford Reino Unido](https://www.ford.co.uk/cars/puma-gen-e)
-- **Smart e MG.** A Smart devolveu 403 na entrada portuguesa e a MG
-  redirecionou os links portugueses testados para França.
+- **Smart.** A entrada portuguesa devolveu 403 durante a revisão. As fichas
+  já publicadas continuam no catálogo.
 - **Geração 3D.** Os caminhos para Blender e ComfyUI estão configuráveis
   em Linux. A geração precisa de um host com GPU NVIDIA e
   ComfyUI/TRELLIS.2 para validar um GLB antes do lote.

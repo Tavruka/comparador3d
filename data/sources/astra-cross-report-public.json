@@ -1,11 +1,11 @@
 {
   "summary": {
-    "generatedAt": "2027-01-02T18:33:03.169Z",
-    "totalCatalogIds": 217,
+    "generatedAt": "2027-01-02T18:49:46.166Z",
+    "totalCatalogIds": 253,
     "matchedTaAndVariant": 13,
     "matchedTaOnly": 1,
     "matchedNameFallback": 5,
-    "unmatched": 198,
+    "unmatched": 234,
     "tasStrictVariantMatched": 6,
     "rowsWithConflicts": 0,
     "totalConflicts": 0
@@ -4090,6 +4090,1302 @@
           "widthMm": 1830,
           "heightMm": 1490,
           "wheelbaseMm": 2675
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-u-design",
+      "brand": "BYD",
+      "model": "SEAL U DESIGN",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4785,
+          "widthMm": 1890,
+          "heightMm": 1668,
+          "wheelbaseMm": 2765
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-u-comfort",
+      "brand": "BYD",
+      "model": "SEAL U COMFORT",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4785,
+          "widthMm": 1890,
+          "heightMm": 1668,
+          "wheelbaseMm": 2765
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "citroen-e-c3-44-kwh",
+      "brand": "CITROËN",
+      "model": "Ë-C3 44 KWH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4015,
+          "widthMm": 1813,
+          "heightMm": 1577,
+          "wheelbaseMm": null
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "citroen-e-c3-30-kwh",
+      "brand": "CITROËN",
+      "model": "Ë-C3 30 KWH",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4015,
+          "widthMm": 1813,
+          "heightMm": 1577,
+          "wheelbaseMm": null
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-sealion-7-excellence-awd",
+      "brand": "BYD",
+      "model": "SEALION 7 EXCELLENCE AWD",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4830,
+          "widthMm": 1925,
+          "heightMm": 1620,
+          "wheelbaseMm": 2930
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-sealion-7-comfort",
+      "brand": "BYD",
+      "model": "SEALION 7 COMFORT",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4830,
+          "widthMm": 1925,
+          "heightMm": 1620,
+          "wheelbaseMm": 2930
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-u-dm-i-design",
+      "brand": "BYD",
+      "model": "SEAL U DM-I DESIGN",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4775,
+          "widthMm": 1890,
+          "heightMm": 1670,
+          "wheelbaseMm": 2765
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-u-dm-i-comfort",
+      "brand": "BYD",
+      "model": "SEAL U DM-I COMFORT",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4775,
+          "widthMm": 1890,
+          "heightMm": 1670,
+          "wheelbaseMm": 2765
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-u-dm-i-boost",
+      "brand": "BYD",
+      "model": "SEAL U DM-I BOOST",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4775,
+          "widthMm": 1890,
+          "heightMm": 1670,
+          "wheelbaseMm": 2765
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-6-dm-i-touring-comfort",
+      "brand": "BYD",
+      "model": "SEAL 6 DM-I TOURING COMFORT",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4840,
+          "widthMm": 1875,
+          "heightMm": 1505,
+          "wheelbaseMm": 2790
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-6-dm-i-touring-comfort-lite",
+      "brand": "BYD",
+      "model": "SEAL 6 DM-I TOURING COMFORT LITE",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4840,
+          "widthMm": 1875,
+          "heightMm": 1505,
+          "wheelbaseMm": 2790
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-6-dm-i-comfort",
+      "brand": "BYD",
+      "model": "SEAL 6 DM-I COMFORT",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4840,
+          "widthMm": 1875,
+          "heightMm": 1495,
+          "wheelbaseMm": 2790
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-6-dm-i-comfort-lite",
+      "brand": "BYD",
+      "model": "SEAL 6 DM-I COMFORT LITE",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4840,
+          "widthMm": 1875,
+          "heightMm": 1495,
+          "wheelbaseMm": 2790
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-excellence-awd",
+      "brand": "BYD",
+      "model": "SEAL EXCELLENCE AWD",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4800,
+          "widthMm": 1875,
+          "heightMm": 1460,
+          "wheelbaseMm": 2920
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-seal-design",
+      "brand": "BYD",
+      "model": "SEAL DESIGN",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4800,
+          "widthMm": 1875,
+          "heightMm": 1460,
+          "wheelbaseMm": 2920
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-dolphin-surf-comfort",
+      "brand": "BYD",
+      "model": "DOLPHIN SURF COMFORT",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 3990,
+          "widthMm": 1720,
+          "heightMm": 1590,
+          "wheelbaseMm": 2500
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-dolphin-surf-boost",
+      "brand": "BYD",
+      "model": "DOLPHIN SURF BOOST",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 3990,
+          "widthMm": 1720,
+          "heightMm": 1590,
+          "wheelbaseMm": 2500
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-dolphin-surf-active",
+      "brand": "BYD",
+      "model": "DOLPHIN SURF ACTIVE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 3990,
+          "widthMm": 1720,
+          "heightMm": 1590,
+          "wheelbaseMm": 2500
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-dolphin-comfort",
+      "brand": "BYD",
+      "model": "DOLPHIN COMFORT",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4290,
+          "widthMm": 1770,
+          "heightMm": 1570,
+          "wheelbaseMm": 2700
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-dolphin-g-dm-i-comfort",
+      "brand": "BYD",
+      "model": "DOLPHIN G DM-I COMFORT",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4160,
+          "widthMm": 1825,
+          "heightMm": 1575,
+          "wheelbaseMm": 2610
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-dolphin-g-dm-i-boost",
+      "brand": "BYD",
+      "model": "DOLPHIN G DM-I BOOST",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4160,
+          "widthMm": 1825,
+          "heightMm": 1575,
+          "wheelbaseMm": 2610
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-atto-3-evo-design",
+      "brand": "BYD",
+      "model": "ATTO 3 EVO DESIGN",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4455,
+          "widthMm": 1875,
+          "heightMm": 1615,
+          "wheelbaseMm": 2720
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-atto-2-dm-i-boost",
+      "brand": "BYD",
+      "model": "ATTO 2 DM-I BOOST",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4330,
+          "widthMm": 1830,
+          "heightMm": 1675,
+          "wheelbaseMm": 2620
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-atto-2-comfort",
+      "brand": "BYD",
+      "model": "ATTO 2 COMFORT",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4310,
+          "widthMm": 1830,
+          "heightMm": 1675,
+          "wheelbaseMm": 2620
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-atto-2-boost",
+      "brand": "BYD",
+      "model": "ATTO 2 BOOST",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4310,
+          "widthMm": 1830,
+          "heightMm": 1675,
+          "wheelbaseMm": 2620
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "byd-atto-2-active",
+      "brand": "BYD",
+      "model": "ATTO 2 ACTIVE",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4310,
+          "widthMm": 1830,
+          "heightMm": 1675,
+          "wheelbaseMm": 2620
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "voyah-dream-ev-awd",
+      "brand": "VOYAH",
+      "model": "DREAM EV AWD",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 5315,
+          "widthMm": 1985,
+          "heightMm": 1820,
+          "wheelbaseMm": null
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "voyah-courage-luxury-awd",
+      "brand": "VOYAH",
+      "model": "COURAGE AWD LUXURY",
+      "powertrain": "EV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4725,
+          "widthMm": 1900,
+          "heightMm": 1650,
+          "wheelbaseMm": 2900
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "honda-hrv-hybrid-elegance",
+      "brand": "HONDA",
+      "model": "HR-V HYBRID ELEGANCE",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4355,
+          "widthMm": 1790,
+          "heightMm": 1582,
+          "wheelbaseMm": 2610
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "honda-civic-hybrid-sport",
+      "brand": "HONDA",
+      "model": "CIVIC HYBRID SPORT",
+      "powertrain": "HEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4560,
+          "widthMm": 1802,
+          "heightMm": 1408,
+          "wheelbaseMm": 2734
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "opel-corsa-edition-turbo-100",
+      "brand": "OPEL",
+      "model": "CORSA EDITION 1.2 TURBO 100",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4055,
+          "widthMm": 1745,
+          "heightMm": 1435,
+          "wheelbaseMm": null
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "audi-a5-avant-e-hybrid-quattro-220",
+      "brand": "AUDI",
+      "model": "A5 AVANT E-HYBRID QUATTRO 220 KW",
+      "powertrain": "PHEV",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4832,
+          "widthMm": 1860,
+          "heightMm": 1451,
+          "wheelbaseMm": 2899
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "audi-a3-sportback-tfsi-85",
+      "brand": "AUDI",
+      "model": "A3 SPORTBACK TFSI 85 KW",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4353,
+          "widthMm": 1816,
+          "heightMm": 1441,
+          "wheelbaseMm": 2624
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "seat-leon-sportstourer-style-tsi-115",
+      "brand": "SEAT",
+      "model": "LEON SPORTSTOURER STYLE 1.5 TSI 115",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4642,
+          "widthMm": 1799,
+          "heightMm": 1450,
+          "wheelbaseMm": 2672
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "seat-arona-style-tsi-95",
+      "brand": "SEAT",
+      "model": "ARONA STYLE 1.0 TSI 95",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4164,
+          "widthMm": 1780,
+          "heightMm": 1530,
+          "wheelbaseMm": 2555
+        }
+      },
+      "conflicts": [],
+      "extras": {
+        "axleTrack1Mm": null,
+        "axleTrack2Mm": null,
+        "frontalAreaM2": null,
+        "torqueNm": null,
+        "wltpFuelL100": null,
+        "wltpCo2Gkm": null,
+        "wltpElecWhKm": null,
+        "wltpElecRangeKm": null,
+        "wltpElecRangeCityKm": null,
+        "euroLevel": null,
+        "towingBrakedKg": null,
+        "towingUnbrakedKg": null
+      }
+    },
+    {
+      "id": "seat-ibiza-style-mpi-80",
+      "brand": "SEAT",
+      "model": "IBIZA STYLE 1.0 MPI 80",
+      "powertrain": "ICE",
+      "matchMethod": "unmatched",
+      "tasStrictVariantMatched": false,
+      "typeApprovalBase": null,
+      "matchedName": null,
+      "matchedVariant": null,
+      "dimensionsMm": {
+        "astra": null,
+        "rdw": null,
+        "official": {
+          "lengthMm": 4070,
+          "widthMm": 1780,
+          "heightMm": 1447,
+          "wheelbaseMm": 2551
         }
       },
       "conflicts": [],

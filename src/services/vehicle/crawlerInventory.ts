@@ -88,11 +88,12 @@ export interface CrawlerInventory {
 const DEFAULT_DIMS = { lengthMm: 4050, widthMm: 1800, heightMm: 1450, wheelbaseMm: 2430 }
 
 export function foldBrand(value: string): string {
-  return value
+  const key = value
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .replace(/[^a-z0-9]+/gi, '')
     .toLowerCase()
+  return key === 'dsautomobiles' ? 'ds' : key
 }
 
 export function normalizeInventoryUrl(url: string | null | undefined): string {

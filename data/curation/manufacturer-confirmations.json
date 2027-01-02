@@ -23,6 +23,18 @@
     "url": "https://www.alfaromeo.pt/modelos/tonale"
   },
   {
+    "brand": "Audi",
+    "name": "A3 Sportback TFSI 85 kW",
+    "url": "https://configurador.audi.pt/cc-pt/pt_PT_AUDI23/A/auv/C30?variant=Base",
+    "variant": true
+  },
+  {
+    "brand": "Audi",
+    "name": "A5 Avant e-hybrid quattro 220 kW",
+    "url": "https://configurador.audi.pt/cc-pt/pt_PT_AUDI23/A/auv/B51?variant=Base",
+    "variant": true
+  },
+  {
     "brand": "BMW",
     "name": "120",
     "url": "https://www.bmw.pt/pt/all-models/1-series/bmw-1-series/bmw-serie-1-dados-tecnicos.html/bmw-120.bmw",
@@ -44,6 +56,242 @@
     "name": "X1 xDrive30e",
     "url": "https://www.bmw.pt/pt/all-models/x-series/x1/bmw-x1.html#plug-in-hybrid",
     "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "ATTO 2 Active",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-2",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "ATTO 2 Boost",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-2",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "ATTO 2 Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-2",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "ATTO 2 DM-i Boost",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-2-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "ATTO 3 EVO Design",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-3-evo",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD ATTO 2",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-2"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD ATTO 2 DM-i",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-2-dm-i"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD ATTO 3 EVO",
+    "url": "https://www.byd-auto.pt/modelos/byd-atto-3-evo"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD DOLPHIN",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD DOLPHIN G DM-i",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin-g-dm-i"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD DOLPHIN SURF",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin-surf"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD SEAL",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD SEAL 6 DM-i",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-6-dm-i"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD SEAL 6 DM-i Touring",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-6-dm-i-touring"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD SEAL U",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-u"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD SEAL U DM-i",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-u-dm-i"
+  },
+  {
+    "brand": "BYD",
+    "name": "BYD SEALION 7",
+    "url": "https://www.byd-auto.pt/modelos/byd-sealion-7"
+  },
+  {
+    "brand": "BYD",
+    "name": "DOLPHIN Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "DOLPHIN G DM-i Boost",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin-g-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "DOLPHIN G DM-i Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin-g-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "DOLPHIN SURF Active",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin-surf",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "DOLPHIN SURF Boost",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin-surf",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "DOLPHIN SURF Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-dolphin-surf",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL 6 DM-i Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-6-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL 6 DM-i Comfort Lite",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-6-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL 6 DM-i Touring Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-6-dm-i-touring",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL 6 DM-i Touring Comfort Lite",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-6-dm-i-touring",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL Design",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL Excellence AWD",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL U Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-u",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL U Design",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-u",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL U DM-i Boost",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-u-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL U DM-i Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-u-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEAL U DM-i Design",
+    "url": "https://www.byd-auto.pt/modelos/byd-seal-u-dm-i",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEALION 7 Comfort",
+    "url": "https://www.byd-auto.pt/modelos/byd-sealion-7",
+    "variant": true
+  },
+  {
+    "brand": "BYD",
+    "name": "SEALION 7 Excellence AWD",
+    "url": "https://www.byd-auto.pt/modelos/byd-sealion-7",
+    "variant": true
+  },
+  {
+    "brand": "Citroën",
+    "name": "C3",
+    "url": "https://www.citroen.pt/modelos/C3.html"
+  },
+  {
+    "brand": "Citroën",
+    "name": "C3 Aircross",
+    "url": "https://www.citroen.pt/modelos/c3-aircross.html"
+  },
+  {
+    "brand": "Citroën",
+    "name": "ë-C3",
+    "url": "https://www.citroen.pt/modelos/e-c3.html"
+  },
+  {
+    "brand": "Citroën",
+    "name": "ë-C3 30 kWh",
+    "url": "https://www.citroen.pt/modelos/e-c3.html",
+    "variant": true
+  },
+  {
+    "brand": "Citroën",
+    "name": "ë-C3 44 kWh",
+    "url": "https://www.citroen.pt/modelos/e-c3.html",
+    "variant": true
+  },
+  {
+    "brand": "Citroën",
+    "name": "ë-C4",
+    "url": "https://www.citroen.pt/modelos/e-c4.html"
   },
   {
     "brand": "Dongfeng",
@@ -160,6 +408,18 @@
     "brand": "Ford",
     "name": "Tourneo Custom",
     "url": "https://www.ford.pt/passageiros/tourneo-custom-eletrico"
+  },
+  {
+    "brand": "Honda",
+    "name": "Civic Hybrid Sport",
+    "url": "https://honda-automoveis.pt/www/uploads/catalogo/honda-catalogo-digital-civic-hybrid.pdf",
+    "variant": true
+  },
+  {
+    "brand": "Honda",
+    "name": "HR-V Hybrid Elegance",
+    "url": "https://honda-automoveis.pt/www/uploads/catalogo/honda-catalogo-hr-v.pdf",
+    "variant": true
   },
   {
     "brand": "Hyundai",
@@ -288,6 +548,11 @@
     "variant": true
   },
   {
+    "brand": "Jaguar",
+    "name": "Type 01",
+    "url": "https://www.jaguar.com/pt-pt/type-01.html"
+  },
+  {
     "brand": "KGM",
     "name": "Actyon HEV",
     "url": "https://kgm.pt/actyon/"
@@ -374,6 +639,16 @@
     "name": "Seltos HEV Sport",
     "url": "https://kia.pt/modelos/kia-seltos-hev/",
     "variant": true
+  },
+  {
+    "brand": "Land Rover",
+    "name": "Defender 110",
+    "url": "https://www.landrover.pt/defender/defender/models-and-specifications.html"
+  },
+  {
+    "brand": "Land Rover",
+    "name": "Discovery Sport",
+    "url": "https://www.landrover.pt/discovery/discovery-sport/index.html"
   },
   {
     "brand": "Leapmotor",
@@ -629,6 +904,12 @@
   },
   {
     "brand": "Opel",
+    "name": "Corsa Edition 1.2 Turbo 100",
+    "url": "https://www.opel.pt/carros/gama-corsa/novo-corsa/vista-geral.html",
+    "variant": true
+  },
+  {
+    "brand": "Opel",
     "name": "Corsa GSE",
     "url": "https://www.opel.pt/carros/gama-corsa/corsa-gse/visao-geral.html",
     "variant": true
@@ -637,6 +918,11 @@
     "brand": "Opel",
     "name": "Frontera",
     "url": "https://www.opel.pt/carros/frontera/frontera/vista-geral.html"
+  },
+  {
+    "brand": "Opel",
+    "name": "Grandland",
+    "url": "https://www.opel.pt/carros/gama-grandland/grandland/vista-geral.html"
   },
   {
     "brand": "Peugeot",
@@ -689,6 +975,24 @@
     "brand": "Renault",
     "name": "Grand Kangoo E-Tech elétrico",
     "url": "https://www.renault.pt/veiculos-eletricos/grand-kangoo-e-tech-eletrico.html"
+  },
+  {
+    "brand": "SEAT",
+    "name": "Arona Style 1.0 TSI 95",
+    "url": "https://configurador.seat.pt/cc-pt/pt_PT_SEAT24/S/auv/A33?variant=Style",
+    "variant": true
+  },
+  {
+    "brand": "SEAT",
+    "name": "Ibiza Style 1.0 MPI 80",
+    "url": "https://configurador.seat.pt/cc-pt/pt_PT_SEAT24/S/auv/I13?variant=Style",
+    "variant": true
+  },
+  {
+    "brand": "SEAT",
+    "name": "Leon Sportstourer Style 1.5 TSI 115",
+    "url": "https://configurador.seat.pt/cc-pt/pt_PT_SEAT24/S/auv/L33?variant=Style",
+    "variant": true
   },
   {
     "brand": "Škoda",
@@ -836,8 +1140,20 @@
   },
   {
     "brand": "VOYAH",
+    "name": "Courage AWD Luxury",
+    "url": "https://www.voyah.pt/modelos/voyah-courage",
+    "variant": true
+  },
+  {
+    "brand": "VOYAH",
     "name": "Dream",
     "url": "https://www.voyah.pt/modelos/voyah-dream"
+  },
+  {
+    "brand": "VOYAH",
+    "name": "Dream EV AWD",
+    "url": "https://www.voyah.pt/modelos/voyah-dream",
+    "variant": true
   },
   {
     "brand": "VOYAH",
