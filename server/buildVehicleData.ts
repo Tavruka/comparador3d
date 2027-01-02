@@ -18,7 +18,7 @@
  * arquivado em `.cache/vehicle-text/`.
  */
 import { readFile } from 'node:fs/promises'
-import type { CatalogEntry } from '../src/lib/catalog'
+import type { RawCatalogEntry } from '../src/lib/catalog'
 import type { BrandCatalogEntry } from '../src/services/vehicle/brandStructure'
 import { modelNameFromLink } from '../src/services/vehicle/linkDiscovery'
 import { isOfficialManufacturerUrl } from '../src/services/vehicle/manufacturerSources'
@@ -35,6 +35,7 @@ import {
   DEFAULT_SETTLE_MS,
 } from '../src/services/vehicle/crawlPacing'
 import { hasMeasuredDimensions, slugify } from '../src/services/vehicle/normalizer'
+import { withMeasuredDimensions } from '../src/services/vehicle/rawDimensions'
 import {
   groupCatalogIntoTree,
   mergeModelVisit,
@@ -73,7 +74,7 @@ const brands = process.env.BRANDS?.split(',').map((brand) => brand.trim())
 type CatalogLink = NonNullable<BrandCatalogEntry['links']>[number]
 
 const catalog: BrandCatalogEntry[] = INPUT ? JSON.parse(await readFile(INPUT, 'utf8')) : await readKnownCatalog()
-const previous: CatalogEntry[] = await readFile(OUT, 'utf8')
+const previous: RawCatalogEntry[] = await readFile(OUT, 'utf8')
   .then(JSON.parse)
   .catch((error: NodeJS.ErrnoException) => {
     if (error.code === 'ENOENT') return []
@@ -242,7 +243,7 @@ async function processBrand({ brand, links = [] }: BrandCatalogEntry): Promise<v
           // Mantém a grafia já existente quando só difere em maiúsculas (ex.: iX2).
           const displayModel =
             existing?.model && existing.model.toLowerCase() === model.toLowerCase() ? existing.model : model
-          found.set(id, {
+          found.set(id, withMeasuredDimensions({
             ...existing,
             ...vehicle,
             id,
@@ -259,7 +260,7 @@ async function processBrand({ brand, links = [] }: BrandCatalogEntry): Promise<v
             imageUrls: imageUrls?.length ? imageUrls : existing?.imageUrls,
             sourceUrl: sourceUrl ?? specificationsUrl ?? link.url,
             updatedAt: new Date().toISOString(),
-          })
+          }))
           counts.gravadas++
           console.log(`${realSize ? '+' : '~'} ${brand} ${model}${realSize ? '' : ' (incompleto, guardado)'}`)
         }

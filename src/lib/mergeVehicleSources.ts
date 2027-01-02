@@ -184,8 +184,9 @@ export function mergeVehicleRecord(
 
     if (wasEstimated) continue
 
-    if (openVal != null) {
-      const diff = Math.abs(dims[key] - openVal)
+    const officialValue = dims[key]
+    if (openVal != null && officialValue != null) {
+      const diff = Math.abs(officialValue - openVal)
       if (diff <= tolerance) {
         verification[key] = 'verified'
       } else {
@@ -194,7 +195,7 @@ export function mergeVehicleRecord(
           id: official.id,
           brand: official.brand,
           kind: 'divergent_dim',
-          detail: `${key}: oficial ${dims[key]} vs aberta ${openVal} mm (Δ ${dims[key] - openVal} mm)`,
+          detail: `${key}: oficial ${officialValue} vs aberta ${openVal} mm (Δ ${officialValue - openVal} mm)`,
         })
       }
     } else {

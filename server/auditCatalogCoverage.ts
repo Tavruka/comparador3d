@@ -150,7 +150,7 @@ const brands = official.brands.map(({ brand, sourceUrl, models: links }) => {
       ? 'pagina_a_excluir'
       : !row.sourceUrl || !isOfficialManufacturerUrl(brand, row.sourceUrl)
         ? 'sem_origem_oficial_pt'
-        : vehicleHasRealMeasures(row) && !row.estimated?.includes('wheelbaseMm') ? 'com_medidas' : 'sem_medidas'
+        : vehicleHasRealMeasures(row) ? 'com_medidas' : 'sem_medidas'
     return { id: row.id, name: row.model, sourceUrl: row.sourceUrl, status, published: publishedIds.has(row.id) }
   })
 

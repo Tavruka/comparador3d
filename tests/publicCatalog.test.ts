@@ -139,8 +139,11 @@ test('isRealCrawlerCandidate rejeita placeholders, lixo e dimensões estimadas',
   assert.equal(isRealCrawlerCandidate(crawlerFixture({ estimated: ['wheelbaseMm'] })), true)
   assert.equal(
     isRealCrawlerCandidate(crawlerFixture({ dimensions: { lengthMm: 4000, widthMm: 1750, heightMm: 1500, wheelbaseMm: null } })),
-    false,
+    true,
   )
+  assert.equal(isRealCrawlerCandidate(crawlerFixture({
+    dimensions: { lengthMm: null, widthMm: 1750, heightMm: 1500, wheelbaseMm: null },
+  })), false)
   assert.equal(isRealCrawlerCandidate(null), false)
 })
 

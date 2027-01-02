@@ -9,7 +9,7 @@
  */
 import { mkdir, readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import type { CatalogEntry } from '../src/lib/catalog'
+import type { RawCatalogEntry } from '../src/lib/catalog'
 import {
   buildBrandStructure,
   type BrandCatalogEntry,
@@ -130,7 +130,7 @@ export async function writeSiteTree(catalog?: readonly BrandCatalogEntry[]): Pro
 
 export async function writeBrandStructure(tree?: SiteTreeFile): Promise<BrandStructureFile> {
   const [vehicles, catalog] = await Promise.all([
-    readJson<CatalogEntry[]>(VEHICLES, []),
+    readJson<RawCatalogEntry[]>(VEHICLES, []),
     readKnownCatalog(),
   ])
   const file = buildBrandStructure({ vehicles, catalog, sources: MANUFACTURER_SOURCES })

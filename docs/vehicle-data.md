@@ -304,7 +304,9 @@ Para verificar uma instalação, começa com BMW e Kia e limita a duas fichas po
 - A recolha normal exige comprimento, largura, altura e distância entre eixos
   lidos da fonte. Por omissão, tenta recolher novamente entradas incompletas em
   cache. `REFRESH_INCOMPLETE=0` permite reusar essas entradas e `SAVE_INCOMPLETE=1`
-  permite gravá-las deliberadamente.
+  permite gravá-las com `null` nas medidas que não vieram da fonte. O
+  reprocessamento do arquivo aplica a mesma regra e conserva medidas
+  anteriormente lidas da fonte.
 - Guarda o texto à medida que visita as páginas. No fim, grava as fichas
   atualizadas de forma atómica em `data/sources/veiculos.json` e atualiza a
   estrutura de marcas.

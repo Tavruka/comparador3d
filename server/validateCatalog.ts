@@ -457,6 +457,7 @@ export function validatePublicCatalog(input: CatalogValidationInput): Validation
       };
       for (const k of DIM_KEYS) {
         const v = d[k];
+        if (k === 'wheelbaseMm' && v === null) continue;
         if (!isFiniteNumber(v) || v <= 0) errors.push(`${where}: dimensions.${k} em falta/inválido`);
         else if (v < bounds[k][0] || v > bounds[k][1]) errors.push(`${where}: dimensions.${k} fora dos limites (${v})`);
       }

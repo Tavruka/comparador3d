@@ -980,12 +980,11 @@
       "lengthMm": 2558,
       "widthMm": 1400,
       "heightMm": 1400,
-      "wheelbaseMm": 1535
+      "wheelbaseMm": null
     },
     "estimated": [
       "year",
-      "fuelType",
-      "wheelbaseMm"
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "verified",
@@ -4560,12 +4559,11 @@
       "lengthMm": 4701,
       "widthMm": 1955,
       "heightMm": 1689,
-      "wheelbaseMm": 2821
+      "wheelbaseMm": null
     },
     "estimated": [
       "year",
-      "fuelType",
-      "wheelbaseMm"
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4607,8 +4605,7 @@
     },
     "estimated": [
       "year",
-      "fuelType",
-      "wheelbaseMm"
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",
@@ -4646,12 +4643,11 @@
       "lengthMm": 4522,
       "widthMm": 1841,
       "heightMm": 1614,
-      "wheelbaseMm": 2713
+      "wheelbaseMm": null
     },
     "estimated": [
       "year",
-      "fuelType",
-      "wheelbaseMm"
+      "fuelType"
     ],
     "verification": {
       "lengthMm": "to_confirm",

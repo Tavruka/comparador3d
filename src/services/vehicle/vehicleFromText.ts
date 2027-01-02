@@ -6,7 +6,7 @@
 
 import { parseSpecs } from '../../lib/parseSpecs.ts'
 import { parseBrandText } from './brandParsers.ts'
-import { foldText, inferFuelType, normalizeVehicleData } from './normalizer.ts'
+import { foldText, normalizeVehicleData } from './normalizer.ts'
 import type { FuelType, VehicleData } from './types.ts'
 
 export const MULTI_WORD_BRANDS = [

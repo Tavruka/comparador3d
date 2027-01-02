@@ -7,7 +7,7 @@
  */
 
 import { mergeVehicleData } from './mergeVehicleData.ts'
-import type { VehicleData } from './types.ts'
+import type { VehicleData, VehicleDimensionsInput } from './types.ts'
 import { vehicleFromText, type VehicleTextOptions } from './vehicleFromText.ts'
 
 export interface ArchivedVehicleEntry {
@@ -57,7 +57,10 @@ const DIMENSION_KEYS = ['lengthMm', 'widthMm', 'heightMm', 'wheelbaseMm'] as con
  * valores estimados (por omissão) quando o texto arquivado não as traz. Se o
  * texto trouxer uma medida real, essa prevalece.
  */
-export function preserveMeasuredDimensions(existing: VehicleData, parsed: VehicleData): VehicleData {
+export function preserveMeasuredDimensions(
+  existing: { dimensions: VehicleDimensionsInput; estimated?: string[] },
+  parsed: VehicleData,
+): VehicleData {
   const existingEstimated = new Set(existing.estimated ?? [])
   const parsedEstimated = new Set(parsed.estimated ?? [])
   const dimensions = { ...parsed.dimensions }

@@ -12,7 +12,7 @@
  *   se promoverem mais páginas a veículos.
  */
 import { readFile } from 'node:fs/promises'
-import type { CatalogEntry } from '../src/lib/catalog'
+import type { RawCatalogEntry } from '../src/lib/catalog'
 import { parseSpecs, type ParsedSpecs } from '../src/lib/parseSpecs'
 import { isSupportPageUrl } from '../src/services/vehicle/supportPages'
 import { writeBrandStructure } from './brandStructure'
@@ -69,7 +69,7 @@ if (!analyses.length) {
 }
 
 async function analyze(): Promise<void> {
-  const vehicles: CatalogEntry[] = JSON.parse(await readFile(VEHICLES, 'utf8'))
+  const vehicles: RawCatalogEntry[] = JSON.parse(await readFile(VEHICLES, 'utf8'))
   let updated = 0
   for (const vehicle of vehicles) {
     if (!vehicle.sourceUrl || isSupportPageUrl(vehicle.sourceUrl)) continue

@@ -158,8 +158,7 @@ export function isDefaultDims(d: Partial<Record<DimKey, number | null | undefine
 
 /**
  * Entrada do crawler elegível para o catálogo público: tem medidas reais
- * (comprimento, largura, altura e entre-eixos), não é o placeholder 4050/1800/1450/2430
- * e não está marcada como lixo.
+ * de comprimento, largura e altura. O entre-eixos pode ficar nulo.
  */
 export function isRealCrawlerCandidate(x: CatalogEntryJson | null | undefined): boolean {
   if (!x || typeof x !== 'object') return false;
@@ -168,11 +167,19 @@ export function isRealCrawlerCandidate(x: CatalogEntryJson | null | undefined): 
   if (!d || typeof d !== 'object') return false;
   if (isDefaultDims(d)) return false;
   for (const k of DIM_KEYS) {
+    if (k === 'wheelbaseMm' && d[k] === null) continue;
     if (typeof d[k] !== 'number' || !Number.isFinite(d[k]) || d[k] <= 0) return false;
   }
   const estimated = Array.isArray(x.estimated) ? x.estimated : [];
   if (['lengthMm', 'widthMm', 'heightMm'].some((k) => estimated.includes(k))) return false;
   return true;
+}
+
+export function dropEstimatedWheelbase(entry: CatalogEntryJson): void {
+  if (!entry.estimated?.includes('wheelbaseMm')) return;
+  entry.dimensions = { ...entry.dimensions, wheelbaseMm: null };
+  entry.estimated = entry.estimated.filter((key: string) => key !== 'wheelbaseMm');
+  if (entry.verification) entry.verification = { ...entry.verification, wheelbaseMm: 'to_confirm' };
 }
 
 /** Confiança derivada apenas de `astraMatch` (determinística). */
@@ -293,6 +300,7 @@ export function buildPublicCatalogEntries(
     const rdw = rdwById.get(local.id);
     const row = rowById.get(local.id);
     const entry = cleanCrawlerEntry(local);
+    dropEstimatedWheelbase(entry);
     entry.priceEur = null;
     delete entry.sourceUrl;
 
@@ -346,6 +354,7 @@ function buildOfficialEntry(official: CatalogEntryJson, rdw: RdwRecord | undefin
   };
   out.estimated = Array.isArray(out.estimated) ? [...out.estimated] : [];
   out.verification = isPlainObject(out.verification) ? { ...out.verification } : {};
+  dropEstimatedWheelbase(out);
   return out;
 }
 
@@ -757,6 +766,7 @@ export function buildCatalogData(opts: CatalogPaths = {}): CatalogData {
   for (const entry of entries) {
     const ov = curation.overrides?.[entry.id];
     if (ov?.fields) applyOverrideFields(entry, ov.fields);
+    dropEstimatedWheelbase(entry);
   }
 
   // 4) Cruzamento final (relatório público) já sobre os dados curados.

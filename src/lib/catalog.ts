@@ -1,8 +1,11 @@
 import type { Car, MeasureKey, MeasureVerification } from '../data/cars'
 import type { VehicleData } from '../services/vehicle/types'
+import type { NullableDimensions } from '../services/vehicle/rawDimensions'
 import { isDataConfidence, type DataConfidence } from './dataQuality.ts'
 
-export type CatalogEntry = VehicleData & {
+export type CatalogEntry = Omit<VehicleData, 'dimensions'> & {
+  dimensions: Omit<NullableDimensions, 'lengthMm' | 'widthMm' | 'heightMm'>
+    & Pick<VehicleData['dimensions'], 'lengthMm' | 'widthMm' | 'heightMm'>
   sourceUrl?: string
   updatedAt?: string
   modelUrl?: string
@@ -39,6 +42,9 @@ export type CatalogEntry = VehicleData & {
   /** Nota local da versão, incluindo intervalos que não viram escalar. */
   versionNote?: string | null
 }
+
+/** Arquivo bruto: as medidas que a fonte não forneceu são nulas. */
+export type RawCatalogEntry = Omit<CatalogEntry, 'dimensions'> & { dimensions: NullableDimensions }
 
 const mapVerification = (verification?: CatalogEntry['verification']): Partial<Record<MeasureKey, MeasureVerification>> | undefined => {
   if (!verification) return undefined
@@ -103,7 +109,7 @@ export function toCar(v: CatalogEntry): Car {
       largura: d.widthMm,
       largura_com_espelhos: v.widthWithMirrorsMm ?? undefined,
       altura: d.heightMm,
-      distancia_eixos: real('wheelbaseMm', d.wheelbaseMm),
+      distancia_eixos: real('wheelbaseMm', d.wheelbaseMm ?? undefined),
       bagageira_litros: v.bootLitres ?? undefined,
     },
     modelPath: '',
@@ -125,4 +131,5 @@ export function toCar(v: CatalogEntry): Car {
 }
 
 /** Sem as três medidas reais não há comparação possível. */
-export const hasRealSize = (v: VehicleData) => !['lengthMm', 'widthMm', 'heightMm'].some((k) => v.estimated?.includes(k))
+export const hasRealSize = (v: Pick<VehicleData, 'estimated'>) =>
+  !['lengthMm', 'widthMm', 'heightMm'].some((k) => v.estimated?.includes(k))

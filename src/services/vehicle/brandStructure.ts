@@ -12,7 +12,7 @@
  * `data/sources/marcas.json` por `server/brandStructure.ts`.
  */
 
-import type { CatalogEntry } from '../../lib/catalog'
+import type { RawCatalogEntry } from '../../lib/catalog'
 import { modelNameFromLink } from './linkDiscovery.ts'
 import {
   MANUFACTURER_SOURCES,
@@ -43,7 +43,7 @@ export interface BrandStructure {
   /** Data ISO da ficha mais recente da marca; null se ainda não houver fichas. */
   updatedAt: string | null
   /** Fichas completas, cada uma com `sourceUrl` e `updatedAt` próprios. */
-  vehicles: CatalogEntry[]
+  vehicles: RawCatalogEntry[]
   /** Links de modelos descobertos no site da marca. */
   catalog: BrandCatalogLink[]
   /** Árvore marca → modelo → páginas (visão geral, ficha técnica, versões). */
@@ -57,7 +57,7 @@ export interface BrandStructureFile {
 }
 
 export interface BrandStructureInput {
-  vehicles?: readonly CatalogEntry[]
+  vehicles?: readonly RawCatalogEntry[]
   catalog?: readonly BrandCatalogEntry[]
   sources?: readonly ManufacturerSource[]
   generatedAt?: string

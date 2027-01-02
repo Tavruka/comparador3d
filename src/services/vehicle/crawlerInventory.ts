@@ -20,10 +20,10 @@ export interface InventoryVehicle {
   junkCandidate?: boolean
   estimated?: string[]
   dimensions?: {
-    lengthMm?: number
-    widthMm?: number
-    heightMm?: number
-    wheelbaseMm?: number
+    lengthMm?: number | null
+    widthMm?: number | null
+    heightMm?: number | null
+    wheelbaseMm?: number | null
   }
 }
 
@@ -117,7 +117,7 @@ export function vehicleHasRealMeasures(vehicle: InventoryVehicle): boolean {
     return false
   }
   const estimated = vehicle.estimated ?? []
-  return !['lengthMm', 'widthMm', 'heightMm'].some((key) => estimated.includes(key))
+  return !['lengthMm', 'widthMm', 'heightMm', 'wheelbaseMm'].some((key) => estimated.includes(key))
 }
 
 export function archiveHasMeasures(archive: InventoryArchive | undefined): boolean {

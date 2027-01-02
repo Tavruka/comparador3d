@@ -19,7 +19,8 @@
  * - Preserva identidade, ano modelo, imagens, URLs e restantes metadados.
  */
 import { readFile, writeFile } from 'node:fs/promises'
-import type { CatalogEntry } from '../src/lib/catalog'
+import type { RawCatalogEntry } from '../src/lib/catalog'
+import { withMeasuredDimensions } from '../src/services/vehicle/rawDimensions'
 import {
   normalizeArchiveUrl,
   type ArchiveMapFile,
@@ -89,7 +90,7 @@ function readJson<T>(raw: string, fallback: T): T {
   }
 }
 
-function pickParsedFields(vehicle: Partial<VehicleData>): Record<string, unknown> {
+function pickParsedFields(vehicle: Partial<RawCatalogEntry>): Record<string, unknown> {
   const out: Record<string, unknown> = {}
   for (const key of PARSED_KEYS) {
     if (vehicle[key] !== undefined) out[key] = vehicle[key]
@@ -195,7 +196,7 @@ const [rawCache, rawVehicles, rawArchiveMap] = await Promise.all([
   NO_ARCHIVE_MAP ? Promise.resolve('') : readFile(ARCHIVE_MAP, 'utf8').catch(() => ''),
 ])
 const cache = readJson<CacheStore>(rawCache, {})
-const vehicles = readJson<CatalogEntry[]>(rawVehicles, [])
+const vehicles = readJson<RawCatalogEntry[]>(rawVehicles, [])
 const archiveMap = rawArchiveMap ? readJson<ArchiveMapFile | null>(rawArchiveMap, null) : null
 const archiveUrlIndex = buildArchiveUrlIndex(archiveMap)
 
@@ -345,7 +346,7 @@ for (const [key, entry] of Object.entries(cache)) {
  * Prefere o URL; quando o URL é partilhado por várias versões, desempata pela
  * identidade (marca+modelo) e depois pela entrada mais recente.
  */
-function findOutcome(vehicle: CatalogEntry): EntryOutcome | undefined {
+function findOutcome(vehicle: RawCatalogEntry): EntryOutcome | undefined {
   const url = vehicle.sourceUrl
   const slugHits = slugIndex.get(vehicle.id) ?? []
   const bySlug = (): EntryOutcome | undefined => (slugHits.length ? newest(slugHits) : undefined)
@@ -390,7 +391,7 @@ for (let i = 0; i < vehicles.length; i++) {
     continue
   }
 
-  const parsed = preserveMeasuredDimensions(vehicle, outcome.result.vehicle)
+  const parsed = preserveMeasuredDimensions(withMeasuredDimensions(vehicle), outcome.result.vehicle)
   const preservedFields = DIMENSION_KEYS.filter(
     (key) =>
       outcome.result.vehicle.estimated?.includes(key) &&
@@ -401,7 +402,7 @@ for (let i = 0; i < vehicles.length; i++) {
     preservedDimensionVehicles++
     preservedDimensionFields += preservedFields
   }
-  const next: CatalogEntry = {
+  const next: RawCatalogEntry = {
     ...vehicle,
     priceEur: parsed.priceEur,
     powerHp: parsed.powerHp,
@@ -424,10 +425,11 @@ for (let i = 0; i < vehicles.length; i++) {
     else delete next[key]
   }
 
-  if (JSON.stringify(pickParsedFields(next)) !== JSON.stringify(pickParsedFields(vehicle))) {
+  const measured = withMeasuredDimensions(next)
+  if (JSON.stringify(pickParsedFields(measured)) !== JSON.stringify(pickParsedFields(vehicle))) {
     vehiclesUpdated++
   }
-  vehicles[i] = next
+  vehicles[i] = measured
 }
 
 const fieldChanges: Record<string, number> = {}
