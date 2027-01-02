@@ -33,10 +33,12 @@ Os URLs oficiais ficam só nestes ficheiros locais. O catálogo público não os
 Usa a denominação mostrada na gama portuguesa, na ficha ou no configurador oficial da marca. Um slug, uma âncora ou uma versão inferida são pistas para abrir a página. Confirma o nome e a versão no painel renderizado antes de os curar. A lista em cache pode incluir páginas antigas; não comprova que a versão esteja hoje à venda.
 
 `npm run dados:cobertura` atualiza o checklist a partir do arquivo e gera o relatório.
-As lacunas confirmadas vêm da revisão direta de páginas oficiais, registada em
-`.cache/visual-review/cobertura-modelos.json` como lista de objetos com
-`brand`, `name` e `url`. As coincidências textuais de família e os links ainda
-por classificar apontam o que rever; não equivalem a modelos confirmados em falta.
+Regista os nomes confirmados em `data/curation/manufacturer-confirmations.json`
+com `brand`, `name` e `url`. A URL pode apontar para uma ficha técnica ou PDF
+oficial que identifique a versão. Usa `variant: true` quando confirmas uma
+motorização ou um acabamento específico. Uma ficha existente da mesma família
+pode cobrir o nome da gama e deixar por preencher uma variante. O relatório
+inclui a origem do nome confirmado e as correspondências em curadoria.
 
 Uma visita nova ao site só entra quando o inventário mostrar um modelo com link e sem página arquivada, ou uma ficha técnica em falta. Aí reutiliza-se a cache da ficha e só se abre o que falta.
 

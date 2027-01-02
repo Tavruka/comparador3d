@@ -1,0 +1,768 @@
+[
+  {
+    "brand": "Alfa Romeo",
+    "name": "Junior Elettrica",
+    "url": "https://www.alfaromeo.pt/modelos/junior-elettrica",
+    "variant": true
+  },
+  {
+    "brand": "Alfa Romeo",
+    "name": "Junior Ibrida",
+    "url": "https://www.alfaromeo.pt/modelos/junior-ibrida",
+    "variant": true
+  },
+  {
+    "brand": "Alfa Romeo",
+    "name": "Junior Ibrida Q4",
+    "url": "https://www.alfaromeo.pt/modelos/junior-ibrida-q4",
+    "variant": true
+  },
+  {
+    "brand": "Alfa Romeo",
+    "name": "Tonale",
+    "url": "https://www.alfaromeo.pt/modelos/tonale"
+  },
+  {
+    "brand": "BMW",
+    "name": "120",
+    "url": "https://www.bmw.pt/pt/all-models/1-series/bmw-1-series/bmw-serie-1-dados-tecnicos.html/bmw-120.bmw",
+    "variant": true
+  },
+  {
+    "brand": "BMW",
+    "name": "i5 M60 xDrive Berlina",
+    "url": "https://www.bmw.pt/pt/all-models/m-series/bmw-i5-m60/vision-general-bmw-i5-m60xdrive.html#dados-tecnicos",
+    "variant": true
+  },
+  {
+    "brand": "BMW",
+    "name": "Série 1",
+    "url": "https://www.bmw.pt/pt/all-models/1-series/bmw-1-series/bmw-serie-1.html"
+  },
+  {
+    "brand": "BMW",
+    "name": "X1 xDrive30e",
+    "url": "https://www.bmw.pt/pt/all-models/x-series/x1/bmw-x1.html#plug-in-hybrid",
+    "variant": true
+  },
+  {
+    "brand": "Dongfeng",
+    "name": "BOX",
+    "url": "https://www.dongfeng-auto.pt/modelos/dongfeng-box"
+  },
+  {
+    "brand": "Dongfeng",
+    "name": "MAGE PHREV",
+    "url": "https://www.dongfeng-auto.pt/modelos/dongfeng-mage",
+    "variant": true
+  },
+  {
+    "brand": "Dongfeng",
+    "name": "VIGO",
+    "url": "https://www.dongfeng-auto.pt/modelos/dongfeng-vigo"
+  },
+  {
+    "brand": "DS Automobiles",
+    "name": "Nº 7 La Première",
+    "url": "https://www.dsautomobiles.pt/modelos/dsn7/la-premiere.html",
+    "variant": true
+  },
+  {
+    "brand": "Fiat",
+    "name": "500 Híbrido",
+    "url": "https://www.fiat.pt/modelos/500",
+    "variant": true
+  },
+  {
+    "brand": "Fiat",
+    "name": "Grande Panda Gasolina",
+    "url": "https://www.fiat.pt/modelos/novo-grande-panda-gasolina",
+    "variant": true
+  },
+  {
+    "brand": "Fiat",
+    "name": "Topolino",
+    "url": "https://www.fiat.pt/modelos/topolino"
+  },
+  {
+    "brand": "Ford",
+    "name": "Bronco",
+    "url": "https://www.ford.pt/passageiros/bronco"
+  },
+  {
+    "brand": "Ford",
+    "name": "Capri elétrico",
+    "url": "https://www.ford.pt/passageiros/capri-eletrico"
+  },
+  {
+    "brand": "Ford",
+    "name": "E-Tourneo Courier",
+    "url": "https://www.ford.pt/passageiros/e-tourneo-courier"
+  },
+  {
+    "brand": "Ford",
+    "name": "E-Tourneo Custom",
+    "url": "https://www.ford.pt/passageiros/e-tourneo-custom"
+  },
+  {
+    "brand": "Ford",
+    "name": "Explorer elétrico",
+    "url": "https://www.ford.pt/passageiros/explorer-eletrico"
+  },
+  {
+    "brand": "Ford",
+    "name": "Kuga",
+    "url": "https://www.ford.pt/passageiros/kuga"
+  },
+  {
+    "brand": "Ford",
+    "name": "Mustang",
+    "url": "https://www.ford.pt/passageiros/novo-mustang"
+  },
+  {
+    "brand": "Ford",
+    "name": "Mustang Mach-E",
+    "url": "https://www.ford.pt/passageiros/mustang-mach-e-suv-eletrico"
+  },
+  {
+    "brand": "Ford",
+    "name": "Puma",
+    "url": "https://www.ford.pt/passageiros/puma"
+  },
+  {
+    "brand": "Ford",
+    "name": "Puma Gen-E",
+    "url": "https://www.ford.pt/passageiros/puma-gen-e"
+  },
+  {
+    "brand": "Ford",
+    "name": "Tourneo Connect",
+    "url": "https://www.ford.pt/passageiros/tourneo-connect"
+  },
+  {
+    "brand": "Ford",
+    "name": "Tourneo Courier",
+    "url": "https://www.ford.pt/passageiros/tourneo-courier"
+  },
+  {
+    "brand": "Ford",
+    "name": "Tourneo Custom",
+    "url": "https://www.ford.pt/passageiros/tourneo-custom-eletrico"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "BAYON",
+    "url": "https://www.hyundai.pt/carros/novo-hyundai-bayon/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "i20",
+    "url": "https://www.hyundai.pt/carros/hyundai-i20/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "i20 Comfort 1.0 T-GDi 6MT",
+    "url": "https://www.hyundai.pt/wp-content/uploads/2026/07/22250-Catalogo-digital-interativo-i20.pdf",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "i20 Premium 1.0 T-GDi 7DCT",
+    "url": "https://www.hyundai.pt/wp-content/uploads/2026/07/22250-Catalogo-digital-interativo-i20.pdf",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "i30",
+    "url": "https://www.hyundai.pt/carros/novo-i30-hatchback/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "i30 SW",
+    "url": "https://www.hyundai.pt/carros/novo-i30-sw/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "INSTER",
+    "url": "https://www.hyundai.pt/carros/novo-inster/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "IONIQ 3",
+    "url": "https://www.hyundai.pt/carros/novo-ioniq-3/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "IONIQ 5",
+    "url": "https://www.hyundai.pt/carros/hyundai-ioniq-5/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "IONIQ 5 N",
+    "url": "https://www.hyundai.pt/carros/ioniq-5-n/",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "IONIQ 6",
+    "url": "https://www.hyundai.pt/carros/hyundai-ioniq-6/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "IONIQ 6 N",
+    "url": "https://www.hyundai.pt/carros/hyundai-ioniq-6-n/",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "IONIQ 9",
+    "url": "https://www.hyundai.pt/carros/novo-ioniq-9/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "KAUAI",
+    "url": "https://www.hyundai.pt/carros/hyundai-kauai/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "KAUAI EV",
+    "url": "https://www.hyundai.pt/carros/novo-kauai-ev/",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "KAUAI Híbrido",
+    "url": "https://www.hyundai.pt/carros/kauai-hev/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "KAUAI Híbrido N Line",
+    "url": "https://www.hyundai.pt/wp-content/uploads/2026/07/24245-Catalogo-Hyunday-Kauai-SX2_HEV.pdf",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "KAUAI Híbrido Premium",
+    "url": "https://www.hyundai.pt/wp-content/uploads/2026/07/24245-Catalogo-Hyunday-Kauai-SX2_HEV.pdf",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "SANTA FE HEV",
+    "url": "https://www.hyundai.pt/carros/novo-santa-fe-hev/",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "SANTA FE PHEV",
+    "url": "https://www.hyundai.pt/carros/novo-santa-fe-phev/",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "TUCSON",
+    "url": "https://www.hyundai.pt/carros/hyundai-tucson/"
+  },
+  {
+    "brand": "Hyundai",
+    "name": "TUCSON HEV",
+    "url": "https://www.hyundai.pt/carros/hyundai-tucson-hibrido/",
+    "variant": true
+  },
+  {
+    "brand": "Hyundai",
+    "name": "TUCSON PHEV",
+    "url": "https://www.hyundai.pt/carros/hyundai-tucson-hibrido-plug-in/",
+    "variant": true
+  },
+  {
+    "brand": "KGM",
+    "name": "Actyon HEV",
+    "url": "https://kgm.pt/actyon/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Actyon HEV K3",
+    "url": "https://kgm.pt/wp-content/uploads/2026/10/Ficha-de-Produto-KGM-Actyon-HEV.pdf",
+    "variant": true
+  },
+  {
+    "brand": "KGM",
+    "name": "Korando",
+    "url": "https://kgm.pt/korando/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Musso",
+    "url": "https://kgm.pt/nova-musso/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Musso EV",
+    "url": "https://kgm.pt/musso-ev/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Rexton",
+    "url": "https://kgm.pt/rexton/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Rexton K5",
+    "url": "https://kgm.pt/wp-content/uploads/2026/10/Ficha-de-Produto-KGM-Rexton.pdf",
+    "variant": true
+  },
+  {
+    "brand": "KGM",
+    "name": "Tivoli",
+    "url": "https://kgm.pt/tivoli/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Tivoli K3 6MT",
+    "url": "https://kgm.pt/wp-content/uploads/2026/10/Ficha-de-Produto-KGM-Tivoli-MY26.pdf",
+    "variant": true
+  },
+  {
+    "brand": "KGM",
+    "name": "Torres",
+    "url": "https://kgm.pt/torres/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Torres EVX",
+    "url": "https://kgm.pt/torres-evx/"
+  },
+  {
+    "brand": "KGM",
+    "name": "Torres EVX K3",
+    "url": "https://kgm.pt/wp-content/uploads/2026/10/Ficha-de-Produto-KGM-Torres-EVX-MY26.pdf",
+    "variant": true
+  },
+  {
+    "brand": "KGM",
+    "name": "Torres HEV",
+    "url": "https://kgm.pt/wp-content/uploads/2026/10/Ficha-de-Produto-KGM-Torres-HEV-MY26-1.pdf",
+    "variant": true
+  },
+  {
+    "brand": "KGM",
+    "name": "Torres K4 6MT",
+    "url": "https://kgm.pt/wp-content/uploads/2026/10/Ficha-de-Produto-KGM-Torres.pdf",
+    "variant": true
+  },
+  {
+    "brand": "Kia",
+    "name": "Seltos HEV",
+    "url": "https://kia.pt/modelos/kia-seltos-hev/",
+    "variant": true
+  },
+  {
+    "brand": "Kia",
+    "name": "Seltos HEV Sport",
+    "url": "https://kia.pt/modelos/kia-seltos-hev/",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B03",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/b03"
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B03X",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/b03x"
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B05",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/b05"
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B10",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/b10"
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "B10 REEV HYBRID",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/b10-hybrid",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "C10",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/c10"
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "C10 AWD",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/c10-promax-awd",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "C10 REEV HYBRID",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/c10-hybrid",
+    "variant": true
+  },
+  {
+    "brand": "Leapmotor",
+    "name": "T03",
+    "url": "https://www.leapmotor.net/pt-pt/modelos/t03"
+  },
+  {
+    "brand": "Lexus",
+    "name": "LBX",
+    "url": "https://www.lexus.pt/novos/lbx/build"
+  },
+  {
+    "brand": "Lexus",
+    "name": "NX",
+    "url": "https://www.lexus.pt/novos/nx/build"
+  },
+  {
+    "brand": "Lexus",
+    "name": "RX",
+    "url": "https://www.lexus.pt/novos/rx/build"
+  },
+  {
+    "brand": "Lexus",
+    "name": "RZ",
+    "url": "https://www.lexus.pt/novos/rz/build"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "CLA",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/saloon/cla/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "CLA Shooting Brake",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/estate/cla-shooting-brake/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "Classe A",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/hatchback/a-class/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "Classe A Limousine compacta",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/hatchback/a-class/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "Classe A Limousine compacta A 180 d",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/hatchback/a-class/overview.html#tech-data",
+    "variant": true
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "Classe E Limousine",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/saloon/e-class/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "Classe E Station",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/estate/e-class/overview.html/all-terrain"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "Classe G",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/suv/g-class/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "CLE Coupé",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/coupe/cle/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "GLC",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/suv/glc/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "GLC Coupé",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/suv/glc-coupe/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "GLE",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/suv/gle/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "GLE Coupé",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/suv/gle-coupe/overview.html"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "name": "GLS",
+    "url": "https://www.mercedes-benz.pt/passengercars/models/suv/gls/overview.html"
+  },
+  {
+    "brand": "MINI",
+    "name": "Cooper Elétrico",
+    "url": "https://www.mini.pt/pt_PT/home/gama/mini-cooper-eletrico.html",
+    "variant": true
+  },
+  {
+    "brand": "Nissan",
+    "name": "Juke",
+    "url": "https://www.nissan.pt/veiculos/novos-veiculos/juke.html"
+  },
+  {
+    "brand": "Nissan",
+    "name": "LEAF",
+    "url": "https://www.nissan.pt/cf/veiculos/novos-veiculos/leaf"
+  },
+  {
+    "brand": "Nissan",
+    "name": "MICRA",
+    "url": "https://www.nissan.pt/cf/veiculos/novos-veiculos/micra"
+  },
+  {
+    "brand": "Nissan",
+    "name": "Primastar Mercadorias",
+    "url": "https://www.nissan.pt/veiculos/novos-veiculos/primastar.html"
+  },
+  {
+    "brand": "Nissan",
+    "name": "Primastar Passageiros",
+    "url": "https://www.nissan.pt/veiculos/novos-veiculos/primastar_combi_my24.html"
+  },
+  {
+    "brand": "Nissan",
+    "name": "Qashqai",
+    "url": "https://www.nissan.pt/cf/veiculos/novos-veiculos/qashqai"
+  },
+  {
+    "brand": "Nissan",
+    "name": "Qashqai e-POWER 205",
+    "url": "https://www.nissan.pt/cf/veiculos/novos-veiculos/qashqai/precos-especificacoes",
+    "variant": true
+  },
+  {
+    "brand": "Nissan",
+    "name": "X-Trail",
+    "url": "https://www.nissan.pt/cf/veiculos/novos-veiculos/x-trail"
+  },
+  {
+    "brand": "Opel",
+    "name": "Corsa GSE",
+    "url": "https://www.opel.pt/carros/gama-corsa/corsa-gse/visao-geral.html",
+    "variant": true
+  },
+  {
+    "brand": "Opel",
+    "name": "Frontera",
+    "url": "https://www.opel.pt/carros/frontera/frontera/vista-geral.html"
+  },
+  {
+    "brand": "Peugeot",
+    "name": "E-308",
+    "url": "https://www.peugeot.pt/showroom/novo-peugeot-308/eletrico.html"
+  },
+  {
+    "brand": "Peugeot",
+    "name": "E-308 Elétrico 156",
+    "url": "https://www.peugeot.pt/content/dam/peugeot/portugal/b2c/our-range/pdf/catalogs/GIP_Novo_308_Cliente.pdf",
+    "variant": true
+  },
+  {
+    "brand": "Porsche",
+    "name": "718 Spyder RS",
+    "url": "https://www.porsche.com/portugal/models/718/718-spyder-rs/718-spyder-rs/"
+  },
+  {
+    "brand": "Porsche",
+    "name": "911 Carrera",
+    "url": "https://www.porsche.com/portugal/models/911/carrera-models/911-carrera/"
+  },
+  {
+    "brand": "Porsche",
+    "name": "Cayenne",
+    "url": "https://www.porsche.com/portugal/models/cayenne/cayenne-models/cayenne/"
+  },
+  {
+    "brand": "Porsche",
+    "name": "Cayenne Electric",
+    "url": "https://www.porsche.com/portugal/models/cayenne/cayenne-electric-models/cayenne-electric/"
+  },
+  {
+    "brand": "Porsche",
+    "name": "Macan GTS",
+    "url": "https://www.porsche.com/portugal/models/macan/macan-electric-models/macan-gts-electric/#technical-data-XABDE1",
+    "variant": true
+  },
+  {
+    "brand": "Porsche",
+    "name": "Panamera",
+    "url": "https://www.porsche.com/portugal/models/panamera/panamera-models/panamera/"
+  },
+  {
+    "brand": "Porsche",
+    "name": "Taycan",
+    "url": "https://www.porsche.com/portugal/models/taycan/taycan-models/taycan/"
+  },
+  {
+    "brand": "Renault",
+    "name": "Grand Kangoo E-Tech elétrico",
+    "url": "https://www.renault.pt/veiculos-eletricos/grand-kangoo-e-tech-eletrico.html"
+  },
+  {
+    "brand": "Škoda",
+    "name": "Elroq",
+    "url": "https://www.skoda.pt/skoda-elroq/elroq-go"
+  },
+  {
+    "brand": "Tesla",
+    "name": "Model 3",
+    "url": "https://www.tesla.com/pt_pt/model3"
+  },
+  {
+    "brand": "Tesla",
+    "name": "Model 3 Performance",
+    "url": "https://www.tesla.com/ownersmanual/model3/pt_pt/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html",
+    "variant": true
+  },
+  {
+    "brand": "Tesla",
+    "name": "Model 3 Tração traseira",
+    "url": "https://www.tesla.com/ownersmanual/model3/pt_pt/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html",
+    "variant": true
+  },
+  {
+    "brand": "Toyota",
+    "name": "Hilux",
+    "url": "https://www.toyota.pt/carros/hilux"
+  },
+  {
+    "brand": "Volkswagen",
+    "name": "Golf",
+    "url": "https://www.volkswagen.pt/golf/golf"
+  },
+  {
+    "brand": "Volkswagen",
+    "name": "Tiguan",
+    "url": "https://www.volkswagen.pt/tiguan/tiguan"
+  },
+  {
+    "brand": "Volvo",
+    "name": "EC40",
+    "url": "https://www.volvocars.com/pt/cars/ec40-electric/"
+  },
+  {
+    "brand": "Volvo",
+    "name": "EC40 P5 Elétrico",
+    "url": "https://www.volvocars.com/pt/cars/ec40-electric/specifications/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "ES90",
+    "url": "https://www.volvocars.com/pt/cars/es90-electric/"
+  },
+  {
+    "brand": "Volvo",
+    "name": "ES90 Single Motor Extended Range",
+    "url": "https://www.volvocars.com/pt/cars/es90-electric/specifications/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX30",
+    "url": "https://www.volvocars.com/pt/cars/ex30-electric/"
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX30 P5 Elétrico",
+    "url": "https://www.volvocars.com/pt/cars/ex30-electric/specifications/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX40",
+    "url": "https://www.volvocars.com/pt/cars/ex40-electric/"
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX40 P5 Elétrico",
+    "url": "https://www.volvocars.com/pt/cars/ex40-electric/specifications/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX60",
+    "url": "https://www.volvocars.com/pt/cars/ex60-electric/"
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX60 P6 Elétrico",
+    "url": "https://www.volvocars.com/pt/cars/ex60-electric/specifications/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX90",
+    "url": "https://www.volvocars.com/pt/cars/ex90-electric/"
+  },
+  {
+    "brand": "Volvo",
+    "name": "EX90 Single Motor",
+    "url": "https://www.volvocars.com/pt/cars/ex90-electric/specifications/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "V60 Plug-in Hybrid",
+    "url": "https://www.volvocars.com/pt/cars/v60-hybrid/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "XC60 Plug-in Hybrid",
+    "url": "https://www.volvocars.com/pt/cars/xc60-hybrid/",
+    "variant": true
+  },
+  {
+    "brand": "Volvo",
+    "name": "XC90 Plug-in Hybrid",
+    "url": "https://www.volvocars.com/pt/cars/xc90-hybrid/",
+    "variant": true
+  },
+  {
+    "brand": "VOYAH",
+    "name": "Courage",
+    "url": "https://www.voyah.pt/modelos/voyah-courage"
+  },
+  {
+    "brand": "VOYAH",
+    "name": "Dream",
+    "url": "https://www.voyah.pt/modelos/voyah-dream"
+  },
+  {
+    "brand": "VOYAH",
+    "name": "Free",
+    "url": "https://www.voyah.pt/modelos/voyah-free"
+  },
+  {
+    "brand": "XPENG",
+    "name": "G9L",
+    "url": "https://www.xpeng-auto.pt/modelos/g9l"
+  },
+  {
+    "brand": "XPENG",
+    "name": "L03 100% EV",
+    "url": "https://www.xpeng-auto.pt/modelos/l03",
+    "variant": true
+  },
+  {
+    "brand": "XPENG",
+    "name": "L03 EREV",
+    "url": "https://www.xpeng-auto.pt/modelos/l03",
+    "variant": true
+  }
+]

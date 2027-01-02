@@ -26,6 +26,7 @@ interface ConfirmedModel {
   brand: string
   name: string
   url: string
+  variant?: boolean
 }
 
 async function readJson<T>(file: string): Promise<T> {
@@ -61,19 +62,17 @@ const labels = {
 }
 const officialFile = '.cache/checklist-fabricantes.json'
 const publicFile = 'public/data/veiculos-abertos.json'
-const confirmedFile = '.cache/visual-review/cobertura-modelos.json'
+const confirmedFile = 'data/curation/manufacturer-confirmations.json'
 const base = '.cache/auditoria-cobertura'
 const [official, published, staged, raw, confirmed] = await Promise.all([
   readJson<{ generatedAt: string; brands: { brand: string; sourceUrl: string; models: OfficialModel[] }[] }>(officialFile),
   readJson<CatalogCar[]>(publicFile),
-  readJson<{ additions?: CatalogCar[] }>('data/curation/catalog-overrides.json'),
+  readJson<{ additions?: CatalogCar[]; exclusions: { id: string }[] }>('data/curation/catalog-overrides.json'),
   readJson<InventoryVehicle[]>('data/sources/veiculos.json'),
-  readJson<ConfirmedModel[]>(confirmedFile).catch((error: NodeJS.ErrnoException) => {
-    if (error.code === 'ENOENT') return []
-    throw error
-  }),
+  readJson<ConfirmedModel[]>(confirmedFile),
 ])
 const publishedIds = new Set(published.map((car) => car.id))
+const excludedIds = new Set(staged.exclusions.map(({ id }) => id))
 const namesFor = (car: CatalogCar) => {
   const model = brandModelKey(car.brand, car.model)
   const version = brandModelKey(car.brand, car.version ?? '')
@@ -100,29 +99,31 @@ const brands = official.brands.map(({ brand, sourceUrl, models: links }) => {
   )
 
   const byName = new Map<string, { name: string; urls: Set<string>; version: boolean; checked: boolean }>()
-  const observe = (name: string, url: string, version: boolean) => {
+  const observe = (name: string, url: string, version: boolean, checked = false) => {
     const key = brandModelKey(brand, name)
-    if (!key || key === nameKey(brand) || !isOfficialManufacturerUrl(brand, url) || isSupportPageUrl(url)) return
+    if (!key || key === nameKey(brand) || !isOfficialManufacturerUrl(brand, url)) return
+    if (!checked && isSupportPageUrl(url)) return
     const existing = byName.get(key)
     if (existing) {
       existing.urls.add(url)
-      existing.version &&= version
-    } else {
-      byName.set(key, { name, urls: new Set([url]), version, checked: false })
+      if (!checked) existing.version &&= version
+      return existing
     }
+    const observation = { name, urls: new Set([url]), version, checked }
+    byName.set(key, observation)
+    return observation
   }
   for (const model of links) {
     observe(model.name, model.url, false)
     for (const version of model.versions) observe(version.name, version.url ?? version.parent, true)
   }
   for (const row of confirmed.filter(sameBrand)) {
-    observe(row.name, row.url, false)
-    const observed = byName.get(brandModelKey(brand, row.name))
-    if (observed && isOfficialManufacturerUrl(brand, row.url)) {
-      observed.checked = true
-      observed.name = row.name
-      observed.urls = new Set([row.url, ...observed.urls])
-    }
+    const observed = observe(row.name, row.url, row.variant === true, true)
+    if (!observed) continue
+    observed.checked = true
+    observed.name = row.name
+    observed.version = row.variant === true
+    observed.urls = new Set([row.url, ...observed.urls])
   }
 
   const observations = [...byName.entries()].map(([key, observed]) => {
@@ -131,22 +132,27 @@ const brands = official.brands.map(({ brand, sourceUrl, models: links }) => {
     const related = publicCars.filter((car) => namesFor(car).some((name) =>
       key.startsWith(`${name} `) || name.startsWith(`${key} `),
     ))
+    const stagedFamily = observed.version ? [] : curation.filter((car) =>
+      namesFor(car).some((name) => name.startsWith(`${key} `)),
+    )
+    const prepared = ready.length ? ready : stagedFamily
     const status: typeof coverageStatuses[number] = exact.length ? 'nome_publicado'
-      : ready.length ? 'em_curadoria'
-        : related.length ? 'familia_com_correspondencia'
-          : observed.checked ? 'lacuna_confirmada'
+      : prepared.length ? 'em_curadoria'
+        : observed.checked && (observed.version || !related.length) ? 'lacuna_confirmada'
+          : related.length ? 'familia_com_correspondencia'
             : observed.version || [...observed.urls].some(hasModelPath) ? 'candidato_a_verificar' : 'link_a_classificar'
     return {
       name: observed.name,
       version: observed.version,
+      confirmed: observed.checked,
       urls: [...observed.urls],
       status,
-      matches: (exact.length ? exact : ready.length ? ready : related).map((car) => ({ id: car.id, name: car.model })),
+      matches: (exact.length ? exact : prepared.length ? prepared : related).map((car) => ({ id: car.id, name: car.model })),
     }
   })
 
   const rawRows = raw.filter(sameBrand).map((row) => {
-    const status: typeof rawStatuses[number] = row.junkCandidate || (row.sourceUrl && isSupportPageUrl(row.sourceUrl))
+    const status: typeof rawStatuses[number] = excludedIds.has(row.id) || row.junkCandidate || (row.sourceUrl && isSupportPageUrl(row.sourceUrl))
       ? 'pagina_a_excluir'
       : !row.sourceUrl || !isOfficialManufacturerUrl(brand, row.sourceUrl)
         ? 'sem_origem_oficial_pt'
@@ -164,6 +170,8 @@ const brands = official.brands.map(({ brand, sourceUrl, models: links }) => {
 const summary = {
   brands: brands.length,
   brandsWithObservations: brands.filter((brand) => brand.observations.length > 0).length,
+  brandsWithConfirmations: brands.filter((brand) => brand.observations.some(({ confirmed }) => confirmed)).length,
+  confirmed: brands.flatMap((brand) => brand.observations).filter(({ confirmed }) => confirmed).length,
   published: published.length,
   raw: countBy(rawStatuses, brands.flatMap((brand) => brand.rawRows.map((row) => row.status))),
   rawOutsideRegistry: raw.filter((row) => !brands.some((brand) => foldBrand(brand.brand) === foldBrand(row.brand))).length,

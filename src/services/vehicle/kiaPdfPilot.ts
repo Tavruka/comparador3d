@@ -63,7 +63,6 @@ export const KIA_PDF_GAP_REASONS: Record<string, string> = {
   rio: 'Sem ficha de produto; apenas página de versões antiga.',
   'seltos-hev': 'Página de especificações aponta para o mesmo PDF do Seltos ICE (hash igual); não há ficha HEV própria.',
   sorento: 'Sem página de especificações; só versão genérica antiga.',
-  'xceed-phev': 'Sem página de especificações/ficha no arquivo.',
 }
 
 /** Campos em falta em fichas concretas (apesar de existir ficha). */
